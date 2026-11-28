@@ -2118,31 +2118,35 @@ ${DAYT.day ? `<p class="leadnav"><a href="${urlFor(LG, 'daytip')}">🎯 ${T('Σ�
       const outN = known.filter(([, v]) => v.k !== 'dbt').slice(0, 2).map(([q]) => sur(q)), dbtN = known.filter(([, v]) => v.k === 'dbt').slice(0, 1).map(([q]) => sur(q));
       const keyN = known.slice(0, 5).map(([q]) => nm(q)), nOut = known.filter(([, v]) => v.k !== 'dbt').length;
       const lastD = Object.values(inj).map(v => v.d).filter(Boolean).sort().pop();
-      const updD = lastD ? fd(lastD) : '';
+      // Οι απουσίες από τα box score ξαναϋπολογίζονται σε κάθε λήψη δεδομένων, οπότε «ενημέρωση» = η πιο πρόσφατη από τις δύο
+      const dataD = (data.fetchedAt || '').slice(0, 10);
+      const modD = [lastD, dataD].filter(Boolean).sort().pop() || '';
+      const updD = modD ? fd(modD) : '';
+      const newsD = lastD ? fd(lastD) : '';
       const tOut = outN.join(', '), tDbt = dbtN[0] || '';
       const injTitle = T(
         `Τραυματίες Ευρωλίγκας, ${rT}${tOut ? `: εκτός ${tOut}` : ''}${tDbt ? `, αμφίβολος ${tDbt}` : ''} | Injury Report`,
-        `EuroLeague Injury Report ${rT}${tOut ? `: ${tOut} out` : ''}${tDbt ? `, ${tDbt} doubtful` : ''}`,
+        `EuroLeague Injury Report ${rT}${updD ? ` (${updD})` : ''}${tOut ? `: ${tOut} out` : ''}${tDbt ? `, ${tDbt} doubtful` : ''}`,
         `Lesionados Euroliga, ${rT}${tOut ? `: bajas de ${tOut}` : ''}${tDbt ? `, duda ${tDbt}` : ''}`,
         `Povrede Evroliga, ${rT}${tOut ? `: bez ${tOut}` : ''}${tDbt ? `, upitan ${tDbt}` : ''}`,
         `EuroLeague sakatlık raporu ${rT}${tOut ? `: ${tOut} yok` : ''}${tDbt ? `, ${tDbt} şüpheli` : ''}`);
       const injDesc = T(
         `${updD ? `Ενημέρωση ${updD}. ` : ''}Ποιοι λείπουν στην ${rT} της EuroLeague: ${nOut} τραυματίες${nDbt ? `, ${nDbt} αμφίβολοι` : ''}${keyN.length ? ` (${keyN.join(', ')})` : ''}. Όλες οι ομάδες, με πηγή και επιστροφή.`,
-        `${updD ? `Updated ${updD}. ` : ''}Who is out for EuroLeague ${rT}: ${nOut} injured${nDbt ? `, ${nDbt} doubtful` : ''}${keyN.length ? ` (${keyN.join(', ')})` : ''}. All 20 teams, with source and expected return.`,
+        `${updD ? `Updated ${updD}. ` : ''}Who is out for EuroLeague ${rT}: ${nOut} injured${nDbt ? `, ${nDbt} doubtful` : ''}${keyN.length ? ` (${keyN.join(', ')})` : ''}. All 20 teams in one list, with expected return, source and Fantasy impact.`,
         `${updD ? `Actualizado ${updD}. ` : ''}Quién se pierde la ${rT} de la Euroliga: ${nOut} lesionados${nDbt ? `, ${nDbt} dudas` : ''}${keyN.length ? ` (${keyN.join(', ')})` : ''}. Todos los equipos, con fuente y regreso previsto.`,
         `${updD ? `Ažurirano ${updD}. ` : ''}Ko propušta ${rT} Evrolige: ${nOut} povređenih${nDbt ? `, ${nDbt} upitnih` : ''}${keyN.length ? ` (${keyN.join(', ')})` : ''}. Svi timovi, sa izvorom i očekivanim povratkom.`,
         `${updD ? `Güncelleme ${updD}. ` : ''}EuroLeague ${rT} öncesi eksikler: ${nOut} sakat${nDbt ? `, ${nDbt} şüpheli` : ''}${keyN.length ? ` (${keyN.join(', ')})` : ''}. Tüm takımlar, kaynak ve tahmini dönüşle.`);
       await simplePage('inj', { view: 'inj',
         title: injTitle,
         desc: injDesc,
-        main: `<article class="article lead wide anpage injpage"><h1>EuroLeague Injury Report – ${esc(rT)}</h1>${updD ? `<p class="sub">${T('Τελευταία ενημέρωση', 'Last updated', 'Última actualización', 'Poslednje ažuriranje', 'Son güncelleme')}: ${esc(updD)}</p>` : ''}<p class="lede2">${esc(T(`Τραυματίες και απόντες σε κάθε ομάδα της EuroLeague ${SEASON_LABEL} πριν από την ${rT}. Αυτή τη στιγμή: ${nInj} τραυματίες και ${total - nInj} παίκτες που λείπουν από τους τελευταίους αγώνες.`, `Injured and missing players for every EuroLeague ${SEASON_LABEL} team ahead of ${rT}. Right now: ${nInj} injured and ${total - nInj} players who have missed their team's recent games.`, `Lesionados y bajas de cada equipo de la EuroLeague ${SEASON_LABEL} antes de la ${rT}. Ahora mismo: ${nInj} lesionados y ${total - nInj} jugadores que se han perdido los últimos partidos.`, `Povređeni i odsutni igrači svakog tima Evrolige ${SEASON_LABEL} pred ${rT}. Trenutno: ${nInj} povređenih i ${total - nInj} igrača koji su propustili poslednje utakmice.`, `EuroLeague ${SEASON_LABEL} sezonunda her takımın sakat ve eksik oyuncuları – ${rT} öncesi. Şu anda: ${nInj} sakat ve takımının son maçlarını kaçıran ${total - nInj} oyuncu.`))}</p>
+        main: `<article class="article lead wide anpage injpage"><h1>EuroLeague Injury Report – ${esc(rT)}</h1>${updD ? `<p class="sub">${T('Τελευταία ενημέρωση', 'Last updated', 'Última actualización', 'Poslednje ažuriranje', 'Son güncelleme')}: <time datetime="${esc(modD)}">${esc(updD)}</time>${newsD && newsD !== updD ? ` · ${T('τελευταία είδηση τραυματισμού', 'latest injury news', 'última noticia de lesión', 'poslednja vest o povredi', 'son sakatlık haberi')}: ${esc(newsD)}` : ''}</p>` : ''}<p class="lede2">${esc(T(`Τραυματίες και απόντες σε κάθε ομάδα της EuroLeague ${SEASON_LABEL} πριν από την ${rT}. Αυτή τη στιγμή: ${nInj} τραυματίες και ${total - nInj} παίκτες που λείπουν από τους τελευταίους αγώνες.`, `Injured and missing players for every EuroLeague ${SEASON_LABEL} team ahead of ${rT}. Right now: ${nInj} injured and ${total - nInj} players who have missed their team's recent games.`, `Lesionados y bajas de cada equipo de la EuroLeague ${SEASON_LABEL} antes de la ${rT}. Ahora mismo: ${nInj} lesionados y ${total - nInj} jugadores que se han perdido los últimos partidos.`, `Povređeni i odsutni igrači svakog tima Evrolige ${SEASON_LABEL} pred ${rT}. Trenutno: ${nInj} povređenih i ${total - nInj} igrača koji su propustili poslednje utakmice.`, `EuroLeague ${SEASON_LABEL} sezonunda her takımın sakat ve eksik oyuncuları – ${rT} öncesi. Şu anda: ${nInj} sakat ve takımının son maçlarını kaçıran ${total - nInj} oyuncu.`))}</p>
 <p class="sub injleg"><span class="injm">✚</span> ${ST.inj} · <span class="injm x">✚</span> ${ST.out} · <span class="injm d">✚</span> ${ST.dbt}${nDbt ? ` (${nDbt})` : ''} · <span class="injm o">✚</span> ${ST.miss} · <a href="${urlFor(LG, 'fantasy')}">EuroLeague Fantasy →</a></p>
 ${latestHtml}
 <nav class="leadnav">${order.map(c => `<a href="#${esc(TEAMS[c][TEAM_IDX[LG][1]])}">${esc(tName(c))}${byT[c]?.length ? ` (${byT[c].length})` : ''}</a>`).join('')}</nav>
 <div class="injgrid">${rows}</div>
 ${faqHtml}
 <p class="note">${T('Πηγές: επίσημα box score της EuroLeague (για τις απουσίες) και ειδήσεις από τις ομάδες (για τους τραυματισμούς). Ενημερώνεται καθημερινά· ένας παίκτης φεύγει από τη λίστα μόλις ξαναπαίξει.', 'Sources: official EuroLeague box scores (absences) and team news (injuries). Updated daily; a player drops off the list as soon as he plays again.', 'Fuentes: actas oficiales de la EuroLeague (bajas) y noticias de los clubes (lesiones). Se actualiza a diario; un jugador sale de la lista en cuanto vuelve a jugar.', 'Izvori: zvanični zapisnici Evrolige (odsustva) i vesti klubova (povrede). Ažurira se svakog dana; igrač nestaje sa liste čim ponovo zaigra.', 'Kaynaklar: resmi EuroLeague maç istatistikleri (eksikler) ve kulüp haberleri (sakatlıklar). Her gün güncellenir; bir oyuncu yeniden oynadığı anda listeden çıkar.')} ${esc(UPD[LG])}.</p></article>`,
-        ld: [crumbs([[SITE_NAME, B(LG)], ['Injury Report', urlFor(LG, 'inj')]]), faqLd] });
+        ld: [crumbs([[SITE_NAME, B(LG)], ['Injury Report', urlFor(LG, 'inj')]]), faqLd, { '@context': 'https://schema.org', '@type': 'WebPage', name: injTitle, description: injDesc, inLanguage: LG, url: SITE_URL + urlFor(LG, 'inj'), ...(modD ? { dateModified: modD } : {}), publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL + '/' } }] });
     }
 
     // ---- Στοίχημα της ημέρας
