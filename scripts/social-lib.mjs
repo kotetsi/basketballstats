@@ -5,7 +5,8 @@
 //   Telegram: TELEGRAM_TOKEN, TELEGRAM_CHAT
 //   Bluesky: BSKY_HANDLE, BSKY_APP_PASSWORD (App Password από Ρυθμίσεις → Privacy and security → App passwords)
 //   X: X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET (OAuth 1.0a, δικαίωμα Read and write)
-//   Viber κανάλι: VIBER_CHANNEL_TOKEN (Channel → Settings → Developer tools)
+//   Viber κανάλι: VIBER_CHANNEL_TOKEN (Channel → Settings → Developer tools)· VIBER_WEBHOOK_URL (προαιρετικό, προεπιλογή ο worker
+//     bs-account /viber/hook): το Viber θέλει μία φορά set_webhook πριν δεχτεί αναρτήσεις («webhookNotSet»), γίνεται αυτόματα
 //   YouTube Shorts: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (OAuth, scopes youtube.upload + youtube.readonly)· YT_PRIVACY
 //     (public/unlisted/private, προεπιλογή public — όσο η εφαρμογή Google δεν έχει περάσει τον έλεγχο, το YouTube τα κάνει private)
 import crypto from 'node:crypto';
@@ -80,6 +81,13 @@ function xAuth(method, url) {
   return 'OAuth ' + Object.keys(o).sort().map(k => `${pct(k)}="${pct(o[k])}"`).join(', ');
 }
 
+// Viber: δήλωση webhook (μία φορά ανά κανάλι). Μόνο το γεγονός «failed», χωρίς ονόματα ή φωτογραφίες συνδρομητών.
+const VIBER_HOOK = clean(E.VIBER_WEBHOOK_URL) || 'https://bs-account.ntsiblakos.workers.dev/viber/hook';
+async function viberWebhook(H) {
+  const w = await jfetch('https://chatapi.viber.com/pa/set_webhook', { method: 'POST', headers: H, body: JSON.stringify({ url: VIBER_HOOK, event_types: ['failed'], send_name: false, send_photo: false }) }, 'viber set_webhook');
+  if (w.status && w.status !== 0) throw new Error(`viber set_webhook (${VIBER_HOOK}): ${w.status_message}`);
+}
+
 /** Ποια δίκτυα είναι συνδεδεμένα (έχουν secrets). */
 export const NETS = {
   fb: !!(META && PAGE), ig: !!(META && IG), threads: !!clean(E.THREADS_TOKEN), telegram: !!(TG() && clean(E.TELEGRAM_CHAT)),
@@ -143,7 +151,9 @@ export async function postTo(net, p) {
     const info = await jfetch('https://chatapi.viber.com/pa/get_account_info', { method: 'POST', headers: H, body: '{}' }, 'viber info');
     if (info.status && info.status !== 0) throw new Error(`viber: ${info.status_message}`);
     const from = (info.members || []).find(m => m.role === 'superadmin')?.id || info.members?.[0]?.id;
-    const r = await jfetch('https://chatapi.viber.com/pa/post', { method: 'POST', headers: H, body: JSON.stringify({ from, type: 'picture', text: (p.short || p.text).slice(0, 768), media: p.imageUrl }) }, 'viber post');
+    const send = () => jfetch('https://chatapi.viber.com/pa/post', { method: 'POST', headers: H, body: JSON.stringify({ from, type: 'picture', text: (p.short || p.text).slice(0, 768), media: p.imageUrl }) }, 'viber post');
+    let r = await send();
+    if (r.status === 10 || r.status_message === 'webhookNotSet') { await viberWebhook(H); r = await send(); }
     if (r.status && r.status !== 0) throw new Error(`viber: ${r.status_message}`);
     return r;
   }
