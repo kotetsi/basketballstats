@@ -111,6 +111,9 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname, h = cors(req, env);
     if (p === '/billing/webhook' && req.method === 'POST') return paddleWebhook(req, env);
+    // Webhook καναλιών Viber (basketballstats + zodiasimera): το Viber δέχεται αναρτήσεις σε κανάλι μόνο αφού δηλωθεί
+    // μία φορά μια διεύθυνση https που απαντά 200. Απαντάμε απλώς «ok» και δεν διαβάζουμε ούτε κρατάμε τίποτα.
+    if (p === '/viber/hook') return new Response('ok', { headers: { 'cache-control': 'no-store' } });
     if (p === '/tg/hook') {                                     // από τους servers του Telegram (όχι από browser)
       if (req.method !== 'POST' || req.headers.get('x-telegram-bot-api-secret-token') !== await tgSecret(env)) return new Response('no', { status: 403 });
       const up = await req.json().catch(() => ({})), m = up.message;
