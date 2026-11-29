@@ -2,7 +2,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { appendEntries, verifyChain, parseLedger } from '../src/odds/ledger.mjs';
-import { applyGrRegistry } from '../src/odds/value.mjs';
+import { applyGrRegistry, dropStaleBooks } from '../src/odds/value.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIR = path.join(ROOT, 'data', 'ledger'), F = path.join(DIR, 'predictions.jsonl');
@@ -12,6 +12,7 @@ if (!preds) { console.log('ledger: δεν υπάρχουν προβλέψεις'
 const reg = await rd('data/odds/bookmakers-gr.json', null);
 let odds = await rd('data/odds/latest.json', { games: {} });
 if (reg) try { odds = applyGrRegistry(odds, reg) || odds; } catch { }
+dropStaleBooks(odds);
 await fs.mkdir(DIR, { recursive: true });
 const lines = parseLedger(await fs.readFile(F, 'utf8').catch(() => ''));
 const v0 = verifyChain(lines);

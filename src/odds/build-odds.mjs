@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { devig, edgePP, classify, tier, bestAndAverage, movement, clv, clvSummary, ncdf } from './core.mjs';
 import { jurisdictions } from '../../scripts/odds.mjs';
+import { dropStaleBooks } from './value.mjs';
 
 const readJSON = async (f, d) => { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { return d; } };
 
@@ -18,6 +19,7 @@ export async function loadOdds(ROOT) {
   // παλαιότερη αντιστοίχιση (π.χ. το σερβικό feed «superbet» ή το «bet365» σημειωμένα ως ελληνικά)
   const grReg = await readJSON(path.join(dir, 'bookmakers-gr.json'), null);
   if (Object.keys(licensed).length) for (const G of Object.values(latest?.games || {})) for (const [k, b] of Object.entries(G.books || {})) b.lic = jurisdictions(k, b.title || k, licensed, grReg);
+  dropStaleBooks(latest);
   return { latest, status, affiliates, plog, hist, licensed };
 }
 

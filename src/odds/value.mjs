@@ -23,6 +23,24 @@ export function applyGrRegistry(latest, reg) {
   return latest;
 }
 
+/**
+ * Φρεσκάδα ανά bookmaker: κάθε τιμή έχει δική της ώρα λήψης (b.seen· παλιές εγγραφές: G.updated / latest.updated).
+ * Αν υπάρχει έστω μία φρέσκια τιμή (≤ staleH ώρες) σε επόμενο αγώνα, οι παλιές τιμές των επόμενων αγώνων αφαιρούνται
+ * (δεν δείχνουμε EV με τιμές ημερών) και το latest.updated γίνεται η πιο πρόσφατη λήψη. Αν δεν υπάρχει καμία φρέσκια,
+ * δεν αλλάζει τίποτα: η σελίδα δείχνει τις παλιές τιμές με την προειδοποίηση «δεν υπολογίζεται EV».
+ */
+export function dropStaleBooks(latest, { now = Date.now(), staleH = 12 } = {}) {
+  if (!latest?.games) return latest;
+  const seenOf = (G, b) => Date.parse(b.seen || G.updated || latest.updated || '') || 0;
+  const up = Object.values(latest.games).filter(G => Date.parse(G.commence || G.t || '') > now);
+  let newest = 0;
+  for (const G of up) for (const b of Object.values(G.books || {})) newest = Math.max(newest, seenOf(G, b));
+  if (!newest || now - newest > staleH * 36e5) return latest;
+  for (const G of up) for (const [k, b] of Object.entries(G.books || {})) if (now - seenOf(G, b) > staleH * 36e5) delete G.books[k];
+  if (!latest.updated || Date.parse(latest.updated) < newest) latest.updated = new Date(newest).toISOString();
+  return latest;
+}
+
 /** κατάσταση δεδομένων κάθε μάρκας: available | no_current_odds | excluded_unconfirmed | no_feed */
 export function registryStatus(reg, latest, now = Date.now()) {
   const upcoming = Object.values(latest?.games || {}).filter(G => new Date(G.t) > now);

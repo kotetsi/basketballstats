@@ -24,6 +24,6 @@
     "fonbet":       { "brand": "Fonbet",        "domain": "fonbet.gr",       "license_no": null, "license_status": "unverified", "sportsbook": null, "feeds": [],                  "greek_prices": "unconfirmed", "excluded_feeds": ["fonbet"] },
     "efbet":        { "brand": "Efbet",         "domain": "efbet.gr",        "license_no": null, "license_status": "unverified", "sportsbook": null, "feeds": [],                  "greek_prices": "none" },
     "elabet":       { "brand": "Elabet",        "domain": "elabet.gr",       "license_no": null, "license_status": "unverified", "sportsbook": null, "feeds": [],                  "greek_prices": "none" },
-    "superbet":     { "brand": "Superbet",      "domain": "superbet.gr",     "license_no": null, "license_status": "unverified", "sportsbook": null, "feeds": [],                  "greek_prices": "unconfirmed", "excluded_feeds": ["superbet"], "why": "το γενικό feed «superbet» έχει τα ίδια outcome IDs με το superbet.ro" }
+    "superbet":     { "brand": "Superbet",      "domain": "superbet.gr",     "license_no": null, "license_status": "unverified", "sportsbook": null, "feeds": ["superbet.gr"],     "greek_prices": "confirmed",   "markets": ["ml"], "excluded_feeds": ["superbet"], "why": "τιμές νικητή αγώνα απευθείας από την ελληνική προσφορά της superbet.gr (el-GR, scripts/superbet-odds.mjs)· το γενικό feed «superbet» του παρόχου μένει εκτός (ίδια outcome IDs με το superbet.ro)" }
   }
 }

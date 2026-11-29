@@ -20,7 +20,9 @@ test('μητρώο: όλες οι 15 μάρκες, κανένας αριθμός
     if (b.license_no == null) assert.equal(b.license_status, 'unverified');
     if (b.greek_prices !== 'confirmed') assert.deepEqual(b.feeds, []);
   }
-  assert.deepEqual([...confirmedFeeds(REG).keys()].sort(), ['bet365.gr', 'pamestoixima.gr', 'stoiximan']);
+  assert.deepEqual([...confirmedFeeds(REG).keys()].sort(), ['bet365.gr', 'pamestoixima.gr', 'stoiximan', 'superbet.gr']);
+  // το γενικό feed «superbet» του παρόχου (ίδια IDs με superbet.ro) μένει εκτός· μετράει μόνο η ελληνική προσφορά superbet.gr
+  assert.ok(!confirmedFeeds(REG).has('superbet'));
 });
 
 test('πραγματικά δεδομένα: το γενικό bet365 έχει άλλες τιμές από το bet365 GR (γι’ αυτό δεν μετράει)', () => {
@@ -33,6 +35,7 @@ test('ingestion: «gr» μόνο για επιβεβαιωμένα ελληνι�
   assert.deepEqual(jurisdictions('bet365.gr', 'bet365 GR', LIC, REG), ['gr']);
   assert.ok(!jurisdictions('bet365', 'bet365', LIC, REG).includes('gr'));
   assert.deepEqual(jurisdictions('bet365-nj', 'bet365 NJ', LIC, REG), []);
+  assert.deepEqual(jurisdictions('superbet.gr', 'Superbet.gr', LIC, REG), ['gr']);
   for (const k of ['superbet', 'betsson', 'bwin', 'sportingbet', 'fonbet', 'netbet']) assert.ok(!jurisdictions(k, k, LIC, REG).includes('gr'), k);
 });
 
@@ -47,7 +50,7 @@ test('κατάσταση δεδομένων ανά μάρκα', () => {
   const S = Object.fromEntries(registryStatus(REG, sample(), NOW).map(b => [b.key, b.data_status]));
   assert.equal(S.stoiximan, 'available'); assert.equal(S.bet365, 'available');
   assert.equal(S.pamestoixima, 'no_current_odds');
-  assert.equal(S.superbet, 'excluded_unconfirmed'); assert.equal(S.novibet, 'no_feed');
+  assert.equal(S.superbet, 'no_current_odds'); assert.equal(S.betsson, 'excluded_unconfirmed'); assert.equal(S.novibet, 'no_feed');
 });
 
 test('τύποι: δίκαιη απόδοση, EV%, πιθανότητες χάντικαπ/συνόλου', () => {
@@ -71,7 +74,7 @@ test('πίνακας: μόνο ελληνικά feeds, καλύτερη τιμή
   assert.ok(Math.abs(ml.sel[1].ev - 100 * (0.4 * 3.1 - 1)) < 1e-3);
   assert.equal(ml.sel[1].fair, 2.5);
   assert.ok(ml.sel[1].disc != null && ml.sel[1].disc !== ml.sel[1].ev, 'διαφορά τιμής ≠ EV μοντέλου');
-  assert.deepEqual(B[0].missing, ['pamestoixima']);
+  assert.deepEqual(B[0].missing, ['pamestoixima', 'superbet']);
 });
 
 test('χωρίς μοντέλο: τιμές ναι, EV όχι· χωρίς αποδόσεις: αγώνας χωρίς τιμές', () => {

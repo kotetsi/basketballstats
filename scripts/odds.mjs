@@ -37,8 +37,15 @@ const ALIAS = {
   RED: ['crvena zvezda', 'red star', 'zvezda'], PAR: ['partizan'], ZAL: ['zalgiris'], TEL: ['maccabi'], HTA: ['hapoel'], DUB: ['dubai'], MIL: ['olimpia milano', 'armani', 'milano', 'milan'],
   MUN: ['bayern'], VIR: ['virtus', 'bologna'], ASV: ['asvel', 'villeurbanne', 'lyon'], BAS: ['baskonia', 'vitoria'], BES: ['besiktas'], PAM: ['valencia'], PRS: ['paris'],
 };
+// ελληνικά ονόματα (π.χ. superbet.gr, el-GR), χωρίς τόνους και πεζά όπως τα δίνει το norm()
+const ALIAS_EL = {
+  OLY: ['ολυμπιακ'], PAN: ['παναθηναικ'], MAD: ['ρεαλ'], BAR: ['μπαρτσελον', 'μπαρσα'], ULK: ['φενερμπαχτσ'], IST: ['εφες'],
+  RED: ['ερυθρο', 'τσρβενα'], PAR: ['παρτιζαν'], ZAL: ['ζαλγκιρ'], TEL: ['μακαμπι'], HTA: ['χαποελ'], DUB: ['ντουμπαι'], MIL: ['μιλανο', 'αρμανι', 'ολιμπια'],
+  MUN: ['μπαγερν'], VIR: ['βιρτους', 'μπολονια'], ASV: ['βιλερμπαν', 'ασβελ'], BAS: ['μπασκονι', 'βιτορια'], BES: ['μπεσικτα'], PAM: ['βαλενθι', 'βαλενσι'], PRS: ['παρι'],
+};
+for (const [c, al] of Object.entries(ALIAS_EL)) ALIAS[c].push(...al);
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const codeOf = name => { const n = norm(name); for (const [c, al] of Object.entries(ALIAS)) if (al.some(a => n.includes(a))) return c; return null; };
+export const codeOf = name => { const n = norm(name); for (const [c, al] of Object.entries(ALIAS)) if (al.some(a => n.includes(a))) return c; return null; };
 
 async function readJSON(f, d) { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { return d; } }
 
@@ -265,7 +272,7 @@ async function main() {
       // ο ίδιος bookmaker από δύο παρόχους: κρατάμε του oddspapi (έχει props και ελέγχεται από το μητρώο)
       if (!PRIMARY && Object.values(G.books).some(x => (x.src || 'oddspapi') !== PROVIDER && brandOf(x) === brandOf(b))) continue;
       if (PRIMARY) for (const [k, x] of Object.entries(G.books)) if (x.src && x.src !== PROVIDER && brandOf(x) === brandOf(b)) delete G.books[k];
-      G.books[b.key] = { title: b.title, upd: b.upd, lic: jurisdictions(b.key, b.title), src: PROVIDER, ...b.markets };
+      G.books[b.key] = { title: b.title, upd: b.upd, seen: ts, lic: jurisdictions(b.key, b.title), src: PROVIDER, ...b.markets };
       const add = (market, sel, price, line) => price > 1 && snaps.push({ provider: PROVIDER, event: gid, book: b.key, market, sel, line: line ?? null, price, t: b.upd || ts, seen: ts });
       if (b.markets.ml) { add('ml', 'home', b.markets.ml[0]); add('ml', 'away', b.markets.ml[1]); }
       if (b.markets.spread) { add('spread', 'home', b.markets.spread.h, b.markets.spread.line); add('spread', 'away', b.markets.spread.a, -b.markets.spread.line); }

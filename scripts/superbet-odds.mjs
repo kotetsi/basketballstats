@@ -28,6 +28,7 @@ for (const m of [prevMonth, month(now)]) {
 }
 
 const rows = [];
+const activeE = [];   // αγώνες EuroLeague που η Superbet προσφέρει τώρα (για το «τελευταίος έλεγχος» στη σελίδα value)
 let fail = 0;
 for (const [comp, t] of Object.entries(COMPS)) {
   const url = `${API}?startDate=${start}&endDate=${end}&index=active-prematch&tournaments=${t}`;
@@ -47,6 +48,7 @@ for (const [comp, t] of Object.entries(COMPS)) {
     const o1 = m?.odds?.find(o => o.metadata?.code === '1'), o2 = m?.odds?.find(o => o.metadata?.code === '2');
     if (!o1?.price || !o2?.price || o1.status !== 1 || o2.status !== 1) continue;
     n++;
+    if (comp === 'E') activeE.push(ev.event_id);
     const [home, away] = String(fx.event_name || '').split('·');
     const key = `${o1.price}|${o2.price}`;
     if (last.get(ev.event_id) === key) continue;
@@ -57,4 +59,11 @@ for (const [comp, t] of Object.entries(COMPS)) {
 }
 if (rows.length) await fs.appendFile(path.join(DIR, `${month(now)}.jsonl`), rows.map(r => JSON.stringify(r)).join('\n') + '\n');
 console.log(`Superbet: γράφτηκαν ${rows.length} γραμμές`);
+// Η γραμμή γράφεται μόνο όταν αλλάζει η τιμή, οπότε χωριστά κρατάμε πότε ελέγχθηκε τελευταία φορά ότι ισχύει.
+// Στρογγυλεμένο στις 3 ώρες, για να μη γίνεται commit σε κάθε εκτέλεση.
+if (fail < Object.keys(COMPS).length) {
+  const checked = new Date(Math.floor(now.getTime() / (3 * 3600e3)) * 3 * 3600e3).toISOString();
+  const af = path.join(DIR, 'active.json'), next = JSON.stringify({ checked, E: [...new Set(activeE)].sort((a, b) => a - b) });
+  if ((await fs.readFile(af, 'utf8').catch(() => '')).trim() !== next) await fs.writeFile(af, next + '\n');
+}
 if (fail === Object.keys(COMPS).length) process.exit(1);   // καμία απάντηση: να φανεί στο Actions
