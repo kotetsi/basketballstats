@@ -1016,6 +1016,9 @@ table.cmpfx td.cmpbest{background:rgba(34,160,90,.14);font-weight:700}
 .tgbox .tgi{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#229ed9;color:#fff;font-size:.9rem;flex:none}
 .tgbox span:not(.tgi){flex:1 1 220px}
 .tgbox b{white-space:nowrap;color:#1d86b9}
+.tgbox a+a{margin-top:6px}.tgbox a.vb{background:#f2effd;border-color:#d8cff7;color:#2c2160!important}.tgbox a.vb:hover{background:#e8e2fb}.tgbox a.vb .tgi{background:#7360f2}.tgbox a.vb b{color:#5b48d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tgbox a.vb{background:#241f3d;border-color:#3b3366;color:#e6e1fb!important}:root:not([data-theme="light"]) .tgbox a.vb b{color:#b3a8f5}}
+:root[data-theme="dark"] .tgbox a.vb{background:#241f3d;border-color:#3b3366;color:#e6e1fb!important}:root[data-theme="dark"] .tgbox a.vb b{color:#b3a8f5}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tgbox a{background:#11303f;border-color:#1f4d63;color:#dbeef8!important}:root:not([data-theme="light"]) .tgbox a:hover{background:#163a4c}:root:not([data-theme="light"]) .tgbox b{color:#7cc8ec}}
 :root[data-theme="dark"] .tgbox a{background:#11303f;border-color:#1f4d63;color:#dbeef8!important}:root[data-theme="dark"] .tgbox a:hover{background:#163a4c}:root[data-theme="dark"] .tgbox b{color:#7cc8ec}
 /* E-shop: κάρτες προϊόντων Sport Arena */

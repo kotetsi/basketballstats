@@ -14,7 +14,8 @@
     "instagram": "https://www.instagram.com/basketballstats.eu/",
     "tiktok": "https://www.tiktok.com/@basketballstats.eu",
     "youtube": "https://www.youtube.com/@basketballstatseu",
-    "telegram": "https://t.me/eubasketballstats_eu"
+    "telegram": "https://t.me/eubasketballstats_eu",
+    "viber": { "url": "https://invite.viber.com/?g2=AQBY8sVTLv4%2BwVd%2BI81pSYoSO2DRWK9P4EWWccMrrGXgsVwPYzr5dCcf2e6c%2F8O8", "sameAs": false }
   },
   "announce": {
     "id": "telegram-1",
