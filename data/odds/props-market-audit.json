@@ -1,23 +1,226 @@
 {
-  "generatedAt": "2026-11-28T23:16:43.733Z",
+  "generatedAt": "2026-11-29T00:05:22.199Z",
   "provider": "oddspapi",
   "collectorUpdated": "2026-11-25T12:29:18.618Z",
-  "collectorUpdatedAgeHours": 82.79,
+  "collectorUpdatedAgeHours": 83.6,
   "lastIngestAt": "2026-11-25T12:29:18.258Z",
   "lastIngestEvents": 0,
   "lastIngestMatched": 0,
-  "latestQuoteUpdated": null,
-  "latestQuoteAgeHours": null,
-  "upcomingGames": 0,
-  "gamesWithGreekBooks": 0,
-  "greekBookGameQuotes": 0,
+  "latestQuoteUpdated": "2026-11-28T20:32:15.231Z",
+  "latestQuoteAgeHours": 3.55,
+  "upcomingGames": 10,
+  "gamesWithGreekBooks": 10,
+  "greekBookGameQuotes": 10,
   "gamesWithPlayerProps": 0,
   "independentGreekPropBookmakers": 0,
   "totalDistinctPlayerProps": 0,
   "completeOverUnderPairs": 0,
   "oneSidedProps": 0,
-  "bookmakers": [],
-  "events": [],
+  "bookmakers": [
+    {
+      "feed": "superbet.gr",
+      "brand": "Superbet",
+      "games": 10,
+      "props": 0,
+      "complete": 0,
+      "oneSided": 0,
+      "newest": "2026-11-28T20:32:15.231Z",
+      "oldest": "2026-11-28T12:24:09.594Z",
+      "newestAgeHours": 3.55
+    }
+  ],
+  "events": [
+    {
+      "event": "E-15-IST-PAM",
+      "commence": "2026-12-03T17:30:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-11-28T20:32:15.231Z",
+          "ageHours": 3.55
+        }
+      ]
+    },
+    {
+      "event": "E-15-ULK-RED",
+      "commence": "2026-12-03T17:45:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-11-28T12:24:09.594Z",
+          "ageHours": 11.69
+        }
+      ]
+    },
+    {
+      "event": "E-15-MUN-PRS",
+      "commence": "2026-12-03T19:00:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-11-28T12:24:09.594Z",
+          "ageHours": 11.69
+        }
+      ]
+    },
+    {
+      "event": "E-15-MAD-BAR",
+      "commence": "2026-12-03T19:45:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-11-28T12:24:09.594Z",
+          "ageHours": 11.69
+        }
+      ]
+    },
+    {
+      "event": "E-15-BES-PAN",
+      "commence": "2026-12-04T17:00:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-11-28T20:32:15.231Z",
+          "ageHours": 3.55
+        }
+      ]
+    },
+    {
+      "event": "E-15-HTA-MIL",
+      "commence": "2026-12-03T18:45:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-11-28T12:24:09.594Z",
+          "ageHours": 11.69
+        }
+      ]
+    },
+    {
+      "event": "E-15-ZAL-DUB",
+      "commence": "2026-12-04T18:00:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-11-28T12:24:09.594Z",
+          "ageHours": 11.69
+        }
+      ]
+    },
+    {
+      "event": "E-15-BAS-TEL",
+      "commence": "2026-12-03T20:00:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-11-28T20:32:15.231Z",
+          "ageHours": 3.55
+        }
+      ]
+    },
+    {
+      "event": "E-15-OLY-ASV",
+      "commence": "2026-12-04T19:15:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-11-28T12:24:09.594Z",
+          "ageHours": 11.69
+        }
+      ]
+    },
+    {
+      "event": "E-15-VIR-PAR",
+      "commence": "2026-12-03T20:00:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-11-28T12:24:09.594Z",
+          "ageHours": 11.69
+        }
+      ]
+    }
+  ],
   "history": {
     "available": true,
     "snapshots": 13187,
@@ -38,7 +241,7 @@
     "lastSeen": "2026-11-24T23:45:02.561Z"
   },
   "warnings": [
-    "Η πιο πρόσφατη πραγματική τιμή bookmaker είναι παλιά ή δεν έχει έγκυρη χρονική σήμανση (>12 ώρες).",
+    "Δεν βρέθηκαν ελληνικά feeds με Player Props στους προσεχείς αγώνες.",
     "Η τελευταία εκτέλεση ολοκληρώθηκε χωρίς να φέρει/αντιστοιχίσει νέους αγώνες· το timestamp του collector δεν σημαίνει νέα δεδομένα αγοράς."
   ]
 }
