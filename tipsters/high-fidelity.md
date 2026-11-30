@@ -845,3 +845,28 @@ TR:
 Panathinaikos (10-4) İstanbul'da favori, ancak deplasmanda genelde küçük farklarla kazanıyor: OAKA dışındaki 6 maçında 3 ve 3 sayılık galibiyetleri var (geçen salı Valencia'da 86-83) ve 8 ya da daha fazla farkla yalnızca **iki kez** kazandı. Sloukas Valencia maçında yoktu, Mitoglou ise arka adale zorlanması nedeniyle şüpheli.
 
 Beşiktaş büyük takımlara karşı maçı dengede tutabildiğini gösterdi: iki hafta önce İstanbul'da Real Madrid'i 83-79 yendi. Modelimiz Panathinaikos'un yaklaşık 3-4 sayı farkla kazanmasını bekliyor ve Beşiktaş'ın 8 ya da daha fazla farkla kaybetmemesine yaklaşık **%62** veriyor. +7.5 ile Beşiktaş'ın kazanması gerekmiyor.
+
+15 | IST-PAM | Mirotic πόντοι under 13.5 | 1.78
+Ο Νίκολα Μίροτιτς επέστρεψε στη 13η αγωνιστική μετά από τέσσερα χαμένα ματς και παίζει με περιορισμένο χρόνο: **15 και 20 λεπτά** στα δύο ματς μετά την επιστροφή του, με 11 και 8 πόντους. Σε όλη τη σεζόν έχει περίπου 17 λεπτά ανά ματς.
+
+Έμεινε κάτω από τους 13.5 πόντους σε **8 από τα 10** παιχνίδια του φέτος. Τους πέρασε μόνο με 22 και 19, και τα δύο νωρίς στη σεζόν. Το μοντέλο μας τον βλέπει γύρω στους **10** πόντους και δίνει περίπου **72%** για το under.
+
+EN:
+Nikola Mirotic returned in Round 13 after missing four games and is playing limited minutes: **15 and 20 minutes** in his two games back, with 11 and 8 points. Across the season he averages about 17 minutes.
+
+He has stayed under 13.5 points in **8 of his 10** games this season, going over only with 22 and 19, both early on. Our model sees him at around **10** points and gives the under about **72%**.
+
+ES:
+Nikola Mirotic volvió en la jornada 13 tras perderse cuatro partidos y juega con minutos limitados: **15 y 20 minutos** en sus dos partidos desde la vuelta, con 11 y 8 puntos. En la temporada promedia unos 17 minutos.
+
+Se ha quedado por debajo de 13,5 puntos en **8 de sus 10** partidos esta temporada; solo los superó con 22 y 19, ambos al principio. Nuestro modelo lo ve en torno a **10** puntos y da al under alrededor de un **72%**.
+
+SR:
+Nikola Mirotić se vratio u 13. kolu posle četiri propuštene utakmice i igra ograničeno: **15 i 20 minuta** u dve utakmice od povratka, sa 11 i 8 poena. Tokom sezone igra u proseku oko 17 minuta.
+
+Ostao je ispod 13,5 poena u **8 od 10** utakmica ove sezone; prešao ih je samo sa 22 i 19, oba puta na početku sezone. Naš model ga vidi na oko **10** poena i daje underu oko **72%**.
+
+TR:
+Nikola Mirotic dört maç kaçırdıktan sonra 13. haftada döndü ve sınırlı süre alıyor: dönüşünden bu yana iki maçta **15 ve 20 dakika**, 11 ve 8 sayı. Sezon genelinde maç başına yaklaşık 17 dakika oynuyor.
+
+Bu sezon **10 maçının 8'inde** 13.5 sayının altında kaldı; yalnızca sezon başında 22 ve 19 sayıyla geçti. Modelimiz onu yaklaşık **10** sayı civarında görüyor ve alt için yaklaşık **%72** veriyor.
