@@ -221,7 +221,7 @@
    }
   }
  },
- "lastError": "2026-11-30T22:17:41.018Z",
+ "lastError": "2026-11-30T23:25:15.469Z",
  "error": "μηνιαίο όριο 250 κλήσεων",
  "provider": "oddspapi",
  "lastCall": "2026-11-25T12:29:18.258Z",
@@ -464,11 +464,11 @@
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-11-30T22:17:41.573Z",
+   "lastRun": "2026-11-30T23:25:15.576Z",
    "checked": "2026-11-30T21:00:00.000Z",
    "games": 10,
    "unmatched": 0,
-   "added": 12,
+   "added": 2,
    "error": null
   }
  }

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-30T22:17:41.818Z",
+  "generatedAt": "2026-11-30T23:25:15.930Z",
   "provider": "oddspapi",
   "collectorUpdated": "2026-11-30T22:17:41.287Z",
-  "collectorUpdatedAgeHours": 0,
+  "collectorUpdatedAgeHours": 1.13,
   "lastIngestAt": "2026-11-25T12:29:18.258Z",
   "lastIngestEvents": 0,
   "lastIngestMatched": 0,
-  "latestQuoteUpdated": "2026-11-30T22:06:48.104Z",
-  "latestQuoteAgeHours": 0.18,
+  "latestQuoteUpdated": "2026-11-30T23:21:03.340Z",
+  "latestQuoteAgeHours": 0.07,
   "upcomingGames": 10,
   "gamesWithGreekBooks": 10,
   "greekBookGameQuotes": 10,
@@ -24,9 +24,9 @@
       "props": 0,
       "complete": 0,
       "oneSided": 0,
-      "newest": "2026-11-30T22:06:48.104Z",
+      "newest": "2026-11-30T23:21:03.340Z",
       "oldest": "2026-11-28T12:24:09.594Z",
-      "newestAgeHours": 0.18
+      "newestAgeHours": 0.07
     }
   ],
   "events": [
@@ -45,7 +45,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-11-30T22:06:48.104Z",
-          "ageHours": 0.18
+          "ageHours": 1.31
         }
       ]
     },
@@ -64,7 +64,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-11-30T22:06:48.104Z",
-          "ageHours": 0.18
+          "ageHours": 1.31
         }
       ]
     },
@@ -83,7 +83,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-11-29T01:36:30.708Z",
-          "ageHours": 44.69
+          "ageHours": 45.81
         }
       ]
     },
@@ -102,7 +102,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-11-30T22:06:48.104Z",
-          "ageHours": 0.18
+          "ageHours": 1.31
         }
       ]
     },
@@ -121,7 +121,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-11-28T20:32:15.231Z",
-          "ageHours": 49.76
+          "ageHours": 50.88
         }
       ]
     },
@@ -139,8 +139,8 @@
           "props": 0,
           "complete": 0,
           "oneSided": 0,
-          "updated": "2026-11-30T22:06:48.104Z",
-          "ageHours": 0.18
+          "updated": "2026-11-30T23:21:03.340Z",
+          "ageHours": 0.07
         }
       ]
     },
@@ -159,7 +159,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-11-28T12:24:09.594Z",
-          "ageHours": 57.89
+          "ageHours": 59.02
         }
       ]
     },
@@ -178,7 +178,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-11-30T22:06:48.104Z",
-          "ageHours": 0.18
+          "ageHours": 1.31
         }
       ]
     },
@@ -197,7 +197,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-11-30T22:06:48.104Z",
-          "ageHours": 0.18
+          "ageHours": 1.31
         }
       ]
     },
@@ -216,7 +216,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-11-28T12:24:09.594Z",
-          "ageHours": 57.89
+          "ageHours": 59.02
         }
       ]
     }
@@ -242,7 +242,6 @@
   },
   "warnings": [
     "Δεν βρέθηκαν ελληνικά feeds με Player Props στους προσεχείς αγώνες.",
-    "Η πιο πρόσφατη πραγματική τιμή bookmaker είναι παλιά ή δεν έχει έγκυρη χρονική σήμανση (>12 ώρες).",
     "Η τελευταία εκτέλεση ολοκληρώθηκε χωρίς να φέρει/αντιστοιχίσει νέους αγώνες· το timestamp του collector δεν σημαίνει νέα δεδομένα αγοράς."
   ]
 }
