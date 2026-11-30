@@ -11179,3 +11179,8 @@
 {"provider":"theoddsapi","event":"E-15-OLY-ASV","book":"toa_livescorebet","market":"ml","sel":"away","line":null,"price":6.25,"t":"2026-11-30T08:15:16Z","seen":"2026-11-30T08:15:43.674Z"}
 {"provider":"theoddsapi","event":"E-15-OLY-ASV","book":"toa_livescorebet","market":"total","sel":"over","line":170.5,"price":1.91,"t":"2026-11-30T08:15:16Z","seen":"2026-11-30T08:15:43.674Z"}
 {"provider":"theoddsapi","event":"E-15-OLY-ASV","book":"toa_livescorebet","market":"total","sel":"under","line":170.5,"price":1.89,"t":"2026-11-30T08:15:16Z","seen":"2026-11-30T08:15:43.674Z"}
+{"provider":"superbetgr","event":"E-15-IST-PAM","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":2.05,"t":"2026-11-30T09:47:15.757Z","seen":"2026-11-30T09:47:15.757Z"}
+{"provider":"superbetgr","event":"E-15-IST-PAM","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.78,"t":"2026-11-30T09:47:15.757Z","seen":"2026-11-30T09:47:15.757Z"}
+{"provider":"superbetgr","event":"E-15-MAD-BAR","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":3.35,"t":"2026-11-30T09:47:15.757Z","seen":"2026-11-30T09:47:15.757Z"}
+{"provider":"superbetgr","event":"E-15-OLY-ASV","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.08,"t":"2026-11-30T09:47:15.757Z","seen":"2026-11-30T09:47:15.757Z"}
+{"provider":"superbetgr","event":"E-15-OLY-ASV","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":7.5,"t":"2026-11-30T09:47:15.757Z","seen":"2026-11-30T09:47:15.757Z"}
