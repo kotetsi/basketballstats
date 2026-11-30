@@ -12,6 +12,7 @@ const HOOK = String(process.env.DISCORD_WEBHOOK_INJURIES || '').replace(/\s+/g, 
 const DRY = process.env.DISCORD_DRY === '1';
 if (!/^https:\/\/(?:canary\.|ptb\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(HOOK) && !DRY) { console.log('Discord τραυματίες: χωρίς DISCORD_WEBHOOK_INJURIES, παράλειψη.'); process.exit(0); }
 
+if (!DRY) { try { const j = await (await fetch(HOOK)).json(); console.log(`Discord τραυματίες: webhook «${j.name}» → κανάλι ${j.channel_id}`); } catch (e) { console.error('Discord τραυματίες: έλεγχος webhook', e.message); } }
 const readJ = async (f, d = null) => { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { return d; } };
 const STATE = path.join(ROOT, 'data', 'discord-injuries.json');
 const first = !(await fs.stat(STATE).catch(() => null));
