@@ -820,3 +820,28 @@ Paris, Münih'e **5 maçlık galibiyet serisiyle** (8-6) geliyor; Barcelona ve �
 Modelimiz tek başına Paris'i yaklaşık 3 sayı daha iyi görüyor. Piyasayla birleştirdiğimizde bile maç dengeli çıkıyor (Bayern %49), bu yüzden 3.5 sayılık avantaj değerli. +3.5 ile kazanması gerekmiyor: 3 sayıdan fazla farkla kaybetmemesi yeterli.
 
 Risk: piyasa Bayern'i evinde favori görüyor ve Paris'in galibiyetlerinin birkaçı çok küçük farklarla geldi (+2, +3, +1). Uzatma dahildir.
+
+15 | BES-PAN | 1 +7.5 | 1.71
+Ο Παναθηναϊκός (10-4) είναι φαβορί στην Πόλη, αλλά εκτός έδρας κερδίζει συνήθως με μικρές διαφορές: στα 6 ματς μακριά από το ΟΑΚΑ έχει νίκες με 3 και 3 πόντους (στη Βαλένθια 86-83 την περασμένη Τρίτη) και μόνο **δύο φορές** κέρδισε με 8 ή περισσότερους. Στη Βαλένθια έλειψε ο Σλούκας, ενώ ο Μήτογλου είναι αμφίβολος με θλάση στον οπίσθιο μηριαίο.
+
+Η Μπεσίκτας έχει δείξει ότι μπορεί να κρατήσει το ματς κοντά απέναντι στα μεγάλα ονόματα: πριν από δύο εβδομάδες νίκησε τη Ρεάλ Μαδρίτης 83-79 στην Πόλη. Το μοντέλο μας βλέπει νίκη του Παναθηναϊκού με περίπου 3-4 πόντους και δίνει γύρω στο **62%** να μη χάσει η Μπεσίκτας με 8 ή περισσότερους. Με το +7.5 η Μπεσίκτας δεν χρειάζεται να κερδίσει.
+
+EN:
+Panathinaikos (10-4) are favourites in Istanbul, but on the road they usually win by small margins: in 6 games away from OAKA they have wins by 3 and 3 points (86-83 in Valencia last Tuesday) and have won by 8 or more only **twice**. Sloukas missed the Valencia game, and Mitoglou is doubtful with a hamstring strain.
+
+Besiktas have shown they can keep games close against the big names: two weeks ago they beat Real Madrid 83-79 in Istanbul. Our model sees a Panathinaikos win by about 3-4 points and gives Besiktas around **62%** to avoid losing by 8 or more. With +7.5, Besiktas don't need to win.
+
+ES:
+El Panathinaikos (10-4) es favorito en Estambul, pero a domicilio suele ganar por poco: en 6 partidos lejos del OAKA tiene victorias por 3 y 3 puntos (86-83 en Valencia el martes pasado) y solo **dos veces** ganó por 8 o más. Sloukas no jugó en Valencia y Mitoglou es duda por una rotura fibrilar en el isquiotibial.
+
+El Besiktas ha demostrado que puede mantener el partido igualado ante los grandes: hace dos semanas ganó al Real Madrid 83-79 en Estambul. Nuestro modelo ve una victoria del Panathinaikos por unos 3-4 puntos y da al Besiktas alrededor de un **62%** de no perder por 8 o más. Con +7,5, el Besiktas no necesita ganar.
+
+SR:
+Panatinaikos (10-4) je favorit u Istanbulu, ali na gostovanjima obično pobeđuje sa malom razlikom: u 6 utakmica van OAKA ima pobede od 3 i 3 poena (86:83 u Valensiji prošlog utorka) i samo je **dva puta** pobedio sa 8 ili više razlike. Sloukas nije igrao u Valensiji, a Mitoglu je neizvestan zbog istegnuća zadnje lože.
+
+Bešiktaš je pokazao da može da drži utakmicu neizvesnom protiv velikih: pre dve nedelje pobedio je Real Madrid 83:79 u Istanbulu. Naš model vidi pobedu Panatinaikosa sa oko 3-4 poena i daje Bešiktašu oko **62%** da ne izgubi sa 8 ili više razlike. Sa +7,5 Bešiktaš ne mora da pobedi.
+
+TR:
+Panathinaikos (10-4) İstanbul'da favori, ancak deplasmanda genelde küçük farklarla kazanıyor: OAKA dışındaki 6 maçında 3 ve 3 sayılık galibiyetleri var (geçen salı Valencia'da 86-83) ve 8 ya da daha fazla farkla yalnızca **iki kez** kazandı. Sloukas Valencia maçında yoktu, Mitoglou ise arka adale zorlanması nedeniyle şüpheli.
+
+Beşiktaş büyük takımlara karşı maçı dengede tutabildiğini gösterdi: iki hafta önce İstanbul'da Real Madrid'i 83-79 yendi. Modelimiz Panathinaikos'un yaklaşık 3-4 sayı farkla kazanmasını bekliyor ve Beşiktaş'ın 8 ya da daha fazla farkla kaybetmemesine yaklaşık **%62** veriyor. +7.5 ile Beşiktaş'ın kazanması gerekmiyor.
