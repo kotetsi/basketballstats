@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
+    inputs:
+      hours:
+        description: "Πόσες ώρες μπροστά για όλες τις αγορές (προεπιλογή 36)"
+        required: false
+        default: "36"
 
 permissions:
   contents: write
@@ -26,6 +31,8 @@ jobs:
           node-version: 20
       - name: Λήψη
         run: node scripts/superbet-odds.mjs
+        env:
+          SB_FULL_H: ${{ github.event.inputs.hours || '36' }}
       - name: CLV των tips High Fidelity
         run: node scripts/hf-clv.mjs
       - name: Αποθήκευση

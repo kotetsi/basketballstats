@@ -14,7 +14,7 @@ const API = 'https://production-superbet-offer-gr.freetls.fastly.net/v3/el-GR/ev
 const COMPS = { E: 19114, G: 319, N: 164 };   // Superbet tournament ids: EuroLeague, Basket League (A1), NBA
 const ML = 759;                                // «Νικητής Αγώνα (Συμπ. Παράταση)»
 const EVENT = 'https://production-superbet-offer-gr.freetls.fastly.net/v2/el-GR/events';
-const FULL = new Set(['E', 'G']), FULL_H = 36;   // όλες οι αγορές (χάντικαπ, σύνολα, props) για EuroLeague/GBL, μόνο για αγώνες των επόμενων 36 ωρών
+const FULL = new Set(['E', 'G']), FULL_H = Number(process.env.SB_FULL_H) || 36;   // όλες οι αγορές (χάντικαπ, σύνολα, props) για EuroLeague/GBL, μόνο για αγώνες των επόμενων 36 ωρών
 const HDR = { 'user-agent': 'Mozilla/5.0 (basketballstats.eu odds check)', accept: 'application/json' };
 
 const now = new Date();
