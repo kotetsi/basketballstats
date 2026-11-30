@@ -1,5 +1,6 @@
 # Κάθε 30 λεπτά: αποδόσεις νικητή αγώνα της Superbet.gr (EuroLeague, GBL, NBA) πριν από τους αγώνες,
-# στο data/superbet-odds/. Από εκεί βγαίνει το Excel «Έλεγχος μοντέλου» (scripts/model-check-xlsx.py).
+# στο data/superbet-odds/. Για EuroLeague και GBL, τις τελευταίες 36 ώρες, και όλες οι αγορές (χάντικαπ, σύνολα, props)
+# στο mk-YYYY-MM.jsonl· από αυτές το hf-clv.json (Closing Line Value των tips του High Fidelity). Από εκεί βγαίνει το Excel «Έλεγχος μοντέλου» (scripts/model-check-xlsx.py).
 name: Superbet αποδόσεις (νικητής)
 
 on:
@@ -17,7 +18,7 @@ concurrency:
 jobs:
   odds:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,6 +26,8 @@ jobs:
           node-version: 20
       - name: Λήψη
         run: node scripts/superbet-odds.mjs
+      - name: CLV των tips High Fidelity
+        run: node scripts/hf-clv.mjs
       - name: Αποθήκευση
         run: |
           git config user.name "github-actions[bot]"
