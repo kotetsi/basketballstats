@@ -221,8 +221,8 @@
    }
   }
  },
- "lastError": "2026-11-21T23:36:48.165Z",
- "error": null,
+ "lastError": "2026-11-30T08:15:43.467Z",
+ "error": "μηνιαίο όριο 250 κλήσεων",
  "provider": "oddspapi",
  "lastCall": "2026-11-25T12:29:18.258Z",
  "lastSuccess": "2026-11-25T12:29:18.258Z",
@@ -449,23 +449,23 @@
  "providers": {
   "theoddsapi": {
    "provider": "theoddsapi",
-   "lastCall": "2026-11-25T12:29:18.618Z",
-   "lastSuccess": "2026-11-25T12:29:18.618Z",
-   "events": 4,
-   "matched": 4,
-   "added": 117,
+   "lastCall": "2026-11-30T08:15:43.674Z",
+   "lastSuccess": "2026-11-30T08:15:43.674Z",
+   "events": 10,
+   "matched": 10,
+   "added": 358,
    "propAdded": 0,
    "quota": {
-    "remaining": "398",
-    "used": "102"
+    "remaining": "374",
+    "used": "126"
    },
    "error": null,
-   "lastChange": "2026-11-25T12:29:18.618Z"
+   "lastChange": "2026-11-30T08:15:43.674Z"
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-11-29T12:05:37.807Z",
-   "checked": "2026-11-29T09:00:00.000Z",
+   "lastRun": "2026-11-30T08:15:43.967Z",
+   "checked": "2026-11-30T00:00:00.000Z",
    "games": 10,
    "unmatched": 0,
    "added": 0,
