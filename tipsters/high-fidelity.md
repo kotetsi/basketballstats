@@ -870,3 +870,28 @@ TR:
 Nikola Mirotic dört maç kaçırdıktan sonra 13. haftada döndü ve sınırlı süre alıyor: dönüşünden bu yana iki maçta **15 ve 20 dakika**, 11 ve 8 sayı. Sezon genelinde maç başına yaklaşık 17 dakika oynuyor.
 
 Bu sezon **10 maçının 8'inde** 13.5 sayının altında kaldı; yalnızca sezon başında 22 ve 19 sayıyla geçti. Modelimiz onu yaklaşık **10** sayı civarında görüyor ve alt için yaklaşık **%72** veriyor.
+
+15 | HTA-MIL | Oturu ριμπάουντ under 5.5 | 1.95
+Ο Ντάνιελ Οτούρου έχει περίπου 21 λεπτά ανά ματς στη ρακέτα της Χάποελ, αλλά τα ριμπάουντ του έχουν πέσει: στα τρία τελευταία ματς πήρε **4, 2 και 3**. Έμεινε κάτω από τα 5.5 σε **8 από τα 10** τελευταία του παιχνίδια.
+
+Η Χάποελ μοιράζει τα ριμπάουντ σε πολλούς ψηλούς, και ο Οτούρου τα τελευταία ματς έχει μικρότερο ρόλο κάτω από τα καλάθια. Το μοντέλο μας τον βλέπει γύρω στα **4.5** ριμπάουντ και δίνει περίπου **67%** για το under.
+
+EN:
+Daniel Oturu plays around 21 minutes a game in Hapoel's frontcourt, but his rebounding has dropped: **4, 2 and 3** in the last three games. He has stayed under 5.5 in **8 of his last 10**.
+
+Hapoel spread the rebounds across several bigs, and lately Oturu has had a smaller role on the glass. Our model sees him at around **4.5** rebounds and gives the under about **67%**.
+
+ES:
+Daniel Oturu juega unos 21 minutos por partido en la pintura del Hapoel, pero sus rebotes han bajado: **4, 2 y 3** en los tres últimos partidos. Se ha quedado por debajo de 5,5 en **8 de sus últimos 10**.
+
+El Hapoel reparte los rebotes entre varios interiores y últimamente Oturu tiene un papel menor en el rebote. Nuestro modelo lo ve en torno a **4,5** rebotes y da al under alrededor de un **67%**.
+
+SR:
+Danijel Oturu igra oko 21 minut po utakmici u reketu Hapoela, ali mu je broj skokova pao: **4, 2 i 3** u poslednje tri utakmice. Ostao je ispod 5,5 u **8 od poslednjih 10**.
+
+Hapoel deli skokove na više visokih igrača, a Oturu u poslednje vreme ima manju ulogu u skoku. Naš model ga vidi na oko **4,5** skokova i daje underu oko **67%**.
+
+TR:
+Daniel Oturu, Hapoel'in pota altında maç başına yaklaşık 21 dakika oynuyor, ancak ribaundları düştü: son üç maçta **4, 2 ve 3**. Son 10 maçının **8'inde** 5.5'un altında kaldı.
+
+Hapoel ribaundları birkaç uzun arasında paylaştırıyor ve Oturu son maçlarda ribaundda daha küçük bir rol üstleniyor. Modelimiz onu yaklaşık **4.5** ribaund civarında görüyor ve alt için yaklaşık **%67** veriyor.
