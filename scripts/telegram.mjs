@@ -3,6 +3,7 @@
 //   2. (μόνο με TELEGRAM_ROUNDS=1) προεπισκόπηση αγωνιστικής πριν και αποτελέσματα μετά
 //   3. (με TELEGRAM_FANTASY=1) μία ανάρτηση Fantasy ανά αγωνιστική: βέλτιστη σύνθεση, αρχηγός, προπονητής, άνοδοι τιμής
 //   TELEGRAM_TOKEN  token του bot (@BotFather)      TELEGRAM_CHAT  κανάλι, π.χ. @eubasketballstats_eu
+//   DISCORD_WEBHOOK_PICKS (προαιρετικό) webhook του #picks-high-fidelity: κάθε νέο pick πάει και εκεί (μία φορά, κλειδί dc-…)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -110,9 +111,24 @@ if (FANTASY) {
     posts.push({ key, text: lines.filter(Boolean).join('\n') });
   }
 }
+// HTML του Telegram → markdown του Discord
+const toDiscord = h => h.replace(/<a href="([^"]+)">([^<]*)<\/a>/g, (m, u, t) => (u.replace(/^https:\/\//, '') === t || u === t ? u : `${t} (${u})`))
+  .replace(/<\/?b>/g, '**').replace(/<\/?i>/g, '*').replace(/<[^>]+>/g, '')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+const DHOOK = String(process.env.DISCORD_WEBHOOK_PICKS || '').replace(/\s+/g, '');
+const dcOk = /^https:\/\/(?:canary\.|ptb\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(DHOOK);
 for (const p of posts) {
-  try { await send(p.text); state.posted.push(p.key); console.log('Telegram: στάλθηκε', p.key); }
+  let ok = false;
+  try { await send(p.text); state.posted.push(p.key); ok = true; console.log('Telegram: στάλθηκε', p.key); }
   catch (e) { console.error(e.message); }
+  if (ok && dcOk && p.key.startsWith('pick-') && !state.posted.includes('dc-' + p.key)) {
+    if (DRY) { console.log('--- (δοκιμή Discord)\n' + toDiscord(p.text)); continue; }
+    try {
+      const r = await fetch(DHOOK + '?wait=true', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ content: toDiscord(p.text).slice(0, 2000), allowed_mentions: { parse: [] }, flags: 4 }) });
+      if (!r.ok) throw new Error('Discord: HTTP ' + r.status);
+      state.posted.push('dc-' + p.key); console.log('Discord: στάλθηκε', p.key);
+    } catch (e) { console.error(e.message); }
+  }
 }
 state.posted = state.posted.slice(-200);
 if (!DRY) await fs.writeFile(STATE, JSON.stringify(state, null, 1));
