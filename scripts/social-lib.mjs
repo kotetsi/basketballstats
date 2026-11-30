@@ -7,6 +7,8 @@
 //   X: X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET (OAuth 1.0a, δικαίωμα Read and write)
 //   Viber κανάλι: VIBER_CHANNEL_TOKEN (Channel → Settings → Developer tools)· VIBER_WEBHOOK_URL (προαιρετικό, προεπιλογή ο worker
 //     bs-account /viber/hook): το Viber θέλει μία φορά set_webhook πριν δεχτεί αναρτήσεις («webhookNotSet»), γίνεται αυτόματα
+//   Discord: DISCORD_WEBHOOK_STAT (κανάλι #στατιστικό-της-ημέρας), DISCORD_WEBHOOK_PICKS (κανάλι #picks-high-fidelity)·
+//     webhook URLs από Επεξεργασία καναλιού → Ενσωματώσεις → Webhooks. Χωρίς webhook για το είδος της ανάρτησης, παράλειψη.
 //   YouTube Shorts: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (OAuth, scopes youtube.upload + youtube.readonly)· YT_PRIVACY
 //     (public/unlisted/private, προεπιλογή public — όσο η εφαρμογή Google δεν έχει περάσει τον έλεγχο, το YouTube τα κάνει private)
 import crypto from 'node:crypto';
@@ -17,6 +19,8 @@ const TG = () => clean(E.TELEGRAM_TOKEN).replace(/\s+/g, '');   // όπως στ
 const V = 'v21.0', G = `https://graph.facebook.com/${V}`;
 const META = (clean(E.META_PAGE_TOKEN).replace(/\s+/g, '').match(/EAA[A-Za-z0-9]+/) || [''])[0];
 const PAGE = clean(E.FB_PAGE_ID), IG = clean(E.IG_USER_ID);
+// Discord webhook: μόνο έγκυρα URL webhook του discord.com (το secret μπορεί να έχει κενά/αλλαγές γραμμής)
+const DCH = v => { const u = clean(v).replace(/\s+/g, ''); return /^https:\/\/(?:canary\.|ptb\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(u) ? u : ''; };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const jfetch = async (url, opt, label) => {
   let r; try { r = await fetch(url, opt); } catch (e) { throw new Error(`${label}: ${e.message}${e.cause ? ' (' + (e.cause.code || e.cause.message) + ')' : ''}`); }
@@ -92,6 +96,7 @@ async function viberWebhook(H) {
 export const NETS = {
   fb: !!(META && PAGE), ig: !!(META && IG), threads: !!clean(E.THREADS_TOKEN), telegram: !!(TG() && clean(E.TELEGRAM_CHAT)),
   bluesky: !!(clean(E.BSKY_HANDLE) && clean(E.BSKY_APP_PASSWORD)), x: !!(clean(E.X_API_KEY) && clean(E.X_API_SECRET) && clean(E.X_ACCESS_TOKEN) && clean(E.X_ACCESS_SECRET)), viber: !!clean(E.VIBER_CHANNEL_TOKEN),
+  discord: !!(DCH(E.DISCORD_WEBHOOK_STAT) || DCH(E.DISCORD_WEBHOOK_PICKS)),
   yt: !!(clean(E.YT_CLIENT_ID) && clean(E.YT_CLIENT_SECRET) && clean(E.YT_REFRESH_TOKEN)),
 };
 
@@ -116,6 +121,11 @@ export async function postTo(net, p) {
     const title = p.ytTitle || String(p.short || p.text).split('\n')[0].replace(/basketballstats\.eu/gi, '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
     const tags = [...new Set(((p.text || '').match(/#[\p{L}\p{N}_]+/gu) || []).map(t => t.slice(1)).concat(['EuroLeague', 'basketball', 'μπάσκετ']))];
     return ytUpload(vid, { title: /#shorts/i.test(title) ? title : `${title.slice(0, 90)} #Shorts`, description: `${p.text}\n\nΌλα τα στατιστικά της EuroLeague: https://basketballstats.eu`, tags });
+  }
+  if (net === 'discord') {
+    const hook = DCH(p.pick ? E.DISCORD_WEBHOOK_PICKS : E.DISCORD_WEBHOOK_STAT);
+    if (!hook) return 0;   // δεν υπάρχει webhook για αυτό το είδος ανάρτησης
+    return discordSend(hook, p.textDiscord || p.text, img);
   }
   if (net === 'threads') {
     const T = 'https://graph.threads.net/v1.0', tok = clean(E.THREADS_TOKEN);
@@ -160,6 +170,15 @@ export async function postTo(net, p) {
   throw new Error('άγνωστο δίκτυο ' + net);
 }
 
+/** Μήνυμα σε webhook του Discord (κείμενο έως 2000 χαρακτήρες + προαιρετική εικόνα). Το URL δεν εμφανίζεται ποτέ σε σφάλμα. */
+export async function discordSend(hook, text, img) {
+  const payload = { content: String(text || '').slice(0, 2000), allowed_mentions: { parse: [] } };
+  let opt;
+  if (img) { const fd = new FormData(); fd.append('payload_json', JSON.stringify(payload)); fd.append('files[0]', new Blob([img], { type: 'image/png' }), 'card.png'); opt = { method: 'POST', body: fd }; }
+  else opt = { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) };
+  return jfetch(hook + '?wait=true', opt, 'discord');
+}
+
 /** Έλεγχος σύνδεσης χωρίς ανάρτηση: επιστρέφει το όνομα του λογαριασμού/καναλιού ή πετάει σφάλμα. */
 export async function checkNet(net) {
   if (net === 'viber') {
@@ -167,6 +186,7 @@ export async function checkNet(net) {
     if (info.status && info.status !== 0) throw new Error(`viber: ${info.status_message}`);
     return `${info.name} (${info.subscribers_count ?? 0} συνδρομητές)`;
   }
+  if (net === 'discord') { const out = []; for (const [k, v] of [['στατιστικό', E.DISCORD_WEBHOOK_STAT], ['picks', E.DISCORD_WEBHOOK_PICKS]]) { const h = DCH(v); if (h) { const j = await jfetch(h, {}, 'discord ' + k); out.push(`${k}: ${j.name} → κανάλι ${j.channel_id}`); } } return out.join(' · ') || 'χωρίς webhooks'; }
   if (net === 'threads') { const j = await jfetch(`https://graph.threads.net/v1.0/me?fields=username&access_token=${clean(E.THREADS_TOKEN)}`, {}, 'threads'); return '@' + j.username; }
   if (net === 'bluesky') { const s = await jfetch('https://bsky.social/xrpc/com.atproto.server.createSession', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ identifier: clean(E.BSKY_HANDLE), password: clean(E.BSKY_APP_PASSWORD) }) }, 'bluesky'); return '@' + s.handle; }
   if (net === 'fb') { const j = await mget(PAGE, { fields: 'name,followers_count,fan_count' }); return `${j.name} (${j.followers_count ?? j.fan_count ?? '?'} ακόλουθοι)`; }

@@ -351,7 +351,7 @@ async function post() {
       const k = `${it.key}:${net}`;
       if (state.posted.includes(k)) continue;
       if (it.nets && !it.nets.includes(net)) continue;   // π.χ. το Reel των σουτ πάει μόνο σε Facebook/Instagram
-      if (net === 'telegram' && it.pick) continue;   // τα picks πάνε ήδη όλα στο Telegram από το scripts/telegram.mjs
+      if ((net === 'telegram' || net === 'discord') && it.pick) continue;   // τα picks πάνε ήδη όλα σε Telegram και Discord από το scripts/telegram.mjs   // τα picks πάνε ήδη όλα στο Telegram από το scripts/telegram.mjs
       if (net === 'yt' && !(it.video && (it.kinds || []).includes('reel'))) continue;   // YouTube: μόνο τα Reels (στατιστικό, σουτ), όχι τα picks
       if (DRY) { console.log(`[δοκιμή] ${k}`); continue; }
       try { await postTo(net, p); state.posted.push(k); console.log('Αναρτήθηκε', k); }

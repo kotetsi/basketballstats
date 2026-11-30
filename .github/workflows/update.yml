@@ -157,6 +157,7 @@ jobs:
           TELEGRAM_TIPSTERS: "high-fidelity"     # νέα picks → κανάλι
           TELEGRAM_ROUNDS: "0"                   # 1 = και προεπισκόπηση/αποτελέσματα αγωνιστικής
           TELEGRAM_FANTASY: "1"                  # μία ανάρτηση Fantasy ανά αγωνιστική (σύνθεση, αρχηγός, προπονητής, άνοδοι τιμής)
+          DISCORD_WEBHOOK_PICKS: ${{ secrets.DISCORD_WEBHOOK_PICKS }}   # νέα picks και στο Discord (#picks-high-fidelity)
         run: (node scripts/telegram-links.mjs || true) && (node scripts/telegram.mjs || true)
       - name: Κάρτες εικόνας για τα ανοιχτά picks (Instagram/Facebook)
         continue-on-error: true
