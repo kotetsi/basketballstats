@@ -789,34 +789,34 @@ Risk: süresi azaldığında rakamları hızla düşüyor (10. haftada 14 dakika
 15 | MUN-PRS | 2 +3.5 | 1.72
 Το Παρί έρχεται στο Μόναχο με **5 σερί νίκες** (8-6), τις τρεις τελευταίες εκτός έδρας στη Βαρκελώνη, την Πόλη και στο παρκέ της Φενέρ. Στην Πόλη κέρδισε την Μπεσίκτας με 88-76 ακόμη και χωρίς τον Γουόρεν. Η Μπάγερν είναι 4-10 και έχει χάσει τα 3 από τα 5 τελευταία της.
 
-Το μοντέλο μας βλέπει το Παρί λίγο καλύτερο, περίπου 3 πόντους, και δίνει γύρω στο **70%** να μη χάσει με 4 ή περισσότερους. Με το +3.5 δεν χρειάζεται να κερδίσει: αρκεί να μη χάσει με διαφορά μεγαλύτερη από 3 πόντους.
+Το μοντέλο μας, μόνο του, βλέπει το Παρί καλύτερο κατά περίπου 3 πόντους. Και αφού το συνδυάσουμε με την αγορά, το ματς βγαίνει ισορροπημένο (Μπάγερν 49%), άρα οι 3.5 πόντοι αέρα έχουν αξία. Με το +3.5 δεν χρειάζεται να κερδίσει: αρκεί να μη χάσει με διαφορά μεγαλύτερη από 3 πόντους.
 
 Το ρίσκο: η αγορά βλέπει τη Μπάγερν φαβορί στην έδρα της, και αρκετές από τις νίκες του Παρί ήρθαν στο νήμα (+2, +3, +1). Μετράει και η παράταση.
 
 EN:
 Paris arrive in Munich on a **5-game winning streak** (8-6), including road wins in Barcelona and Istanbul. In Istanbul they beat Besiktas 88-76 even without Warren. Bayern are 4-10 and have lost 3 of their last 5.
 
-Our model rates Paris slightly better, by about 3 points, and gives them around **70%** to avoid losing by 4 or more. With +3.5 they don't need to win: they just must not lose by more than 3.
+On its own, our model rates Paris about 3 points better. Even after blending it with the market, the game comes out as a toss-up (Bayern 49%), so 3.5 points of cushion are worth having. With +3.5 they don't need to win: they just must not lose by more than 3.
 
 The risk: the market sees Bayern as home favourites, and several of Paris' wins were by the slimmest margins (+2, +3, +1). Overtime counts.
 
 ES:
 El Paris llega a Múnich con **5 victorias seguidas** (8-6), incluidas las de Barcelona y Estambul. En Estambul ganó al Besiktas 88-76 incluso sin Warren. El Bayern va 4-10 y ha perdido 3 de sus últimos 5.
 
-Nuestro modelo ve al Paris algo mejor, unos 3 puntos, y le da alrededor de un **70%** de no perder por 4 o más. Con +3,5 no necesita ganar: basta con no perder por más de 3.
+Por sí solo, nuestro modelo ve al Paris unos 3 puntos mejor. Incluso combinado con el mercado, el partido sale igualado (Bayern 49%), así que 3,5 puntos de margen tienen valor. Con +3,5 no necesita ganar: basta con no perder por más de 3.
 
 El riesgo: el mercado ve al Bayern favorito en casa, y varias victorias del Paris llegaron por la mínima (+2, +3, +1). La prórroga cuenta.
 
 SR:
 Pariz dolazi u Minhen sa **5 uzastopnih pobeda** (8-6), uključujući gostovanja u Barseloni i Istanbulu. U Istanbulu je pobedio Bešiktaš 88:76 čak i bez Vorena. Bajern je na 4-10 i izgubio je 3 od poslednjih 5.
 
-Naš model vidi Pariz nešto boljim, za oko 3 poena, i daje mu oko **70%** da ne izgubi sa 4 ili više razlike. Sa +3,5 ne mora da pobedi: dovoljno je da ne izgubi sa više od 3 poena.
+Sam po sebi, naš model vidi Pariz boljim za oko 3 poena. Čak i kada ga kombinujemo sa tržištem, utakmica izlazi izjednačena (Bajern 49%), pa 3,5 poena prednosti vredi uzeti. Sa +3,5 ne mora da pobedi: dovoljno je da ne izgubi sa više od 3 poena.
 
 Rizik: tržište vidi Bajern kao favorita na svom terenu, a nekoliko pobeda Pariza stiglo je minimalno (+2, +3, +1). Produžetak se računa.
 
 TR:
 Paris, Münih'e **5 maçlık galibiyet serisiyle** (8-6) geliyor; Barcelona ve İstanbul deplasman galibiyetleri de buna dahil. İstanbul'da Warren olmadan bile Beşiktaş'ı 88-76 yendi. Bayern 4-10'da ve son 5 maçının 3'ünü kaybetti.
 
-Modelimiz Paris'i yaklaşık 3 sayı daha iyi görüyor ve 4 ya da daha fazla farkla kaybetmeme ihtimaline yaklaşık **%70** veriyor. +3.5 ile kazanması gerekmiyor: 3 sayıdan fazla farkla kaybetmemesi yeterli.
+Modelimiz tek başına Paris'i yaklaşık 3 sayı daha iyi görüyor. Piyasayla birleştirdiğimizde bile maç dengeli çıkıyor (Bayern %49), bu yüzden 3.5 sayılık avantaj değerli. +3.5 ile kazanması gerekmiyor: 3 sayıdan fazla farkla kaybetmemesi yeterli.
 
 Risk: piyasa Bayern'i evinde favori görüyor ve Paris'in galibiyetlerinin birkaçı çok küçük farklarla geldi (+2, +3, +1). Uzatma dahildir.
