@@ -46,3 +46,4 @@
   - /en/euroleague-mvp/: 5 κλικ / 850 εμφ. Ως 14/11 είχε 27–156 εμφ./ημέρα σε θέση ~7· από 15/11 μηδέν εμφανίσεις.
   - URL Inspection: και οι δύο indexed, τελευταίο crawl 5/11 (injury report 08:20, MVP 14:06). Άρα η Google δεν έχει δει ούτε τους τίτλους της 20/11 ούτε την ημερομηνία της 29/11. Sitemaps: τα 5 sitemap γλωσσών διαβάζονται κανονικά (28–30/11)· το /sitemap.xml δείχνει «Couldn't fetch» (υποβλήθηκε 16/11).
   - Διόρθωση 30/11: ο τίτλος έδειχνε «Lucic doubtful» από είδηση της 19/11, ενώ ο Λούτσιτς έπαιξε την ίδια μέρα· πλέον βγαίνουν οι αμφίβολοι που έπαιξαν την ημέρα της είδησης.
+  - Request indexing 30/11 (με έγκριση του Νίκου): /en/injury-report/, /en/euroleague-mvp/, /traumaties/, /mvp-euroleague/ — και τα 4 «Indexing requested».
