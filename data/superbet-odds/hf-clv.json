@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T22:05:44.898Z",
+ "updated": "2026-12-01T12:09:17.367Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -280,6 +280,14 @@
    "game": "HTA-MIL",
    "sel": "Oturu ριμπάουντ under 5.5",
    "odds": 1.95,
+   "kind": "prop",
+   "s": "open"
+  },
+  {
+   "round": 15,
+   "game": "IST-PAM",
+   "sel": "Strazel ασίστ over 4.5",
+   "odds": 1.75,
    "kind": "prop",
    "s": "open"
   }
