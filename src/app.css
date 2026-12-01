@@ -1093,3 +1093,5 @@ details.arch>summary{cursor:pointer;display:inline-block;padding:8px 14px;border
 details.arch>summary::-webkit-details-marker{display:none}
 details.arch>summary::after{content:" ▾"}details.arch[open]>summary::after{content:" ▴"}
 details.arch[open]>.alist{margin-top:12px}
+/* Prop Analyzer: δείγμα μικρότερο από το διάστημα (π.χ. 5/5 στο L10) */
+.paboardt td.thin{opacity:.55}
