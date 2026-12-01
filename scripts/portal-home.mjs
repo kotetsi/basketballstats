@@ -82,7 +82,10 @@ const lgNav = (lg, rel) => { const cur = lgSection(lg, rel); return '<nav class=
 const SWITCH = [['el', 'EuroLeague', '/'], ['ec', 'EuroCup', '/eurocup/'], ['gbl', 'GBL', '/gbl/'], ['nba', 'NBA', '/nba/']];
 const BRAND_SUB = { el: null, ec: 'Στατιστικά EuroCup', gbl: 'Στατιστικά Stoiximan GBL', nba: 'Στατιστικά NBA' };
 let HAVE = null;   // ποια πρωταθλήματα υπάρχουν στο build
-const switcher = cur => '<nav class="lgsw" aria-label="Πρωταθλήματα">' + SWITCH.filter(([k]) => HAVE.has(k)).map(([k, n, u]) => '<a href="' + u + '"' + (k === cur ? ' aria-current="true"' : '') + '>' + n + '</a>').join('') + '</nav>';
+// Από 01/12/2026 το site εστιάζει στην EuroLeague: στις σελίδες EuroLeague/EuroCup ο διακόπτης δείχνει μόνο αυτά τα δύο.
+// Οι σελίδες GBL/NBA μένουν ζωντανές και κρατούν τον πλήρη διακόπτη, για να γυρνά ο επισκέπτης πίσω.
+const SIDE = new Set(['gbl', 'nba']);
+const switcher = cur => '<nav class="lgsw" aria-label="Πρωταθλήματα">' + SWITCH.filter(([k]) => HAVE.has(k) && (SIDE.has(cur) || !SIDE.has(k))).map(([k, n, u]) => '<a href="' + u + '"' + (k === cur ? ' aria-current="true"' : '') + '>' + n + '</a>').join('') + '</nav>';
 const nav = (lang, cur = '') => '<nav class="nav nav5" aria-label="'+L[lang].lang+'">'+NAV5[lang].map((n,i)=>'<a href="'+route(lang,NAVKEYS[i])+'" data-v="'+NAVV[i]+'"'+(NAVKEYS[i]===cur?' aria-current="page"':'')+'><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAVICO[i]+'</svg><span>'+esc(n)+'</span></a>').join('')+'</nav>';
 const meta = (html,title,desc,canonical) => html
  .replace(/<title>[\s\S]*?<\/title>/i,'<title>'+esc(title)+'</title>')
