@@ -106,11 +106,13 @@ jobs:
         run: node scripts/odds.mjs ${{ github.event.inputs.odds_force == 'true' && '--force' || '' }}; echo "rc=$?" >> "$GITHUB_OUTPUT"
         continue-on-error: true
       - name: "Αποδόσεις κύριων αγορών από δεύτερο πάροχο (The Odds API, μόνο αν υπάρχει THEODDSAPI_KEY)"
-        # 1 κλήση = όλοι οι επόμενοι αγώνες· 3 αγορές × 2 περιοχές = 6 credits ανά κλήση, ~47 εκτελέσεις/μήνα ≈ 280 από τα 500 δωρεάν credits
+        # 1 κλήση = όλοι οι επόμενοι αγώνες· 3 αγορές × 2 περιοχές = 6 credits ανά κλήση.
+        # Τρέχει και σε κάθε push, άρα το όριο μπαίνει με το ελάχιστο διάστημα: 12 ώρες → έως 2 κλήσεις/μέρα ≈ 360 από τα 500 δωρεάν credits
         env:
           ODDS_API_KEY: ${{ secrets.THEODDSAPI_KEY }}
           ODDS_PROVIDER: theoddsapi
           ODDS_REGIONS: eu,uk
+          ODDS_MIN_INTERVAL_MIN: 720
         run: node scripts/odds.mjs || echo "theoddsapi - σφάλμα"
         continue-on-error: true
       - name: "Αποδόσεις νικητή Superbet.gr (από το data/superbet-odds, χωρίς κλήση στο internet)"
