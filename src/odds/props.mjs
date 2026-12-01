@@ -101,13 +101,15 @@ export function noVig(over, under) {
 export const ev = (p, price) => p * price - 1;
 
 /** «Pajola, Alessandro» / «PAJOLA, ALESSANDRO» → ίδιο κλειδί (χωρίς τόνους/σύμβολα) */
-export const nameKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z, ]/g, '').replace(/\s+/g, ' ').trim();
+export const nameKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z, ]/g, '').replace(/\s+/g, ' ').trim()
+  .replace(/ (JR|SR|II|III|IV|V)(?=,|$)/g, '').replace(/\s+,/g, ',');   // «BALDWIN IV, WADE» = «BALDWIN, WADE» (01/12/2026)
 /** αντιστοίχιση ονόματος του παρόχου με παίκτη της ομάδας: ακριβές «ΕΠΩΝΥΜΟ, ΟΝΟΜΑ», αλλιώς μοναδικό επώνυμο */
 export function matchPlayer(name, roster) {
   const k = nameKey(name), last = k.split(',')[0].trim();
   const ex = roster.filter(p => nameKey(p.n) === k); if (ex.length === 1) return ex[0];
-  const ln = roster.filter(p => nameKey(p.n).split(',')[0].trim() === last); if (ln.length === 1) return ln[0];
   const ini = (k.split(',')[1] || '').trim()[0];
+  // μόνο επώνυμο: αν ο πάροχος δίνει μικρό όνομα, πρέπει να ταιριάζει και το αρχικό (αλλιώς Wade Baldwin → Patrick Baldwin)
+  const ln = roster.filter(p => nameKey(p.n).split(',')[0].trim() === last); if (ln.length === 1 && (!ini || (nameKey(ln[0].n).split(',')[1] || '').trim()[0] === ini)) return ln[0];
   const li = ln.filter(p => (nameKey(p.n).split(',')[1] || '').trim()[0] === ini); return li.length === 1 ? li[0] : null;
 }
 
