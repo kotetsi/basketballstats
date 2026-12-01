@@ -4,7 +4,7 @@ name: Superbet γραμμές (δοκιμή)
 
 on:
   schedule:
-    - cron: "5 */2 1-3 12 *"
+    - cron: "25 */2 * * *"   # κάθε 2 ώρες· το script σταματά μόνο του μετά τις 3/12 (το "1-3 12" δεν ενεργοποιήθηκε ποτέ)
   push:
     branches: [superbet-arbplay, superbet-nba]
     paths: [scripts/superbet-arbplay.mjs, .github/workflows/superbet.yml]
