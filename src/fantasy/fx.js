@@ -6,7 +6,7 @@ const X = JSON.parse(document.getElementById('fxctx').textContent);
 const U = X.U;
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } } };
 let DATA = null;
-const load = async () => DATA || (DATA = await fetch(X.api, { cache: 'no-cache' }).then(r => r.json()));
+const load = async () => DATA || (DATA = await fetch(X.api, { cache: 'no-cache' }).then(r => r.json()).then(d => { if ((document.documentElement.lang||'').startsWith('el')) (d.players || []).forEach(p => { if (p.gn) p.dn = p.gn; }); return d; }));
 const ctx = () => ({ U, name: c => (DATA.players.find(p => p.c === c) || {}).dn || c, team: t => X.teams[t] || t, purl: c => { const p = DATA.players.find(q => q.c === c); return p && p.s ? X.base + p.s + '/' : '#'; }, pos: p => X.pos[p] || p, day: i => (i == null ? '–' : X.days[i] || '') });
 
 // ---- projections: filters and sorting on the static table

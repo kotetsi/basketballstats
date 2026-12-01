@@ -46,6 +46,7 @@ function lineupFor(t) {
 
 async function init() {
   [D, NEWS] = await Promise.all([fetch(X.api, { cache: 'no-cache' }).then(r => r.json()), fetch(X.news, { cache: 'no-cache' }).then(r => r.json()).then(j => { HEAD = j.headlines || []; return j.items || []; }).catch(() => [])]);
+  if ((document.documentElement.lang||'').startsWith('el')) D.players.forEach(p => { if (p.gn) p.dn = p.gn; });
   P = new Map(D.players.map(p => [p.c, p]));
   S = store.get() || { teams: [newTeam(L.myTeam + ' 1')], active: 0 };
   if (!S.teams.length) S.teams.push(newTeam(L.myTeam + ' 1'));

@@ -34,6 +34,7 @@ async function init() {
     const g = RD.games.find(x => x.h === t || x.a === t);
     players.push({ c, dn: n, t, pos, u: X.pbase + s + '/', price, pp: pp ?? 0, p50: pp ?? 0, p10: (pp ?? 0) * 0.45, p90: (pp ?? 0) * 1.6, pwin: 0.5, status: 'playing', day: RD.teamDay?.[t] ?? null, opp: g ? (g.h === t ? g.a : g.h) : null, noProj: pp == null });
   }
+  if ((document.documentElement.lang||'').startsWith('el')) players.forEach(p => { if (p.gn) p.dn = p.gn; });
   P = new Map(players.map(p => [p.c, p]));
   // τελικά του build
   for (const [c, b] of Object.entries(RD.box || {})) LIVE.box[c] = { min: b[0], pir: b[1], pts: b[2], reb: b[3], ast: b[4], stl: b[5], blk: b[6], tov: b[7], fgm2: b[8], fga2: b[9], fgm3: b[10], fga3: b[11], ftm: b[12], fta: b[13], pf: b[14] };

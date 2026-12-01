@@ -21,6 +21,7 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } cat
 
 async function init() {
   D = await fetch(X.api, { cache: 'no-cache' }).then(r => r.json());
+  if ((document.documentElement.lang||'').startsWith('el')) D.players.forEach(p => { if (p.gn) p.dn = p.gn; });
   P = new Map(D.players.map(p => [p.c, p]));
   Object.assign(state, store.get('opt-v2') || {});
   renderControls();

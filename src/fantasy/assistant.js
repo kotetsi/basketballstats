@@ -31,6 +31,7 @@ function addUnlisted(e) {
 async function init() {
   try { D = await fetch(X.api, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   catch { app.innerHTML = `<p class="fmwarn">${esc(L.err.data)}</p>`; return; }
+  if ((document.documentElement.lang||'').startsWith('el')) D.players.forEach(p => { if (p.gn) p.dn = p.gn; });
   P = new Map(D.players.map(p => [p.c, p]));
   COACHES = (D.coaches || []).map(c => ({ ...c, price_src: c.price_src || 'estimate' }));
   READY = readiness({ round: D.round, generated: D.generated, deadline: X.deadline });
