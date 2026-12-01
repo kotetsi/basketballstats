@@ -1087,3 +1087,9 @@ table.cmpfx td.cmpbest{background:rgba(34,160,90,.14);font-weight:700}
 .foot.footg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px 24px;margin-bottom:16px}
 .foot.footg div{display:flex;flex-direction:column;gap:6px}
 .foot.footg h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.65;margin:0 0 2px;font-weight:700}
+/* Άρθρα: παλιότερες αγωνιστικές κάθε σειράς σε αναδιπλούμενο μπλοκ */
+details.arch{margin:8px 0 18px}
+details.arch>summary{cursor:pointer;display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:8px;font-weight:600;color:var(--accent);list-style:none}
+details.arch>summary::-webkit-details-marker{display:none}
+details.arch>summary::after{content:" ▾"}details.arch[open]>summary::after{content:" ▴"}
+details.arch[open]>.alist{margin-top:12px}
