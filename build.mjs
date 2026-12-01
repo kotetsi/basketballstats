@@ -346,7 +346,7 @@ function stripHiddenViews(html, ids) {
 function niceName(n) {
   const [a, b] = n.split(',').map(s => s.trim());
   const cap = s => s.toLowerCase().replace(/(^|[\s\-'.])(\p{L})/gu, (m, p, c) => p + c.toUpperCase());
-  return b ? cap(b) + ' ' + cap(a) : cap(a);
+  return (b ? cap(b) + ' ' + cap(a) : cap(a)).replace(/\b(Ii|Iii|Iv)\b/g, m => m.toUpperCase());
 }
 const f1 = x => (Number.isFinite(x) ? x.toFixed(1) : '–');
 const teamName = c => c.split(';').map(x => (TEAMS[x] || [x])[0]).join(' / ');
@@ -1341,7 +1341,7 @@ async function main() {
   const doneTips = lg => tipsters.flatMap(t => t.picks.filter(p => ['W', 'L', 'P'].includes(p.res)).slice(0, 12).map(p => ({ g: p.h + '-' + p.a, r: p.round, n: t.name, s: t.slug, l: p.label[lg], u: p.url[lg], o: p.odds, res: p.res, sc: p.score, v: p.val, st: p.stat, d: p.date,
     rec: { W: t.W, L: t.L, units: +t.units.toFixed(2) } })));
   const artList = lg => articles.filter(a => a[lg]).map(a => ({ title: a[lg].title, desc: a[lg].desc, type: a.type, round: a.round, game: a.game, author: a.author, date: a.date, dateText: a[lg].dateText, slug: a[lg].slug, url: a[lg].url }));
-  await fs.writeFile(path.join(OUT, 'assets', 'data.json'), JSON.stringify({ tho: THO, mp: Object.fromEntries((MPRED?.games || []).filter(g => g.comp === 'E').map(g => [`${g.h}|${g.a}`, [g.hs, g.as, g.p_home, g.total]])), updated: UPD.el, teams: TEAMS, players, league, season: SEASON,
+  await fs.writeFile(path.join(OUT, 'assets', 'data.json'), JSON.stringify({ tho: THO, mp: Object.fromEntries((MPRED?.games || []).filter(g => g.comp === 'E').map(g => [`${g.h}|${g.a}`, [g.hs, g.as, g.p_home, g.total]])), updated: UPD.el, teams: TEAMS, players, grn: Object.fromEntries(players.filter(p => GRN[p.n]).map(p => [p.c, GRN[p.n]])), league, season: SEASON,
     vid: { hl: Object.fromEntries(Object.entries(VIDS.hl).map(([k, v]) => [k, v.id])), team: Object.fromEntries(Object.entries(VIDS.team).map(([c, l]) => [c, l.slice(0, 6).map(v => ({ id: v.id, t: v.t }))])), ch: YT_TEAMS },
     articles: artList('el'), tips: pendingTips('el'), tipsDone: doneTips('el'), inj: INJ.el, injL: INJL.el, ui: { ...UI.el, calBase: BASE + 'cal/', cmpUrl: BASE + PATHS.el.compare + '/', modelUrl: BASE + PATHS.el.model + '/' },
     en: { updated: UPD.en, articles: artList('en'), tips: pendingTips('en'), inj: INJ.en, injL: INJL.en, ui: { ...UI.en, calBase: BASE + 'en/' + 'cal/', cmpUrl: BASE + 'en/' + PATHS.en.compare + '/', modelUrl: BASE + 'en/' + PATHS.en.model + '/' } },
@@ -1950,7 +1950,7 @@ ${ldTag(ld)}${script}
 </html>
 `);
     }
-    async function page(key, { title, desc, view, id = '', h1p = '', ledep = '', h1t = '', ledet = '', ld = null, extra = '', top = '' }) {
+    async function page(key, { title, desc, view, id = '', h1p = '', ledep = '', h1t = '', ledet = '', ld = null, extra = '', top = '', h1x = '' }) {
       const url = urlFor(LG, key), alt = Object.fromEntries(OTHERS.map(o => [o, urlFor(o, key)])); urls.push(SITE_URL + url);
       let body = shellB.replace('{{LANGSW}}', langSw(alt))
         .replace('{{PLAYER_H1}}', esc(h1p)).replace('{{PLAYER_LEDE}}', ledep ? `<p class="lede">${esc(ledep)}</p>` : '')
@@ -1974,6 +1974,7 @@ ${ldTag(ld)}${script}
       if (extra && view === 'team') { const vp = body.indexOf('<div id="vTeam"'), me = body.indexOf('</main>', vp); if (vp > -1 && me > -1) body = body.slice(0, me) + extra + body.slice(me); }
       if (extra && view === 'player') { const vp = body.indexOf('<div id="vPlayer"'), me = body.indexOf('</main>', vp); if (vp > -1 && me > -1) body = body.slice(0, me) + extra + body.slice(me); }
       if (extra && view === 'fantasy') { const vp = body.indexOf('<div id="vFantasy"'), ms = body.indexOf('<main class="wrap one">', vp); if (vp > -1 && ms > -1) { const k = ms + '<main class="wrap one">'.length; body = body.slice(0, k) + extra + body.slice(k); } }
+      if (h1x && view === 'fantasy') { const vp = body.indexOf('<div id="vFantasy"'), h = body.indexOf('<h1>', vp), he = body.indexOf('</h1>', h); if (vp > -1 && h > -1 && he > -1) body = body.slice(0, h) + '<h1>' + esc(h1x) + body.slice(he); }
       if (CATS[key]) {
         const vid = { stand: 'vStand', form: 'vForm', fantasy: 'vFantasy', preds: 'vPreds' }[view];
         const vp = vid ? body.indexOf(`<div id="${vid}"`) : -1, he = vp > -1 ? body.indexOf('</h1>', vp) : -1;
@@ -3098,7 +3099,16 @@ ${notes}</article>`;
 </article>`,
       ld: crumbs([[SITE_NAME, B(LG)], ['EuroLeague Fantasy', urlFor(LG, 'fantasy')], [T('Οδηγός', 'Guide', 'Guía', 'Vodič', 'Rehber'), urlFor(LG, 'fxrules')]]) });
     const fxRoundStrip = `<section class="fxdash"><p class="leadnav">${FXD?.players?.length ? `<a href="${urlFor(LG, 'fxcap:' + FXD.round)}">👑 ${T(`Αρχηγοί ${FXD.round}ης αγωνιστικής`, `Round ${FXD.round} captains`, `Capitanes jornada ${FXD.round}`, `Kapiteni ${FXD.round}. kola`, `${FXD.round}. hafta kaptanları`)}</a>` : ''}${FXD?.round && existsPrices(FXD.round) ? `<a href="${urlFor(LG, 'fxprice:' + FXD.round)}">💰 ${T(`Τιμές ${FXD.round}ης αγωνιστικής`, `Round ${FXD.round} prices`, `Precios jornada ${FXD.round}`, `Cene ${FXD.round}. kola`, `${FXD.round}. hafta fiyatları`)}</a>` : ''}${FXD?.coaches?.length ? `<a href="${urlFor(LG, 'fxcoach:' + FXD.round)}">📋 ${T(`Προπονητής ${FXD.round}ης αγωνιστικής`, `Round ${FXD.round} coach`, `Entrenador jornada ${FXD.round}`, `Trener ${FXD.round}. kola`, `${FXD.round}. hafta koçu`)}</a>` : ''}${doneRounds.length ? `<a href="${urlFor(LG, 'fxtotr:' + doneRounds[0])}">⭐ ${T(`Ομάδα της ${doneRounds[0]}ης αγωνιστικής`, `Team of Round ${doneRounds[0]}`, `Equipo de la jornada ${doneRounds[0]}`, `Tim ${doneRounds[0]}. kola`, `${doneRounds[0]}. haftanın takımı`)}</a>` : ''}<a href="${urlFor(LG, 'fxrounds')}">📅 ${T('Όλες οι αγωνιστικές', 'All rounds', 'Todas las jornadas', 'Sva kola', 'Tüm haftalar')}</a><a href="${urlFor(LG, 'fxcal')}">🗓 ${T('Ημερολόγιο και αλλαγές', 'Calendar and trades', 'Calendario y cambios', 'Kalendar i izmene', 'Takvim ve transferler')}</a>${LEAGUE ? `<a href="${urlFor(LG, 'fxcmp')}">⚖️ ${T('Σύγκριση παικτών', 'Compare players', 'Comparar jugadores', 'Poređenje igrača', 'Oyuncu karşılaştır')}</a><a href="${urlFor(LG, 'fxleague')}">🏆 ${T(`Λίγκα ${LEAGUE.name}`, `${LEAGUE.name} league`, `Liga ${LEAGUE.name}`, `Liga ${LEAGUE.name}`, `${LEAGUE.name} ligi`)}</a>` : ''}</p></section>`;
-    await page('fantasy', { view: 'fantasy', extra: tgBox('fantasy') + FXQB + fxRoundStrip + askBox() + fxInj + FXDASH,
+    // από 01/12/2026: H1 ανά αγωνιστική, πρώτα τα εργαλεία, μετά άρθρα, μετά το Telegram
+    const fxNextR = lastRound + 1;
+    const fxArts = (() => {
+      const L = articles.filter(a => a[LG]).sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 3);
+      const fp = league.games.some(g => g[0] === fxNextR) ? `<a class="acard" href="${urlFor(LG, 'fpick:' + fxNextR)}"><time>Fantasy · ${esc(rdTxt0(fxNextR))}</time><h2>${esc(T(`Fantasy EuroLeague ${fxNextR}η αγωνιστική: προτάσεις και ποιους να πάρεις`, `EuroLeague Fantasy Round ${fxNextR} tips: who to pick`, `Fantasy de la EuroLeague, jornada ${fxNextR}: consejos y a quién fichar`, `Evroliga Fantasy ${fxNextR}. kolo: saveti i koga izabrati`, `EuroLeague Fantasy ${fxNextR}. hafta tavsiyeleri: kimi almalı`))}</h2></a>` : '';
+      if (!fp && !L.length) return '';
+      return `<section class="fxarts"><h2>📰 ${T('Διάβασε πριν κλειδώσεις', 'Read before you lock in', 'Lee antes de cerrar tu equipo', 'Pročitaj pre nego što zaključaš', 'Kilitlemeden önce oku')}</h2><div class="alist">${fp}${L.map(a => `<a class="acard" href="${a[LG].url}"><time>${esc(a[LG].dateText)}</time><h2>${esc(a[LG].title)}</h2></a>`).join('')}</div><p><a href="${urlFor(LG, 'articles')}">${T('Όλα τα άρθρα →', 'All articles →', 'Todos los artículos →', 'Svi članci →', 'Tüm makaleler →')}</a></p></section>`;
+    })();
+    await page('fantasy', { view: 'fantasy', extra: FXQB + fxArts + tgBox('fantasy') + fxRoundStrip + askBox() + fxInj + FXDASH,
+      h1x: T(`EuroLeague Fantasy ${fxNextR}η αγωνιστική: προτάσεις, αρχηγοί, τιμές`, `EuroLeague Fantasy Round ${fxNextR}: picks, captains, prices`, `EuroLeague Fantasy jornada ${fxNextR}: consejos, capitanes, precios`, `EuroLeague Fantasy ${fxNextR}. kolo: predlozi, kapiteni, cene`, `EuroLeague Fantasy ${fxNextR}. hafta: öneriler, kaptanlar, fiyatlar`),
       title: T(`EuroLeague Fantasy προτάσεις ${lastRound + 1}ης αγωνιστικής (tips): ποιους να βάλεις | ${SITE_NAME}`, `EuroLeague Fantasy tips & picks for Round ${lastRound + 1} | ${SITE_NAME}`, `EuroLeague Fantasy consejos jornada ${lastRound + 1}: a quién fichar | ${SITE_NAME}`, `Evroliga Fantazi (Fantasy) saveti za ${lastRound + 1}. kolo: koga izabrati | ${SITE_NAME}`, `${lastRound + 1}. hafta EuroLeague Fantasy tavsiyeleri ve seçimler | ${SITE_NAME}`),
       desc: T(`Εκτιμήσεις PIR ανά θέση, δυσκολία προγράμματος, διπλές εβδομάδες και η πεντάδα της αγωνιστικής για το EuroLeague Fantasy.`,
         `Projected PIR by position, schedule difficulty, double weeks and the team of the round for EuroLeague Fantasy.`, `PIR estimado por posición, dificultad del calendario, semanas dobles y el quinteto de la jornada para el EuroLeague Fantasy.`, `Procena PIR-a po poziciji, težina rasporeda, duple nedelje i idealna petorka kola za EuroLeague Fantasy.`, `EuroLeague Fantasy için pozisyona göre tahmini PIR, fikstür zorluğu, çift maç haftaları ve haftanın kadrosu.`) });

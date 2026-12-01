@@ -12,7 +12,9 @@ const POS={Guard:"Γκαρντ",Forward:"Φόργουορντ",Center:"Σέντ�
 const COUNTRY={"United States of America":"ΗΠΑ","Greece":"Ελλάδα","France":"Γαλλία","Spain":"Ισπανία","Serbia":"Σερβία","Italy":"Ιταλία","Turkiye":"Τουρκία","Germany":"Γερμανία","Lithuania":"Λιθουανία","Israel":"Ισραήλ","Slovenia":"Σλοβενία","Croatia":"Κροατία","Montenegro":"Μαυροβούνιο","Latvia":"Λετονία","Canada":"Καναδάς","Nigeria":"Νιγηρία","Senegal":"Σενεγάλη","Brazil":"Βραζιλία","Australia":"Αυστραλία","Bosnia and Herzegovina":"Βοσνία-Ερζεγοβίνη","North Macedonia":"Β. Μακεδονία","Dominican Republic":"Δομινικανή Δημ.","Ireland":"Ιρλανδία","Georgia":"Γεωργία","Finland":"Φινλανδία","Belgium":"Βέλγιο","Poland":"Πολωνία","Czech Republic":"Τσεχία","Argentina":"Αργεντινή","Puerto Rico":"Πουέρτο Ρίκο","Netherlands":"Ολλανδία","Ukraine":"Ουκρανία","Estonia":"Εσθονία","United Kingdom":"Ην. Βασίλειο","Great Britain":"Ην. Βασίλειο","Cameroon":"Καμερούν","Mali":"Μάλι","Sweden":"Σουηδία","Denmark":"Δανία","Hungary":"Ουγγαρία","Bulgaria":"Βουλγαρία","Russia":"Ρωσία","Cyprus":"Κύπρος","Austria":"Αυστρία","Switzerland":"Ελβετία","Portugal":"Πορτογαλία","Uruguay":"Ουρουγουάη","Mexico":"Μεξικό","Venezuela":"Βενεζουέλα","Angola":"Αγκόλα","Congo":"Κονγκό","DR Congo":"ΛΔ Κονγκό","Jamaica":"Τζαμάικα","Bahamas":"Μπαχάμες","Japan":"Ιαπωνία","China":"Κίνα","New Zealand":"Ν. Ζηλανδία","Iceland":"Ισλανδία","Slovakia":"Σλοβακία","Romania":"Ρουμανία","Kosovo":"Κόσοβο","Egypt":"Αίγυπτος","Tunisia":"Τυνησία","Ivory Coast":"Ακτή Ελεφαντοστού","Guinea":"Γουινέα","Gabon":"Γκαμπόν","Chad":"Τσαντ","Sudan":"Σουδάν","South Sudan":"Νότιο Σουδάν","Belarus":"Λευκορωσία","Armenia":"Αρμενία","Azerbaijan":"Αζερμπαϊτζάν","Kazakhstan":"Καζακστάν","Panama":"Παναμάς","Cuba":"Κούβα","Haiti":"Αϊτή","Colombia":"Κολομβία","Chile":"Χιλή","Peru":"Περού","Ghana":"Γκάνα","Cape Verde":"Πράσινο Ακρωτήριο","Cabo Verde":"Πράσινο Ακρωτήριο","Morocco":"Μαρόκο","Algeria":"Αλγερία","Lebanon":"Λίβανος","Jordan":"Ιορδανία","Iran":"Ιράν","Philippines":"Φιλιππίνες","South Korea":"Ν. Κορέα","Korea, Republic of":"Ν. Κορέα","Taiwan":"Ταϊβάν","Latvia ":"Λετονία"};
 const tName=c=>c.split(';').map(x=>(TEAMS[x]||[x])[0]).join(' / ');
 const tColor=c=>(TEAMS[c.split(';').pop()]||[0,"#555"])[1];
-function nice(n){const [a,b]=n.split(',').map(s=>s.trim());const cap=s=>s.toLowerCase().replace(/(^|[\s\-'.])([a-zà-ÿ])/g,(m,p,c)=>p+c.toUpperCase());return b?cap(b)+' '+cap(a):cap(a);}
+function nice(n){const [a,b]=n.split(',').map(s=>s.trim());const cap=s=>s.toLowerCase().replace(/(^|[\s\-'.])([a-zà-ÿ])/g,(m,p,c)=>p+c.toUpperCase());return (b?cap(b)+' '+cap(a):cap(a)).replace(/\b(Ii|Iii|Iv)\b/g,m=>m.toUpperCase());}
+// ελληνική γραφή ονόματος στις ελληνικές σελίδες (data.json → grn)
+const elN=p=>(LGK==='el'&&D.grn&&D.grn[p.c])||p.name;
 const f1=x=>isFinite(x)?x.toFixed(1):'–';
 const pc=(m,a)=>a?(100*m/a).toFixed(1)+'%':'–';
 const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
@@ -427,11 +429,14 @@ function renderFantasy(){
   tb.innerHTML='<thead><tr><th>#</th><th>Παίκτης</th><th>Αντίπαλος</th>'+[['base','PIR','Μέσο PIR σεζόν'],['rec','Τελ. 3','Μέσο PIR 3 τελευταίων'],['heat','Θερμόμετρο','Φόρμα: τελευταίοι 3 σε σχέση με τους προηγούμενους'],['v','Εκτίμηση','Εκτίμηση PIR για τον επόμενο αγώνα']].map(([k,l,ti])=>'<th class="sth'+(fsort===k?' sorted':'')+'" data-s="'+k+'" title="'+ti+'" tabindex="0" role="button">'+l+(fsort===k?' ▼':'')+'</th>').join('')+'</tr></thead><tbody>'+
    pool.map((o,i)=>{const x=o.x,rk=pdRank(x.opp,o.p.pos)||allowedRank(x.opp),lab=x.h?heatLab(x.h.d):null;
     return '<tr class="click" data-c="'+o.p.c+'"><td>'+(i+1)+'</td><td class="l"><a class="tlink" href="'+pUrl(o.p.c)+'\">'+crest(o.p.t)+'<span class="pn"></span></a></td><td class="l">'+(x.home?'vs ':'@ ')+tName(x.opp)+' <span class="ease" style="background:'+easeCol(rk)+'" title="'+ord(rk)+' σε PIR που δέχεται">'+ord(rk)+'</span></td><td>'+f1(x.base)+'</td><td>'+f1(x.rec)+'</td><td>'+(lab?'<span class="deg sm" style="background:'+lab[1]+'">'+deg(x.h.d)+'</span>':'–')+'</td><td class="hi">'+f1(x.v)+'</td></tr>';}).join('')+'</tbody>';
-  tb.querySelectorAll('.pn').forEach((s,i)=>s.textContent=pool[i].p.name);
+  tb.querySelectorAll('.pn').forEach((s,i)=>s.textContent=elN(pool[i].p));
   const fo=document.getElementById('fanOut');
   if(fo){fo.hidden=!outL.length;fo.innerHTML=outL.length?'<b>'+INJL+'</b> '+outL.map(p=>'<a class="tlink" href="'+pUrl(p.c)+'"><span class="pn"></span>'+injB(p.c)+'</a>').join(', '):'';fo.querySelectorAll('.pn').forEach((s,i)=>s.textContent=outL[i].name);}
   tb.onclick=e=>{const th=e.target.closest('th.sth');if(th){fsort=th.dataset.s;renderFantasy();return;}if(e.target.closest('a'))return;const tr=e.target.closest('tr.click');if(tr)location.href=pUrl(tr.dataset.c);};
   // schedule difficulty
+  // ελληνικές συντομογραφίες αντί για τους κωδικούς της EuroLeague (01/12/2026)
+  const SC={OLY:'ΟΣΦΠ',PAN:'ΠΑΟ',MAD:'ΡΕΑΛ',ULK:'ΦΕΝ',PAR:'ΠΑΡΤ',RED:'ΕΡΥ',BAR:'ΜΠΑΡ',ASV:'ΒΙΛ',ZAL:'ΖΑΛ',HTA:'ΧΑΠ',VIR:'ΒΙΡ',BES:'ΜΠΕΣ',BAS:'ΜΠΑΣ',MIL:'ΑΡΜ',DUB:'ΝΤΟΥ',PAM:'ΒΑΛ',TEL:'ΜΑΚ',IST:'ΕΦΕΣ',PRS:'ΠΑΡΙ',MUN:'ΜΠΑΓ'};
+  const sc=c=>LGK==='el'&&SC[c]||c;
   const R=[...new Set(GAMES.filter(g=>!g[6]).map(g=>g[0]))].slice(0,5);
   const codes=STAND.map(s=>s[1]);
   let h='<thead><tr><th>Ομάδα</th>'+R.map(r=>'<th>'+r+'η</th>').join('')+'<th title="Μέσος δείκτης ευκολίας των 5 αγώνων">Ευκολία</th></tr></thead><tbody>';
@@ -439,7 +444,7 @@ function renderFantasy(){
     const score=cells.filter(Boolean).reduce((s,g)=>{const o=g[2]===c?g[3]:g[2];return s+(21-allowedRank(o));},0)/Math.max(1,cells.filter(Boolean).length);
     return{c,cells,wk,score};}).sort((a,b)=>b.score-a.score);
   rowsD.forEach(({c,cells,wk,score})=>{h+='<tr><td class="l">'+tlink(c)+'</td>'+cells.map(g=>{if(!g)return '<td>–</td>';const home=g[2]===c,o=home?g[3]:g[2],rk=allowedRank(o),dbl=wk[weekKey(g[1])]>1;
-      return '<td class="fxc" style="--e:'+easeCol(rk)+'" title="'+(home?'Εντός':'Εκτός')+' με '+tName(o)+(dbl?' · διπλή εβδομάδα':'')+'">'+(home?o:'@'+o)+(dbl?'<sup>×2</sup>':'')+'</td>';}).join('')+'<td><b>'+score.toFixed(1)+'</b></td></tr>';});
+      return '<td class="fxc" style="--e:'+easeCol(rk)+'" title="'+(home?'Εντός':'Εκτός')+' με '+tName(o)+(dbl?' · διπλή εβδομάδα':'')+'">'+(home?sc(o):'@'+sc(o))+(dbl?'<sup>×2</sup>':'')+'</td>';}).join('')+'<td><b>'+score.toFixed(1)+'</b></td></tr>';});
   document.getElementById('fanSched').innerHTML=h+'</tbody>';
   // team of the round
   const lr=Math.max(...GAMES.filter(g=>g[6]).map(g=>g[0]));
@@ -453,7 +458,7 @@ function renderFantasy(){
   document.getElementById('fanTotSub').textContent=lr+'η αγωνιστική · 2 γκαρντ, 2 φόργουορντ, 1 σέντερ και 6ος παίκτης · με αρχηγό (×2) τον πρώτο: '+tot+' PIR';
   const F=document.getElementById('fanTot');
   F.innerHTML=all.map((o,i)=>'<button class="ld" data-c="'+o.p.c+'"><span>'+(i===5?'6ος παίκτης':FPOS[o.p.pos])+(i===0?' · αρχηγός':'')+'</span><b>'+o.r[25]+'</b><em></em><small class="rk">'+tName(o.p.t)+' · '+o.r[8]+' πόντοι</small></button>').join('');
-  F.querySelectorAll('.ld').forEach((b,i)=>{b.querySelector('em').textContent=all[i].p.name;b.onclick=()=>{location.href=pUrl(all[i].p.c);};});
+  F.querySelectorAll('.ld').forEach((b,i)=>{b.querySelector('em').textContent=elN(all[i].p);b.onclick=()=>{location.href=pUrl(all[i].p.c);};});
 }
 
 document.getElementById('fanPicks')?.addEventListener('keydown',e=>{const th=e.target.closest('th.sth');if(th&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fsort=th.dataset.s;renderFantasy();}});
