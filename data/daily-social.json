@@ -63,6 +63,8 @@
   "dp:profile-PAM-r15@2026-12-01:fb",
   "dp:profile-PAM-r15@2026-12-01:ig",
   "dp:profile-RED-r15@2026-12-01:fb",
-  "dp:profile-RED-r15@2026-12-01:ig"
+  "dp:profile-RED-r15@2026-12-01:ig",
+  "gbl:profile-2A25C696-r9@2026-12-01:fb",
+  "gbl:profile-2A25C696-r9@2026-12-01:ig"
  ]
 }
