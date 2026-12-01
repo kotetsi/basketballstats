@@ -981,6 +981,25 @@ table.cmpfx td.cmpbest{background:rgba(34,160,90,.14);font-weight:700}
 .btsearch input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);outline:none}
 .btsearch span:focus-within{border-color:var(--accent)}
 .btnote{font-size:12px;color:var(--muted);margin:0}
+.btbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--accent);color:#14202e!important;font-weight:800;text-decoration:none}
+/* Fantasy: «Τι κάνω αυτή την αγωνιστική» */
+.fxs .bthead .sub{display:flex;align-items:center;gap:6px;margin:6px 0 0}
+.fxs .bthead h1{font-size:30px;line-height:1.1}
+.fxsh{margin:4px 0 0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.fxsh small{text-transform:none;letter-spacing:0;font-weight:500}
+.fxsl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fxsr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--bg)}
+.fxsr>a{display:flex;flex-direction:column;min-width:0;color:var(--ink);text-decoration:none}.fxsr>a b{font-size:15px}.fxsr>a small{color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxsr>a:hover b{color:var(--accent)}
+.fxspos{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);font-weight:800;font-size:13px}
+.fxsn{display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums}.fxsn b{font-size:17px;color:var(--accent)}.fxsn small{color:var(--muted);font-size:12px}
+.fxscap,.fxsin{align-self:flex-start;display:inline-block;margin:2px 0;padding:1px 7px;border-radius:7px;background:var(--accent);color:#14202e;font-size:11px;font-weight:800;vertical-align:2px}.fxsin{background:var(--line);color:var(--ink)}
+.fxsco{margin:0}.fxsco small{color:var(--muted)}
+.fxscapc{border-color:var(--accent)}.fxscapc .btrow b:first-child{font-size:20px}
+.fxs .fxinj h2{font-size:20px}
+details.fxadv{margin:18px auto 0;max-width:760px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+details.fxadv>summary{cursor:pointer;min-height:52px;display:flex;align-items:center;padding:0 16px;font-weight:800;font-size:16px}
+details.fxadv[open]>summary{border-bottom:1px solid var(--line)}
+details.fxadv>section,details.fxadv>div{padding-inline:12px}
 /* Κεντρικό μενού 5 επιλογών: πάνω στον υπολογιστή, σταθερή μπάρα κάτω στο κινητό */
 .nav.nav5{gap:6px}
 .nav.nav5 a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:10px;font-weight:700;font-size:15px;opacity:.9}

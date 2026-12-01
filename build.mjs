@@ -1952,7 +1952,7 @@ ${ldTag(ld)}${script}
 </html>
 `);
     }
-    async function page(key, { title, desc, view, id = '', h1p = '', ledep = '', h1t = '', ledet = '', ld = null, extra = '', top = '', h1x = '' }) {
+    async function page(key, { title, desc, view, id = '', h1p = '', ledep = '', h1t = '', ledet = '', ld = null, extra = '', top = '', h1x = '', fxs = '' }) {
       const url = urlFor(LG, key), alt = Object.fromEntries(OTHERS.map(o => [o, urlFor(o, key)])); urls.push(SITE_URL + url);
       let body = shellB.replace('{{LANGSW}}', langSw(alt))
         .replace('{{PLAYER_H1}}', esc(h1p)).replace('{{PLAYER_LEDE}}', ledep ? `<p class="lede">${esc(ledep)}</p>` : '')
@@ -1976,11 +1976,15 @@ ${ldTag(ld)}${script}
       if (extra && view === 'team') { const vp = body.indexOf('<div id="vTeam"'), me = body.indexOf('</main>', vp); if (vp > -1 && me > -1) body = body.slice(0, me) + extra + body.slice(me); }
       if (extra && view === 'player') { const vp = body.indexOf('<div id="vPlayer"'), me = body.indexOf('</main>', vp); if (vp > -1 && me > -1) body = body.slice(0, me) + extra + body.slice(me); }
       if (extra && view === 'fantasy') { const vp = body.indexOf('<div id="vFantasy"'), ms = body.indexOf('<main class="wrap one">', vp); if (vp > -1 && ms > -1) { const k = ms + '<main class="wrap one">'.length; body = body.slice(0, k) + extra + body.slice(k); } }
-      if (h1x && view === 'fantasy') { const vp = body.indexOf('<div id="vFantasy"'), h = body.indexOf('<h1>', vp), he = body.indexOf('</h1>', h); if (vp > -1 && h > -1 && he > -1) body = body.slice(0, h) + '<h1>' + esc(h1x) + body.slice(he); }
+      // νέα απλή σελίδα: η παλιά κεφαλίδα κρύβεται (μένει για το app.js), τα παλιά τμήματα μπαίνουν στα «Για προχωρημένους»
+      if (fxs && view === 'fantasy') { const vp = body.indexOf('<div id="vFantasy"'), bs = body.indexOf('<div class="band">', vp), ms = body.indexOf('<main class="wrap one">', vp), me = body.indexOf('</main>', ms);
+        if (vp > -1 && bs > -1 && ms > -1 && me > -1) { const k = ms + '<main class="wrap one">'.length; const band = body.slice(bs, body.indexOf('{{AD}}', bs)).replace('<div class="band">', '<div class="band" hidden>').replace(/<h1>[\s\S]*?<\/h1>/, '');
+          body = body.slice(0, bs) + band + body.slice(body.indexOf('{{AD}}', bs), k) + fxs + `<details class="fxadv" id="fxadv"><summary>${T('Για προχωρημένους: όλα τα εργαλεία Fantasy', 'Advanced: all Fantasy tools', 'Avanzado: todas las herramientas Fantasy', 'Za napredne: svi Fantasy alati', 'İleri düzey: tüm Fantasy araçları')}</summary>` + body.slice(k, me) + '</details>' + body.slice(me); } }
+      if (h1x && view === 'fantasy' && !fxs) { const vp = body.indexOf('<div id="vFantasy"'), h = body.indexOf('<h1>', vp), he = body.indexOf('</h1>', h); if (vp > -1 && h > -1 && he > -1) body = body.slice(0, h) + '<h1>' + esc(h1x) + body.slice(he); }
       if (CATS[key]) {
         const vid = { stand: 'vStand', form: 'vForm', fantasy: 'vFantasy', preds: 'vPreds' }[view];
         const vp = vid ? body.indexOf(`<div id="${vid}"`) : -1, he = vp > -1 ? body.indexOf('</h1>', vp) : -1;
-        if (he > -1 && catTop(key)) body = body.slice(0, he + 5) + catTop(key) + body.slice(he + 5);
+        if (he > -1 && catTop(key) && !fxs) body = body.slice(0, he + 5) + catTop(key) + body.slice(he + 5);
         const ft = body.lastIndexOf('{{AD}}<footer');
         if (ft > -1) body = body.slice(0, ft) + catFaq(key) + body.slice(ft);
         ld = withLd(ld, key);
@@ -2358,7 +2362,7 @@ ${raceH}<div class="tbl"><table><thead><tr><th class="l">${T('Σεζόν', 'Seas
       desc: T(`Οι παίκτες και οι ομάδες της EuroLeague σε φόρμα: οι 3 τελευταίοι αγώνες σε σύγκριση με τους προηγούμενους.`,
         `EuroLeague players and teams in form: the last 3 games compared with the earlier ones.`, `Jugadores y equipos de la EuroLeague en forma: los últimos 3 partidos frente a los anteriores.`, `Igrači i timovi Evrolige u formi: poslednje 3 utakmice u poređenju sa prethodnima.`, `Formda olan EuroLeague oyuncuları ve takımları: son 3 maç, öncekilerle karşılaştırmalı.`) });
     // ---- Fantasy PIR Projections: dashboard, projections, optimizer, round planner, player pages
-    let FXDASH = '', FXQB = '';
+    let FXDASH = '', FXQB = '', FXS = '';
     if (FXD && FXD.players?.length) {
       const pBy = Object.fromEntries(players.map(p => [p.c, p]));
       const FXP = FXD.players.filter(x => pBy[x.c]);
@@ -2925,6 +2929,69 @@ ${!cur ? `<p class="note">${esc(T2('Για παλιές αγωνιστικές �
         }
       }
       const defRes = OPT.optimize(FXP, FXD.coaches, { risk: 'balanced' });
+      // ---- Η απλή σελίδα Fantasy «Τι κάνω αυτή την αγωνιστική» (01/12/2026): ομάδα, αρχηγός, φθηνοί που αξίζουν· τα εργαλεία πάνε στα «Για προχωρημένους»
+      {
+        const R0 = globalThis.__OPTPRE?.balanced, s0 = R0?.sol, lu = R0?.plan?.lineup || s0;
+        if (s0?.start && lu?.start) {
+          const PB = new Map(FXP.map(x => [x.c, x]));
+          const nf = (v, d = 1) => (v == null || !Number.isFinite(+v) ? '–' : LG === 'en' ? (+v).toFixed(d) : (+v).toFixed(d).replace('.', ','));
+          const dayS = i => (i == null || !FXD.days?.[i] ? '' : new Date(FXD.days[i] + 'T12:00:00Z').toLocaleDateString(LOCF, { weekday: 'short' }));
+          const ICF = {
+            star: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+            team: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5"/></svg>',
+            crown: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
+            coin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg>',
+            tools: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+            clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+          };
+          const POSS = { Guard: T('Γ', 'G', 'B', 'B', 'G'), Forward: T('Φ', 'F', 'A', 'K', 'F'), Center: T('Σ', 'C', 'P', 'C', 'P') };
+          const vsP = x => (x.opp ? `${x.home ? T('εντός με', 'vs', 'vs', 'protiv', 'vs') : T('εκτός με', 'at', 'en', 'u gostima protiv', '@')} ${esc(tName(x.opp))}` : '');
+          const row = (c, tag = '') => { const x = PB.get(c); if (!x) return '';
+            return `<li class="fxsr"><span class="fxspos" title="${esc(POSL[x.pos] || '')}">${POSS[x.pos] || ''}</span><a href="${fxp(c)}"><b>${esc(dnV(c))}</b>${tag}<small>${esc(tName(x.t))} ${vsP(x)}${dayS(x.day) ? ' · ' + esc(dayS(x.day)) : ''}${x.status === 'doubtful' ? ' · ' + esc(STL?.doubtful || T('αμφίβολος', 'doubtful', 'duda', 'neizvestan', 'şüpheli')) : ''}</small></a><span class="fxsn"><b>${nf(x.pp)}</b><small>${nf(x.price)} cr</small></span></li>`; };
+          const capTag = `<span class="fxscap">${T('Αρχηγός ×2', 'Captain ×2', 'Capitán ×2', 'Kapiten ×2', 'Kaptan ×2')}</span>`;
+          const co = FXD.coaches.find(k => k.t === s0.coach);
+          const exp = R0.plan?.expected;
+          // προθεσμία: το πρώτο τζάμπολ της αγωνιστικής
+          const encD = e => (e && e.length >= 9 ? new Date(Date.UTC(2020 + +e[8], +e.slice(0, 2) - 1, +e.slice(2, 4), +e.slice(4, 6), +e.slice(6, 8))) : null);
+          const firstG = league.games.filter(g => g[0] === FXD.round && encD(g[1])).map(g => encD(g[1])).sort((a, b) => a - b)[0];
+          const dl = firstG && firstG.getTime() > Date.now() ? `${firstG.toLocaleDateString(LOCF, { timeZone: 'Europe/Athens', weekday: 'long', day: 'numeric', month: 'numeric' })}, ${firstG.toLocaleTimeString(LOCF, { timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}` : '';
+          // αρχηγός: πρόταση (upside), ο πιο σίγουρος και ο πιο τολμηρός, μόνο από την πεντάδα
+          const CA = FC.adviseCaptain({ start: lu.start, captain: lu.captain }, OPOOL, 0);
+          const capC = lu.captain, capX = PB.get(capC), capR = FC.captainRow(capX);
+          let altC = [[CA.safest, T('Πιο σίγουρος', 'Safer', 'Más seguro', 'Sigurniji', 'Daha güvenli'), r => T(`τουλάχιστον ~${nf(r.floor, 0)} πόντοι στις 9 στις 10 φορές`, `at least ~${nf(r.floor, 0)} points 9 times in 10`, `al menos ~${nf(r.floor, 0)} puntos 9 de cada 10 veces`, `bar ~${nf(r.floor, 0)} poena 9 od 10 puta`, `10 maçın 9’unda en az ~${nf(r.floor, 0)} puan`)],
+            [CA.ceiling, T('Για ρίσκο', 'Riskier', 'Con riesgo', 'Rizičnije', 'Riskli'), r => T(`σε καλή μέρα φτάνει ~${nf(r.ceiling, 0)} πόντους`, `on a good day reaches ~${nf(r.ceiling, 0)} points`, `en un buen día llega a ~${nf(r.ceiling, 0)} puntos`, `u dobrom danu stiže do ~${nf(r.ceiling, 0)} poena`, `iyi bir günde ~${nf(r.ceiling, 0)} puana ulaşır`)]]
+            .filter(([r]) => r && r.c !== capC).filter(([r], i, a) => a.findIndex(([q]) => q.c === r.c) === i);
+          if (!altC.length) { const nx = CA.rows.filter(r => r.c !== capC && (!r.warn || r.warn === 'doubtful')).sort((a, b) => b.upside - a.upside)[0];
+            if (nx) altC.push([nx, T('Αν δεν τον έχεις', 'If you don’t have him', 'Si no lo tienes', 'Ako ga nemaš', 'Onu almadıysan'), r => T(`Ο ${dnV(capC)} είναι ο πιο σίγουρος και ο πιο τολμηρός μαζί· αυτός είναι ο επόμενος`, `${dnV(capC)} is both the safest and the boldest pick; this is the next best`, `${dnV(capC)} es a la vez el más seguro y el más atrevido; este es el siguiente`, `${dnV(capC)} je i najsigurniji i najsmeliji izbor; ovo je sledeći`, `${dnV(capC)} hem en güvenli hem en cesur seçim; sıradaki bu`)]); }
+          // φθηνοί που αξίζουν: έως 12 credits, παίζουν, αρκετοί αγώνες και λεπτά, ταξινόμηση κατά πόντους ανά credit
+          const roster = new Set(s0.roster);
+          const cheap = FXP.filter(x => !roster.has(x.c) && x.opp && x.status === 'playing' && x.price > 0 && x.price <= 12 && (x.gp ?? 0) >= 5 && (x.pm ?? 0) >= 15 && x.pp > 0)
+            .sort((a, b) => b.pp / b.price - a.pp / a.price).slice(0, 5);
+          const nOut = FXP.filter(x => x.status !== 'playing').length;
+          FXS = `<article class="btpage fxs"><header class="bthead"><span class="btico">${ICF.star}</span><div><h1>${T(`EuroLeague Fantasy: τι κάνω στην ${FXD.round}η αγωνιστική`, `EuroLeague Fantasy: what to do in Round ${FXD.round}`, `EuroLeague Fantasy: qué hago en la jornada ${FXD.round}`, `EuroLeague Fantasy: šta da radim u ${FXD.round}. kolu`, `EuroLeague Fantasy: ${FXD.round}. haftada ne yapmalı`)}</h1>${dl ? `<p class="sub">${ICF.clock} ${T('Οι αλλαγές κλείνουν', 'Changes close', 'Los cambios cierran', 'Izmene se zatvaraju', 'Değişiklikler kapanıyor')}: <b>${esc(dl)}</b></p>` : ''}</div></header>
+<nav class="bttabs" aria-label="Fantasy"><a href="${urlFor(LG, 'fantasy')}" aria-current="page">${ICF.star}${T('Αγωνιστική', 'This round', 'Jornada', 'Kolo', 'Hafta')}</a><a href="${fxu('manager')}">${ICF.team}${T('Η ομάδα μου', 'My team', 'Mi equipo', 'Moj tim', 'Takımım')}</a><a href="#fxadv">${ICF.tools}${T('Εργαλεία', 'Tools', 'Herramientas', 'Alati', 'Araçlar')}</a></nav>
+<section class="btbox"><h2>${ICF.team} ${T('1. Η καλύτερη ομάδα για 100 credits', '1. The best team for 100 credits', '1. El mejor equipo por 100 créditos', '1. Najbolji tim za 100 kredita', '1. 100 krediye en iyi takım')}</h2>
+<p class="sub">${T('Οι 10 παίκτες που μαζεύουν τους περισσότερους αναμενόμενους πόντους μέσα στους κανόνες. Δεξιά: πόσους πόντους (PIR) περιμένουμε και πόσο κοστίζει.', 'The 10 players who collect the most expected points within the rules. Right: the points (PIR) we expect and the price.', 'Los 10 jugadores que suman más puntos esperados dentro de las reglas. A la derecha: puntos (PIR) esperados y precio.', '10 igrača koji donose najviše očekivanih poena po pravilima. Desno: očekivani poeni (PIR) i cena.', 'Kurallar içinde en çok beklenen puanı toplayan 10 oyuncu. Sağda: beklenen puan (PIR) ve fiyat.')}</p>
+<h3 class="fxsh">${T('Πεντάδα', 'Starting five', 'Quinteto', 'Startna petorka', 'İlk beş')}</h3><ul class="fxsl">${lu.start.map(c => row(c, c === capC ? capTag : '')).join('')}</ul>
+${lu.sixth ? `<h3 class="fxsh">${T('6ος παίκτης', 'Sixth man', 'Sexto hombre', 'Šesti igrač', 'Altıncı adam')} <small>${T('μετράει κανονικά', 'counts in full', 'cuenta entero', 'računa se u celosti', 'tam sayılır')}</small></h3><ul class="fxsl">${row(lu.sixth)}</ul>` : ''}
+<h3 class="fxsh">${T('Πάγκος', 'Bench', 'Banquillo', 'Klupa', 'Yedek')} <small>${T('μετράει στο μισό', 'counts half', 'cuenta la mitad', 'računa se pola', 'yarısı sayılır')}</small></h3><ul class="fxsl">${lu.bench.map(c => row(c)).join('')}</ul>
+${co ? `<p class="fxsco">${T('Προπονητής', 'Coach', 'Entrenador', 'Trener', 'Koç')}: <b>${esc(tName(co.t))}</b> <small>${vsP(co)} · ${nf(co.price)} cr</small></p>` : ''}
+<div class="btstats"><div><b>${exp != null ? '~' + nf(exp, 0) : '–'}</b><span>${T('Αναμενόμενοι πόντοι', 'Expected points', 'Puntos esperados', 'Očekivani poeni', 'Beklenen puan')}</span></div><div><b>${nf(s0.cost)}</b><span>${T('Κόστος (από 100)', 'Cost (of 100)', 'Coste (de 100)', 'Cena (od 100)', 'Maliyet (100’den)')}</span></div><div><b>${new Set(s0.roster.map(c => PB.get(c)?.t)).size}</b><span>${T('Ομάδες', 'Teams', 'Equipos', 'Timova', 'Takım')}</span></div></div>
+<p><a class="btbtn" href="${fxu('optimizer')}">${T('Άλλαξέ την με τους δικούς σου παίκτες', 'Change it with your own players', 'Cámbialo con tus jugadores', 'Promeni ga sa svojim igračima', 'Kendi oyuncularınla değiştir')} →</a></p></section>
+<section class="btbox"><h2>${ICF.crown} ${T('2. Αρχηγός', '2. Captain', '2. Capitán', '2. Kapiten', '2. Kaptan')}</h2>
+<p class="sub">${T('Ο αρχηγός παίρνει διπλούς πόντους, άρα είναι η πιο σημαντική επιλογή της αγωνιστικής.', 'The captain scores double, so it is the most important pick of the round.', 'El capitán puntúa doble: es la elección más importante de la jornada.', 'Kapiten donosi duple poene, pa je to najvažniji izbor kola.', 'Kaptan çift puan alır; haftanın en önemli seçimi budur.')}</p>
+<a class="btcard fxscapc" href="${fxp(capC)}"><span class="btmeta">${T('Η πρότασή μας', 'Our pick', 'Nuestra elección', 'Naš izbor', 'Seçimimiz')}</span><span class="btrow"><b>${esc(dnV(capC))}</b><b class="btodds">~${nf(capR.exp, 0)}</b></span><span class="sub">${esc(tName(capX.t))} ${vsP(capX)}${dayS(capX.day) ? ' · ' + esc(dayS(capX.day)) : ''} · ${T('αναμενόμενοι πόντοι ως αρχηγός', 'expected points as captain', 'puntos esperados como capitán', 'očekivani poeni kao kapiten', 'kaptan olarak beklenen puan')}</span></a>
+${altC.length ? `<div class="btlist">${altC.map(([r, lbl, why]) => `<a class="btcard" href="${fxp(r.c)}"><span class="btmeta">${esc(lbl)}</span><span class="btrow"><b>${esc(dnV(r.c))}</b><b class="btodds">~${nf(r.exp, 0)}</b></span><span class="sub">${esc(why(r))}</span></a>`).join('')}</div>` : ''}
+<p><a href="${fxu('captain-advisor')}">${T('Αρχηγός για τη δική σου ομάδα', 'Captain for your own team', 'Capitán para tu equipo', 'Kapiten za tvoj tim', 'Kendi takımın için kaptan')} →</a></p></section>
+${cheap.length ? `<section class="btbox"><h2>${ICF.coin} ${T('3. Φθηνοί που αξίζουν', '3. Cheap players worth it', '3. Baratos que valen la pena', '3. Jeftini koji vrede', '3. Değecek ucuz oyuncular')}</h2>
+<p class="sub">${T('Έως 12 credits, με τους περισσότερους πόντους για τα λεφτά τους, εκτός από όσους είναι ήδη στην ομάδα πιο πάνω. Βοηθούν να χωρέσουν οι ακριβοί.', 'Up to 12 credits, with the most points for their price, other than those already in the team above. They help fit the expensive ones.', 'Hasta 12 créditos, con más puntos por su precio, aparte de los que ya están en el equipo de arriba. Ayudan a que quepan los caros.', 'Do 12 kredita, sa najviše poena za svoju cenu, osim onih koji su već u timu iznad. Pomažu da stanu skupi.', '12 krediye kadar, fiyatına göre en çok puan veren, yukarıdaki takımda olmayan oyuncular. Pahalıları sığdırmaya yardım ederler.')}</p>
+<ul class="fxsl">${cheap.map(x => row(x.c)).join('')}</ul>
+<p><a href="${fxu('value-board')}">${T('Όλοι οι παίκτες κατά αξία', 'All players by value', 'Todos los jugadores por valor', 'Svi igrači po vrednosti', 'Değere göre tüm oyuncular')} →</a></p></section>` : ''}
+{{FXINJ}}
+<p class="btnote">${T(`Εκτιμήσεις του μοντέλου μας για την ${FXD.round}η αγωνιστική, όχι εγγύηση. ${nOut} παίκτες είναι τραυματίες ή αμφίβολοι και έχουν μπει με μειωμένη ή μηδενική εκτίμηση.`, `Our model’s estimates for Round ${FXD.round}, not a guarantee. ${nOut} players are injured or doubtful and are included with a reduced or zero estimate.`, `Estimaciones de nuestro modelo para la jornada ${FXD.round}, no una garantía. ${nOut} jugadores están lesionados o en duda y tienen una estimación reducida o nula.`, `Procene našeg modela za ${FXD.round}. kolo, ne garancija. ${nOut} igrača su povređena ili neizvesna i imaju smanjenu ili nultu procenu.`, `Modelimizin ${FXD.round}. hafta tahminleri, garanti değildir. ${nOut} oyuncu sakat veya şüpheli ve düşük ya da sıfır tahminle yer alıyor.`)} <a href="${fxu('model-performance')}">${T('Πόσο σωστό βγαίνει', 'How accurate it is', 'Qué tan preciso es', 'Koliko je tačan', 'Ne kadar isabetli')}</a></p>
+</article>`;
+        }
+      }
       const OL = {
         lock: T('Κλείδωσε παίκτη', 'Lock player', 'Fijar jugador', 'Zaključaj igrača', ''), exclude: T('Απόκλεισε παίκτη', 'Exclude player', 'Excluir jugador', 'Isključi igrača', ''), sold: T('Τον πούλησα ήδη', 'Already sold', 'Ya vendido', 'Već prodat', ''), search: T('Όνομα παίκτη…', 'Player name…', 'Nombre…', 'Ime igrača…', ''),
         run: T('Βελτιστοποίηση', 'Optimize', 'Optimizar', 'Optimizuj', ''), running: T('Υπολογισμός…', 'Optimizing…', 'Calculando…', 'Računam…', ''),
@@ -3110,7 +3177,7 @@ ${notes}</article>`;
       if (!fp && !L.length) return '';
       return `<section class="fxarts"><h2>📰 ${T('Διάβασε πριν κλειδώσεις', 'Read before you lock in', 'Lee antes de cerrar tu equipo', 'Pročitaj pre nego što zaključaš', 'Kilitlemeden önce oku')}</h2><div class="alist">${fp}${L.map(a => `<a class="acard" href="${a[LG].url}"><time>${esc(a[LG].dateText)}</time><h2>${esc(a[LG].title)}</h2></a>`).join('')}</div><p><a href="${urlFor(LG, 'articles')}">${T('Όλα τα άρθρα →', 'All articles →', 'Todos los artículos →', 'Svi članci →', 'Tüm makaleler →')}</a></p></section>`;
     })();
-    await page('fantasy', { view: 'fantasy', extra: FXQB + fxArts + tgBox('fantasy') + fxRoundStrip + askBox() + fxInj + FXDASH,
+    await page('fantasy', { view: 'fantasy', extra: FXS ? FXQB + fxRoundStrip + askBox() + FXDASH : FXQB + fxArts + tgBox('fantasy') + fxRoundStrip + askBox() + fxInj + FXDASH, fxs: FXS ? FXS.replace('{{FXINJ}}', fxInj.replace('<section class="fxinj">', '<section class="btbox fxinj">')) + fxArts + tgBox('fantasy') : '',
       h1x: T(`EuroLeague Fantasy ${fxNextR}η αγωνιστική: προτάσεις, αρχηγοί, τιμές`, `EuroLeague Fantasy Round ${fxNextR}: picks, captains, prices`, `EuroLeague Fantasy jornada ${fxNextR}: consejos, capitanes, precios`, `EuroLeague Fantasy ${fxNextR}. kolo: predlozi, kapiteni, cene`, `EuroLeague Fantasy ${fxNextR}. hafta: öneriler, kaptanlar, fiyatlar`),
       title: T(`EuroLeague Fantasy προτάσεις ${lastRound + 1}ης αγωνιστικής (tips): ποιους να βάλεις | ${SITE_NAME}`, `EuroLeague Fantasy tips & picks for Round ${lastRound + 1} | ${SITE_NAME}`, `EuroLeague Fantasy consejos jornada ${lastRound + 1}: a quién fichar | ${SITE_NAME}`, `Evroliga Fantazi (Fantasy) saveti za ${lastRound + 1}. kolo: koga izabrati | ${SITE_NAME}`, `${lastRound + 1}. hafta EuroLeague Fantasy tavsiyeleri ve seçimler | ${SITE_NAME}`),
       desc: T(`Εκτιμήσεις PIR ανά θέση, δυσκολία προγράμματος, διπλές εβδομάδες και η πεντάδα της αγωνιστικής για το EuroLeague Fantasy.`,
