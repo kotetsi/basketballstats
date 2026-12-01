@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-01T01:29:01.675Z",
+ "generated": "2026-12-01T01:38:10.418Z",
  "note": "μόνο συγκεντρωτικές μετρήσεις, χωρίς γραμμές ή αποδόσεις",
  "leagues": [
   {
    "league": "EuroLeague + EuroCup",
    "games": 1255,
-   "accuracy": 0.6335,
+   "accuracy": 0.6327,
    "brier": 0.2193,
    "margin_mae": 9.9314
   },
