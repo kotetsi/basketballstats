@@ -895,3 +895,38 @@ TR:
 Daniel Oturu, Hapoel'in pota altında maç başına yaklaşık 21 dakika oynuyor, ancak ribaundları düştü: son üç maçta **4, 2 ve 3**. Son 10 maçının **8'inde** 5.5'un altında kaldı.
 
 Hapoel ribaundları birkaç uzun arasında paylaştırıyor ve Oturu son maçlarda ribaundda daha küçük bir rol üstleniyor. Modelimiz onu yaklaşık **4.5** ribaund civarında görüyor ve alt için yaklaşık **%67** veriyor.
+
+15 | IST-PAM | Strazel ασίστ over 4.5 | 1.75
+Ο Μάθιου Στράζελ μοιράζει την μπάλα στην Εφές από τότε που έμεινε εκτός ο Μάικ Τζέιμς (αχίλλειος, δεν παίζει από την 4η αγωνιστική). Στα 10 τελευταία ματς έκανε **7, 4, 6, 5, 6, 5, 8, 5, 6, 4** ασίστ, με 20 έως 31 λεπτά. Πέρασε τις 4.5 σε **8 από τα 10**, και τις δύο φορές που έμεινε κάτω έκανε 4.
+
+Στην έδρα της Εφές, όπου παίζεται και αυτό το ματς, τις πέρασε και στα **6 από τα 6**: 7, 6, 6, 5, 8 και 6 ασίστ.
+
+Να πούμε ξεκάθαρα ότι το μοντέλο μας είναι πιο επιφυλακτικό. Μετράει όλη τη σεζόν, μαζί με τα 1 και 0 ασίστ των πρώτων αγώνων, και τον βλέπει γύρω στις **4.6** ασίστ, δηλαδή περίπου **47%** για το over. Εδώ το tip στηρίζεται στον ρόλο του από την 5η αγωνιστική και μετά, όχι στο μοντέλο.
+
+EN:
+Matthew Strazel has been running Efes's offence since Mike James went out (Achilles, sidelined since Round 4). In his last 10 games he had **7, 4, 6, 5, 6, 5, 8, 5, 6, 4** assists, playing 20 to 31 minutes. He went over 4.5 in **8 of the 10**, and both times he fell short he had 4.
+
+At home, where this game is played, he has gone over in **6 of 6**: 7, 6, 6, 5, 8 and 6 assists.
+
+To be clear, our model is more cautious. It counts the whole season, including the 1 and 0 assists of the first games, and sees him at around **4.6** assists, about **47%** for the over. This tip rests on his role since Round 5, not on the model.
+
+ES:
+Matthew Strazel dirige el juego del Efes desde la baja de Mike James (tendón de Aquiles, fuera desde la jornada 4). En sus últimos 10 partidos dio **7, 4, 6, 5, 6, 5, 8, 5, 6, 4** asistencias, con 20 a 31 minutos. Superó las 4,5 en **8 de 10**, y las dos veces que se quedó corto dio 4.
+
+En casa, donde se juega este partido, las superó en **6 de 6**: 7, 6, 6, 5, 8 y 6 asistencias.
+
+Hay que decirlo claro: nuestro modelo es más prudente. Cuenta toda la temporada, incluidas las 1 y 0 asistencias de los primeros partidos, y lo ve en torno a **4,6** asistencias, alrededor de un **47%** para el over. Este tip se apoya en su papel desde la jornada 5, no en el modelo.
+
+SR:
+Metju Strazel vodi igru Efesa otkako je ispao Majk Džejms (Ahilova tetiva, van terena od 4. kola). U poslednjih 10 utakmica imao je **7, 4, 6, 5, 6, 5, 8, 5, 6, 4** asistencije, uz 20 do 31 minut. Prešao je 4,5 u **8 od 10**, a oba puta kada je ostao ispod imao je 4.
+
+Kod kuće, gde se igra i ova utakmica, prešao je u **6 od 6**: 7, 6, 6, 5, 8 i 6 asistencija.
+
+Da budemo jasni, naš model je oprezniji. Računa celu sezonu, uključujući 1 i 0 asistencija sa prvih utakmica, i vidi ga na oko **4,6** asistencija, oko **47%** za over. Ovaj tip se oslanja na njegovu ulogu od 5. kola, a ne na model.
+
+TR:
+Matthew Strazel, Mike James'in sakatlanmasından bu yana (Aşil tendonu, 4. haftadan beri yok) Efes'in oyununu yönetiyor. Son 10 maçında **7, 4, 6, 5, 6, 5, 8, 5, 6, 4** asist yaptı, 20 ila 31 dakika oynadı. **10 maçın 8'inde** 4.5'u geçti; geçemediği iki maçta da 4 asist yaptı.
+
+Bu maçın oynanacağı iç sahada **6 maçın 6'sında** geçti: 7, 6, 6, 5, 8 ve 6 asist.
+
+Açık konuşalım: modelimiz daha temkinli. Sezonun tamamını, ilk maçlardaki 1 ve 0 asisti de sayıyor ve onu yaklaşık **4.6** asist civarında görüyor, over için yaklaşık **%47**. Bu tip modele değil, 5. haftadan bu yana oynadığı role dayanıyor.
