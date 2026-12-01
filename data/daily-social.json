@@ -59,6 +59,8 @@
   "dp:profile-IST-r15@2026-11-30:fb",
   "dp:profile-IST-r15@2026-11-30:ig",
   "gbl:profile-0000000C-r9@2026-12-01:fb",
-  "gbl:profile-0000000C-r9@2026-12-01:ig"
+  "gbl:profile-0000000C-r9@2026-12-01:ig",
+  "dp:profile-PAM-r15@2026-12-01:fb",
+  "dp:profile-PAM-r15@2026-12-01:ig"
  ]
 }
