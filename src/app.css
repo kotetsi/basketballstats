@@ -993,6 +993,7 @@ table.cmpfx td.cmpbest{background:rgba(34,160,90,.14);font-weight:700}
 .fxspos{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);font-weight:800;font-size:13px}
 .fxsn{display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums}.fxsn b{font-size:17px;color:var(--accent)}.fxsn small{color:var(--muted);font-size:12px}
 .fxscap,.fxsin{align-self:flex-start;display:inline-block;margin:2px 0;padding:1px 7px;border-radius:7px;background:var(--accent);color:#14202e;font-size:11px;font-weight:800;vertical-align:2px}.fxsin{background:var(--line);color:var(--ink)}
+.fxsfew{border-style:dashed}.fxsfewt{align-self:flex-start;display:inline-block;margin:2px 0;padding:1px 7px;border-radius:7px;background:#f2c94c;color:#14202e;font-size:11px;font-weight:800}
 .fxsco{margin:0}.fxsco small{color:var(--muted)}
 .fxscapc{border-color:var(--accent)}.fxscapc .btrow b:first-child{font-size:20px}
 .fxs .fxinj h2{font-size:20px}
