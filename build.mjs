@@ -1676,7 +1676,9 @@ self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil
 `;
   const pwaHead = lg => {
     const T = (el, en, es, sr, tr) => ({ el, en, es, sr, tr: tr ?? en })[lg];
-    return `<script>
+    // από 01/12/2026: σε μη ελληνικές σελίδες, όποιος έχει ελληνικό browser ή ώρα Ελλάδας βλέπει ένα μικρό link προς την ελληνική εκδοχή (δεν αλλάζει περιεχόμενο)
+    const grHint = lg === 'el' ? '' : `<script>addEventListener('DOMContentLoaded',()=>{try{const L=(navigator.languages||[navigator.language||'']).join(' ').toLowerCase(),Z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(!(/(^|\\s)el\\b/.test(L)||Z==='Europe/Athens'||Z==='Asia/Nicosia'))return;if(localStorage.getItem('grhint')==='0')return;const a=document.querySelector('link[rel="alternate"][hreflang="el"]');if(!a)return;const d=document.createElement('div');d.className='grhint';d.innerHTML='<a href="'+a.href+'">🇬🇷 Δες τη σελίδα στα ελληνικά →</a><button type="button" aria-label="Κλείσιμο">×</button>';d.querySelector('button').onclick=()=>{d.remove();try{localStorage.setItem('grhint','0')}catch(e){}};document.body.prepend(d);}catch(e){}});</script><style>.grhint{display:flex;justify-content:center;align-items:center;gap:12px;background:#0d5eaf;color:#fff;padding:8px 12px;font:600 15px/1.3 var(--body,sans-serif)}.grhint a{color:#fff;text-decoration:underline}.grhint button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}</style>`;
+    return grHint + `<script>
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('${BASE}sw.js'));
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.bsInstall=e;document.documentElement.classList.add('can-install');});
 addEventListener('load',()=>{const ua=navigator.userAgent,ios=/iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
