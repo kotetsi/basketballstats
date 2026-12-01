@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T02:20:17.371Z",
+ "generated": "2026-12-01T02:32:31.754Z",
  "season": "E2026",
  "rounds": [
   14,
@@ -10,110 +10,110 @@
   13
  ],
  "live_cal": {
-  "a": 0.539,
+  "a": 0.537,
   "c": 0.079
  },
  "method": "κλειδωμένη πρόβλεψη πριν από την τιμή mid · καλύτερη τιμή mid ανάμεσα στα books · εκκαθάριση με το αποτέλεσμα · 1 μονάδα ανά επιλογή",
  "counts": {
-  "lines": 516,
-  "groups": 90,
-  "settled": 84,
+  "lines": 520,
+  "groups": 92,
+  "settled": 86,
   "games": 2,
-  "unmatched": 78,
-  "no_prediction": 843
+  "unmatched": 56,
+  "no_prediction": 861
  },
  "logloss": {
-  "market": 0.7017,
-  "model_raw": 0.7066,
-  "model_live": 0.6905
+  "market": 0.7001,
+  "model_raw": 0.7075,
+  "model_live": 0.6902
  },
- "over_rate": 0.476,
+ "over_rate": 0.488,
  "baseline": {
   "all_sides_best": {
-   "n": 168,
+   "n": 172,
    "games": 2,
-   "roi": -0.0277,
+   "roi": -0.0301,
    "ci95": null,
-   "under": 84,
+   "under": 86,
    "hit": 0.5
   }
  },
  "live": {
   "0.03": {
-   "n": 41,
+   "n": 42,
    "games": 2,
-   "roi": 0.1746,
+   "roi": 0.1467,
    "ci95": null,
-   "under": 24,
-   "hit": 0.561
+   "under": 25,
+   "hit": 0.548
   },
   "0.05": {
-   "n": 33,
+   "n": 34,
    "games": 2,
-   "roi": 0.2779,
+   "roi": 0.2403,
    "ci95": null,
-   "under": 21,
-   "hit": 0.606
+   "under": 22,
+   "hit": 0.588
   },
   "0.08": {
-   "n": 23,
+   "n": 24,
    "games": 2,
-   "roi": 0.4083,
+   "roi": 0.3496,
    "ci95": null,
-   "under": 15,
-   "hit": 0.652
+   "under": 16,
+   "hit": 0.625
   }
  },
  "live_greek": {
   "0.03": {
-   "n": 32,
+   "n": 33,
    "games": 2,
-   "roi": 0.3591,
+   "roi": 0.3179,
    "ci95": null,
-   "under": 21,
-   "hit": 0.656
+   "under": 22,
+   "hit": 0.636
   },
   "0.05": {
-   "n": 25,
+   "n": 26,
    "games": 2,
-   "roi": 0.36,
+   "roi": 0.3077,
    "ci95": null,
-   "under": 17,
-   "hit": 0.64
+   "under": 18,
+   "hit": 0.615
   },
   "0.08": {
-   "n": 15,
+   "n": 16,
    "games": 2,
-   "roi": 0.198,
+   "roi": 0.1231,
    "ci95": null,
-   "under": 10,
-   "hit": 0.533
+   "under": 11,
+   "hit": 0.5
   }
  },
  "raw": {
   "0.03": {
-   "n": 54,
+   "n": 55,
    "games": 2,
-   "roi": 0.0522,
+   "roi": 0.0331,
    "ci95": null,
-   "under": 39,
-   "hit": 0.537
+   "under": 40,
+   "hit": 0.527
   },
   "0.05": {
-   "n": 49,
+   "n": 50,
    "games": 2,
-   "roi": 0.0845,
+   "roi": 0.0628,
    "ci95": null,
-   "under": 36,
-   "hit": 0.551
+   "under": 37,
+   "hit": 0.54
   },
   "0.08": {
-   "n": 38,
+   "n": 39,
    "games": 2,
-   "roi": 0.2637,
+   "roi": 0.2313,
    "ci95": null,
-   "under": 28,
-   "hit": 0.632
+   "under": 29,
+   "hit": 0.615
   }
  }
 }
