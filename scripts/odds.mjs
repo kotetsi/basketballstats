@@ -138,7 +138,7 @@ const ADAPTERS = {
       // player props συνήθως ανεβαίνουν ~1 μέρα πριν: αν η πρώτη λήψη δεν είχε props, παίρνουμε και το «mid» παράθυρο
       if ((st.props ||= {})[f.id] === 0 && !WINS.includes('mid')) WINS.push('mid');
       const win = hrs <= 4 ? 'close' : hrs <= 30 ? 'mid' : 'open';
-      if (!WINS.includes(win)) continue;
+      if (!WINS.includes(win) && !FORCE) continue;   // χειροκίνητη λήψη (--force): και το «open», π.χ. όταν ανοίγουν props νωρίς
       const done = (st.done[f.id] ||= []);
       const propDone = (st.propDone[f.id] ||= []);
       const attempts = (st.propAttempts[f.id] ||= {});
