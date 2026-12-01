@@ -118,5 +118,485 @@
   "start": "2026-10-30T19:30:00.000Z",
   "n1": "FC Barcelona",
   "n2": "Valencia Basket"
+ },
+ "E-1-HTA-MUN": {
+  "id": "id1100013873262940",
+  "start": "2026-09-24T16:00:00.000Z",
+  "n1": "Hapoel Tel-Aviv",
+  "n2": "Bayern Munich"
+ },
+ "E-1-DUB-MAD": {
+  "id": "id1100013873262938",
+  "start": "2026-09-24T16:00:00.000Z",
+  "n1": "Dubai Basketball",
+  "n2": "Real Madrid"
+ },
+ "E-1-RED-ZAL": {
+  "id": "id1100013873262942",
+  "start": "2026-09-24T18:00:00.000Z",
+  "n1": "KK Crvena zvezda Belgrade",
+  "n2": "BC Zalgiris Kaunas"
+ },
+ "E-1-PAN-PRS": {
+  "id": "id1100013873262944",
+  "start": "2026-09-24T18:15:00.000Z",
+  "n1": "Panathinaikos BC",
+  "n2": "Paris Basketball"
+ },
+ "E-1-BAR-IST": {
+  "id": "id1100013873262946",
+  "start": "2026-09-24T18:30:00.000Z",
+  "n1": "FC Barcelona",
+  "n2": "Anadolu Efes SK"
+ },
+ "E-1-BAS-OLY": {
+  "id": "id1100013873262948",
+  "start": "2026-09-24T18:30:00.000Z",
+  "n1": "Baskonia Vitoria-Gasteiz",
+  "n2": "BC Olympiakos Piraeus"
+ },
+ "E-1-ASV-TEL": {
+  "id": "id1100013873262950",
+  "start": "2026-09-24T18:45:00.000Z",
+  "n1": "ASVEL Lyon-Villeurbanne",
+  "n2": "Maccabi Tel-Aviv"
+ },
+ "E-1-BES-PAM": {
+  "id": "id1100013873262952",
+  "start": "2026-09-25T17:00:00.000Z",
+  "n1": "Besiktas JK",
+  "n2": "Valencia Basket"
+ },
+ "E-1-ULK-VIR": {
+  "id": "id1100013873262954",
+  "start": "2026-09-25T17:45:00.000Z",
+  "n1": "Fenerbahce Istanbul",
+  "n2": "Virtus Bologna"
+ },
+ "E-1-PAR-MIL": {
+  "id": "id1100013873262956",
+  "start": "2026-09-25T18:45:00.000Z",
+  "n1": "KK Partizan Belgrade",
+  "n2": "Olimpia Milano"
+ },
+ "E-2-DUB-BAR": {
+  "id": "id1100013873262958",
+  "start": "2026-09-29T16:00:00.000Z",
+  "n1": "Dubai Basketball",
+  "n2": "FC Barcelona"
+ },
+ "E-2-ZAL-OLY": {
+  "id": "id1100013873262962",
+  "start": "2026-09-29T17:00:00.000Z",
+  "n1": "BC Zalgiris Kaunas",
+  "n2": "BC Olympiakos Piraeus"
+ },
+ "E-2-IST-MAD": {
+  "id": "id1100013873262960",
+  "start": "2026-09-29T17:00:00.000Z",
+  "n1": "Anadolu Efes SK",
+  "n2": "Real Madrid"
+ },
+ "E-2-ULK-MUN": {
+  "id": "id1100013873262964",
+  "start": "2026-09-29T17:45:00.000Z",
+  "n1": "Fenerbahce Istanbul",
+  "n2": "Bayern Munich"
+ },
+ "E-2-RED-HTA": {
+  "id": "id1100013873262966",
+  "start": "2026-09-29T18:00:00.000Z",
+  "n1": "KK Crvena zvezda Belgrade",
+  "n2": "Hapoel Tel-Aviv"
+ },
+ "E-2-MIL-VIR": {
+  "id": "id1100013873262970",
+  "start": "2026-09-29T18:30:00.000Z",
+  "n1": "Olimpia Milano",
+  "n2": "Virtus Bologna"
+ },
+ "E-2-PAM-BAS": {
+  "id": "id1100013873262968",
+  "start": "2026-09-29T18:30:00.000Z",
+  "n1": "Valencia Basket",
+  "n2": "Baskonia Vitoria-Gasteiz"
+ },
+ "E-2-PRS-PAR": {
+  "id": "id1100013873262972",
+  "start": "2026-09-29T18:45:00.000Z",
+  "n1": "Paris Basketball",
+  "n2": "KK Partizan Belgrade"
+ },
+ "E-2-TEL-BES": {
+  "id": "id1100013873262974",
+  "start": "2026-09-30T18:05:00.000Z",
+  "n1": "Maccabi Tel-Aviv",
+  "n2": "Besiktas JK"
+ },
+ "E-2-PAN-ASV": {
+  "id": "id1100013873262976",
+  "start": "2026-09-30T18:15:00.000Z",
+  "n1": "Panathinaikos BC",
+  "n2": "ASVEL Lyon-Villeurbanne"
+ },
+ "E-3-HTA-MAD": {
+  "id": "id1100013873262978",
+  "start": "2026-10-01T16:00:00.000Z",
+  "n1": "Hapoel Tel-Aviv",
+  "n2": "Real Madrid"
+ },
+ "E-3-RED-IST": {
+  "id": "id1100013873262980",
+  "start": "2026-10-01T18:00:00.000Z",
+  "n1": "KK Crvena zvezda Belgrade",
+  "n2": "Anadolu Efes SK"
+ },
+ "E-3-VIR-OLY": {
+  "id": "id1100013873262982",
+  "start": "2026-10-01T18:30:00.000Z",
+  "n1": "Virtus Bologna",
+  "n2": "BC Olympiakos Piraeus"
+ },
+ "E-3-PRS-ZAL": {
+  "id": "id1100013873262984",
+  "start": "2026-10-01T18:45:00.000Z",
+  "n1": "Paris Basketball",
+  "n2": "BC Zalgiris Kaunas"
+ },
+ "E-3-BES-BAR": {
+  "id": "id1100013873262986",
+  "start": "2026-10-02T17:00:00.000Z",
+  "n1": "Besiktas JK",
+  "n2": "FC Barcelona"
+ },
+ "E-3-ULK-DUB": {
+  "id": "id1100013873262988",
+  "start": "2026-10-02T17:45:00.000Z",
+  "n1": "Fenerbahce Istanbul",
+  "n2": "Dubai Basketball"
+ },
+ "E-3-MUN-PAR": {
+  "id": "id1100013873262996",
+  "start": "2026-10-02T18:00:00.000Z",
+  "n1": "Bayern Munich",
+  "n2": "KK Partizan Belgrade"
+ },
+ "E-3-ASV-PAM": {
+  "id": "id1100013873262990",
+  "start": "2026-10-02T18:00:00.000Z",
+  "n1": "ASVEL Lyon-Villeurbanne",
+  "n2": "Valencia Basket"
+ },
+ "E-3-PAN-TEL": {
+  "id": "id1100013873262992",
+  "start": "2026-10-02T18:15:00.000Z",
+  "n1": "Panathinaikos BC",
+  "n2": "Maccabi Tel-Aviv"
+ },
+ "E-3-BAS-MIL": {
+  "id": "id1100013873262994",
+  "start": "2026-10-02T18:30:00.000Z",
+  "n1": "Baskonia Vitoria-Gasteiz",
+  "n2": "Olimpia Milano"
+ },
+ "E-4-PRS-ASV": {
+  "id": "id1100013873262998",
+  "start": "2026-10-07T18:45:00.000Z",
+  "n1": "Paris Basketball",
+  "n2": "ASVEL Lyon-Villeurbanne"
+ },
+ "E-4-DUB-RED": {
+  "id": "id1100013873263010",
+  "start": "2026-10-08T16:00:00.000Z",
+  "n1": "Dubai Basketball",
+  "n2": "KK Crvena zvezda Belgrade"
+ },
+ "E-4-TEL-MIL": {
+  "id": "id1100013873263000",
+  "start": "2026-10-08T16:00:00.000Z",
+  "n1": "Maccabi Tel-Aviv",
+  "n2": "Olimpia Milano"
+ },
+ "E-4-MUN-VIR": {
+  "id": "id1100013873263004",
+  "start": "2026-10-08T18:00:00.000Z",
+  "n1": "Bayern Munich",
+  "n2": "Virtus Bologna"
+ },
+ "E-4-PAN-ULK": {
+  "id": "id1100013873263002",
+  "start": "2026-10-08T18:15:00.000Z",
+  "n1": "Panathinaikos BC",
+  "n2": "Fenerbahce Istanbul"
+ },
+ "E-4-PAM-HTA": {
+  "id": "id1100013873263006",
+  "start": "2026-10-08T18:30:00.000Z",
+  "n1": "Valencia Basket",
+  "n2": "Hapoel Tel-Aviv"
+ },
+ "E-4-MAD-PAR": {
+  "id": "id1100013873263008",
+  "start": "2026-10-08T18:45:00.000Z",
+  "n1": "Real Madrid",
+  "n2": "KK Partizan Belgrade"
+ },
+ "E-4-OLY-IST": {
+  "id": "id1100013873263012",
+  "start": "2026-10-09T18:15:00.000Z",
+  "n1": "BC Olympiakos Piraeus",
+  "n2": "Anadolu Efes SK"
+ },
+ "E-4-BAR-ZAL": {
+  "id": "id1100013873263016",
+  "start": "2026-10-09T18:30:00.000Z",
+  "n1": "FC Barcelona",
+  "n2": "BC Zalgiris Kaunas"
+ },
+ "E-4-BAS-BES": {
+  "id": "id1100013873263014",
+  "start": "2026-10-09T18:30:00.000Z",
+  "n1": "Baskonia Vitoria-Gasteiz",
+  "n2": "Besiktas JK"
+ },
+ "E-5-ULK-ZAL": {
+  "id": "id1100013873263018",
+  "start": "2026-10-13T17:45:00.000Z",
+  "n1": "Fenerbahce Istanbul",
+  "n2": "BC Zalgiris Kaunas"
+ },
+ "E-5-ASV-RED": {
+  "id": "id1100013873263020",
+  "start": "2026-10-13T18:00:00.000Z",
+  "n1": "ASVEL Lyon-Villeurbanne",
+  "n2": "KK Crvena zvezda Belgrade"
+ },
+ "E-5-PAR-PAN": {
+  "id": "id1100013873263028",
+  "start": "2026-10-13T18:30:00.000Z",
+  "n1": "KK Partizan Belgrade",
+  "n2": "Panathinaikos BC"
+ },
+ "E-5-BAR-TEL": {
+  "id": "id1100013873263026",
+  "start": "2026-10-13T18:30:00.000Z",
+  "n1": "FC Barcelona",
+  "n2": "Maccabi Tel-Aviv"
+ },
+ "E-5-MIL-MAD": {
+  "id": "id1100013873263024",
+  "start": "2026-10-13T18:30:00.000Z",
+  "n1": "Olimpia Milano",
+  "n2": "Real Madrid"
+ },
+ "E-5-BAS-DUB": {
+  "id": "id1100013873263022",
+  "start": "2026-10-13T18:30:00.000Z",
+  "n1": "Baskonia Vitoria-Gasteiz",
+  "n2": "Dubai Basketball"
+ },
+ "E-5-PAM-OLY": {
+  "id": "id1100013873263030",
+  "start": "2026-10-13T19:00:00.000Z",
+  "n1": "Valencia Basket",
+  "n2": "BC Olympiakos Piraeus"
+ },
+ "E-5-HTA-BES": {
+  "id": "id1100013873263032",
+  "start": "2026-10-14T16:00:00.000Z",
+  "n1": "Hapoel Tel-Aviv",
+  "n2": "Besiktas JK"
+ },
+ "E-5-IST-MUN": {
+  "id": "id1100013873263034",
+  "start": "2026-10-14T17:30:00.000Z",
+  "n1": "Anadolu Efes SK",
+  "n2": "Bayern Munich"
+ },
+ "E-5-PRS-VIR": {
+  "id": "id1100013873263036",
+  "start": "2026-10-14T18:45:00.000Z",
+  "n1": "Paris Basketball",
+  "n2": "Virtus Bologna"
+ },
+ "E-6-ULK-PAR": {
+  "id": "id1100013873263038",
+  "start": "2026-10-15T17:45:00.000Z",
+  "n1": "Fenerbahce Istanbul",
+  "n2": "KK Partizan Belgrade"
+ },
+ "E-6-PAM-TEL": {
+  "id": "id1100013873263042",
+  "start": "2026-10-15T18:30:00.000Z",
+  "n1": "Valencia Basket",
+  "n2": "Maccabi Tel-Aviv"
+ },
+ "E-6-MIL-DUB": {
+  "id": "id1100013873263040",
+  "start": "2026-10-15T18:30:00.000Z",
+  "n1": "Olimpia Milano",
+  "n2": "Dubai Basketball"
+ },
+ "E-6-MAD-ASV": {
+  "id": "id1100013873263044",
+  "start": "2026-10-15T19:00:00.000Z",
+  "n1": "Real Madrid",
+  "n2": "ASVEL Lyon-Villeurbanne"
+ },
+ "E-6-ZAL-IST": {
+  "id": "id1100013873263048",
+  "start": "2026-10-16T17:00:00.000Z",
+  "n1": "BC Zalgiris Kaunas",
+  "n2": "Anadolu Efes SK"
+ },
+ "E-6-BES-MUN": {
+  "id": "id1100013873263046",
+  "start": "2026-10-16T17:00:00.000Z",
+  "n1": "Besiktas JK",
+  "n2": "Bayern Munich"
+ },
+ "E-6-RED-PRS": {
+  "id": "id1100013873263050",
+  "start": "2026-10-16T18:00:00.000Z",
+  "n1": "KK Crvena zvezda Belgrade",
+  "n2": "Paris Basketball"
+ },
+ "E-6-PAN-HTA": {
+  "id": "id1100013873263052",
+  "start": "2026-10-16T18:15:00.000Z",
+  "n1": "Panathinaikos BC",
+  "n2": "Hapoel Tel-Aviv"
+ },
+ "E-6-VIR-BAS": {
+  "id": "id1100013873263056",
+  "start": "2026-10-16T18:30:00.000Z",
+  "n1": "Virtus Bologna",
+  "n2": "Baskonia Vitoria-Gasteiz"
+ },
+ "E-6-BAR-OLY": {
+  "id": "id1100013873263054",
+  "start": "2026-10-16T18:30:00.000Z",
+  "n1": "FC Barcelona",
+  "n2": "BC Olympiakos Piraeus"
+ },
+ "E-7-HTA-VIR": {
+  "id": "id1100013873263058",
+  "start": "2026-10-21T16:00:00.000Z",
+  "n1": "Hapoel Tel-Aviv",
+  "n2": "Virtus Bologna"
+ },
+ "E-7-IST-BES": {
+  "id": "id1100013873263060",
+  "start": "2026-10-22T17:30:00.000Z",
+  "n1": "Anadolu Efes SK",
+  "n2": "Besiktas JK"
+ },
+ "E-7-MUN-DUB": {
+  "id": "id1100013873263068",
+  "start": "2026-10-22T18:00:00.000Z",
+  "n1": "Bayern Munich",
+  "n2": "Dubai Basketball"
+ },
+ "E-7-TEL-MAD": {
+  "id": "id1100013873263062",
+  "start": "2026-10-22T18:05:00.000Z",
+  "n1": "Maccabi Tel-Aviv",
+  "n2": "Real Madrid"
+ },
+ "E-7-PAN-BAS": {
+  "id": "id1100013873263064",
+  "start": "2026-10-22T18:15:00.000Z",
+  "n1": "Panathinaikos BC",
+  "n2": "Baskonia Vitoria-Gasteiz"
+ },
+ "E-7-MIL-BAR": {
+  "id": "id1100013873263066",
+  "start": "2026-10-22T18:30:00.000Z",
+  "n1": "Olimpia Milano",
+  "n2": "FC Barcelona"
+ },
+ "E-7-PAR-RED": {
+  "id": "id1100013873263070",
+  "start": "2026-10-22T18:45:00.000Z",
+  "n1": "KK Partizan Belgrade",
+  "n2": "KK Crvena zvezda Belgrade"
+ },
+ "E-7-ZAL-ASV": {
+  "id": "id1100013873263072",
+  "start": "2026-10-23T17:00:00.000Z",
+  "n1": "BC Zalgiris Kaunas",
+  "n2": "ASVEL Lyon-Villeurbanne"
+ },
+ "E-7-OLY-ULK": {
+  "id": "id1100013873263074",
+  "start": "2026-10-23T18:15:00.000Z",
+  "n1": "BC Olympiakos Piraeus",
+  "n2": "Fenerbahce Istanbul"
+ },
+ "E-7-PRS-PAM": {
+  "id": "id1100013873263076",
+  "start": "2026-10-23T18:45:00.000Z",
+  "n1": "Paris Basketball",
+  "n2": "Valencia Basket"
+ },
+ "E-8-DUB-PRS": {
+  "id": "id1100013873263078",
+  "start": "2026-10-27T16:00:00.000Z",
+  "n1": "Dubai Basketball",
+  "n2": "Paris Basketball"
+ },
+ "E-8-MUN-BAR": {
+  "id": "id1100013873263084",
+  "start": "2026-10-27T19:00:00.000Z",
+  "n1": "Bayern Munich",
+  "n2": "FC Barcelona"
+ },
+ "E-8-RED-TEL": {
+  "id": "id1100013873263080",
+  "start": "2026-10-27T19:00:00.000Z",
+  "n1": "KK Crvena zvezda Belgrade",
+  "n2": "Maccabi Tel-Aviv"
+ },
+ "E-8-PAN-MIL": {
+  "id": "id1100013873263082",
+  "start": "2026-10-27T19:15:00.000Z",
+  "n1": "Panathinaikos BC",
+  "n2": "Olimpia Milano"
+ },
+ "E-8-PAM-ULK": {
+  "id": "id1100013873263086",
+  "start": "2026-10-27T19:30:00.000Z",
+  "n1": "Valencia Basket",
+  "n2": "Fenerbahce Istanbul"
+ },
+ "E-8-BAS-MAD": {
+  "id": "id1100013873263088",
+  "start": "2026-10-27T20:00:00.000Z",
+  "n1": "Baskonia Vitoria-Gasteiz",
+  "n2": "Real Madrid"
+ },
+ "E-8-BES-OLY": {
+  "id": "id1100013873263092",
+  "start": "2026-10-28T17:30:00.000Z",
+  "n1": "Besiktas JK",
+  "n2": "BC Olympiakos Piraeus"
+ },
+ "E-8-HTA-IST": {
+  "id": "id1100013873263090",
+  "start": "2026-10-28T18:00:00.000Z",
+  "n1": "Hapoel Tel-Aviv",
+  "n2": "Anadolu Efes SK"
+ },
+ "E-8-ASV-PAR": {
+  "id": "id1100013873263094",
+  "start": "2026-10-28T19:00:00.000Z",
+  "n1": "ASVEL Lyon-Villeurbanne",
+  "n2": "KK Partizan Belgrade"
+ },
+ "E-8-VIR-ZAL": {
+  "id": "id1100013873263096",
+  "start": "2026-10-28T19:30:00.000Z",
+  "n1": "Virtus Bologna",
+  "n2": "BC Zalgiris Kaunas"
  }
 }
