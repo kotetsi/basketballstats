@@ -29,6 +29,7 @@ jobs:
       - name: Λήψη
         env:
           ARBPLAY_KEY: ${{ secrets.ARBPLAY_KEY }}
+          ARBPLAY_LIST: ${{ github.ref_name == 'superbet-arbplay' && '1' || '' }}
         run: node scripts/superbet-arbplay.mjs
       - name: Αποθήκευση
         run: |

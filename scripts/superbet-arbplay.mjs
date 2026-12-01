@@ -37,6 +37,12 @@ if (process.argv.includes('--decrypt')) {
 }
 if (Date.now() > UNTIL) { console.log('Superbet: η δοκιμή της ArbPlay έληξε (3/12), τίποτα να κάνω'); process.exit(0); }
 
+if (process.env.ARBPLAY_LIST === '1') {   // μόνο τα ονόματα των αρχείων που ανοίγει το κλειδί, χωρίς αποδόσεις
+  const lr = await fetch('https://api.arbplay.app/v1/files', { headers: { 'X-API-Key': KEY }, signal: AbortSignal.timeout(30000) });
+  const lj = lr.ok ? await lr.json().catch(() => null) : null;
+  const names = (Array.isArray(lj) ? lj : lj?.files || lj?.data || []).map(f => typeof f === 'string' ? f : f.name || f.file || JSON.stringify(Object.keys(f)));
+  console.log(`ArbPlay αρχεία (HTTP ${lr.status}): ${names.length}`); for (const n of names) console.log('  ' + n);
+}
 const r = await fetch(`https://api.arbplay.app/v1/data/${FILE}`, { headers: { 'X-API-Key': KEY }, signal: AbortSignal.timeout(60000) });
 if (!r.ok) { console.log(`Superbet: HTTP ${r.status}${r.status === 429 ? ` (Retry-After ${r.headers.get('retry-after')})` : ''}`); process.exit(r.status === 401 || r.status === 403 ? 1 : 0); }
 const J = await r.json();
