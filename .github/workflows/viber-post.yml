@@ -1,0 +1,40 @@
+# Χειροκίνητη δημοσίευση κειμένου στο κανάλι Viber «Basketballstats» από την καρτέλα Actions.
+# Το token του καναλιού είναι στο secret VIBER_CHANNEL_TOKEN· δεν εμφανίζεται ποτέ στα logs.
+name: Viber (δημοσίευση κειμένου στο κανάλι)
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "Κείμενο μηνύματος"
+        required: true
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Αποστολή
+        env:
+          TOKEN: ${{ secrets.VIBER_CHANNEL_TOKEN }}
+          MSG: ${{ github.event.inputs.message }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "Λείπει το secret VIBER_CHANNEL_TOKEN"; exit 1; fi
+          python3 - <<'PY'
+          import json, os, urllib.request
+          tok = ''.join(os.environ['TOKEN'].split())
+          H = {'X-Viber-Auth-Token': tok, 'content-type': 'application/json'}
+          def call(path, body):
+              req = urllib.request.Request('https://chatapi.viber.com/pa/' + path, data=json.dumps(body).encode(), headers=H, method='POST')
+              return json.load(urllib.request.urlopen(req, timeout=30))
+          info = call('get_account_info', {})
+          if info.get('status', 0) != 0: raise SystemExit('viber info: ' + str(info.get('status_message')))
+          mem = info.get('members') or []
+          frm = next((m['id'] for m in mem if m.get('role') == 'superadmin'), mem[0]['id'] if mem else None)
+          send = lambda: call('post', {'from': frm, 'type': 'text', 'text': os.environ['MSG'][:7000]})
+          r = send()
+          if r.get('status') == 10 or r.get('status_message') == 'webhookNotSet':
+              call('set_webhook', {'url': 'https://bs-account.ntsiblakos.workers.dev/viber/hook', 'event_types': ['failed'], 'send_name': False, 'send_photo': False})
+              r = send()
+          if r.get('status', 0) != 0: raise SystemExit('viber post: ' + str(r.get('status_message')))
+          print('ok')
+          PY
