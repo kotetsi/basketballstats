@@ -1,7 +1,7 @@
 {
  "oddspapi": {
   "month": "2026-12",
-  "calls": 96,
+  "calls": 98,
   "fixtures": [
    {
     "id": "id1100013873263218",
@@ -87,10 +87,12 @@
     "mid"
    ],
    "id1100013873263234": [
-    "open"
+    "open",
+    "mid"
    ],
    "id1100013873263236": [
-    "open"
+    "open",
+    "mid"
    ],
    "id1100013873263228": [
     "open"
@@ -108,8 +110,8 @@
    "id1100013873263222": 5033,
    "id1100013873263224": 3819,
    "id1100013873263226": 5193,
-   "id1100013873263234": 0,
-   "id1100013873263236": 0,
+   "id1100013873263234": 3367,
+   "id1100013873263236": 4255,
    "id1100013873263228": 0,
    "id1100013873263230": 0,
    "id1100013873263232": 0
@@ -134,8 +136,12 @@
    "id1100013873263226": [
     "mid"
    ],
-   "id1100013873263234": [],
-   "id1100013873263236": [],
+   "id1100013873263234": [
+    "mid"
+   ],
+   "id1100013873263236": [
+    "mid"
+   ],
    "id1100013873263228": [],
    "id1100013873263230": [],
    "id1100013873263232": []
@@ -195,12 +201,20 @@
     "open": {
      "count": 1,
      "lastAttempt": "2026-12-01T02:20:49.754Z"
+    },
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-02T14:06:04.360Z"
     }
    },
    "id1100013873263236": {
     "open": {
      "count": 1,
      "lastAttempt": "2026-12-01T02:20:49.754Z"
+    },
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-02T14:06:04.360Z"
     }
    },
    "id1100013873263228": {
@@ -226,18 +240,18 @@
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-02T13:52:45.963Z",
- "lastSuccess": "2026-12-02T13:52:45.963Z",
- "events": 1,
- "matched": 1,
- "added": 1755,
+ "lastCall": "2026-12-02T14:06:06.685Z",
+ "lastSuccess": "2026-12-02T14:06:06.685Z",
+ "events": 2,
+ "matched": 2,
+ "added": 2237,
  "quota": {
-  "used": 96,
+  "used": 98,
   "cap": 240,
   "month": "2026-12"
  },
- "lastChange": "2026-12-02T13:52:45.963Z",
- "propAdded": 1634,
+ "lastChange": "2026-12-02T14:06:06.685Z",
+ "propAdded": 2051,
  "playerNames": {
   "607378": "Papanikolaou, Kostas",
   "607568": "Larkin, Shane",
@@ -268,6 +282,7 @@
   "924336": "Brizuela, Dario",
   "924344": "Hernangomez, Juancho",
   "924394": "Vezenkov, Sasha",
+  "924428": "Smits, Rolands",
   "924494": "Okobo, Elie",
   "924754": "Abalde, Alberto",
   "925894": "Grigonis, Marius",
@@ -404,6 +419,7 @@
   "1645416": "Jokubaitis, Rokas",
   "1652717": "Dokossi, Allan",
   "1734703": "Puerto, Josep",
+  "1794424": "Reeves, Antonio",
   "1795054": "Nkamhoua, Olivier",
   "1797258": "Robinson, Justin",
   "1829226": "Coffey, Amir",
@@ -447,9 +463,11 @@
   "2446047": "Kokila, Kevin",
   "2447203": "Malcolm, Collin",
   "2485609": "Bello, Rasheed",
+  "2639189": "Santos, Marcio",
   "2639657": "Diarra, Aliou",
   "2692486": "Faye, Mouhamed",
-  "2826111": "Moore Jr., Wendell"
+  "2826111": "Moore Jr., Wendell",
+  "3066885": "Joksimovic, Stefan"
  },
  "providers": {
   "theoddsapi": {
@@ -469,7 +487,7 @@
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-02T13:52:46.276Z",
+   "lastRun": "2026-12-02T14:06:07.062Z",
    "checked": "2026-12-02T09:00:00.000Z",
    "games": 10,
    "unmatched": 0,
