@@ -1,7 +1,7 @@
 {
  "oddspapi": {
   "month": "2026-12",
-  "calls": 91,
+  "calls": 94,
   "fixtures": [
    {
     "id": "id1100013873263218",
@@ -67,13 +67,16 @@
   "fixturesDay": "2026-12-01",
   "done": {
    "id1100013873263218": [
-    "open"
+    "open",
+    "mid"
    ],
    "id1100013873263220": [
-    "open"
+    "open",
+    "mid"
    ],
    "id1100013873263222": [
-    "open"
+    "open",
+    "mid"
    ],
    "id1100013873263224": [
     "open"
@@ -98,9 +101,9 @@
    ]
   },
   "props": {
-   "id1100013873263218": 1508,
-   "id1100013873263220": 730,
-   "id1100013873263222": 1031,
+   "id1100013873263218": 3724,
+   "id1100013873263220": 3612,
+   "id1100013873263222": 5033,
    "id1100013873263224": 686,
    "id1100013873263226": 0,
    "id1100013873263234": 0,
@@ -111,13 +114,16 @@
   },
   "propDone": {
    "id1100013873263218": [
-    "open"
+    "open",
+    "mid"
    ],
    "id1100013873263220": [
-    "open"
+    "open",
+    "mid"
    ],
    "id1100013873263222": [
-    "open"
+    "open",
+    "mid"
    ],
    "id1100013873263224": [
     "open"
@@ -134,18 +140,30 @@
     "open": {
      "count": 1,
      "lastAttempt": "2026-12-01T02:20:49.754Z"
+    },
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-02T12:51:01.382Z"
     }
    },
    "id1100013873263220": {
     "open": {
      "count": 1,
      "lastAttempt": "2026-12-01T02:20:49.754Z"
+    },
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-02T12:51:01.382Z"
     }
    },
    "id1100013873263222": {
     "open": {
      "count": 1,
      "lastAttempt": "2026-12-01T02:20:49.754Z"
+    },
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-02T12:51:01.382Z"
     }
    },
    "id1100013873263224": {
@@ -195,18 +213,18 @@
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-02T11:06:51.079Z",
- "lastSuccess": "2026-12-02T11:06:51.079Z",
- "events": 0,
- "matched": 0,
- "added": 0,
+ "lastCall": "2026-12-02T12:51:04.760Z",
+ "lastSuccess": "2026-12-02T12:51:04.760Z",
+ "events": 3,
+ "matched": 3,
+ "added": 3801,
  "quota": {
-  "used": 91,
+  "used": 94,
   "cap": 240,
   "month": "2026-12"
  },
- "lastChange": "2026-12-01T02:21:20.616Z",
- "propAdded": 0,
+ "lastChange": "2026-12-02T12:51:04.760Z",
+ "propAdded": 3539,
  "playerNames": {
   "607378": "Papanikolaou, Kostas",
   "607568": "Larkin, Shane",
@@ -437,11 +455,11 @@
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-02T11:06:51.467Z",
-   "checked": "2026-12-01T12:00:00.000Z",
+   "lastRun": "2026-12-02T12:51:05.079Z",
+   "checked": "2026-12-02T09:00:00.000Z",
    "games": 10,
    "unmatched": 0,
-   "added": 0,
+   "added": 10,
    "error": null
   }
  }
