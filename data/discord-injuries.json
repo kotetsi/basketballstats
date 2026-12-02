@@ -103,5 +103,417 @@
   "2026-12-02|Vildoza|PAR|+",
   "2026-12-02|Stevens|PAR|-",
   "2026-12-02|Bolmaro|MIL|+"
- ]
+ ],
+ "last": {
+  "Montero|OLY": {
+   "kind": "out",
+   "ret": "2027-03",
+   "ts": 1796247905981
+  },
+  "Fournier|OLY": {
+   "kind": "out",
+   "ret": "2026-11-10",
+   "ts": 1796247905981
+  },
+  "Lundberg|TEL": {
+   "kind": "out",
+   "ret": "2027-02",
+   "ts": 1796247905981
+  },
+  "Dozier|IST": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905981
+  },
+  "Smith Jr|MAD": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905981
+  },
+  "Reuvers|PAM": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905981
+  },
+  "Jantunen|MAD": {
+   "kind": "out",
+   "ret": "2027-01",
+   "ts": 1796247905981
+  },
+  "Campazzo|MAD": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905981
+  },
+  "Punter|BAR": {
+   "kind": "out",
+   "ret": "2026-12",
+   "ts": 1796247905981
+  },
+  "Gibson|BAR": {
+   "kind": "out",
+   "ret": "2026-12",
+   "ts": 1796247905981
+  },
+  "Hayes|PAR": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905981
+  },
+  "Booker|MIL": {
+   "kind": "out",
+   "ret": "2027-01",
+   "ts": 1796247905981
+  },
+  "Evbuomwan|BAR": {
+   "kind": "out",
+   "ret": "2026-12",
+   "ts": 1796247905981
+  },
+  "Willis|PAR": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905981
+  },
+  "Satoransky|HTA": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905981
+  },
+  "Walkup|DUB": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905982
+  },
+  "Williams-Goss|ZAL": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Miljenovic|RED": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "James|IST": {
+   "kind": "out",
+   "ret": "2027-06",
+   "ts": 1796247905982
+  },
+  "Cordinier|IST": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Jeffries|BES": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905982
+  },
+  "Deck|MAD": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Dossou-Yovo|ASV": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Makoundou|BAR": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Sedekerskis|BAS": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Santos|BAS": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Dorsey|OLY": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1796247905982
+  },
+  "Nowell|BES": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Koloko|RED": {
+   "kind": "other",
+   "ret": "!?2026-11-12",
+   "ts": 1796247905982
+  },
+  "Motley|RED": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Medarevic|RED": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905982
+  },
+  "Milutinov|OLY": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905982
+  },
+  "Fernando|IST": {
+   "kind": "out",
+   "ret": "2026-12-10",
+   "ts": 1796247905982
+  },
+  "Faried|BAS": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Mirotic|PAM": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905982
+  },
+  "Bertans|DUB": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Thompson|PAR": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Mantzoukas|PAN": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Hackett|VIR": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905982
+  },
+  "Ugurlu|BES": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905982
+  },
+  "Maledon|MAD": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905982
+  },
+  "Rogkavopoulos|PAN": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905982
+  },
+  "Konchar|OLY": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1796247905982
+  },
+  "Melli|ULK": {
+   "kind": "out",
+   "ret": "2027-01",
+   "ts": 1796247905982
+  },
+  "Key|ULK": {
+   "kind": "out",
+   "ret": "2027-01",
+   "ts": 1796247905982
+  },
+  "Casarin|VIR": {
+   "kind": "out",
+   "ret": "2027-01",
+   "ts": 1796247905982
+  },
+  "Moneke|RED": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1796247905982
+  },
+  "Lauvergne|PAR": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1796247905982
+  },
+  "Caboclo|HTA": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Kondic|DUB": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Lucic|MUN": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796247905982
+  },
+  "Hollatz|MUN": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796247905982
+  },
+  "Wiley|MUN": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796247905982
+  },
+  "Smits|BAS": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905982
+  },
+  "Bolomboy|ASV": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Butler|RED": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905982
+  },
+  "Jones|RED": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796247905982
+  },
+  "Kramer|RED": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905982
+  },
+  "Jones|OLY": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796247905982
+  },
+  "Nunez|BAR": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796247905982
+  },
+  "Cale|ASV": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1796247905982
+  },
+  "Nebo|BAR": {
+   "kind": "out",
+   "ret": "2027-03",
+   "ts": 1796247905982
+  },
+  "Sissoko|BES": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796247905982
+  },
+  "Ennis|HTA": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796247905982
+  },
+  "Gabriel|BES": {
+   "kind": "out",
+   "ret": "2027-06",
+   "ts": 1796247905982
+  },
+  "Klintman|VIR": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Rivero|PAM": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Sloukas|PAN": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Peters|MIL": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Vildoza|PAR": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Stevens|PAR": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Bolmaro|MIL": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796247905982
+  },
+  "Martin|BAR": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796247905982
+  },
+  "Lo|ZAL": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796247905982
+  },
+  "Sirvydis|ZAL": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1796247905982
+  },
+  "Blazevic|ZAL": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1796247905982
+  },
+  "Giedraitis|ZAL": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1796247905982
+  },
+  "Mitoglou|PAN": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796247905982
+  },
+  "Omoruyi|BES": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Warren|PRS": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  },
+  "Djurisic|RED": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796247905982
+  },
+  "Abalde|MAD": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796247905982
+  }
+ }
 }
