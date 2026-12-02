@@ -1,7 +1,7 @@
 {
  "oddspapi": {
   "month": "2026-12",
-  "calls": 95,
+  "calls": 96,
   "fixtures": [
    {
     "id": "id1100013873263218",
@@ -83,7 +83,8 @@
     "mid"
    ],
    "id1100013873263226": [
-    "open"
+    "open",
+    "mid"
    ],
    "id1100013873263234": [
     "open"
@@ -106,7 +107,7 @@
    "id1100013873263220": 3612,
    "id1100013873263222": 5033,
    "id1100013873263224": 3819,
-   "id1100013873263226": 0,
+   "id1100013873263226": 5142,
    "id1100013873263234": 0,
    "id1100013873263236": 0,
    "id1100013873263228": 0,
@@ -130,7 +131,9 @@
     "open",
     "mid"
    ],
-   "id1100013873263226": [],
+   "id1100013873263226": [
+    "mid"
+   ],
    "id1100013873263234": [],
    "id1100013873263236": [],
    "id1100013873263228": [],
@@ -175,13 +178,17 @@
     },
     "mid": {
      "count": 1,
-     "lastAttempt": "2026-12-02T13:36:44.349Z"
+     "lastAttempt": "2026-12-02T13:45:09.992Z"
     }
    },
    "id1100013873263226": {
     "open": {
      "count": 1,
      "lastAttempt": "2026-12-01T02:20:49.754Z"
+    },
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-02T13:45:09.992Z"
     }
    },
    "id1100013873263234": {
@@ -219,18 +226,18 @@
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-02T13:36:45.711Z",
- "lastSuccess": "2026-12-02T13:36:45.711Z",
- "events": 1,
- "matched": 1,
- "added": 993,
+ "lastCall": "2026-12-02T13:45:12.583Z",
+ "lastSuccess": "2026-12-02T13:45:12.583Z",
+ "events": 2,
+ "matched": 2,
+ "added": 2750,
  "quota": {
-  "used": 95,
+  "used": 96,
   "cap": 240,
   "month": "2026-12"
  },
- "lastChange": "2026-12-02T13:36:45.711Z",
- "propAdded": 941,
+ "lastChange": "2026-12-02T13:45:12.583Z",
+ "propAdded": 2577,
  "playerNames": {
   "607378": "Papanikolaou, Kostas",
   "607568": "Larkin, Shane",
@@ -266,6 +273,7 @@
   "925894": "Grigonis, Marius",
   "925918": "Shengelia, Tornike",
   "926072": "Yusta, Santiago",
+  "926116": "Campazzo, Facundo",
   "926432": "Sloukas, Kostas",
   "928648": "Butkevicius, Arnas",
   "928894": "Ulanovas, Edgaras",
@@ -461,7 +469,7 @@
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-02T13:36:46.116Z",
+   "lastRun": "2026-12-02T13:45:13.038Z",
    "checked": "2026-12-02T09:00:00.000Z",
    "games": 10,
    "unmatched": 0,
