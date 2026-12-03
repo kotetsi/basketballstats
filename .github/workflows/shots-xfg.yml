@@ -5,7 +5,7 @@ on:
     paths:
       - "src/shots/xfg.mjs"
       - "scripts/shots-xfg-eval.mjs"
-      - "scripts/shots-xfg-player-report.mjs"
+      - "scripts/shots-xfg-player-report.mjs"\n      - "scripts/shots-xfg-reel.mjs"\n      - "scripts/shot-reel.mjs"
       - "test/shots-xfg.test.mjs"
       - ".github/workflows/shots-xfg.yml"
 
