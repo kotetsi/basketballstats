@@ -23,20 +23,23 @@ export function shotReelHtml(o) {
 .wrap{position:absolute;inset:0;padding:170px 80px 230px;display:flex;flex-direction:column}
 .bar{position:absolute;left:0;top:0;height:22px;background:${col}}
 .brand{font-size:52px;font-weight:800;letter-spacing:1px}.brand i{font-style:normal;color:#e4572e}
-.tag{display:inline-block;margin-top:26px;background:#e4572e;border-radius:44px;padding:14px 30px;font-size:34px;font-weight:700}
+.tag{display:inline-block;margin-top:26px;background:#e4572e;border-radius:44px;padding:14px 30px;font-size:30px;font-weight:700;letter-spacing:1px}
+.hook{margin-top:38px;padding:26px 30px;background:#262d3f;border-left:10px solid #e4572e;border-radius:16px}
+.hook strong{display:block;font-size:54px;line-height:1.05;font-weight:900;color:#fff}
+.hook span{display:block;margin-top:12px;font-size:28px;line-height:1.25;color:#cfd5e2}
 .who{margin-top:56px;font-size:38px;color:#aeb6c8}.player{margin-top:12px;font-size:90px;font-weight:800;line-height:1.05}
 svg{display:block;margin:44px auto 0;width:920px;height:${Math.round(920 * (Y1 - Y0) / (2 * W))}px}
 .court rect,.court path,.court circle,.court line{stroke:#5d6782;stroke-width:6;fill:none}.court .rimc{stroke:#e4572e;stroke-width:8}
 .mk{fill:#2fbf71;stroke:#1d2331;stroke-width:5}.ms{stroke:#e5484d;stroke-width:11;stroke-linecap:round}
 .cnt{margin-top:40px;display:flex;gap:26px}.cnt div{flex:1;background:#262d3f;border-radius:22px;padding:22px 10px;text-align:center}
 .cnt b{display:block;font-size:66px;font-weight:800;font-variant-numeric:tabular-nums}.cnt span{font-size:28px;color:#aeb6c8}
-.line{margin-top:34px;font-size:40px;color:#cfd5e2;line-height:1.35}.xfgline{margin-top:18px;text-align:center;background:#262d3f;border-radius:18px;padding:18px 24px;font-size:32px;color:#cfd5e2}.xfgline b{color:#fff;font-size:38px}
+.line{margin-top:34px;padding:26px 28px;background:#e4572e;border-radius:18px;font-size:38px;font-weight:800;color:#fff;line-height:1.25;text-align:center}.xfgline{margin-top:18px;text-align:center;background:#262d3f;border-radius:18px;padding:18px 24px;font-size:32px;color:#cfd5e2}.xfgline b{color:#fff;font-size:38px}
 .foot{margin-top:auto;padding-top:40px}.site{font-size:50px;font-weight:700}.note{margin-top:12px;font-size:30px;color:#aeb6c8}
 .lg{display:flex;gap:34px;margin-top:22px;font-size:30px;color:#aeb6c8;justify-content:center}.lg i{display:inline-block;width:26px;height:26px;border-radius:50%;background:#2fbf71;margin-right:10px;vertical-align:-4px}.lg i.x{background:none;border:0;color:#e5484d;font-style:normal;font-weight:800;width:auto;height:auto;font-size:34px;vertical-align:-2px}
 .f{opacity:0}
 </style></head><body><div class="bar" id="bar"></div><div class="wrap">
-<div class="f" id="hd"><div class="brand">BASKETBALL<i>STATS</i></div><div class="tag">🎯 ΟΛΑ ΤΑ ΣΟΥΤ ΤΟΥ</div></div>
-<div class="f" id="pl"><div class="who">${esc(o.who)}</div><div class="player">${esc(o.player)}</div></div>
+<div class="f" id="hd"><div class="brand">BASKETBALL<i>STATS</i></div><div class="tag">SHOT QUALITY · EUROLEAGUE</div></div>
+<div class="f" id="pl"><div class="who">${esc(o.who)}</div><div class="player">${esc(o.player)}</div><div class="hook"><strong>${esc(o.hook || "ΠΕΡΙΣΣΟΤΕΡΑ ΕΥΣΤΟΧΑ ΑΠΟ ΤΟ ΑΝΑΜΕΝΟΜΕΝΟ")}</strong><span>${esc(o.hookNote || "Τι λένε τα δεδομένα ποιότητας των σουτ;")}</span></div></div>
 <svg class="f" id="ct" viewBox="${-W} ${Y0} ${2 * W} ${Y1 - Y0}">${courtSVG()}<g id="dots"></g></svg>
 <div class="lg f" id="lg"><span><i></i>Εύστοχο</span><span><i class="x">✕</i> Άστοχο</span></div>
 <div class="cnt f" id="cn"><div><b id="fg">0/0</b><span>Σουτ εντός παιδιάς</span></div><div><b id="tp">0/0</b><span>Τρίποντα</span></div><div><b id="pt">0</b><span>Πόντοι από σουτ</span></div></div>
@@ -49,7 +52,7 @@ const fade=(id,t0,t,d=.5)=>{const e=$(id); if(!e) return; const p=ez((t-t0)/d); 
 const step=S.length>1?(T1-T0)/(S.length-1):0;
 window.setT=t=>{
   $('bar').style.width=(100*ez(t/.8))+'%';
-  fade('hd',.1,t); fade('pl',.5,t); fade('ct',.9,t,.6); fade('lg',1.1,t); fade('cn',1.2,t);
+  fade('hd',.1,t); fade('pl',.5,t); fade('ct',1.5,t,.6); fade('lg',1.7,t); fade('cn',1.8,t);
   let h='',fm=0,fa=0,tm=0,ta=0,p=0,xe=0,xn=0;
   S.forEach((s,i)=>{const t0=T0+i*step; if(t<t0) return; const k=ez((t-t0)/.35), pop=1+.6*(1-k)*(k>0?1:0);
     fa++; if(s.e!=null){xe+=s.e;xn++;} if(s.t) ta++; if(s.m){fm++; if(s.t) tm++; p+=s.t?3:2;}
