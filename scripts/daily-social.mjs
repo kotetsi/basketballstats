@@ -24,6 +24,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://basketballstats.eu', RAW = 'https://raw.githubusercontent.com/kotetsi/basketballstats/main/';
 const MODE = process.argv[2] || 'prepare', DRY = process.env.SOCIAL_DRY === '1', ONLY = process.env.DAILY_ONLY || '';
 const PLAN = process.env.SOCIAL_PLAN ? path.resolve(ROOT, process.env.SOCIAL_PLAN) : path.join(ROOT, 'social', 'daily', 'plan.json'), STATE = path.join(ROOT, 'data', 'daily-social.json');
+// «Η ομάδα του μοντέλου» στα social: budget 110 credits (επιλογή του Νίκου, 3/12/2026), όχι τα 100 της αρχικής ομάδας του παιχνιδιού.
+const TEAM_BUDGET = +(process.env.TEAM_BUDGET || 110);
 const readJ = async (f, d) => { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { return d; } };
 const CONF_SEASON = (await readJ(path.join(ROOT, 'site.config.json'), {})).season || 'E2026';
 const athensDay = (d = new Date()) => d.toLocaleDateString('en-CA', { timeZone: 'Europe/Athens' });
@@ -234,8 +236,8 @@ if (D && (!ONLY || ONLY === 'shots') && !state.posted.some(k => k.startsWith(`sh
   const RT = rounds.find(r => !done(r));
   if (RT && (!ONLY || ONLY === 'team') && (ONLY === 'team' || firstDay(RT) === today) && !state.posted.some(k => k.startsWith(`team:${RT}:`))) {
     try {
-      const opt = process.env.SOCIAL_OPT ? JSON.parse(await fs.readFile(process.env.SOCIAL_OPT, 'utf8')) : await (await fetch(`${SITE}/api/fantasy/optimizer/balanced.json?t=${Date.now()}`)).json();
       const fx = await readJ(path.join(ROOT, 'data', 'fantasy', 'latest.json'), {});
+      const opt = process.env.SOCIAL_OPT ? JSON.parse(await fs.readFile(process.env.SOCIAL_OPT, 'utf8')) : await teamOpt(fx, TEAM_BUDGET);
       const first = Math.min(...ofR(RT).map(g => +gDate(g[1])));
       if (opt.round !== RT || fx.round !== RT) throw new Error(`optimizer για την ${opt.round}η, μοντέλο για την ${fx.round}η (θέλω ${RT}η)`);
       if (!ONLY && Date.now() > first) throw new Error('η αγωνιστική άρχισε ήδη');
@@ -245,13 +247,13 @@ if (D && (!ONLY || ONLY === 'shots') && !state.posted.some(k => k.startsWith(`sh
       const cardOf = c => { const p = FP[c]; if (!p) throw new Error('λείπει ο παίκτης ' + c); const t = p.t.split(';').pop();
         return { name: surname(p.n), full: grName(p.n), team: nm(t), no: DP[c]?.no ?? '', pos: off[c] || { Guard: 'G', Forward: 'F', Center: 'C' }[p.pos] || 'F', price: p.price, proj: p.pp, opp: short(p.opp), oppFull: tn(p.opp), home: !!p.home, cap: c === opt.captain }; };
       const co = (fx.coaches || []).find(x => x.t === opt.coach) || { price: 0, opp: '', home: 0 };
-      const o = { round: RT, target: opt.projected.expected, floor: opt.projected.floor, ceil: opt.projected.ceiling, cost: opt.cost, budget: 100,
+      const o = { round: RT, target: opt.projected.expected, floor: opt.projected.floor, ceil: opt.projected.ceiling, cost: opt.cost, budget: opt.budget || 100,
         five: opt.start.map(cardOf), sixth: opt.sixth && cardOf(opt.sixth), bench: opt.bench.map(cardOf), coach: { team: nm(opt.coach), price: co.price, opp: short(co.opp), home: !!co.home } };
       await fs.mkdir(outDir, { recursive: true });
       const img = path.join(outDir, 'team.png'), vid = path.join(outDir, 'team.mp4'), html = teamHtml(o);
       if (!DRY) { await renderStill(html, img, TEAM_SECS); await renderVideo(html, vid, TEAM_SECS); }
       const capP = o.five.find(p => p.cap), line = p => `${p.full} (${p.team[0]}) ${p.price.toFixed(1)} cr · ≈${Math.round(p.proj)} PIR`;
-      const text = `🧠 Η ομάδα του μοντέλου για την ${RT}η αγωνιστική του EuroLeague Fantasy\n\nΠεντάδα:\n${o.five.map(p => `${p.cap ? '©️' : '•'} ${line(p)}`).join('\n')}\n\n6ος: ${o.sixth ? line(o.sixth) : '—'}\nΠάγκος: ${o.bench.map(p => p.full).join(', ')}\nΠροπονητής: ${o.coach.team[0]}\n\nΑρχηγός: ${capP ? capP.full : '—'} · κόστος ${o.cost.toFixed(1)}/100\nΕκτίμηση: ${Math.round(o.target)} πόντοι (εύρος ${Math.round(o.floor)}–${Math.round(o.ceil)})\n\nΜπορεί η δική σου να τη νικήσει; Γράψ' τη στα σχόλια 👇\nΌλη η ανάλυση: basketballstats.eu/fantasy\n\n#EuroLeagueFantasy #EuroLeague #fantasy`;
+      const text = `🧠 Η ομάδα του μοντέλου για την ${RT}η αγωνιστική του EuroLeague Fantasy\n\nΠεντάδα:\n${o.five.map(p => `${p.cap ? '©️' : '•'} ${line(p)}`).join('\n')}\n\n6ος: ${o.sixth ? line(o.sixth) : '—'}\nΠάγκος: ${o.bench.map(p => p.full).join(', ')}\nΠροπονητής: ${o.coach.team[0]}\n\nΑρχηγός: ${capP ? capP.full : '—'} · κόστος ${o.cost.toFixed(1)}/${o.budget}\nΕκτίμηση: ${Math.round(o.target)} πόντοι (εύρος ${Math.round(o.floor)}–${Math.round(o.ceil)})\n\nΜπορεί η δική σου να τη νικήσει; Γράψ' τη στα σχόλια 👇\nΌλη η ανάλυση: basketballstats.eu/fantasy\n\n#EuroLeagueFantasy #EuroLeague #fantasy`;
       plan.items.push({ key: `team:${RT}`, image: path.relative(ROOT, img), video: path.relative(ROOT, vid), text, short: `🧠 Η ομάδα του μοντέλου για την ${RT}η αγωνιστική του EuroLeague Fantasy: αρχηγός ${capP ? capP.full : ''}, εκτίμηση ${Math.round(o.target)} πόντοι · basketballstats.eu`, kinds: ['reel'], nets: ['fb', 'ig', 'yt'], ytTitle: `EuroLeague Fantasy ${RT}η αγωνιστική: η ομάδα του μοντέλου (${Math.round(o.target)} πόντοι;)`, alt: `Ομάδα Fantasy ${RT}ης αγωνιστικής` });
       console.log(`Ομάδα του μοντέλου ${RT}ης: αρχηγός ${capP?.full}, εκτίμηση ${Math.round(o.target)}`);
     } catch (e) { console.error('Ομάδα του μοντέλου: παράλειψη —', e.message); }
@@ -297,6 +299,20 @@ if (!plan.items.length) console.log('Social καθημερινά: τίποτα �
 if (DRY) console.log(JSON.stringify(plan, null, 1));
 
 // ------------------------------------------------------------------ helpers
+// Optimizer (balanced) για την «Ομάδα του μοντέλου» με δικό του budget: ίδια διαδικασία με το build (solver + planTurns),
+// ώστε τα 100 credits να δίνουν ακριβώς το /api/fantasy/optimizer/balanced.json.
+async function teamOpt(FXD, budget) {
+  const SOLV = await import('../src/fantasy/solver.mjs'), TURNS = await import('../src/fantasy/turns.mjs');
+  const known = new Set(data.players.map(p => p.c)), mode = 'balanced';
+  const pool = (FXD.players || []).filter(p => known.has(p.c) && p.opp), coaches = (FXD.coaches || []).filter(c => c.opp);
+  const s = SOLV.solve(pool, coaches, { mode, budget, timeLimitMs: 8000 });
+  if (!s.start) throw new Error('ο optimizer δεν βρήκε σύνθεση (' + s.status + ')');
+  const plan = TURNS.planTurns(s.roster, s.coach, pool, FXD.coaches, FXD.days, { mode, nSim: 500, topK: 120 });
+  if (!plan) throw new Error('planTurns χωρίς αποτέλεσμα');
+  const pl = plan.lineup || s;
+  return { round: FXD.round, budget, start: pl.start, sixth: pl.sixth, bench: pl.bench, captain: pl.captain, coach: s.coach, cost: s.cost,
+    projected: { expected: plan.expected, floor: plan.floor, ceiling: plan.ceiling } };
+}
 async function render(html, file, w, h) {
   const { chromium } = await import('playwright');
   const b = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}), pg = await b.newPage({ viewport: { width: w, height: h } });
