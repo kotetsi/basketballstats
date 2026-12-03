@@ -2,7 +2,7 @@
 title: Λέστερ Κινιόνες: ο σκόρερ της G League που θέλουν Ρεάλ και Μπαρτσελόνα
 slug: lester-kinioness-o-skorer-tis-g-league-pou-theloun-real-kai-mpartselona
 date: 2026-12-02
-description: Ο 26χρονος γκαρντ της Δομινικανής βγάζει σχεδόν 30 πόντους στη G League και επιβεβαίωσε το ενδιαφέρον Ρεάλ και Μπαρτσελόνα, αλλά λέει ότι πρώτα θέλει το NBA.
+description: Ο 26χρονος Δομινικανός γκαρντ βγάζει σχεδόν 30 πόντους στη G League και επιβεβαίωσε το ενδιαφέρον Ρεάλ και Μπαρτσελόνα, αλλά λέει ότι πρώτα θέλει το NBA.
 type: arthro
 author: BasketballStats
 title_en: Lester Quiñones: the G League scorer Real Madrid and Barcelona want
