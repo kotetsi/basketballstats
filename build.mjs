@@ -10,6 +10,7 @@ import fsSync from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { finderPage, finderTitle } from './src/finder/page.mjs';
 import { translate, APP_CODE, SHELL_CODE } from './src/en.mjs';
 import * as ES from './src/es.mjs';
 import * as SR from './src/sr.mjs';
@@ -1526,6 +1527,8 @@ async function main() {
     }
     for (const x of ANOO[cp]) await api(`${pre}onoff/player/${x.id}.json`, x);
   }
+  await fs.mkdir(path.join(OUT, 'assets', 'finder'), { recursive: true });
+  for (const file of ['metrics.mjs', 'ui.mjs', 'finder.css']) await fs.copyFile(path.join(ROOT, 'src', 'finder', file), path.join(OUT, 'assets', 'finder', file));
   const shellSrc = await fs.readFile(path.join(ROOT, 'src', 'shell.html'), 'utf8');
   const SHELL = { el: shellSrc, en: translate(shellSrc, SHELL_CODE, 'shell.html (en)'), es: translate(shellSrc, ES.SHELL_CODE, 'shell.html (es)', ES.PHRASES), sr: translate(shellSrc, SR.SHELL_CODE, 'shell.html (sr)', SR.PHRASES), tr: translate(shellSrc, TRL.SHELL_CODE, 'shell.html (tr)', TRL.PHRASES) };
   const ver = Date.now().toString(36);
@@ -1539,6 +1542,7 @@ async function main() {
     if (k === 'five') return B(lg) + 'quiz/starting-five/';
     if (k === 'quiz') return B(lg) + 'quiz/';
     if (k === 'home') return B(lg);
+    if (k === 'finder') return B(lg) + 'player-finder/';
     if (k === 'team') return B(lg) + P.team + '/' + TEAMS[v][TEAM_IDX[lg][1]] + '/';
     if (k === 'player') return B(lg) + P.player + '/' + v + '/';
     if (k === 'article') { const a = artBySlug[v]; return a && a[lg] ? a[lg].url : null; }
@@ -1736,6 +1740,7 @@ ${pwaStyle}`;
     const shellB0 = SHELL[LG].replace(/(<a href="\{\{BASE\}\}eurocup\/" data-v="eurocup">EuroCup<\/a>)/, m => m /* GBL/NBA εκτός μενού από 01/12/2026: το site εστιάζει στην EuroLeague· οι σελίδες /gbl/ και /nba/ μένουν ζωντανές */).replace(/(<a [^>]*class="navtools")/, m => SHOP ? `<a href="${urlFor(LG, 'shop')}" data-v="shop">🛒 E-shop</a>${m}` : m).replace(PRIV, `${PRIV}<a href="${urlFor(LG, 'about')}">${T('Ποιοι είμαστε', 'About us', 'Quiénes somos', 'O nama', 'Hakkımızda')}</a>${SHOP ? `<a href="${urlFor(LG, 'shop')}">🛒 E-shop</a>` : ''}<a href="${urlFor(LG, 'sched')}">${T('Πρόγραμμα & αποτελέσματα', 'Schedule & results', 'Calendario y resultados', 'Raspored i rezultati', 'Fikstür ve sonuçlar')}</a>${LG === 'el' && data.ec?.games?.length ? `<a href="${urlFor(LG, 'ec')}">EuroCup</a>` : ''}<a href="${urlFor(LG, 'inj')}">🩹 Injury Report</a>${TRF.length ? `<a href="${urlFor(LG, 'transfers')}">🔄 ${T('Μεταγραφές', 'Transfers', 'Fichajes', 'Transferi', 'Transferler')}</a>` : ''}${Object.values(data.hist || {}).some(h => h.rows?.length) ? `<a href="${urlFor(LG, 'hist')}">${T('Ιστορικό', 'History', 'Historia', 'Istorija', 'Tarihçe')}</a>` : ''}<a href="${urlFor(LG, 'guess')}">🎯 ${T('Μάντεψε τον παίκτη', 'Guess the player', 'Adivina el jugador', 'Pogodi igrača', 'Oyuncuyu tahmin et')}</a><a href="${urlFor(LG, 'lead')}">${T('Κορυφαίοι και ρεκόρ', 'Leaders and records', 'Líderes y récords', 'Lideri i rekordi', 'Liderler ve rekorlar')}</a>${MPRED?.games?.length ? `<a href="${urlFor(LG, 'mc')}">Matchup Center</a>` : ''}<a href="${urlFor(LG, 'odds')}">Betting Insights (${LG === 'el' ? 21 : 18}+)</a>${DAYT.day || Object.keys(DAYT.hist).length ? `<a href="${urlFor(LG, 'daytip')}">🎯 ${T('Στοίχημα της ημέρας', 'Bet of the day', 'Apuesta del día', 'Tip dana', 'Günün bahsi')}</a>` : ''}${AN.E ? `<a href="${urlFor(LG, 'ana')}">Team Analytics</a><a href="${urlFor(LG, 'onoff')}">On/Off</a>` : ''}${REFROWS.length ? `<a href="${urlFor(LG, 'ref')}">${T('Διαιτητές', 'Referees', 'Árbitros', 'Sudije', 'Hakemler')}</a>` : ''}<a href="${urlFor(LG, 'awards')}">${T('Βραβεία', 'Awards', 'Premios', 'Nagrade', 'Ödüller')}</a><a href="${urlFor(LG, 'mvp')}">${T('MVP ανά χρονιά', 'MVP by year', 'MVP por año', 'MVP po godinama', 'Yıllara göre MVP')}</a><a href="${urlFor(LG, 'nat')}">${T('Εθνικότητες', 'Nationalities', 'Nacionalidades', 'Nacionalnosti', 'Uyruklar')}</a><a href="${urlFor(LG, 'app')}">${T('Εφαρμογή', 'App', 'App', 'Aplikacija', 'Uygulama')}</a><a href="${urlFor(LG, 'compare')}">${T('Σύγκριση παικτών', 'Compare players', 'Comparar jugadores', 'Poređenje igrača', 'Oyuncu karşılaştır')}</a><a href="${urlFor(LG, 'model')}">${T('Πόσο πέφτει μέσα το μοντέλο', 'Model accuracy', 'Acierto del modelo', 'Tačnost modela', 'Model isabeti')}</a><a href="${urlFor(LG, 'widgets')}">${T('Widget για το site σου', 'Widgets for your site', 'Widgets para tu web', 'Vidžeti za tvoj sajt', 'Siten için widget’lar')}</a>${GA_ID ? `<a href="#" data-cc>${T('Ρυθμίσεις cookies', 'Cookie settings', 'Configurar cookies', 'Podešavanja kolačića', 'Çerez ayarları')}</a>` : ''}`).replaceAll('{{BASE}}', BL).replaceAll('{{UPDATED}}', esc(updated)).replaceAll('{{SEASON}}', SEASON_LABEL).replace(/<nav class="foot">([\s\S]*?)<\/nav>/, (m, inner) => groupFoot(LG, inner)).replace(/(<nav class="foot[^"]*">[\s\S]*?<\/nav>)/, m => m + (SOCIAL.length ? `<p class="social">${T('Ακολούθησέ μας', 'Follow us', 'Síguenos', 'Prati nas', 'Bizi takip edin')}: ${SOCIAL.map(x => `<a href="${esc(x.u)}" rel="me noopener" target="_blank">${esc(x.n)}</a>`).join('')}</p>` : ''))
       .replace('<div class="search">', '{{LANGSW}}<div class="search">');
     const shellB = shellB0.replace(/(<a href="[^"]*" data-v="fantasy"[^>]*>[^<]*<\/a>)/, `$1<a href="${urlFor(LG, 'today')}" data-v="today" class="navtoday">📅 ${T('Οι αγώνες σήμερα', 'Today', 'Hoy', 'Danas', 'Bugün')}</a>`)
+      .replace(/(<a href="[^"]*" data-v="tools"[^>]*>[^<]*<\/a>)/, `$1<a href="${urlFor(LG, 'finder')}" data-v="finder">${esc(finderTitle[LG])}</a>`)
       // το κεντρικό μενού κρατά 6 ενότητες· Σύγκριση, Κουίζ, Shot Charts κ.λπ. είναι στο «Όλα τα εργαλεία»
       // ανακοίνωση στην κορυφή κάθε σελίδας (site.config.json → announce): κλείνει με ×, και μένει κλειστή σε αυτόν τον browser
       .replace('<div class="band topband">', m => annBar() + m);
@@ -1952,6 +1957,8 @@ ${ldTag(ld)}${script}
 </html>
 `);
     }
+    const finder = finderPage({ lang: LG, T, esc, base: BASE, urlFor, players, niceName });
+    await simplePage('finder', { ...finder, title: `${finder.title} | ${SITE_NAME}` });
     async function page(key, { title, desc, view, id = '', h1p = '', ledep = '', h1t = '', ledet = '', ld = null, extra = '', top = '', h1x = '', fxs = '' }) {
       const url = urlFor(LG, key), alt = Object.fromEntries(OTHERS.map(o => [o, urlFor(o, key)])); urls.push(SITE_URL + url);
       let body = shellB.replace('{{LANGSW}}', langSw(alt))
