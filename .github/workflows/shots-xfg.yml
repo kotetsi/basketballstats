@@ -5,6 +5,7 @@ on:
     paths:
       - "src/shots/xfg.mjs"
       - "scripts/shots-xfg-eval.mjs"
+      - "scripts/shots-xfg-player-report.mjs"
       - "test/shots-xfg.test.mjs"
       - ".github/workflows/shots-xfg.yml"
 
@@ -23,3 +24,5 @@ jobs:
         run: node --test test/shots-xfg.test.mjs
       - name: Walk-forward evaluation and Sasha Vezenkov spot-check
         run: node scripts/shots-xfg-eval.mjs
+      - name: Generate standalone Sasha Vezenkov player report
+        run: node scripts/shots-xfg-player-report.mjs --season E2026 --player VEZENKOV --out /tmp/vezenkov-xfg.html
