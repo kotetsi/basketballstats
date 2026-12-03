@@ -5,7 +5,9 @@ on:
     paths:
       - "src/shots/xfg.mjs"
       - "scripts/shots-xfg-eval.mjs"
-      - "scripts/shots-xfg-player-report.mjs"\n      - "scripts/shots-xfg-reel.mjs"\n      - "scripts/shot-reel.mjs"
+      - "scripts/shots-xfg-player-report.mjs"
+      - "scripts/shots-xfg-reel.mjs"
+      - "scripts/shot-reel.mjs"
       - "test/shots-xfg.test.mjs"
       - ".github/workflows/shots-xfg.yml"
 
@@ -26,3 +28,5 @@ jobs:
         run: node scripts/shots-xfg-eval.mjs
       - name: Generate standalone Sasha Vezenkov player report
         run: node scripts/shots-xfg-player-report.mjs --season E2026 --player VEZENKOV --out /tmp/vezenkov-xfg.html
+      - name: Generate xFG vertical Reel HTML
+        run: node scripts/shots-xfg-reel.mjs --season E2026 --player VEZENKOV --out /tmp/vezenkov-xfg-reel.html
