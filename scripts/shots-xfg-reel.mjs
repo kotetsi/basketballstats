@@ -46,7 +46,7 @@ const html = shotReelHtml({
   foot: 'Experimental xFG · BasketballStats'
 });
 const out = arg('--out', path.join(ROOT, 'social', 'experimental', 'xfg', `reel-${season}-${player.toLowerCase()}.mp4`));
-const htmlOut = arg('--html-out', out.replace(/\\.mp4$/i, '.html'));
+const htmlOut = arg('--html-out', out.replace(/\.mp4$/i, '.html'));
 const duration = 12, fps = 30, width = 1080, height = 1920;
 await fs.mkdir(path.dirname(out), { recursive: true });
 await fs.writeFile(htmlOut, html);
@@ -59,7 +59,7 @@ try {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
   await page.setContent(html, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
-  const tmp = out.replace(/\\.mp4$/i, '.tmp.mp4');
+  const tmp = out.replace(/\.mp4$/i, '.tmp.mp4');
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let i = 0; i < duration * fps; i++) {
     await page.evaluate(t => window.setT(t), i / fps);
