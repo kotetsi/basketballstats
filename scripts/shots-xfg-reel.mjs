@@ -51,7 +51,7 @@ const html = shotReelHtml({
 });
 const out = arg('--out', path.join(ROOT, 'social', 'experimental', 'xfg', `reel-${season}-${player.toLowerCase()}.mp4`));
 const htmlOut = arg('--html-out', out.replace(/\.mp4$/i, '.html'));
-const duration = 12, fps = 30, width = 1080, height = 1920;
+const duration = 15, fps = 30, width = 1080, height = 1920;
 await fs.mkdir(path.dirname(out), { recursive: true });
 await fs.writeFile(htmlOut, html);
 
