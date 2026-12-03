@@ -3,7 +3,7 @@
 // Το window.setT(t) ζωγραφίζει το καρέ τη στιγμή t (δευτερόλεπτα), όπως στο stat-card.mjs.
 import { W, Y0, Y1, sy, courtSVG } from '../src/shots/court.mjs';
 
-export const SHOT_REEL_SECS = 12;
+export const SHOT_REEL_SECS = 15;
 const vis = c => { const m = /^#?([0-9a-f]{6})$/i.exec(c || ''); if (!m) return '#e4572e'; const n = parseInt(m[1], 16), [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255]; return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 70 ? '#' + m[1] : '#e4572e'; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -37,7 +37,12 @@ svg{display:block;margin:44px auto 0;width:920px;height:${Math.round(920 * (Y1 -
 .foot{margin-top:auto;padding-top:40px}.site{font-size:50px;font-weight:700}.note{margin-top:12px;font-size:30px;color:#aeb6c8}
 .lg{display:flex;gap:34px;margin-top:22px;font-size:30px;color:#aeb6c8;justify-content:center}.lg i{display:inline-block;width:26px;height:26px;border-radius:50%;background:#2fbf71;margin-right:10px;vertical-align:-4px}.lg i.x{background:none;border:0;color:#e5484d;font-style:normal;font-weight:800;width:auto;height:auto;font-size:34px;vertical-align:-2px}
 .f{opacity:0}
-</style></head><body><div class="bar" id="bar"></div><div class="wrap">
+.endcard{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:140px 90px;background:#1d2331;opacity:0}
+.endbrand{font-size:52px;font-weight:800;letter-spacing:1px}.endbrand i{font-style:normal;color:#e4572e}
+.end-kicker{margin-top:76px;color:#e4572e;font-size:34px;font-weight:800;letter-spacing:2px}
+.end-explain{margin-top:24px;max-width:900px;color:#cfd5e2;font-size:42px;line-height:1.28}
+.end-cta{margin-top:82px;max-width:900px;color:#fff;font-size:50px;line-height:1.2;font-weight:900}
+</style></head><body><div class="bar" id="bar"></div><div class="wrap" id="wrap">
 <div class="f" id="hd"><div class="brand">BASKETBALL<i>STATS</i></div><div class="tag">SHOT QUALITY · EUROLEAGUE</div></div>
 <div class="f" id="pl"><div class="who">${esc(o.who)}</div><div class="player">${esc(o.player)}</div><div class="hook"><strong>${esc(o.hook || "ΠΕΡΙΣΣΟΤΕΡΑ ΕΥΣΤΟΧΑ ΑΠΟ ΤΟ ΑΝΑΜΕΝΟΜΕΝΟ")}</strong><span>${esc(o.hookNote || "Τι λένε τα δεδομένα ποιότητας των σουτ;")}</span></div></div>
 <svg class="f" id="ct" viewBox="${-W} ${Y0} ${2 * W} ${Y1 - Y0}">${courtSVG()}<g id="dots"></g></svg>
@@ -45,8 +50,8 @@ svg{display:block;margin:44px auto 0;width:920px;height:${Math.round(920 * (Y1 -
 <div class="cnt f" id="cn"><div><b id="fg">0/0</b><span>Σουτ εντός παιδιάς</span></div><div><b id="tp">0/0</b><span>Τρίποντα</span></div><div><b id="pt">0</b><span>Πόντοι από σουτ</span></div></div>
 <div class="xfgline f" id="xf">xFG% <b id="xp">—</b> · Αναμενόμενα εύστοχα <b id="xm">—</b></div>\n<div class="line f" id="ln">${o.line}</div>
 <div class="foot f" id="ft"><div class="site">basketballstats.eu</div><div class="note">${esc(o.foot || 'Επίσημα δεδομένα σουτ EuroLeague')}</div></div>
-</div><script>
-const S=${JSON.stringify(S)}, T0=1.6, T1=${SHOT_REEL_SECS - 3.2};
+</div><div class="endcard f" id="end"><div class="endbrand">BASKETBALL<i>STATS</i></div><div class="end-kicker">ΜΕ ΑΠΛΑ ΛΟΓΙΑ</div><div class="end-explain">xFG δείχνει πόσα από αυτά τα σουτ θα έβαζε κατά μέσο όρο ένας παίκτης.</div><div class="end-cta">Γράψε μας στα σχόλια:<br>Για ποιον παίκτη θα ήθελες το ίδιο γράφημα;</div></div><script>
+const S=${JSON.stringify(S)}, T0=1.6, T1=${SHOT_REEL_SECS - 6.2};
 const $=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x)), ez=x=>1-Math.pow(1-cl(x),3);
 const fade=(id,t0,t,d=.5)=>{const e=$(id); if(!e) return; const p=ez((t-t0)/d); e.style.opacity=p; e.style.transform='translateY('+(30*(1-p))+'px)';};
 const step=S.length>1?(T1-T0)/(S.length-1):0;
@@ -61,7 +66,7 @@ window.setT=t=>{
     else {const r=22*pop; h+='<g class="ms" opacity="'+k+'"><line x1="'+(s.x-r)+'" y1="'+(s.y-r)+'" x2="'+(s.x+r)+'" y2="'+(s.y+r)+'"/><line x1="'+(s.x-r)+'" y1="'+(s.y+r)+'" x2="'+(s.x+r)+'" y2="'+(s.y-r)+'"/></g>';}
   });
   $('dots').innerHTML=h; $('fg').textContent=fm+'/'+fa; $('tp').textContent=tm+'/'+ta; $('pt').textContent=p;
-  fade('ln',T1+.5,t,.7); fade('ft',T1+1.1,t,.6);
+  fade('ln',T1+.5,t,.7); fade('ft',T1+1.1,t,.6); fade('wrap',SHOT_REEL_SECS-4.6,t,.5); fade('end',SHOT_REEL_SECS-4.3,t,.7);
 };
 setT(0);
 </script></body></html>`;
