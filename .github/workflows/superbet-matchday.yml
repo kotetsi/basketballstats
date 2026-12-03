@@ -1,0 +1,62 @@
+# Αποδόσεις Superbet στις ώρες των αγώνων: μία εκτέλεση μένει ανοιχτή για λίγες ώρες και κατεβάζει αποδόσεις κάθε 10 λεπτά.
+# Υπάρχει γιατί το GitHub δεν τρέχει αξιόπιστα το cron των 30 λεπτών (superbet-odds.yml): εκεί έτρεχε περίπου μία φορά τη μέρα.
+# Αρκεί να ξεκινήσει μία από τις παρακάτω ώρες, ακόμα και με καθυστέρηση, για να υπάρχει απόδοση κλεισίματος (CLV) για κάθε τζάμπολ.
+#   Δευτέρα–Παρασκευή: 14:40 UTC (16:40 Ελλάδα) έως 20:15 UTC (22:15). EuroLeague: τζάμπολ 17:00–20:00 UTC.
+#   Σαββατοκύριακο: 13:40 UTC (15:40 Ελλάδα) έως 19:15 UTC. GBL: τζάμπολ 14:00–17:30 UTC.
+# Η δεύτερη ώρα κάθε μέρας είναι εφεδρική: αν η πρώτη εκτέλεση τρέχει ήδη, περιμένει στην ουρά και μετά τελειώνει αμέσως.
+name: Superbet αποδόσεις (ώρες αγώνων)
+
+on:
+  schedule:
+    - cron: "40 14 * * 1-5"
+    - cron: "40 15 * * 1-5"
+    - cron: "40 13 * * 0,6"
+    - cron: "40 14 * * 0,6"
+  workflow_dispatch:
+    inputs:
+      until:
+        description: "Μέχρι ποια ώρα UTC (ΩΩ:ΛΛ). Κενό = 20:15 τις καθημερινές, 19:15 το Σαββατοκύριακο"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+# ίδια ομάδα με το superbet-odds.yml: ποτέ δύο εκτελέσεις μαζί, αφού γράφουν στα ίδια αρχεία
+concurrency:
+  group: superbet-odds
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Λήψη κάθε 10 λεπτά
+        env:
+          UNTIL: ${{ github.event.inputs.until }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$UNTIL" ]; then
+            if [ "$(date -u +%u)" -ge 6 ]; then UNTIL=19:15; else UNTIL=20:15; fi
+          fi
+          END=$(date -u -d "today $UNTIL" +%s)
+          MAX=$(( $(date -u +%s) + 335*60 ))
+          [ "$END" -gt "$MAX" ] && END=$MAX
+          n=0
+          while :; do
+            n=$((n+1))
+            git pull --rebase -q || true
+            node scripts/superbet-odds.mjs || echo "αποτυχία λήψης στον γύρο $n"
+            node scripts/hf-clv.mjs || true
+            git add data/superbet-odds
+            git diff --cached --quiet || (git commit -q -m "Superbet: αποδόσεις $(date -u +%F-%H%M)" && for i in 1 2 3 4; do git push -q && break; sleep 10; git pull --rebase -q; done)
+            [ $(( $(date -u +%s) + 600 )) -gt "$END" ] && break
+            sleep 600
+          done
+          echo "Τέλος: $n γύροι λήψης"

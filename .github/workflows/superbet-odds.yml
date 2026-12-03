@@ -1,4 +1,4 @@
-# Κάθε 30 λεπτά: αποδόσεις νικητή αγώνα της Superbet.gr (EuroLeague, GBL, NBA) πριν από τους αγώνες,
+# Κάθε 30 λεπτά (όσο το επιτρέπει το GitHub· στις ώρες των αγώνων τη δουλειά την κάνει το superbet-matchday.yml): αποδόσεις νικητή αγώνα της Superbet.gr (EuroLeague, GBL, NBA) πριν από τους αγώνες,
 # στο data/superbet-odds/. Για EuroLeague και GBL, τις τελευταίες 36 ώρες, και όλες οι αγορές (χάντικαπ, σύνολα, props)
 # στο mk-YYYY-MM.jsonl· από αυτές το hf-clv.json (Closing Line Value των tips του High Fidelity). Από εκεί βγαίνει το Excel «Έλεγχος μοντέλου» (scripts/model-check-xlsx.py).
 name: Superbet αποδόσεις (νικητής)
