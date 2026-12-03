@@ -247,18 +247,18 @@
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-03T11:08:33.895Z",
- "lastSuccess": "2026-12-03T11:08:33.895Z",
- "events": 1,
- "matched": 1,
- "added": 1374,
+ "lastCall": "2026-12-03T11:26:47.159Z",
+ "lastSuccess": "2026-12-03T11:26:47.159Z",
+ "events": 0,
+ "matched": 0,
+ "added": 0,
  "quota": {
   "used": 99,
   "cap": 240,
   "month": "2026-12"
  },
  "lastChange": "2026-12-03T11:08:33.895Z",
- "propAdded": 1325,
+ "propAdded": 0,
  "playerNames": {
   "607378": "Papanikolaou, Kostas",
   "607568": "Larkin, Shane",
@@ -494,7 +494,7 @@
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-03T11:08:34.358Z",
+   "lastRun": "2026-12-03T11:26:47.606Z",
    "checked": "2026-12-03T06:00:00.000Z",
    "games": 16,
    "unmatched": 0,
