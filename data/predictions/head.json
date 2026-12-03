@@ -1,14 +1,14 @@
 {
  "season": "E2026",
- "at": "2026-12-02T21:41:21.997Z",
+ "at": "2026-12-03T07:23:24.688Z",
  "files": {
   "r14.jsonl": {
    "n": 2009,
    "head": "c1883e522e3a0405ab47ac85a4bbf1698064ee72e5946434f797521cda57d7da"
   },
   "r15.jsonl": {
-   "n": 29470,
-   "head": "28b10400f6ce8cdc6317df6abdded7016bcb736b0a9a6445f2c34c11b1d24eec"
+   "n": 29759,
+   "head": "8af29b196b26fe7d2bbfc1e2bbe2f04c6a6e6a07e5f48d8075210fcfa6824d75"
   }
  }
 }
