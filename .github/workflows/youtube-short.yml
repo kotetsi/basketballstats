@@ -1,0 +1,41 @@
+# Χειροκίνητο ανέβασμα ενός κάθετου βίντεο του repo ως YouTube Short στο κανάλι BasketballStats.
+name: YouTube (ανέβασμα Short)
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Κάθετο MP4 μέσα στο repo, π.χ. social/derby/2026-12-03/derby.mp4"
+        required: true
+      title:
+        description: "Τίτλος (≤ 100 χαρακτήρες)"
+        required: true
+      description:
+        description: "Περιγραφή (\\n για νέα γραμμή)"
+        required: true
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Ανέβασμα
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+          VIDEO: ${{ inputs.video }}
+          TITLE: ${{ inputs.title }}
+          DESC: ${{ inputs.description }}
+        run: |
+          node --input-type=module -e "
+          import fs from 'node:fs/promises';
+          import { ytUpload } from './scripts/social-lib.mjs';
+          const vid = await fs.readFile(process.env.VIDEO.replace(/^\/+/, ''));
+          const r = await ytUpload(vid, { title: process.env.TITLE, description: process.env.DESC.replace(/\\\\n/g, '\n'), tags: ['EuroLeague', 'basketball', 'μπάσκετ'] });
+          console.log('YouTube: ανέβηκε https://youtube.com/shorts/' + r.id + ' (' + r.privacy + ')');
+          "
