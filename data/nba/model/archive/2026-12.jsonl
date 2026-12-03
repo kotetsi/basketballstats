@@ -72,3 +72,17 @@
 {"id": "401937100", "at": "2026-12-03T09:26:16+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.8962, "margin": 16.2, "total": 219.7, "elo_p": 0.9085}
 {"id": "401937101", "at": "2026-12-03T09:26:16+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.4228, "margin": -0.1, "total": 221.2, "elo_p": 0.3419}
 {"id": "401937102", "at": "2026-12-03T09:26:16+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.8877, "margin": 13.5, "total": 224.1, "elo_p": 0.9127}
+{"id": "401910086", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.8818, "margin": 12.8, "total": 229.7, "elo_p": 0.9227}
+{"id": "401910087", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.535, "margin": -0.4, "total": 236.8, "elo_p": 0.5769}
+{"id": "401910089", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.8976, "margin": 14.8, "total": 223.4, "elo_p": 0.9277}
+{"id": "401909450", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.5376, "margin": 3.0, "total": 222.3, "elo_p": 0.482}
+{"id": "401909451", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.2545, "margin": -8.3, "total": 225.5, "elo_p": 0.2509}
+{"id": "401909452", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.5616, "margin": 1.4, "total": 204.3, "elo_p": 0.5653}
+{"id": "401909453", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.7227, "margin": 5.1, "total": 220.1, "elo_p": 0.7822}
+{"id": "401937096", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.8219, "margin": 11.1, "total": 217.4, "elo_p": 0.8548}
+{"id": "401937097", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.5662, "margin": 5.1, "total": 224.8, "elo_p": 0.4917}
+{"id": "401937098", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.5337, "margin": 3.8, "total": 219.9, "elo_p": 0.4734}
+{"id": "401937099", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.88, "margin": 14.3, "total": 216.2, "elo_p": 0.9033}
+{"id": "401937100", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.8962, "margin": 16.2, "total": 219.7, "elo_p": 0.9085}
+{"id": "401937101", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.4228, "margin": -0.1, "total": 221.2, "elo_p": 0.3419}
+{"id": "401937102", "at": "2026-12-03T21:33:50+00:00", "model": "mp-1.4", "lineups": true, "p_home": 0.8877, "margin": 13.5, "total": 224.1, "elo_p": 0.9127}
