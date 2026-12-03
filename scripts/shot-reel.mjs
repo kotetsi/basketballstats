@@ -66,7 +66,7 @@ window.setT=t=>{
     else {const r=22*pop; h+='<g class="ms" opacity="'+k+'"><line x1="'+(s.x-r)+'" y1="'+(s.y-r)+'" x2="'+(s.x+r)+'" y2="'+(s.y+r)+'"/><line x1="'+(s.x-r)+'" y1="'+(s.y+r)+'" x2="'+(s.x+r)+'" y2="'+(s.y-r)+'"/></g>';}
   });
   $('dots').innerHTML=h; $('fg').textContent=fm+'/'+fa; $('tp').textContent=tm+'/'+ta; $('pt').textContent=p;
-  fade('ln',T1+.5,t,.7); fade('ft',T1+1.1,t,.6); fade('wrap',SHOT_REEL_SECS-4.6,t,.5); fade('end',SHOT_REEL_SECS-4.3,t,.7);
+  fade('ln',T1+.5,t,.7); fade('ft',T1+1.1,t,.6); fade('wrap',${SHOT_REEL_SECS - 4.6},t,.5); fade('end',${SHOT_REEL_SECS - 4.3},t,.7);
 };
 setT(0);
 </script></body></html>`;
