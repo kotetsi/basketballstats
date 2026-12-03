@@ -1,5 +1,7 @@
 name: Advanced Player Finder checks
 on:
+  push:
+    branches: [feature/advanced-player-finder-refresh]
   pull_request:
     paths:
       - 'src/finder/**'
