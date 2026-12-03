@@ -2,6 +2,7 @@
 // Render frames with the existing social/video pipeline and scripts/shot-reel.mjs.
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { fitXfg, unpackShotRow } from '../src/shots/xfg.mjs';
 import { shotReelHtml } from './shot-reel.mjs';
@@ -44,7 +45,33 @@ const html = shotReelHtml({
   shots: report.shots,
   foot: 'Experimental xFG · BasketballStats'
 });
-const out = arg('--out', path.join(ROOT, 'social', 'experimental', 'xfg', `reel-${season}-${player.toLowerCase()}.html`));
+const out = arg('--out', path.join(ROOT, 'social', 'experimental', 'xfg', `reel-${season}-${player.toLowerCase()}.mp4`));
+const htmlOut = arg('--html-out', out.replace(/\\.mp4$/i, '.html'));
+const duration = 12, fps = 30, width = 1080, height = 1920;
 await fs.mkdir(path.dirname(out), { recursive: true });
-await fs.writeFile(out, html);
-console.log(JSON.stringify({ output: out, player: report.player, season, games: report.games, attempts: report.attempts, made: report.made, fgPct: report.fgPct, xfgPct: report.xfgPct, difference: report.difference }, null, 2));
+await fs.writeFile(htmlOut, html);
+
+// Render the animated HTML to a real vertical MP4 using the same Playwright + ffmpeg
+// pipeline as the repository's existing social-video generator.
+const { chromium } = await import('playwright');
+const browser = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {});
+try {
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+  await page.setContent(html, { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  const tmp = out.replace(/\\.mp4$/i, '.tmp.mp4');
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let i = 0; i < duration * fps; i++) {
+    await page.evaluate(t => window.setT(t), i / fps);
+    const frame = await page.screenshot({ type: 'jpeg', quality: 92 });
+    if (!ff.stdin.write(frame)) await new Promise(resolve => ff.stdin.once('drain', resolve));
+  }
+  ff.stdin.end();
+  const code = await new Promise(resolve => ff.on('close', resolve));
+  if (code !== 0) throw new Error(`ffmpeg failed with exit code ${code}`);
+  await fs.rename(tmp, out);
+} finally {
+  await browser.close();
+}
+const stat = await fs.stat(out);
+console.log(JSON.stringify({ output: out, html: htmlOut, bytes: stat.size, duration, fps, width, height, player: report.player, season, games: report.games, attempts: report.attempts, made: report.made, fgPct: report.fgPct, xfgPct: report.xfgPct, difference: report.difference }, null, 2));
