@@ -36,12 +36,16 @@ const data = await collectPlayerShots({ season, player });
 if (!data.shots.length) throw new Error(`No coordinate shots found for ${player} in ${season}`);
 const report = buildPlayerReport(data, model);
 const teamName = team === 'OLY' ? 'OLYMPIACOS' : team;
-const line = `Πραγματικό FG% ${(report.fgPct * 100).toFixed(1)}% · xFG% ${(report.xfgPct * 100).toFixed(1)}% · Διαφορά ${report.difference >= 0 ? '+' : ''}${(report.difference * 100).toFixed(1)} pp`;
+const expectedMakes = report.attempts * report.xfgPct;
+const aboveExpected = Math.round(report.made - expectedMakes);
+const line = `+${(report.difference * 100).toFixed(1)} ποσοστιαίες μονάδες έναντι του xFG · FG ${(report.fgPct * 100).toFixed(1)}% vs xFG ${(report.xfgPct * 100).toFixed(1)}%`;
 const html = shotReelHtml({
   team: [teamName, '#e4572e'],
   player: report.player,
   who: `EUROLEAGUE · ${season}`,
   line,
+  hook: `${aboveExpected} ΕΥΣΤΟΧΑ ΠΑΝΩ ΑΠΟ ΤΟ xFG`,
+  hookNote: `${report.made}/${report.attempts} εύστοχα · Αναμενόμενα περίπου ${expectedMakes.toFixed(0)}`,
   shots: report.shots,
   foot: 'Experimental xFG · BasketballStats'
 });
