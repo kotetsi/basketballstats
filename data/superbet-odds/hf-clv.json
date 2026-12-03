@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T12:09:17.367Z",
+ "updated": "2026-12-03T22:38:11.226Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
-  "n": 0,
-  "better": 0,
-  "worse": 0,
-  "avgClv": null
+  "n": 4,
+  "better": 2,
+  "worse": 2,
+  "avgClv": -0.0547
  },
  "byKind": {
   "ml": {
@@ -16,10 +16,10 @@
    "avgClv": null
   },
   "hc": {
-   "n": 0,
-   "better": 0,
+   "n": 1,
+   "better": 1,
    "worse": 0,
-   "avgClv": null
+   "avgClv": 0.0141
   },
   "tot": {
    "n": 0,
@@ -28,10 +28,10 @@
    "avgClv": null
   },
   "prop": {
-   "n": 0,
-   "better": 0,
-   "worse": 0,
-   "avgClv": null
+   "n": 3,
+   "better": 1,
+   "worse": 2,
+   "avgClv": -0.0892
   }
  },
  "picks": [
@@ -257,7 +257,12 @@
    "sel": "2 +3.5",
    "odds": 1.72,
    "kind": "hc",
-   "s": "open"
+   "s": "better",
+   "close": 1.58,
+   "pc": 0.5896,
+   "clv": 0.0141,
+   "move": 0.0886,
+   "at": "2026-12-03T13:49:50.402Z"
   },
   {
    "round": 15,
@@ -273,7 +278,9 @@
    "sel": "Mirotic πόντοι under 13.5",
    "odds": 1.78,
    "kind": "prop",
-   "s": "open"
+   "s": "better",
+   "moved": 12.5,
+   "by": "line"
   },
   {
    "round": 15,
@@ -281,7 +288,12 @@
    "sel": "Oturu ριμπάουντ under 5.5",
    "odds": 1.95,
    "kind": "prop",
-   "s": "open"
+   "s": "worse",
+   "close": 2,
+   "pc": 0.4638,
+   "clv": -0.0956,
+   "move": -0.025,
+   "at": "2026-12-03T13:49:50.402Z"
   },
   {
    "round": 15,
@@ -289,7 +301,12 @@
    "sel": "Strazel ασίστ over 4.5",
    "odds": 1.75,
    "kind": "prop",
-   "s": "open"
+   "s": "worse",
+   "close": 1.77,
+   "pc": 0.5242,
+   "clv": -0.0827,
+   "move": -0.0113,
+   "at": "2026-12-03T13:49:50.402Z"
   }
  ]
 }
