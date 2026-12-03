@@ -14225,3 +14225,5 @@
 {"provider":"superbetgr","event":"E-16-PRS-MAD","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.54,"t":"2026-12-03T07:17:08.537Z","seen":"2026-12-03T07:17:08.537Z"}
 {"provider":"superbetgr","event":"E-16-MIL-MUN","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.42,"t":"2026-12-03T07:17:08.537Z","seen":"2026-12-03T07:17:08.537Z"}
 {"provider":"superbetgr","event":"E-16-MIL-MUN","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.85,"t":"2026-12-03T07:17:08.537Z","seen":"2026-12-03T07:17:08.537Z"}
+{"provider":"superbetgr","event":"E-15-HTA-MIL","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.4,"t":"2026-12-03T07:32:04.105Z","seen":"2026-12-03T07:32:04.105Z"}
+{"provider":"superbetgr","event":"E-15-HTA-MIL","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.95,"t":"2026-12-03T07:32:04.105Z","seen":"2026-12-03T07:32:04.105Z"}
