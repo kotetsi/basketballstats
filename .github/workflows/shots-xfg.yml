@@ -1,0 +1,47 @@
+name: Shot xFG model checks
+
+on:
+  pull_request:
+    paths:
+      - "src/shots/xfg.mjs"
+      - "scripts/shots-xfg-eval.mjs"
+      - "scripts/shots-xfg-player-report.mjs"
+      - "scripts/shots-xfg-reel.mjs"
+      - "scripts/shot-reel.mjs"
+      - "test/shots-xfg.test.mjs"
+      - ".github/workflows/shots-xfg.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  xfg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Unit tests
+        run: node --test test/shots-xfg.test.mjs
+      - name: Walk-forward evaluation and Sasha Vezenkov spot-check
+        run: node scripts/shots-xfg-eval.mjs
+      - name: Generate standalone Sasha Vezenkov player report
+        run: node scripts/shots-xfg-player-report.mjs --season E2026 --player VEZENKOV --out /tmp/vezenkov-xfg.html
+      - name: Install video rendering tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          npm i --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Render xFG vertical Reel MP4
+        run: node scripts/shots-xfg-reel.mjs --season E2026 --player VEZENKOV --out social/experimental/xfg/vezenkov-xfg-reel.mp4 --html-out social/experimental/xfg/vezenkov-xfg-reel.html
+      - name: Upload xFG Reel and player report
+        uses: actions/upload-artifact@v4
+        with:
+          name: vezenkov-xfg-social
+          path: |
+            /tmp/vezenkov-xfg.html
+            social/experimental/xfg/vezenkov-xfg-reel.mp4
+            social/experimental/xfg/vezenkov-xfg-reel.html
+          if-no-files-found: error
