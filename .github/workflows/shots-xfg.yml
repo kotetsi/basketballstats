@@ -1,0 +1,25 @@
+name: Shot xFG model checks
+
+on:
+  pull_request:
+    paths:
+      - "src/shots/xfg.mjs"
+      - "scripts/shots-xfg-eval.mjs"
+      - "test/shots-xfg.test.mjs"
+      - ".github/workflows/shots-xfg.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  xfg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Unit tests
+        run: node --test test/shots-xfg.test.mjs
+      - name: Walk-forward evaluation and Sasha Vezenkov spot-check
+        run: node scripts/shots-xfg-eval.mjs
