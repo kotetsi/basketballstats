@@ -15789,3 +15789,11 @@
 {"provider":"superbetgr","event":"E-16-PAM-RED","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.37,"t":"2026-12-04T08:34:57.590Z","seen":"2026-12-04T08:34:57.590Z"}
 {"provider":"superbetgr","event":"E-15-ZAL-DUB","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.56,"t":"2026-12-04T11:02:19.318Z","seen":"2026-12-04T11:02:19.318Z"}
 {"provider":"superbetgr","event":"E-15-ZAL-DUB","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.42,"t":"2026-12-04T11:02:19.318Z","seen":"2026-12-04T11:02:19.318Z"}
+{"provider":"superbetgr","event":"E-16-HTA-ASV","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.27,"t":"2026-12-04T11:32:31.584Z","seen":"2026-12-04T11:32:31.584Z"}
+{"provider":"superbetgr","event":"E-16-HTA-ASV","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":3.7,"t":"2026-12-04T11:32:31.584Z","seen":"2026-12-04T11:32:31.584Z"}
+{"provider":"superbetgr","event":"E-16-HTA-ASV","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.23,"t":"2026-12-04T11:42:34.836Z","seen":"2026-12-04T11:42:34.836Z"}
+{"provider":"superbetgr","event":"E-16-HTA-ASV","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":4,"t":"2026-12-04T11:42:34.836Z","seen":"2026-12-04T11:42:34.836Z"}
+{"provider":"superbetgr","event":"E-16-HTA-ASV","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.25,"t":"2026-12-04T14:54:37.451Z","seen":"2026-12-04T14:54:37.451Z"}
+{"provider":"superbetgr","event":"E-16-HTA-ASV","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":3.85,"t":"2026-12-04T14:54:37.451Z","seen":"2026-12-04T14:54:37.451Z"}
+{"provider":"superbetgr","event":"E-16-ZAL-BAS","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.21,"t":"2026-12-04T11:42:34.836Z","seen":"2026-12-04T11:42:34.836Z"}
+{"provider":"superbetgr","event":"E-16-ZAL-BAS","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":4.35,"t":"2026-12-04T11:42:34.836Z","seen":"2026-12-04T11:42:34.836Z"}
