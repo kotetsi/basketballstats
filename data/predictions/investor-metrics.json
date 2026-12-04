@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-03T17:00:20.014Z",
+ "generated": "2026-12-04T01:05:15.452Z",
  "note": "μόνο συγκεντρωτικές μετρήσεις, χωρίς γραμμές ή αποδόσεις",
  "leagues": [
   {
    "league": "EuroLeague + EuroCup",
    "games": 1255,
-   "accuracy": 0.6335,
+   "accuracy": 0.6327,
    "brier": 0.2193,
    "margin_mae": 9.9314
   },
@@ -13,8 +13,8 @@
    "league": "Stoiximan GBL",
    "games": 373,
    "accuracy": 0.7453,
-   "brier": 0.1604,
-   "margin_mae": 9.7634
+   "brier": 0.1605,
+   "margin_mae": 9.7683
   },
   {
    "league": "NBA",
@@ -93,86 +93,86 @@
  "props_steps": [
   {
    "step": "Μοντέλο (αρχικό)",
-   "picks": 1470,
-   "clv": -0.0671,
-   "clv_lo": -0.0736,
-   "clv_hi": -0.0604,
+   "picks": 2316,
+   "clv": -0.0647,
+   "clv_lo": -0.07,
+   "clv_hi": -0.06,
    "prices": "ένα book"
   },
   {
    "step": "+ διόρθωση κλίσης",
-   "picks": 979,
-   "clv": -0.0605,
-   "clv_lo": -0.0671,
-   "clv_hi": -0.0533,
+   "picks": 1432,
+   "clv": -0.0553,
+   "clv_lo": -0.062,
+   "clv_hi": -0.0478,
    "prices": "ένα book"
   },
   {
    "step": "+ συμπαίκτες, αντίπαλος, ρυθμός",
-   "picks": 1010,
-   "clv": -0.0611,
-   "clv_lo": -0.0668,
-   "clv_hi": -0.0541,
+   "picks": 1493,
+   "clv": -0.0564,
+   "clv_lo": -0.0629,
+   "clv_hi": -0.0491,
    "prices": "ένα book"
   },
   {
    "step": "+ καλύτερη τιμή",
-   "picks": 533,
-   "clv": -0.0398,
-   "clv_lo": -0.0527,
-   "clv_hi": -0.0242,
+   "picks": 689,
+   "clv": -0.0343,
+   "clv_lo": -0.0465,
+   "clv_hi": -0.0201,
    "prices": "καλύτερη τιμή"
   },
   {
    "step": "+ καλύτερη τιμή, μόνο ελληνικά books",
-   "picks": 491,
-   "clv": -0.0449,
-   "clv_lo": -0.0575,
-   "clv_hi": -0.029,
+   "picks": 631,
+   "clv": -0.0394,
+   "clv_lo": -0.0521,
+   "clv_hi": -0.0249,
    "prices": "ελληνικά books"
   }
  ],
  "props_head": {
-  "lines": 3345,
-  "games": 17,
-  "rounds": "12, 13",
-  "margin": 0.0854
+  "lines": 5231,
+  "games": 24,
+  "rounds": "12, 13, 15",
+  "margin": 0.0845
  },
  "oos": [
   {
    "ev_min": 0.03,
-   "picks": 42,
+   "picks": 41,
    "games": 2,
-   "roi": 0.1467,
-   "hit": 0.548,
+   "roi": 0.1246,
+   "hit": 0.537,
    "ci_lo": null,
    "ci_hi": null
   },
   {
    "ev_min": 0.05,
-   "picks": 34,
+   "picks": 33,
    "games": 2,
-   "roi": 0.2403,
-   "hit": 0.588,
+   "roi": 0.2261,
+   "hit": 0.576,
    "ci_lo": null,
    "ci_hi": null
   },
   {
    "ev_min": 0.08,
-   "picks": 24,
+   "picks": 23,
    "games": 2,
-   "roi": 0.3496,
-   "hit": 0.625,
+   "roi": 0.3291,
+   "hit": 0.609,
    "ci_lo": null,
    "ci_hi": null
   }
  ],
  "oos_head": {
-  "rounds": "14, 15",
+  "rounds": "14, 16",
   "settled": 86,
   "games": 2,
   "ll_market": 0.7001,
-  "ll_model": 0.6902
+  "ll_model": 0.6899
  },
  "nba_market": [
   {
