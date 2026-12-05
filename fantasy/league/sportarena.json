@@ -1,9 +1,9 @@
 {
   "name": "Sportarena.gr",
   "public": true,
-  "teams": 164,
+  "teams": 167,
   "game": "https://euroleaguefantasy.euroleaguebasketball.net/",
-  "updated": "2026-11-26",
+  "updated": "2026-12-05",
   "note": "Μόνο ονόματα ομάδων, όχι ονόματα μάνατζερ. Round = πόντοι της αγωνιστικής, total = σύνολο μετά από αυτή.",
   "rounds": {
     "10": {
@@ -233,6 +233,52 @@
         [
           "SuperDzaros",
           2290.9
+        ]
+      ]
+    },
+    "15": {
+      "round": [
+        [
+          "SpaceOdyssey2001",
+          209.4
+        ],
+        [
+          "bro-team",
+          199.95
+        ],
+        [
+          "Red Drops",
+          197.35
+        ],
+        [
+          "Blrk",
+          196.35
+        ],
+        [
+          "The Dark Pointsenger",
+          195.35
+        ]
+      ],
+      "total": [
+        [
+          "Red Drops",
+          2558.5
+        ],
+        [
+          "χασιωω",
+          2548.25
+        ],
+        [
+          "rounti4",
+          2481.6
+        ],
+        [
+          "The Dark Pointsenger",
+          2474.35
+        ],
+        [
+          "Chemistry Lab II",
+          2459.45
         ]
       ]
     }
