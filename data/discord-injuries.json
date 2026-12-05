@@ -145,7 +145,19 @@
   "2026-12-04|Lighty|ASV|?-",
   "2026-12-03|Beauchamp|MUN|-",
   "2026-12-03|Voigtmann|MUN|?-",
-  "2026-12-04|Carr|VIR|?-"
+  "2026-12-04|Carr|VIR|?-",
+  "2026-12-03|Reuvers|PAM|-",
+  "2026-12-03|Jantunen|MAD|2026-12",
+  "2026-12-04|Hollatz|MUN|?-",
+  "2026-12-05|Jones|OLY|-",
+  "2026-12-02|Nebo|BAR|2027-02",
+  "2026-12-04|Vildoza|PAR|-",
+  "2026-12-04|Kalaitzakis|PAN|?-",
+  "2026-12-04|Beauchamp|MUN|-",
+  "2026-11-25|Forrest|ULK|2026-12-10",
+  "2026-12-03|Osmani|IST|-",
+  "2026-12-04|Birsen|BES|?-",
+  "2026-12-04|Mills|ASV|!?-"
  ],
  "last": {
   "Montero|OLY": {
@@ -180,7 +192,7 @@
   },
   "Jantunen|MAD": {
    "kind": "out",
-   "ret": "2027-01",
+   "ret": "2026-12",
    "ts": 1796247905981
   },
   "Campazzo|MAD": {
@@ -404,9 +416,9 @@
    "ts": 1796247905982
   },
   "Hollatz|MUN": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796382636225
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796468859482
   },
   "Wiley|MUN": {
    "kind": "doubt",
@@ -439,9 +451,9 @@
    "ts": 1796247905982
   },
   "Jones|OLY": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796247905982
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796468859482
   },
   "Nunez|BAR": {
    "kind": "doubt",
@@ -455,7 +467,7 @@
   },
   "Nebo|BAR": {
    "kind": "out",
-   "ret": "2027-03",
+   "ret": "2027-02",
    "ts": 1796247905982
   },
   "Sissoko|BES": {
@@ -494,9 +506,9 @@
    "ts": 1796247905982
   },
   "Vildoza|PAR": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796382636225
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796468859482
   },
   "Stevens|PAR": {
    "kind": "out",
@@ -559,9 +571,9 @@
    "ts": 1796247905982
   },
   "Kalaitzakis|PAN": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796382636225
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796468859482
   },
   "Pons|ASV": {
    "kind": "doubt",
@@ -607,6 +619,26 @@
    "kind": "doubt",
    "ret": "?-",
    "ts": 1796382636225
+  },
+  "Forrest|ULK": {
+   "kind": "out",
+   "ret": "2026-12-10",
+   "ts": 1796468859482
+  },
+  "Osmani|IST": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796468859482
+  },
+  "Birsen|BES": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796468859482
+  },
+  "Mills|ASV": {
+   "kind": "other",
+   "ret": "!?-",
+   "ts": 1796468859482
   }
  }
 }
