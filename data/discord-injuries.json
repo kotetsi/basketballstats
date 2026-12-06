@@ -157,7 +157,22 @@
   "2026-11-25|Forrest|ULK|2026-12-10",
   "2026-12-03|Osmani|IST|-",
   "2026-12-04|Birsen|BES|?-",
-  "2026-12-04|Mills|ASV|!?-"
+  "2026-12-04|Mills|ASV|!?-",
+  "2026-12-04|Reuvers|PAM|2027-03",
+  "2026-12-06|Gibson|BAR|?-",
+  "2026-12-06|Evbuomwan|BAR|?-",
+  "2026-12-05|Willis|PAR|+",
+  "2026-12-05|Moneke|RED|?-",
+  "2026-12-03|Caboclo|HTA|-",
+  "2026-12-05|Hollatz|MUN|?-",
+  "2026-12-06|Jones|OLY|?-",
+  "2026-12-05|Kurucs|BAS|+",
+  "2026-12-05|Etienne|PRS|2027-01",
+  "2026-12-05|Voigtmann|MUN|?-",
+  "2026-12-05|Carr|VIR|?-",
+  "2026-12-05|Birsen|BES|?-",
+  "2026-12-05|Jekiri|PAR|?-",
+  "2026-12-05|Tanaskovic|PAR|?-"
  ],
  "last": {
   "Montero|OLY": {
@@ -187,7 +202,7 @@
   },
   "Reuvers|PAM": {
    "kind": "out",
-   "ret": "-",
+   "ret": "2027-03",
    "ts": 1796382636225
   },
   "Jantunen|MAD": {
@@ -206,9 +221,9 @@
    "ts": 1796247905981
   },
   "Gibson|BAR": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796247905981
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796554860345
   },
   "Hayes|PAR": {
    "kind": "back",
@@ -221,14 +236,14 @@
    "ts": 1796247905981
   },
   "Evbuomwan|BAR": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796247905981
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796554860345
   },
   "Willis|PAR": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796247905981
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796554860345
   },
   "Satoransky|HTA": {
    "kind": "back",
@@ -391,9 +406,9 @@
    "ts": 1796247905982
   },
   "Moneke|RED": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1796247905982
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796554860345
   },
   "Lauvergne|PAR": {
    "kind": "other",
@@ -401,9 +416,9 @@
    "ts": 1796247905982
   },
   "Caboclo|HTA": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796296319289
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796554860345
   },
   "Kondic|DUB": {
    "kind": "out",
@@ -451,9 +466,9 @@
    "ts": 1796247905982
   },
   "Jones|OLY": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796468859482
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796554860345
   },
   "Nunez|BAR": {
    "kind": "doubt",
@@ -591,14 +606,14 @@
    "ts": 1796382636225
   },
   "Kurucs|BAS": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796382636225
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796554860345
   },
   "Etienne|PRS": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796382636225
+   "kind": "out",
+   "ret": "2027-01",
+   "ts": 1796554860345
   },
   "Lighty|ASV": {
    "kind": "doubt",
@@ -639,6 +654,16 @@
    "kind": "other",
    "ret": "!?-",
    "ts": 1796468859482
+  },
+  "Jekiri|PAR": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796554860345
+  },
+  "Tanaskovic|PAR": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796554860345
   }
  }
 }
