@@ -132,6 +132,13 @@
   "born": "1997-01-06",
   "height": 2.02
  },
+ "058A6197": {
+  "name": "GEORGIOU DIMITRIS",
+  "country": "ΕΛΛΑΔΑ",
+  "pos": "PG",
+  "born": "1999-07-06",
+  "height": 1.93
+ },
  "06AB7612": {
   "name": "WILLIAMS NEW",
   "country": "ΗΠΑ",
@@ -629,6 +636,13 @@
   "born": "2002-08-21",
   "height": 1.9
  },
+ "6562A064": {
+  "name": "CHAVIS KARL",
+  "country": "ΗΠΑ",
+  "pos": "SF",
+  "born": "2001-09-05",
+  "height": 1.98
+ },
  "662906B1": {
   "name": "SALASH MAKSIM",
   "country": "ΛΕΥΚΟΡΩΣΙΑ",
@@ -902,6 +916,13 @@
   "born": "2000-11-02",
   "height": 2.08
  },
+ "96FC6D4D": {
+  "name": "TANOULIS GIORGOS",
+  "country": "ΕΛΛΑΔΑ",
+  "pos": "C",
+  "born": "2002-07-27",
+  "height": 2.1
+ },
  "97F0888E": {
   "name": "LAGIOS AGGELOS",
   "country": "ΕΛΛΑΔΑ",
@@ -1091,6 +1112,13 @@
   "born": "2001-09-01",
   "height": 2.06
  },
+ "BCD8606F": {
+  "name": "MEGGOS KOSTAS",
+  "country": "ΕΛΛΑΔΑ",
+  "pos": "PF",
+  "born": "2009-06-01",
+  "height": 1.98
+ },
  "BFA5ABF7": {
   "name": "MOORE BEN",
   "country": "ΗΠΑ",
@@ -1174,6 +1202,13 @@
   "pos": "SF",
   "born": "2003-03-11",
   "height": 2
+ },
+ "CB9E374D": {
+  "name": "BURNS DEONDRE",
+  "country": "ΗΠΑ",
+  "pos": "PG",
+  "born": "1997-01-16",
+  "height": 1.88
  },
  "CC57C559": {
   "name": "GKIKAS NIKOS",
@@ -1286,6 +1321,13 @@
   "pos": "C",
   "born": "2001-03-30",
   "height": 2.04
+ },
+ "DA64573D": {
+  "name": "COFFEY CHRIS",
+  "country": "ΗΠΑ",
+  "pos": "C",
+  "born": "1997-07-08",
+  "height": 2.01
  },
  "DDB66B0A": {
   "name": "KAMATEROS TASOS",
