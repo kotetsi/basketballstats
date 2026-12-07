@@ -61,6 +61,7 @@ import { simSeason, simRatings } from './src/sim/season.mjs';
 import { rapmRows, fitRapm } from './src/analytics/rapm.mjs';
 import { loadGbl, gblPages } from './src/gbl/pages.mjs';
 import { loadNbaSite, nbaPages } from './src/nba/pages.mjs';
+import { farFutureGame } from './src/game-index.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 // Ιδιωτικές επιλογές για τον ιδιοκτήτη: με PRIVATE_PICKS_OUT=<αρχείο εκτός dist> το build γράφει εκεί και τις επιλογές
@@ -4989,7 +4990,7 @@ ${pl ? '' : `<section class="glive" id="gLive" hidden><div class="lq tbl"></div>
 ${doneRounds.includes(r) ? `<p><a class="pread" href="${urlFor(LG, 'recap:' + r)}">${esc(recapTitle(r))} →</a></p>` : ''}<p><a class="pread" href="${urlFor(LG, 'preds')}">${T('Όλα τα προγνωστικά της αγωνιστικής →', 'All predictions for the round →', 'Todos los pronósticos de la jornada →', 'Sve prognoze za kolo →', 'Haftanın tüm tahminleri →')}</a></p>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </article>`;
-      await simplePage(`game:${r}|${h}|${a}`, { view: 'game', id: `${r}|${h}|${a}`, title: `${title} | ${SITE_NAME}`, desc: (PV.slice(0, 3).join(' ').slice(0, 300) || desc), main, ld: crumbs([[SITE_NAME, B(LG)], [rdTxt(r), urlFor(LG, 'preds')], [vs, urlFor(LG, `game:${r}|${h}|${a}`)]]) });
+      await simplePage(`game:${r}|${h}|${a}`, { view: 'game', id: `${r}|${h}|${a}`, title: `${title} | ${SITE_NAME}`, desc: (PV.slice(0, 3).join(' ').slice(0, 300) || desc), main, noindex: farFutureGame(d.getTime(), pl), ld: crumbs([[SITE_NAME, B(LG)], [rdTxt(r), urlFor(LG, 'preds')], [vs, urlFor(LG, `game:${r}|${h}|${a}`)]]) });
     }
 
     // ---- αυτόματο άρθρο «Η αγωνιστική σε αριθμούς» για κάθε ολοκληρωμένη αγωνιστική
