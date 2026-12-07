@@ -243,7 +243,7 @@
   "Gibson|BAR": {
    "kind": "back",
    "ret": "+",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Hayes|PAR": {
    "kind": "back",
@@ -258,7 +258,7 @@
   "Evbuomwan|BAR": {
    "kind": "back",
    "ret": "+",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Willis|PAR": {
    "kind": "back",
@@ -318,7 +318,7 @@
   "Sedekerskis|BAS": {
    "kind": "back",
    "ret": "+",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Santos|BAS": {
    "kind": "out",
@@ -363,7 +363,7 @@
   "Faried|BAS": {
    "kind": "out",
    "ret": "-",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Mirotic|PAM": {
    "kind": "back",
@@ -453,7 +453,7 @@
   "Hollatz|MUN": {
    "kind": "back",
    "ret": "+",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Wiley|MUN": {
    "kind": "doubt",
@@ -483,7 +483,7 @@
   "Kramer|RED": {
    "kind": "doubt",
    "ret": "?-",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Jones|OLY": {
    "kind": "doubt",
@@ -523,7 +523,7 @@
   "Klintman|VIR": {
    "kind": "doubt",
    "ret": "?-",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Rivero|PAM": {
    "kind": "back",
@@ -608,7 +608,7 @@
   "Kalaitzakis|PAN": {
    "kind": "back",
    "ret": "+",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Pons|ASV": {
    "kind": "doubt",
@@ -628,7 +628,7 @@
   "Kurucs|BAS": {
    "kind": "doubt",
    "ret": "?-",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Etienne|PRS": {
    "kind": "out",
@@ -648,7 +648,7 @@
   "Voigtmann|MUN": {
    "kind": "back",
    "ret": "+",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Carr|VIR": {
    "kind": "doubt",
@@ -678,32 +678,32 @@
   "Jekiri|PAR": {
    "kind": "back",
    "ret": "+",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Tanaskovic|PAR": {
    "kind": "back",
    "ret": "+",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Weiler-Babb|RED": {
    "kind": "doubt",
    "ret": "?-",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Madar|TEL": {
    "kind": "doubt",
    "ret": "?-",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Blakeney|HTA": {
    "kind": "doubt",
    "ret": "?2026-12-10",
-   "ts": 1796633386129
+   "ts": 1796633939894
   },
   "Crowder|ASV": {
    "kind": "doubt",
    "ret": "?-",
-   "ts": 1796633386129
+   "ts": 1796633939894
   }
  }
 }
