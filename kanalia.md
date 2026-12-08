@@ -64,7 +64,7 @@ Novasports (Ελλάδα), Movistar Plus+ (Ισπανία), Arena Sport (Σερ�
 16 | PAM | RED | Novasports Prime | M+ Vamos | -
 16 | MIL | MUN | Novasports 3 | Baloncesto por M+ 4 | -
 16 | PRS | MAD | Novasports Start | Baloncesto por M+ | -
-16 | DUB | BES | Novasports 4 | Baloncesto por M+ 3 | -
+16 | DUB | BES | Novasports 4 | Baloncesto por M+ 3 | - | S Sport / S Sport Plus
 16 | PAN | OLY | Novasports Prime | Baloncesto por M+ 2 | -
 16 | VIR | TEL | Novasports Start | Baloncesto por M+ 4 | -
 16 | PAR | BAR | Novasports 4 | Movistar Plus+ / Baloncesto por M+ | -
@@ -72,5 +72,6 @@ Novasports (Ελλάδα), Movistar Plus+ (Ισπανία), Arena Sport (Σερ�
 17 | BAS | BAR | - | Movistar Plus+ | -
 17 | IST | PAR | - | - | - | S Sport / S Sport Plus
 17 | ULK | HTA | - | - | - | S Sport / S Sport Plus
+17 | BES | MIL | - | - | - | S Sport / S Sport Plus
 18 | MAD | PAM | - | M+ Vamos | -
 18 | ULK | TEL | - | - | - | S Sport / S Sport Plus
