@@ -192,7 +192,19 @@
   "2026-12-06|Weiler-Babb|RED|?-",
   "2026-12-07|Madar|TEL|?-",
   "2026-12-06|Blakeney|HTA|?2026-12-10",
-  "2026-12-07|Crowder|ASV|?-"
+  "2026-12-07|Crowder|ASV|?-",
+  "2026-12-07|Faried|BAS|-",
+  "2026-12-07|Ugurlu|BES|!-",
+  "2026-12-08|Nunez|BAR|+",
+  "2026-12-08|Klintman|VIR|?-",
+  "2026-12-07|Stevens|PAR|?-",
+  "2026-12-06|Martin|BAR|!-",
+  "2026-12-07|Mitoglou|PAN|2026-12-27",
+  "2026-12-08|Theis|TEL|+",
+  "2026-12-08|Carr|VIR|?-",
+  "2026-12-08|Madar|TEL|+",
+  "2026-12-08|Diarra|VIR|?-",
+  "2026-12-08|Bacot|TEL|-"
  ],
  "last": {
   "Montero|OLY": {
@@ -391,9 +403,9 @@
    "ts": 1796247905982
   },
   "Ugurlu|BES": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796382636225
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1796728074769
   },
   "Maledon|MAD": {
    "kind": "back",
@@ -491,9 +503,9 @@
    "ts": 1796555305189
   },
   "Nunez|BAR": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796247905982
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796728074769
   },
   "Cale|ASV": {
    "kind": "other",
@@ -546,9 +558,9 @@
    "ts": 1796468859482
   },
   "Stevens|PAR": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796247905982
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796728074769
   },
   "Bolmaro|MIL": {
    "kind": "doubt",
@@ -556,9 +568,9 @@
    "ts": 1796247905982
   },
   "Martin|BAR": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796247905982
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1796728074769
   },
   "Lo|ZAL": {
    "kind": "doubt",
@@ -581,9 +593,9 @@
    "ts": 1796296319289
   },
   "Mitoglou|PAN": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796247905982
+   "kind": "out",
+   "ret": "2026-12-27",
+   "ts": 1796728074769
   },
   "Omoruyi|BES": {
    "kind": "doubt",
@@ -621,9 +633,9 @@
    "ts": 1796296319289
   },
   "Theis|TEL": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796382636225
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796728074769
   },
   "Kurucs|BAS": {
    "kind": "doubt",
@@ -691,9 +703,9 @@
    "ts": 1796633939894
   },
   "Madar|TEL": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796633939894
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796728074769
   },
   "Blakeney|HTA": {
    "kind": "doubt",
@@ -704,6 +716,16 @@
    "kind": "doubt",
    "ret": "?-",
    "ts": 1796633939894
+  },
+  "Diarra|VIR": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796728074769
+  },
+  "Bacot|TEL": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796728074769
   }
  }
 }
