@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:05:21.227Z",
+ "updated": "2026-12-08T15:37:05.263Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -312,6 +312,30 @@
    "clv": -0.0827,
    "move": -0.0113,
    "at": "2026-12-03T13:49:50.402Z"
+  },
+  {
+   "round": 16,
+   "game": "PRS-MAD",
+   "sel": "1 +4.5",
+   "odds": 1.85,
+   "kind": "hc",
+   "s": "open"
+  },
+  {
+   "round": 16,
+   "game": "DUB-BES",
+   "sel": "1 -8.5",
+   "odds": 1.85,
+   "kind": "hc",
+   "s": "open"
+  },
+  {
+   "round": 16,
+   "game": "ZAL-BAS",
+   "sel": "over 171.5",
+   "odds": 1.87,
+   "kind": "tot",
+   "s": "open"
   }
  ]
 }
