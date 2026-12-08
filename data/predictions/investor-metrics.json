@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T11:33:34.967Z",
+ "generated": "2026-12-08T00:39:17.450Z",
  "note": "μόνο συγκεντρωτικές μετρήσεις, χωρίς γραμμές ή αποδόσεις",
  "leagues": [
   {
@@ -18,10 +18,10 @@
   },
   {
    "league": "NBA",
-   "games": 1090,
-   "accuracy": 0.6853,
-   "brier": 0.2057,
-   "margin_mae": 11.8589
+   "games": 1095,
+   "accuracy": 0.6858,
+   "brier": 0.2056,
+   "margin_mae": 11.8367
   }
  ],
  "projections": [
@@ -60,23 +60,23 @@
   {
    "league": "NBA",
    "stat": "pts",
-   "n": 29523,
-   "model_mae": 4.644,
-   "season_avg_mae": 4.722,
-   "gain": 0.0165
+   "n": 29666,
+   "model_mae": 4.642,
+   "season_avg_mae": 4.721,
+   "gain": 0.0167
   },
   {
    "league": "NBA",
    "stat": "reb",
-   "n": 29523,
-   "model_mae": 1.891,
-   "season_avg_mae": 1.924,
+   "n": 29666,
+   "model_mae": 1.89,
+   "season_avg_mae": 1.923,
    "gain": 0.0172
   },
   {
    "league": "NBA",
    "stat": "ast",
-   "n": 29523,
+   "n": 29666,
    "model_mae": 1.358,
    "season_avg_mae": 1.375,
    "gain": 0.0124
@@ -84,10 +84,10 @@
   {
    "league": "NBA",
    "stat": "fg3",
-   "n": 29523,
+   "n": 29666,
    "model_mae": 0.911,
-   "season_avg_mae": 0.905,
-   "gain": -0.0066
+   "season_avg_mae": 0.904,
+   "gain": -0.0077
   }
  ],
  "props_steps": [
@@ -177,58 +177,58 @@
  "nba_market": [
   {
    "who": "Μοντέλο",
-   "brier": 0.2005,
-   "log_loss": 0.5878
+   "brier": 0.2008,
+   "log_loss": 0.5888
   },
   {
    "who": "Μοντέλο, διορθωμένο",
-   "brier": 0.2017,
-   "log_loss": 0.5889
+   "brier": 0.2019,
+   "log_loss": 0.5894
   },
   {
    "who": "Μείξη με άνοιγμα",
-   "brier": 0.1903,
-   "log_loss": 0.5597
+   "brier": 0.1908,
+   "log_loss": 0.561
   },
   {
    "who": "Αγορά στο άνοιγμα",
-   "brier": 0.1885,
-   "log_loss": 0.5567
+   "brier": 0.1891,
+   "log_loss": 0.5579
   },
   {
    "who": "Αγορά στο κλείσιμο",
-   "brier": 0.1856,
-   "log_loss": 0.5487
+   "brier": 0.1861,
+   "log_loss": 0.5498
   }
  ],
  "nba_bets": [
   {
    "model": "Μοντέλο",
-   "picks": 539,
-   "roi": -0.1545,
+   "picks": 554,
+   "roi": -0.1583,
    "clv": -0.0231,
-   "clv_lo": -0.0416,
-   "clv_hi": -0.0007
+   "clv_lo": -0.0425,
+   "clv_hi": -0.0055
   },
   {
    "model": "Διορθωμένο",
    "picks": 584,
-   "roi": -0.1555,
-   "clv": -0.0241,
-   "clv_lo": -0.0426,
-   "clv_hi": -0.0001
+   "roi": -0.1605,
+   "clv": -0.0235,
+   "clv_lo": -0.0449,
+   "clv_hi": 0.0036
   },
   {
    "model": "Μείξη",
-   "picks": 79,
-   "roi": -0.232,
-   "clv": -0.0119,
-   "clv_lo": -0.0649,
-   "clv_hi": 0.056
+   "picks": 96,
+   "roi": -0.3069,
+   "clv": -0.0132,
+   "clv_lo": -0.059,
+   "clv_hi": 0.0384
   }
  ],
  "nba_head": {
-  "games": 886,
+  "games": 891,
   "margin": 0.0448
  }
 }
