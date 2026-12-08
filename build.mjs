@@ -62,6 +62,7 @@ import { rapmRows, fitRapm } from './src/analytics/rapm.mjs';
 import { loadGbl, gblPages } from './src/gbl/pages.mjs';
 import { loadNbaSite, nbaPages } from './src/nba/pages.mjs';
 import { farFutureGame } from './src/game-index.mjs';
+import { tvPage, TV_SLUG } from './src/tv-page.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 // Ιδιωτικές επιλογές για τον ιδιοκτήτη: με PRIVATE_PICKS_OUT=<αρχείο εκτός dist> το build γράφει εκεί και τις επιλογές
@@ -1589,6 +1590,7 @@ async function main() {
     if (k === 'daytip') return B(lg) + ({ el: 'stoixima-tis-imeras', en: 'bet-of-the-day', es: 'apuesta-del-dia', sr: 'tip-dana', tr: 'gunun-bahsi' })[lg] + '/';
     if (k === 'transfers') return B(lg) + ({ el: 'metagrafes', en: 'transfers', es: 'fichajes', sr: 'transferi', tr: 'transferler' })[lg] + '/';
     if (k === 'inj') return B(lg) + ({ el: 'traumaties', en: 'injury-report', es: 'lesionados', sr: 'povrede', tr: 'sakatlik-raporu' })[lg] + '/';
+    if (k === 'tv') return B(lg) + TV_SLUG[lg] + '/';
     if (k === 'sched') return B(lg) + ({ el: 'programma', en: 'schedule', es: 'calendario', sr: 'raspored', tr: 'fikstur' })[lg] + '/' + (v ? ({ el: 'agonistiki-', en: 'round-', es: 'jornada-', sr: 'kolo-', tr: 'hafta-' })[lg] + v + '/' : '');
     if (k === 'shp') return urlFor(lg, 'player:' + v) + 'shot-chart/';
     if (k === 'sht') return urlFor(lg, 'team:' + v) + 'shot-chart/';
@@ -2275,7 +2277,7 @@ ${byTeam}
       const tvBox = () => { const ctry = { el: T('Ελλάδα', 'Greece', 'Grecia', 'Grčka', 'Yunanistan'), es: T('Ισπανία', 'Spain', 'España', 'Španija', 'İspanya'), sr: T('Σερβία', 'Serbia', 'Serbia', 'Srbija', 'Sırbistan'), tr: T('Τουρκία', 'Türkiye', 'Turquía', 'Turska', 'Türkiye') };
         const mine = LG === 'en' ? null : LG;
         const rowsT = ['el', 'es', 'sr', 'tr'].sort((x, y) => (x === mine ? -1 : y === mine ? 1 : 0)).map(k => `<li><b>${ctry[k]}</b>: <a href="${TV_DEF[k].u}" rel="nofollow noopener" target="_blank">${TV_DEF[k].n}</a></li>`).join('');
-        return `<section class="tvbox"><h2>📺 ${T('Πού θα δείτε την EuroLeague', 'Where to watch the EuroLeague', 'Dónde ver la EuroLeague', 'Gde gledati Evroligu', 'EuroLeague hangi kanalda?')}</h2><ul>${rowsT}<li><b>${T('Άλλες χώρες', 'Other countries', 'Otros países', 'Ostale zemlje', 'Diğer ülkeler')}</b>: <a href="${TV_DEF.en.u}" rel="nofollow noopener" target="_blank">EuroLeague TV</a> ${T('(επίσημη συνδρομητική υπηρεσία)', '(official subscription streaming)', '(plataforma oficial de pago)', '(zvanični striming uz pretplatu)', '(resmi ücretli yayın platformu)')}</li></ul><p class="sub">${T('Δίπλα σε κάθε αγώνα: το κανάλι όταν έχει ανακοινωθεί, αλλιώς ο σταθμός που έχει τα δικαιώματα.', 'Next to each game: the exact channel once announced, otherwise the rights holder.', 'Junto a cada partido: el canal exacto cuando se anuncia; si no, la cadena con los derechos.', 'Pored svake utakmice: tačan kanal kada je objavljen, inače televizija koja ima prava.', 'Her maçın yanında: açıklandıysa yayın kanalı, açıklanmadıysa yayın haklarına sahip kuruluş.')}</p></section>`; };
+        return `<section class="tvbox"><h2>📺 ${T('Πού θα δείτε την EuroLeague', 'Where to watch the EuroLeague', 'Dónde ver la EuroLeague', 'Gde gledati Evroligu', 'EuroLeague hangi kanalda?')}</h2><ul>${rowsT}<li><b>${T('Άλλες χώρες', 'Other countries', 'Otros países', 'Ostale zemlje', 'Diğer ülkeler')}</b>: <a href="${TV_DEF.en.u}" rel="nofollow noopener" target="_blank">EuroLeague TV</a> ${T('(επίσημη συνδρομητική υπηρεσία)', '(official subscription streaming)', '(plataforma oficial de pago)', '(zvanični striming uz pretplatu)', '(resmi ücretli yayın platformu)')}</li></ul><p class="sub">${T('Δίπλα σε κάθε αγώνα: το κανάλι όταν έχει ανακοινωθεί, αλλιώς ο σταθμός που έχει τα δικαιώματα.', 'Next to each game: the exact channel once announced, otherwise the rights holder.', 'Junto a cada partido: el canal exacto cuando se anuncia; si no, la cadena con los derechos.', 'Pored svake utakmice: tačan kanal kada je objavljen, inače televizija koja ima prava.', 'Her maçın yanında: açıklandıysa yayın kanalı, açıklanmadıysa yayın haklarına sahip kuruluş.')}</p><p><a class="pread" href="${urlFor(LG, 'tv')}">${T('Τηλεοπτικό πρόγραμμα της εβδομάδας →', 'This week’s TV schedule →', 'Programación de TV de la semana →', 'TV raspored ove nedelje →', 'Bu haftanın yayın programı →')}</a></p></section>`; };
       const nxt = (league.games.find(g => !g[6]) || [rounds[rounds.length - 1]])[0];
       const when = g => { const d = new Date(isoG(g[1])); return isNaN(d) ? ['', ''] : [d.toLocaleDateString(LOC, { timeZone: 'Europe/Athens', weekday: 'short', day: 'numeric', month: 'short' }), d.toLocaleTimeString(LOC, { timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })]; };
       const row = g => { const [d, t] = when(g), pr = MPK[`E|${g[0]}|${g[2]}|${g[3]}`]; const right = g[6] ? `<b class="tdfin">${g[4]}-${g[5]}</b><small>${T('Τελικό', 'Final', 'Final', 'Kraj', 'Maç sonu')}</small>` : pr ? `<span class="tdp"><b>${Math.round(100 * pr.p_home)}%</b> – <b>${Math.round(100 * pr.p_away)}%</b></span><small>${T('εκτίμηση', 'projected', 'estimado', 'procena', 'tahmini')} ${Math.round(pr.hs)}-${Math.round(pr.as)}</small>` : '';
@@ -2291,6 +2293,10 @@ ${tvBox()}
 ${block(nxt, true)}${nxt > 1 && rounds.includes(nxt - 1) ? block(nxt - 1, true) : ''}${rounds.filter(r => r !== nxt && r !== nxt - 1).map(r => block(r, false)).join('')}<script>(()=>{const o=()=>{const e=location.hash&&document.querySelector(location.hash);if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView();}};addEventListener('hashchange',o);o();})();</script>
 <p class="note">${T('Ώρες Ελλάδας. Το πρόγραμμα και τα αποτελέσματα προέρχονται από την επίσημη EuroLeague και ενημερώνονται καθημερινά.', 'Athens time. Schedule and results come from the official EuroLeague feed and are updated daily.', 'Hora de Atenas. Calendario y resultados del feed oficial de la EuroLeague, actualizados a diario.', 'Atinsko vreme. Raspored i rezultati iz zvaničnog izvora Evrolige, ažurirani svakog dana.', 'Atina saati. Fikstür ve sonuçlar resmi EuroLeague verilerinden gelir ve her gün güncellenir.')} ${esc(UPD[LG])}.</p></article>`,
         ld: crumbs([[SITE_NAME, B(LG)], [T('Πρόγραμμα', 'Schedule', 'Calendario', 'Raspored', 'Fikstür'), urlFor(LG, 'sched')]]) });
+      {
+        const TVP = tvPage({ LG, T, esc, tName, urlFor, games: league.games.filter(g => TEAMS[g[2]] && TEAMS[g[3]]), startOf: g => Date.parse(isoG(g[1])), TVX, TV_DEF, now: Date.now(), SITE_NAME, B, crumbs, rdTxt: rdTxt0, updated: { el: athens, en: athensEn, es: athensEs, sr: athensSr, tr: athensTr }[LG] });
+        await simplePage('tv', { view: 'sched', title: TVP.title, desc: TVP.desc, main: TVP.main, ld: TVP.ld });
+      }
     }
     // ---- MVP: ο MVP της σεζόν και ο MVP του Final Four ανά χρονιά (επαληθευμένα στοιχεία, 4/11/2026)
     {
@@ -4970,7 +4976,7 @@ ${shCfg({ kind: 'game', api: `${BASE}api/games/${SEASON}-${g.gc}/shot-chart.json
 <p class="kicker">EuroLeague · ${esc(rdTxt(r))}</p>
 <h1>${esc(H)} – ${esc(A)}</h1>
 <p class="lede">${esc(dt)} ${T('(ώρα Ελλάδας)', '(Athens time)', '(hora de Atenas)', '(po atinskom vremenu)', '(Atina saati)')}${pl ? ` · ${T('Τελικό', 'Final', 'Final', 'Konačan rezultat', 'Maç sonu')} ${sc}` : ''}</p>
-${pl ? '' : `<p class="gtv">📺 ${LG === 'en' ? `On TV: Greece – ${esc(tvOf('el', r, h, a))} · Spain – ${esc(tvOf('es', r, h, a))} · Serbia – ${esc(tvOf('sr', r, h, a))} · Türkiye – ${esc(tvOf('tr', r, h, a))} · elsewhere – EuroLeague TV` : `${T('Τηλεόραση', '', 'TV', 'TV', 'TV')}: <b>${esc(tvOf(LG, r, h, a))}</b> · ${T('εκτός Ελλάδας', '', 'fuera de España', 'van Srbije', 'Türkiye dışında')}: EuroLeague TV`}</p>`}
+${pl ? '' : `<p class="gtv">📺 ${LG === 'en' ? `On TV: Greece – ${esc(tvOf('el', r, h, a))} · Spain – ${esc(tvOf('es', r, h, a))} · Serbia – ${esc(tvOf('sr', r, h, a))} · Türkiye – ${esc(tvOf('tr', r, h, a))} · elsewhere – EuroLeague TV` : `${T('Τηλεόραση', '', 'TV', 'TV', 'TV')}: <b>${esc(tvOf(LG, r, h, a))}</b> · ${T('εκτός Ελλάδας', '', 'fuera de España', 'van Srbije', 'Türkiye dışında')}: EuroLeague TV`} · <a href="${urlFor(LG, 'tv')}">${T('Όλο το τηλεοπτικό πρόγραμμα', 'Full TV schedule', 'Toda la programación', 'Ceo TV raspored', 'Tüm yayın programı')} →</a></p>`}
 ${pl && SH?.[SEASON]?.games.some(x => x.h === h && x.a === a) ? `<p><a class="pread" href="${urlFor(LG, `shg:${r}|${h}|${a}`)}">Shot chart →</a></p>` : ''}
 ${!pl && DEEP[`${r}|${h}|${a}`] ? `<p><a class="deepbtn" href="${DEEP[`${r}|${h}|${a}`]}">🔎 ${T('Διάβασε τη σε βάθος ανάλυση του αγώνα', 'Read the in-depth preview', 'Lee el análisis en profundidad', 'Pročitaj detaljnu analizu', 'Detaylı maç önü analizini oku')} →</a></p>` : ''}
 <section class="gtop" id="gTop"></section>
