@@ -930,3 +930,108 @@ Matthew Strazel, Mike James'in sakatlanmasından bu yana (Aşil tendonu, 4. haft
 Bu maçın oynanacağı iç sahada **6 maçın 6'sında** geçti: 7, 6, 6, 5, 8 ve 6 asist.
 
 Açık konuşalım: modelimiz daha temkinli. Sezonun tamamını, ilk maçlardaki 1 ve 0 asisti de sayıyor ve onu yaklaşık **4.6** asist civarında görüyor, over için yaklaşık **%47**. Bu tip modele değil, 5. haftadan bu yana oynadığı role dayanıyor.
+
+16 | PRS-MAD | 1 +4.5 | 1.85
+Η Ρεάλ είναι φαβορί στο Παρίσι, αλλά το μοντέλο μας βλέπει πολύ πιο ισορροπημένο ματς από την αγορά: δίνει στο Παρί **47%** για νίκη, όταν η απόδοση 2.42 αντιστοιχεί σε περίπου **39%**. Η διαφορά που περιμένουμε είναι πρακτικά μηδενική (-0.3), οπότε το +4.5 καλύπτεται με **63%** πιθανότητα. Είναι η μεγαλύτερη διαφορά μοντέλου και αγοράς σε όλη την αγωνιστική.
+
+Η Ρεάλ έρχεται με απουσίες (εκτός ο Γιαντούνεν) και στο μοντέλο λείπει σχεδόν το 1/5 της ομάδας της. Με το +4.5 το Παρί δεν χρειάζεται να κερδίσει: αρκεί να μη χάσει με περισσότερους από 4 πόντους.
+
+Το ρίσκο: η βεβαιότητα της πρόβλεψης είναι χαμηλή και το Παρί παίζει χωρίς τον Ετιέν, που είναι εκτός ως τα τέλη Ιανουαρίου. Μετράει και η παράταση.
+
+EN:
+Real are favourites in Paris, but our model sees a far more even game than the market: it gives Paris **47%** to win, while the 2.42 price implies about **39%**. The margin we expect is practically zero (-0.3), so +4.5 covers with **63%** probability. It is the biggest gap between model and market in the whole round.
+
+Real arrive with absences (Jantunen is out), and the model has them missing almost a fifth of their side. With +4.5 Paris don't need to win: they just must not lose by more than 4.
+
+The risk: confidence in this prediction is low, and Paris play without Etienne, who is out until late January. Overtime counts.
+
+ES:
+El Real es favorito en París, pero nuestro modelo ve un partido mucho más igualado que el mercado: da al Paris un **47%** de ganar, cuando la cuota de 2,42 equivale a un **39%**. El margen que esperamos es prácticamente cero (-0,3), así que el +4,5 se cubre con un **63%** de probabilidad. Es la mayor diferencia entre modelo y mercado de toda la jornada.
+
+El Real llega con bajas (Jantunen está fuera) y en el modelo le falta casi una quinta parte del equipo. Con +4,5 el Paris no necesita ganar: basta con no perder por más de 4.
+
+El riesgo: la confianza en esta predicción es baja y el Paris juega sin Etienne, fuera hasta finales de enero. La prórroga cuenta.
+
+SR:
+Real je favorit u Parizu, ali naš model vidi mnogo izjednačeniju utakmicu od tržišta: daje Parizu **47%** za pobedu, dok kvota 2,42 odgovara oko **39%**. Razlika koju očekujemo je praktično nula (-0,3), pa se +4,5 pokriva sa **63%** verovatnoće. To je najveća razlika između modela i tržišta u celom kolu.
+
+Real dolazi sa odsustvima (Jantunen je van terena), a u modelu mu nedostaje skoro petina ekipe. Sa +4,5 Pariz ne mora da pobedi: dovoljno je da ne izgubi sa više od 4 poena.
+
+Rizik: pouzdanost ove prognoze je niska, a Pariz igra bez Etjena, koji je van terena do kraja januara. Produžetak se računa.
+
+TR:
+Real, Paris'te favori ama modelimiz maçı piyasadan çok daha dengeli görüyor: Paris'e kazanmak için **%47** veriyor, 2.42 oranı ise yaklaşık **%39**'a denk geliyor. Beklediğimiz fark neredeyse sıfır (-0.3), bu yüzden +4.5 **%63** olasılıkla tutuyor. Bu, haftanın tamamında model ile piyasa arasındaki en büyük fark.
+
+Real eksiklerle geliyor (Jantunen yok) ve modelde takımının neredeyse beşte biri eksik. +4.5 ile Paris'in kazanması gerekmiyor: 4 sayıdan fazla farkla kaybetmemesi yeterli.
+
+Risk: bu tahminin güvenilirliği düşük ve Paris, ocak sonuna kadar sahalardan uzak olan Etienne olmadan oynuyor. Uzatma dahildir.
+
+16 | DUB-BES | 1 -8.5 | 1.85
+Η Ντουμπάι είναι καθαρό φαβορί στην έδρα της και το μοντέλο μας περιμένει νίκη με περίπου **11 πόντους** (+10.7). Αυτό σημαίνει **57%** να καλύψει το -8.5, όταν η αγορά το βλέπει περίπου 50-50. Για τη νίκη σκέτη, το μοντέλο δίνει **80%**, έναντι 76% της αγοράς.
+
+Η Μπεσίκτας είναι χωρίς τον Γουένιεν Γκάμπριελ, που χειρουργήθηκε στον χιαστό και είναι εκτός για τη σεζόν, ενώ ο Ομορούγι και ο Μπίρσεν ήταν αμφίβολοι τις προηγούμενες μέρες. Η Ντουμπάι έχει εκτός τον Κόντιτς.
+
+Το ρίσκο: το χάντικαπ είναι η πιο «σφιχτή» αγορά και ένα 57% σημαίνει ότι 4 στις 10 φορές δεν θα καλυφθεί. Ένα χαλαρό τελευταίο δεκάλεπτο με μεγάλη διαφορά μπορεί να το χαλάσει. Μετράει και η παράταση.
+
+EN:
+Dubai are clear home favourites, and our model expects them to win by about **11 points** (+10.7). That means **57%** to cover -8.5, while the market sees it at roughly 50-50. For the straight win the model gives **80%**, against the market's 76%.
+
+Besiktas are without Wenyen Gabriel, who had ACL surgery and is out for the season, and Omoruyi and Birsen were doubtful in recent days. Dubai are without Kondic.
+
+The risk: the handicap is the tightest market, and 57% means it fails to cover 4 times in 10. A relaxed last quarter with a big lead can spoil it. Overtime counts.
+
+ES:
+El Dubai es claro favorito en casa y nuestro modelo espera que gane por unos **11 puntos** (+10,7). Eso supone un **57%** de cubrir el -8,5, cuando el mercado lo ve más o menos al 50%. Para la victoria simple, el modelo da un **80%**, frente al 76% del mercado.
+
+El Besiktas no tiene a Wenyen Gabriel, operado del cruzado y fuera toda la temporada, y Omoruyi y Birsen estaban en duda estos días. El Dubai no cuenta con Kondic.
+
+El riesgo: el hándicap es el mercado más ajustado, y un 57% significa que 4 de cada 10 veces no se cubre. Un último cuarto relajado con mucha ventaja puede estropearlo. La prórroga cuenta.
+
+SR:
+Dubai je jasan favorit kod kuće, a naš model očekuje pobedu od oko **11 poena** (+10,7). To znači **57%** da pokrije -8,5, dok ga tržište vidi otprilike 50-50. Za samu pobedu model daje **80%**, naspram 76% tržišta.
+
+Bešiktaš je bez Venjena Gejbrijela, koji je operisao ukrštene ligamente i van terena je do kraja sezone, a Omorui i Birsen su prethodnih dana bili neizvesni. Dubai je bez Kondića.
+
+Rizik: hendikep je najtesnije tržište, a 57% znači da se 4 od 10 puta ne pokrije. Opuštena poslednja četvrtina uz veliku prednost može da ga pokvari. Produžetak se računa.
+
+TR:
+Dubai evinde açık favori ve modelimiz yaklaşık **11 sayılık** (+10.7) bir galibiyet bekliyor. Bu, -8.5'u kapatma ihtimalinin **%57** olduğu anlamına geliyor; piyasa ise bunu kabaca %50 görüyor. Düz galibiyet için model **%80** veriyor, piyasa %76.
+
+Beşiktaş, çapraz bağ ameliyatı olan ve sezonu kapatan Wenyen Gabriel'den yoksun; Omoruyi ve Birsen de son günlerde şüpheliydi. Dubai'de Kondic yok.
+
+Risk: handikap en sıkı piyasa ve %57, 10 maçın 4'ünde tutmayacağı anlamına geliyor. Büyük farkla oynanan rahat bir son çeyrek bunu bozabilir. Uzatma dahildir.
+
+16 | ZAL-BAS | over 171.5 | 1.87
+Η γραμμή των συνολικών πόντων στο Κάουνας είναι 171.5, αλλά το μοντέλο μας περιμένει περίπου **178 πόντους**. Είναι η μεγαλύτερη απόκλιση σε σύνολο σε όλη την 16η αγωνιστική: στους περισσότερους άλλους αγώνες το μοντέλο και η γραμμή απέχουν από 0 έως 4 πόντους.
+
+Η Μπασκόνια έχει πλέον στο ρόστερ τον Ζακαρί Περέν, που έγραψε 20 και 23 PIR στα δύο πρώτα του ματς, και η Ζαλγκίρις είναι φαβορί με περίπου 9 πόντους διαφορά.
+
+Το ρίσκο: αν η Ζαλγκίρις ξεφύγει νωρίς, ο ρυθμός πέφτει στο τέλος. Δεν έχουμε μετρήσει ακόμη πόσο καλά προβλέπει το μοντέλο τα σύνολα σε σχέση με την αγορά. Μετράει και η παράταση.
+
+EN:
+The total points line in Kaunas is 171.5, but our model expects about **178 points**. It is the biggest gap on a total in the whole of Round 16: in most other games the model and the line are 0 to 4 points apart.
+
+Baskonia now have Zacharie Perrin, who posted 20 and 23 PIR in his first two games, and Zalgiris are favourites by about 9 points.
+
+The risk: if Zalgiris pull away early, the pace drops at the end. We have not yet measured how well the model predicts totals compared with the market. Overtime counts.
+
+ES:
+La línea de puntos totales en Kaunas está en 171,5, pero nuestro modelo espera unos **178 puntos**. Es la mayor diferencia en un total de toda la jornada 16: en la mayoría de los demás partidos el modelo y la línea están a 0-4 puntos.
+
+El Baskonia cuenta ya con Zacharie Perrin, que firmó 20 y 23 de PIR en sus dos primeros partidos, y el Zalgiris es favorito por unos 9 puntos.
+
+El riesgo: si el Zalgiris se escapa pronto, el ritmo baja al final. Aún no hemos medido qué tan bien predice el modelo los totales en comparación con el mercado. La prórroga cuenta.
+
+SR:
+Linija ukupnih poena u Kaunasu je 171,5, ali naš model očekuje oko **178 poena**. To je najveća razlika u ukupnom broju poena u celom 16. kolu: na većini ostalih utakmica model i linija se razlikuju za 0 do 4 poena.
+
+Baskonija sada ima Zakarija Perena, koji je imao 20 i 23 PIR-a na prve dve utakmice, a Žalgiris je favorit za oko 9 poena.
+
+Rizik: ako Žalgiris rano pobegne, ritam pada na kraju. Još nismo izmerili koliko dobro model predviđa ukupne poene u poređenju sa tržištem. Produžetak se računa.
+
+TR:
+Kaunas'taki toplam sayı çizgisi 171.5, ama modelimiz yaklaşık **178 sayı** bekliyor. Bu, 16. haftanın tamamında bir toplamda görülen en büyük fark: diğer maçların çoğunda model ile çizgi arasında 0 ila 4 sayı var.
+
+Baskonia'nın kadrosunda artık ilk iki maçında 20 ve 23 PIR yapan Zacharie Perrin var ve Zalgiris yaklaşık 9 sayı farkla favori.
+
+Risk: Zalgiris erken açılırsa sonlarda tempo düşer. Modelin toplamları piyasaya göre ne kadar iyi tahmin ettiğini henüz ölçmedik. Uzatma dahildir.
