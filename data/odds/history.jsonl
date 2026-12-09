@@ -16540,3 +16540,5 @@
 {"provider":"superbetgr","event":"E-17-PAN-RED","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":3.2,"t":"2026-12-09T01:26:57.885Z","seen":"2026-12-09T01:26:57.885Z"}
 {"provider":"superbetgr","event":"E-17-BAS-BAR","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":2.15,"t":"2026-12-09T01:26:57.885Z","seen":"2026-12-09T01:26:57.885Z"}
 {"provider":"superbetgr","event":"E-17-BAS-BAR","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.71,"t":"2026-12-09T01:26:57.885Z","seen":"2026-12-09T01:26:57.885Z"}
+{"provider":"superbetgr","event":"E-17-IST-PAR","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.42,"t":"2026-12-09T10:30:57.963Z","seen":"2026-12-09T10:30:57.963Z"}
+{"provider":"superbetgr","event":"E-17-IST-PAR","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.82,"t":"2026-12-09T10:30:57.963Z","seen":"2026-12-09T10:30:57.963Z"}
