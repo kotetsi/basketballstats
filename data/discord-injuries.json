@@ -204,7 +204,18 @@
   "2026-12-08|Carr|VIR|?-",
   "2026-12-08|Madar|TEL|+",
   "2026-12-08|Diarra|VIR|?-",
-  "2026-12-08|Bacot|TEL|-"
+  "2026-12-08|Bacot|TEL|-",
+  "2026-12-08|Smith Jr|MAD|+",
+  "2026-12-07|Punter|BAR|?2026-12-11",
+  "2026-12-09|Williams-Goss|ZAL|?2026-12-10",
+  "2026-12-08|Maledon|MAD|?-",
+  "2026-12-07|Kondic|DUB|+",
+  "2026-12-06|Lucic|MUN|+",
+  "2026-12-06|Wiley|MUN|+",
+  "2026-12-08|Martin|BAR|+",
+  "2026-12-08|Mills|ASV|!-",
+  "2026-12-08|Brizuela|BAR|?-",
+  "2026-12-08|Balcerowski|BAR|?-"
  ],
  "last": {
   "Montero|OLY": {
@@ -228,9 +239,9 @@
    "ts": 1796247905981
   },
   "Smith Jr|MAD": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796247905981
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796814473442
   },
   "Reuvers|PAM": {
    "kind": "out",
@@ -248,9 +259,9 @@
    "ts": 1796247905981
   },
   "Punter|BAR": {
-   "kind": "out",
-   "ret": "2026-12",
-   "ts": 1796247905981
+   "kind": "doubt",
+   "ret": "?2026-12-11",
+   "ts": 1796814473442
   },
   "Gibson|BAR": {
    "kind": "back",
@@ -288,9 +299,9 @@
    "ts": 1796296319289
   },
   "Williams-Goss|ZAL": {
-   "kind": "out",
-   "ret": "2026-12",
-   "ts": 1796247905982
+   "kind": "doubt",
+   "ret": "?2026-12-10",
+   "ts": 1796814473442
   },
   "Miljenovic|RED": {
    "kind": "out",
@@ -408,9 +419,9 @@
    "ts": 1796728074769
   },
   "Maledon|MAD": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796247905982
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796814473442
   },
   "Rogkavopoulos|PAN": {
    "kind": "back",
@@ -453,14 +464,14 @@
    "ts": 1796555305189
   },
   "Kondic|DUB": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796247905982
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796814473442
   },
   "Lucic|MUN": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796247905982
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796814473442
   },
   "Hollatz|MUN": {
    "kind": "back",
@@ -468,9 +479,9 @@
    "ts": 1796633939894
   },
   "Wiley|MUN": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796247905982
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796814473442
   },
   "Smits|BAS": {
    "kind": "back",
@@ -568,9 +579,9 @@
    "ts": 1796247905982
   },
   "Martin|BAR": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1796728074769
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796814473442
   },
   "Lo|ZAL": {
    "kind": "doubt",
@@ -684,8 +695,8 @@
   },
   "Mills|ASV": {
    "kind": "other",
-   "ret": "!?-",
-   "ts": 1796468859482
+   "ret": "!-",
+   "ts": 1796814473442
   },
   "Jekiri|PAR": {
    "kind": "back",
@@ -726,6 +737,16 @@
    "kind": "out",
    "ret": "-",
    "ts": 1796728074769
+  },
+  "Brizuela|BAR": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796814473442
+  },
+  "Balcerowski|BAR": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796814473442
   }
  }
 }
