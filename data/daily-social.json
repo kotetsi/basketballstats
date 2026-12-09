@@ -194,6 +194,8 @@
   "dp:profile-HTA-r16@2026-12-09:fb",
   "dp:profile-HTA-r16@2026-12-09:ig",
   "dp:profile-MIL-r16@2026-12-09:fb",
-  "dp:profile-MIL-r16@2026-12-09:ig"
+  "dp:profile-MIL-r16@2026-12-09:ig",
+  "gbl:profile-00000005-r10@2026-12-09:fb",
+  "gbl:profile-00000005-r10@2026-12-09:ig"
  ]
 }
