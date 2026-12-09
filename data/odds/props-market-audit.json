@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-09T01:10:13.911Z",
+  "generatedAt": "2026-12-09T05:42:53.403Z",
   "provider": "oddspapi",
-  "collectorUpdated": "2026-12-09T01:10:13.072Z",
+  "collectorUpdated": "2026-12-09T05:42:52.728Z",
   "collectorUpdatedAgeHours": 0,
-  "lastIngestAt": "2026-12-09T01:10:13.072Z",
+  "lastIngestAt": "2026-12-09T05:42:52.258Z",
   "lastIngestEvents": 0,
   "lastIngestMatched": 0,
-  "latestQuoteUpdated": "2026-12-08T19:37:39.826Z",
-  "latestQuoteAgeHours": 5.54,
-  "upcomingGames": 16,
-  "gamesWithGreekBooks": 16,
-  "greekBookGameQuotes": 16,
+  "latestQuoteUpdated": "2026-12-09T01:26:57.885Z",
+  "latestQuoteAgeHours": 4.27,
+  "upcomingGames": 19,
+  "gamesWithGreekBooks": 19,
+  "greekBookGameQuotes": 19,
   "gamesWithPlayerProps": 0,
   "independentGreekPropBookmakers": 0,
   "totalDistinctPlayerProps": 0,
@@ -20,13 +20,13 @@
     {
       "feed": "superbet.gr",
       "brand": "Superbet",
-      "games": 16,
+      "games": 19,
       "props": 0,
       "complete": 0,
       "oneSided": 0,
-      "newest": "2026-12-08T19:37:39.826Z",
+      "newest": "2026-12-09T01:26:57.885Z",
       "oldest": "2026-12-03T13:49:50.402Z",
-      "newestAgeHours": 5.54
+      "newestAgeHours": 4.27
     }
   ],
   "events": [
@@ -45,7 +45,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-05T23:27:01.742Z",
-          "ageHours": 73.72
+          "ageHours": 78.26
         }
       ]
     },
@@ -64,7 +64,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-03T13:49:50.402Z",
-          "ageHours": 131.34
+          "ageHours": 135.88
         }
       ]
     },
@@ -83,7 +83,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-07T14:10:07.584Z",
-          "ageHours": 35
+          "ageHours": 39.55
         }
       ]
     },
@@ -102,7 +102,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-08T14:46:54.720Z",
-          "ageHours": 10.39
+          "ageHours": 14.93
         }
       ]
     },
@@ -121,7 +121,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-06T21:47:50.568Z",
-          "ageHours": 51.37
+          "ageHours": 55.92
         }
       ]
     },
@@ -139,8 +139,8 @@
           "props": 0,
           "complete": 0,
           "oneSided": 0,
-          "updated": "2026-12-08T15:06:58.789Z",
-          "ageHours": 10.05
+          "updated": "2026-12-09T01:26:57.885Z",
+          "ageHours": 4.27
         }
       ]
     },
@@ -158,8 +158,8 @@
           "props": 0,
           "complete": 0,
           "oneSided": 0,
-          "updated": "2026-12-08T13:18:35.919Z",
-          "ageHours": 11.86
+          "updated": "2026-12-09T01:26:57.885Z",
+          "ageHours": 4.27
         }
       ]
     },
@@ -178,7 +178,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-08T00:40:44.605Z",
-          "ageHours": 24.49
+          "ageHours": 29.04
         }
       ]
     },
@@ -197,7 +197,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-08T19:37:39.826Z",
-          "ageHours": 5.54
+          "ageHours": 10.09
         }
       ]
     },
@@ -216,7 +216,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-08T13:18:35.919Z",
-          "ageHours": 11.86
+          "ageHours": 16.4
         }
       ]
     },
@@ -235,7 +235,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-08T13:18:35.919Z",
-          "ageHours": 11.86
+          "ageHours": 16.4
         }
       ]
     },
@@ -254,7 +254,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-08T00:40:44.605Z",
-          "ageHours": 24.49
+          "ageHours": 29.04
         }
       ]
     },
@@ -273,7 +273,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-08T00:40:44.605Z",
-          "ageHours": 24.49
+          "ageHours": 29.04
         }
       ]
     },
@@ -292,7 +292,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-08T00:40:44.605Z",
-          "ageHours": 24.49
+          "ageHours": 29.04
         }
       ]
     },
@@ -311,7 +311,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-08T00:40:44.605Z",
-          "ageHours": 24.49
+          "ageHours": 29.04
         }
       ]
     },
@@ -330,7 +330,64 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-08T00:40:44.605Z",
-          "ageHours": 24.49
+          "ageHours": 29.04
+        }
+      ]
+    },
+    {
+      "event": "E-17-BES-MIL",
+      "commence": "2026-12-16T17:00:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-12-09T01:26:57.885Z",
+          "ageHours": 4.27
+        }
+      ]
+    },
+    {
+      "event": "E-17-PAN-RED",
+      "commence": "2026-12-16T19:15:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-12-09T01:26:57.885Z",
+          "ageHours": 4.27
+        }
+      ]
+    },
+    {
+      "event": "E-17-BAS-BAR",
+      "commence": "2026-12-16T19:30:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-12-09T01:26:57.885Z",
+          "ageHours": 4.27
         }
       ]
     }
