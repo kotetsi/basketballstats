@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T14:27:45.462Z",
+ "generated": "2026-12-10T21:40:42.518Z",
  "note": "μόνο συγκεντρωτικές μετρήσεις, χωρίς γραμμές ή αποδόσεις",
  "leagues": [
   {
@@ -93,50 +93,50 @@
  "props_steps": [
   {
    "step": "Μοντέλο (αρχικό)",
-   "picks": 2316,
-   "clv": -0.0647,
-   "clv_lo": -0.07,
-   "clv_hi": -0.06,
+   "picks": 2670,
+   "clv": -0.0655,
+   "clv_lo": -0.0702,
+   "clv_hi": -0.0612,
    "prices": "ένα book"
   },
   {
    "step": "+ διόρθωση κλίσης",
-   "picks": 1432,
-   "clv": -0.0553,
-   "clv_lo": -0.062,
-   "clv_hi": -0.0478,
+   "picks": 1659,
+   "clv": -0.058,
+   "clv_lo": -0.0642,
+   "clv_hi": -0.0506,
    "prices": "ένα book"
   },
   {
    "step": "+ συμπαίκτες, αντίπαλος, ρυθμός",
-   "picks": 1493,
-   "clv": -0.0564,
-   "clv_lo": -0.0629,
-   "clv_hi": -0.0491,
+   "picks": 1690,
+   "clv": -0.0591,
+   "clv_lo": -0.0646,
+   "clv_hi": -0.0519,
    "prices": "ένα book"
   },
   {
    "step": "+ καλύτερη τιμή",
-   "picks": 689,
-   "clv": -0.0343,
-   "clv_lo": -0.0465,
-   "clv_hi": -0.0201,
+   "picks": 750,
+   "clv": -0.0344,
+   "clv_lo": -0.0476,
+   "clv_hi": -0.0208,
    "prices": "καλύτερη τιμή"
   },
   {
    "step": "+ καλύτερη τιμή, μόνο ελληνικά books",
-   "picks": 631,
-   "clv": -0.0394,
-   "clv_lo": -0.0521,
-   "clv_hi": -0.0249,
+   "picks": 687,
+   "clv": -0.04,
+   "clv_lo": -0.0524,
+   "clv_hi": -0.0265,
    "prices": "ελληνικά books"
   }
  ],
  "props_head": {
-  "lines": 5231,
-  "games": 24,
-  "rounds": "12, 13, 15",
-  "margin": 0.0845
+  "lines": 5962,
+  "games": 26,
+  "rounds": "12, 13, 15, 16",
+  "margin": 0.0846
  },
  "oos": [
   {
@@ -150,29 +150,29 @@
   },
   {
    "ev_min": 0.05,
-   "picks": 33,
+   "picks": 34,
    "games": 2,
-   "roi": 0.2261,
-   "hit": 0.576,
+   "roi": 0.19,
+   "hit": 0.559,
    "ci_lo": null,
    "ci_hi": null
   },
   {
    "ev_min": 0.08,
-   "picks": 23,
+   "picks": 24,
    "games": 2,
-   "roi": 0.3291,
-   "hit": 0.609,
+   "roi": 0.2737,
+   "hit": 0.583,
    "ci_lo": null,
    "ci_hi": null
   }
  ],
  "oos_head": {
-  "rounds": "14, 16",
+  "rounds": "14, 17",
   "settled": 86,
   "games": 2,
   "ll_market": 0.7001,
-  "ll_model": 0.6899
+  "ll_model": 0.6897
  },
  "nba_market": [
   {
