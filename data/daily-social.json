@@ -198,6 +198,15 @@
   "gbl:profile-00000005-r10@2026-12-09:fb",
   "gbl:profile-00000005-r10@2026-12-09:ig",
   "dp:profile-MUN-r16@2026-12-09:fb",
-  "dp:profile-MUN-r16@2026-12-09:ig"
+  "dp:profile-MUN-r16@2026-12-09:ig",
+  "preview:16:fb",
+  "preview:16:ig",
+  "preview:16:yt",
+  "team:16:fb",
+  "team:16:ig",
+  "team:16:yt",
+  "pick:2026-12-10:fb",
+  "pick:2026-12-10:ig",
+  "pick:2026-12-10:viber"
  ]
 }
