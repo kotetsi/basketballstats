@@ -213,6 +213,8 @@
   "dp:matchup-16-PAM-RED@2026-12-10:fb",
   "dp:matchup-16-PAM-RED@2026-12-10:ig",
   "dp:profile-PAM-r16@2026-12-10:fb",
-  "dp:profile-PAM-r16@2026-12-10:ig"
+  "dp:profile-PAM-r16@2026-12-10:ig",
+  "gbl:profile-2A25C696-r10@2026-12-10:fb",
+  "gbl:profile-2A25C696-r10@2026-12-10:ig"
  ]
 }
