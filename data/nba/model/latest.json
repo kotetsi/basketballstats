@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-09T22:46:33+00:00",
+ "generated_at": "2026-12-10T10:24:04+00:00",
  "model": "mp-1.4",
- "lineups_at": "2026-12-09T06:45:02.164Z",
+ "lineups_at": "2026-12-10T10:23:45.714Z",
  "games_with_box": 1648,
  "games_played": 1668,
  "elo": {
@@ -10,272 +10,6 @@
   "log_loss": 0.651408072168883,
   "brier": 0.2269168201118303,
   "home_accuracy": 0.5116959064327485
- },
- "backtest": {
-  "n": 1099,
-  "log_loss": 0.6000543571063688,
-  "brier": 0.20607207269729608,
-  "accuracy": 0.6842584167424932,
-  "ece": 0.03930482256596905,
-  "margin_mae": 11.87527322200429,
-  "margin_rmse": 15.106745727195335,
-  "total_mae": 15.19426219981193,
-  "total_rmse": 20.42882292447014,
-  "pace_mae": 3.131480863298843,
-  "calibration": [
-   {
-    "lo": 0.0,
-    "hi": 0.1,
-    "n": 6,
-    "pred": 0.085,
-    "obs": 0.333
-   },
-   {
-    "lo": 0.1,
-    "hi": 0.2,
-    "n": 50,
-    "pred": 0.157,
-    "obs": 0.08
-   },
-   {
-    "lo": 0.2,
-    "hi": 0.3,
-    "n": 96,
-    "pred": 0.255,
-    "obs": 0.229
-   },
-   {
-    "lo": 0.3,
-    "hi": 0.4,
-    "n": 120,
-    "pred": 0.35,
-    "obs": 0.317
-   },
-   {
-    "lo": 0.4,
-    "hi": 0.5,
-    "n": 139,
-    "pred": 0.449,
-    "obs": 0.453
-   },
-   {
-    "lo": 0.5,
-    "hi": 0.6,
-    "n": 150,
-    "pred": 0.559,
-    "obs": 0.553
-   },
-   {
-    "lo": 0.6,
-    "hi": 0.7,
-    "n": 171,
-    "pred": 0.65,
-    "obs": 0.667
-   },
-   {
-    "lo": 0.7,
-    "hi": 0.8,
-    "n": 159,
-    "pred": 0.751,
-    "obs": 0.654
-   },
-   {
-    "lo": 0.8,
-    "hi": 0.9,
-    "n": 152,
-    "pred": 0.848,
-    "obs": 0.783
-   },
-   {
-    "lo": 0.9,
-    "hi": 1.0,
-    "n": 56,
-    "pred": 0.924,
-    "obs": 0.893
-   }
-  ],
-  "home_accuracy": 0.5450409463148317,
-  "elo_log_loss": 0.6046882513991606,
-  "elo_brier": 0.20744956142642057,
-  "elo_accuracy": 0.6851683348498635,
-  "by_season": {
-   "N2025": {
-    "n": 757,
-    "log_loss": 0.5816846093785775,
-    "brier": 0.19802960758027166,
-    "accuracy": 0.6974900924702774,
-    "ece": 0.03412153236459708,
-    "margin_mae": 11.985361661784067,
-    "margin_rmse": 15.237705232643453,
-    "total_mae": 15.367162259978196,
-    "total_rmse": 21.184492166114534,
-    "pace_mae": 3.1464749506300196,
-    "calibration": [
-     {
-      "lo": 0.0,
-      "hi": 0.1,
-      "n": 1,
-      "pred": 0.097,
-      "obs": 0.0
-     },
-     {
-      "lo": 0.1,
-      "hi": 0.2,
-      "n": 25,
-      "pred": 0.157,
-      "obs": 0.04
-     },
-     {
-      "lo": 0.2,
-      "hi": 0.3,
-      "n": 58,
-      "pred": 0.255,
-      "obs": 0.19
-     },
-     {
-      "lo": 0.3,
-      "hi": 0.4,
-      "n": 86,
-      "pred": 0.352,
-      "obs": 0.279
-     },
-     {
-      "lo": 0.4,
-      "hi": 0.5,
-      "n": 108,
-      "pred": 0.45,
-      "obs": 0.472
-     },
-     {
-      "lo": 0.5,
-      "hi": 0.6,
-      "n": 115,
-      "pred": 0.558,
-      "obs": 0.583
-     },
-     {
-      "lo": 0.6,
-      "hi": 0.7,
-      "n": 122,
-      "pred": 0.648,
-      "obs": 0.656
-     },
-     {
-      "lo": 0.7,
-      "hi": 0.8,
-      "n": 111,
-      "pred": 0.751,
-      "obs": 0.73
-     },
-     {
-      "lo": 0.8,
-      "hi": 0.9,
-      "n": 102,
-      "pred": 0.847,
-      "obs": 0.824
-     },
-     {
-      "lo": 0.9,
-      "hi": 1.0,
-      "n": 29,
-      "pred": 0.926,
-      "obs": 0.862
-     }
-    ],
-    "home_accuracy": 0.560105680317041,
-    "elo_log_loss": 0.5842587738626169,
-    "elo_brier": 0.1988541307185543,
-    "elo_accuracy": 0.6974900924702774
-   },
-   "N2026": {
-    "n": 342,
-    "log_loss": 0.6407148805857198,
-    "brier": 0.22387366946217185,
-    "accuracy": 0.6549707602339181,
-    "ece": 0.09956140350877192,
-    "margin_mae": 11.631597932784144,
-    "margin_rmse": 14.812756292676147,
-    "total_mae": 14.811556511081337,
-    "total_rmse": 18.647596749562908,
-    "pace_mae": 3.098292196311414,
-    "calibration": [
-     {
-      "lo": 0.0,
-      "hi": 0.1,
-      "n": 5,
-      "pred": 0.082,
-      "obs": 0.4
-     },
-     {
-      "lo": 0.1,
-      "hi": 0.2,
-      "n": 25,
-      "pred": 0.156,
-      "obs": 0.12
-     },
-     {
-      "lo": 0.2,
-      "hi": 0.3,
-      "n": 38,
-      "pred": 0.256,
-      "obs": 0.289
-     },
-     {
-      "lo": 0.3,
-      "hi": 0.4,
-      "n": 34,
-      "pred": 0.346,
-      "obs": 0.412
-     },
-     {
-      "lo": 0.4,
-      "hi": 0.5,
-      "n": 31,
-      "pred": 0.447,
-      "obs": 0.387
-     },
-     {
-      "lo": 0.5,
-      "hi": 0.6,
-      "n": 35,
-      "pred": 0.56,
-      "obs": 0.457
-     },
-     {
-      "lo": 0.6,
-      "hi": 0.7,
-      "n": 49,
-      "pred": 0.654,
-      "obs": 0.694
-     },
-     {
-      "lo": 0.7,
-      "hi": 0.8,
-      "n": 48,
-      "pred": 0.751,
-      "obs": 0.479
-     },
-     {
-      "lo": 0.8,
-      "hi": 0.9,
-      "n": 50,
-      "pred": 0.85,
-      "obs": 0.7
-     },
-     {
-      "lo": 0.9,
-      "hi": 1.0,
-      "n": 27,
-      "pred": 0.923,
-      "obs": 0.926
-     }
-    ],
-    "home_accuracy": 0.5116959064327485,
-    "elo_log_loss": 0.6499078844259547,
-    "elo_brier": 0.22647512004003112,
-    "elo_accuracy": 0.6578947368421053
-   }
-  }
  },
  "predictions": [
   {
@@ -294,13 +28,17 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.2967,
-   "margin": -6.3,
-   "total": 207.7,
+   "p_home": 0.3073,
+   "margin": -5.6,
+   "total": 208.0,
    "elo_p": 0.2764,
-   "out": [],
+   "out": [
+    "OG Anunoby",
+    "Jordan Clarkson",
+    "Kon Knueppel"
+   ],
    "h_absent": 0.0,
-   "a_absent": 0.0
+   "a_absent": 0.1
   },
   {
    "id": "401937108",
@@ -322,7 +60,13 @@
    "margin": 10.8,
    "total": 223.1,
    "elo_p": 0.8074,
-   "out": [],
+   "out": [
+    "Caleb Wilson",
+    "Paolo Banchero",
+    "Jonathan Isaac",
+    "Izaiyah Nelson",
+    "Noah Penda"
+   ],
    "h_absent": 0.0,
    "a_absent": 0.0
   },
@@ -342,13 +86,20 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.4053,
-   "margin": -1.2,
-   "total": 229.3,
+   "p_home": 0.4047,
+   "margin": -1.1,
+   "total": 229.4,
    "elo_p": 0.3762,
-   "out": [],
+   "out": [
+    "Johnny Furphy",
+    "Quenton Jackson",
+    "Ben Sheppard",
+    "Justin Champagnie",
+    "Tristan Vukcevic",
+    "Jamir Watkins"
+   ],
    "h_absent": 0.0,
-   "a_absent": 0.0
+   "a_absent": 0.043
   },
   {
    "id": "401938680",
@@ -366,13 +117,22 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.4997,
-   "margin": -2.8,
-   "total": 212.8,
+   "p_home": 0.5097,
+   "margin": -2.1,
+   "total": 213.2,
    "elo_p": 0.5792,
-   "out": [],
+   "out": [
+    "Cade Cunningham",
+    "Jalen Duren",
+    "Javonte Green",
+    "Taurean Prince",
+    "Paul Reed",
+    "Ariel Hukporti",
+    "Jaylen Brown",
+    "Dean Wade"
+   ],
    "h_absent": 0.0,
-   "a_absent": 0.0
+   "a_absent": 0.094
   },
   {
    "id": "401937110",
@@ -394,7 +154,10 @@
    "margin": 2.1,
    "total": 228.3,
    "elo_p": 0.6088,
-   "out": [],
+   "out": [
+    "Nolan Traore",
+    "Moritz Wagner"
+   ],
    "h_absent": 0.0,
    "a_absent": 0.0
   },
@@ -414,13 +177,16 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.6985,
-   "margin": 4.3,
-   "total": 236.4,
+   "p_home": 0.6991,
+   "margin": 4.4,
+   "total": 236.7,
    "elo_p": 0.7581,
-   "out": [],
+   "out": [
+    "Craig Porter",
+    "Nae'Qwan Tomlin"
+   ],
    "h_absent": 0.0,
-   "a_absent": 0.0
+   "a_absent": 0.017
   },
   {
    "id": "401937112",
@@ -438,13 +204,17 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.3589,
-   "margin": -4.2,
-   "total": 226.1,
+   "p_home": 0.3535,
+   "margin": -4.7,
+   "total": 226.4,
    "elo_p": 0.3636,
-   "out": [],
+   "out": [
+    "Trayce Jackson-Davis",
+    "Kawhi Leonard",
+    "Myles Turner"
+   ],
    "h_absent": 0.0,
-   "a_absent": 0.0
+   "a_absent": 0.021
   },
   {
    "id": "401938765",
@@ -462,13 +232,21 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.3743,
-   "margin": -2.8,
-   "total": 224.7,
+   "p_home": 0.3765,
+   "margin": -2.6,
+   "total": 224.9,
    "elo_p": 0.3652,
-   "out": [],
+   "out": [
+    "Jrue Holiday",
+    "Vit Krejci",
+    "Damian Lillard",
+    "Shaedon Sharpe",
+    "Tarik Biberovic",
+    "Sergio de Larrea",
+    "Dereck Lively"
+   ],
    "h_absent": 0.0,
-   "a_absent": 0.0
+   "a_absent": 0.079
   },
   {
    "id": "401937113",
@@ -490,7 +268,14 @@
    "margin": -0.9,
    "total": 221.2,
    "elo_p": 0.5319,
-   "out": [],
+   "out": [
+    "Chet Holmgren",
+    "Thomas Sorber",
+    "Cason Wallace",
+    "Jalen Williams",
+    "Jaylin Williams",
+    "Mark Williams"
+   ],
    "h_absent": 0.0,
    "a_absent": 0.0
   },
@@ -514,7 +299,12 @@
    "margin": 1.3,
    "total": 225.3,
    "elo_p": 0.4339,
-   "out": [],
+   "out": [
+    "Spencer Jones",
+    "Jimmy Butler",
+    "Moses Moody",
+    "Kristaps Porzingis"
+   ],
    "h_absent": 0.0,
    "a_absent": 0.0
   },
@@ -534,13 +324,18 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.8672,
-   "margin": 10.8,
-   "total": 224.0,
+   "p_home": 0.8353,
+   "margin": 7.1,
+   "total": 223.8,
    "elo_p": 0.9197,
-   "out": [],
-   "h_absent": 0.0,
-   "a_absent": 0.0
+   "out": [
+    "Josh Green",
+    "Jaren Jackson",
+    "Svi Mykhailiuk",
+    "Luka Doncic"
+   ],
+   "h_absent": 0.156,
+   "a_absent": 0.004
   },
   {
    "id": "401937116",
@@ -562,7 +357,14 @@
    "margin": -13.1,
    "total": 227.7,
    "elo_p": 0.0612,
-   "out": [],
+   "out": [
+    "LaMelo Ball",
+    "Jaylen Clark",
+    "Donte DiVincenzo",
+    "Anthony Edwards",
+    "Ben Simmons",
+    "Zach LaVine"
+   ],
    "h_absent": 0.0,
    "a_absent": 0.0
   },
@@ -586,7 +388,10 @@
    "margin": -9.2,
    "total": 223.9,
    "elo_p": 0.1663,
-   "out": [],
+   "out": [
+    "Bradley Beal",
+    "Jordan Miller"
+   ],
    "h_absent": 0.0,
    "a_absent": 0.0
   },
@@ -874,6 +679,78 @@
    "margin": -5.1,
    "total": 217.8,
    "elo_p": 0.3318,
+   "out": [],
+   "h_absent": 0.0,
+   "a_absent": 0.0
+  },
+  {
+   "id": "401910101",
+   "date": "2026-12-13T23:00Z",
+   "home": {
+    "id": "4",
+    "abbr": "CHI",
+    "name": "Chicago Bulls",
+    "score": 0
+   },
+   "away": {
+    "id": "10",
+    "abbr": "HOU",
+    "name": "Houston Rockets",
+    "score": 0
+   },
+   "neutral": false,
+   "p_home": 0.1948,
+   "margin": -9.6,
+   "total": 230.9,
+   "elo_p": 0.1639,
+   "out": [],
+   "h_absent": 0.0,
+   "a_absent": 0.0
+  },
+  {
+   "id": "401910102",
+   "date": "2026-12-14T00:00Z",
+   "home": {
+    "id": "24",
+    "abbr": "SA",
+    "name": "San Antonio Spurs",
+    "score": 0
+   },
+   "away": {
+    "id": "12",
+    "abbr": "LAC",
+    "name": "LA Clippers",
+    "score": 0
+   },
+   "neutral": false,
+   "p_home": 0.9104,
+   "margin": 15.5,
+   "total": 218.7,
+   "elo_p": 0.9348,
+   "out": [],
+   "h_absent": 0.0,
+   "a_absent": 0.0
+  },
+  {
+   "id": "401910103",
+   "date": "2026-12-14T02:00Z",
+   "home": {
+    "id": "23",
+    "abbr": "SAC",
+    "name": "Sacramento Kings",
+    "score": 0
+   },
+   "away": {
+    "id": "3",
+    "abbr": "NO",
+    "name": "New Orleans Pelicans",
+    "score": 0
+   },
+   "neutral": false,
+   "p_home": 0.3909,
+   "margin": -1.8,
+   "total": 233.6,
+   "elo_p": 0.3822,
    "out": [],
    "h_absent": 0.0,
    "a_absent": 0.0
