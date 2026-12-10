@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-10T14:46:51.819Z",
+ "updated": "2026-12-10T18:08:08.933Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
-  "n": 5,
-  "better": 2,
+  "n": 6,
+  "better": 3,
   "worse": 3,
-  "avgClv": -0.0582
+  "avgClv": -0.0467
  },
  "byKind": {
   "ml": {
@@ -22,10 +22,10 @@
    "avgClv": -0.0272
   },
   "tot": {
-   "n": 0,
-   "better": 0,
+   "n": 1,
+   "better": 1,
    "worse": 0,
-   "avgClv": null
+   "avgClv": -0.0007
   },
   "prop": {
    "n": 3,
@@ -335,7 +335,12 @@
    "sel": "over 171.5",
    "odds": 1.87,
    "kind": "tot",
-   "s": "open"
+   "s": "better",
+   "close": 1.76,
+   "pc": 0.5344,
+   "clv": -0.0007,
+   "move": 0.0625,
+   "at": "2026-12-10T17:58:03.798Z"
   },
   {
    "round": 16,
