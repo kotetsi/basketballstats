@@ -61,7 +61,7 @@ Novasports (Ελλάδα), Movistar Plus+ (Ισπανία), Arena Sport (Σερ�
 16 | ULK | IST | Novasports 4 | Baloncesto por M+ 3 | - | S Sport / S Sport Plus
 16 | ZAL | BAS | Novasports 5 | Baloncesto por M+ 2 | -
 16 | HTA | ASV | Novasports 2 | Baloncesto por M+ 5 | -
-16 | PAM | RED | Novasports Prime | M+ Vamos | -
+16 | PAM | RED | Novasports Prime | M+ Vamos | Arena Sport Premium 2
 16 | MIL | MUN | Novasports 3 | Baloncesto por M+ 4 | -
 16 | PRS | MAD | Novasports Start | Baloncesto por M+ | -
 16 | DUB | BES | Novasports 4 | Baloncesto por M+ 3 | - | S Sport / S Sport Plus
