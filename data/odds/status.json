@@ -1,7 +1,7 @@
 {
  "oddspapi": {
   "month": "2026-12",
-  "calls": 119,
+  "calls": 122,
   "fixtures": [
    {
     "id": "id1100013873263238",
@@ -161,6 +161,9 @@
    ],
    "id1100013873263246": [
     "mid"
+   ],
+   "id1100013873263248": [
+    "mid"
    ]
   },
   "props": {
@@ -171,7 +174,8 @@
    "id1100013873263252": 5823,
    "id1100013873263256": 0,
    "id1100013874158086": 5773,
-   "id1100013873263246": 6266
+   "id1100013873263246": 6266,
+   "id1100013873263248": 4374
   },
   "propDone": {
    "id1100013873263238": [
@@ -192,6 +196,9 @@
     "mid"
    ],
    "id1100013873263246": [
+    "mid"
+   ],
+   "id1100013873263248": [
     "mid"
    ]
   },
@@ -216,8 +223,8 @@
    },
    "id1100013873263244": {
     "mid": {
-     "count": 1,
-     "lastAttempt": "2026-12-10T00:14:46.309Z"
+     "count": 2,
+     "lastAttempt": "2026-12-10T10:33:08.260Z"
     }
    },
    "id1100013873263252": {
@@ -228,8 +235,8 @@
    },
    "id1100013873263256": {
     "mid": {
-     "count": 1,
-     "lastAttempt": "2026-12-10T00:14:46.309Z"
+     "count": 2,
+     "lastAttempt": "2026-12-10T10:33:08.260Z"
     }
    },
    "id1100013874158086": {
@@ -243,24 +250,30 @@
      "count": 1,
      "lastAttempt": "2026-12-10T00:14:46.309Z"
     }
+   },
+   "id1100013873263248": {
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-10T10:33:08.260Z"
+    }
    }
   }
  },
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-10T05:26:11.796Z",
- "lastSuccess": "2026-12-10T05:26:11.796Z",
- "events": 0,
- "matched": 0,
- "added": 0,
+ "lastCall": "2026-12-10T10:33:11.520Z",
+ "lastSuccess": "2026-12-10T10:33:11.520Z",
+ "events": 3,
+ "matched": 1,
+ "added": 1295,
  "quota": {
-  "used": 119,
+  "used": 122,
   "cap": 240,
   "month": "2026-12"
  },
- "lastChange": "2026-12-10T00:14:56.349Z",
- "propAdded": 0,
+ "lastChange": "2026-12-10T10:33:11.520Z",
+ "propAdded": 1121,
  "playerNames": {
   "607378": "Papanikolaou, Kostas",
   "607568": "Larkin, Shane",
@@ -368,6 +381,7 @@
   "1307752": "Carr, Marcus",
   "1318564": "McKinley Wright",
   "1319308": "Ayayi, Joel",
+  "1320568": "Nowell, Jaylen",
   "1320588": "Da Silva, Oscar",
   "1321402": "Umude, Stanley",
   "1324396": "Burnell, Jason",
@@ -506,11 +520,11 @@
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-10T05:26:12.299Z",
+   "lastRun": "2026-12-10T10:33:11.901Z",
    "checked": "2026-12-10T03:00:00.000Z",
    "games": 20,
    "unmatched": 70,
-   "added": 8,
+   "added": 0,
    "error": null
   }
  }
