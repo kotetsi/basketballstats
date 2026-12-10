@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T15:37:05.263Z",
+ "updated": "2026-12-10T04:35:31.795Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -335,6 +335,14 @@
    "sel": "over 171.5",
    "odds": 1.87,
    "kind": "tot",
+   "s": "open"
+  },
+  {
+   "round": 16,
+   "game": "PRS-MAD",
+   "sel": "Campazzo ασίστ under 6.5",
+   "odds": 1.93,
+   "kind": "prop",
    "s": "open"
   }
  ]
