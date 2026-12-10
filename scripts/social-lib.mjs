@@ -123,7 +123,7 @@ export async function postTo(net, p) {
     return ytUpload(vid, { title: /#shorts/i.test(title) ? title : `${title.slice(0, 90)} #Shorts`, description: `${p.text}\n\nΌλα τα στατιστικά της EuroLeague: https://basketballstats.eu`, tags });
   }
   if (net === 'discord') {
-    const hook = DCH(p.pick ? E.DISCORD_WEBHOOK_PICKS : E.DISCORD_WEBHOOK_STAT);
+    const hook = DCH(p.pick ? E.DISCORD_WEBHOOK_PICKS : p.discord === 'news' ? (E.DISCORD_WEBHOOK_NEWS || E.DISCORD_WEBHOOK_STAT) : E.DISCORD_WEBHOOK_STAT);   // νέα άρθρα: #ανακοινώσεις αν υπάρχει webhook, αλλιώς #στατιστικό-της-ημέρας
     if (!hook) return 0;   // δεν υπάρχει webhook για αυτό το είδος ανάρτησης
     return discordSend(hook, p.textDiscord || p.text, img);
   }

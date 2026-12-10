@@ -69,7 +69,7 @@ if (D && (!ONLY || ONLY === 'stat') && !state.posted.some(k => k.startsWith(`sta
   for (const { p, G } of all) {
     const last = G[G.length - 1]; if (last[1] !== D) continue;
     const c = teamOf(p), who = `${tn(c)} · EuroLeague ${SEAS}`.replace(/\s·\s$/, ''), name = grName(p.n);
-    const base = { team: team(c), who, player: name };
+    const base = { team: team(c), who, player: name, url: p.s ? `${SITE}/paiktis/${p.s}/` : '' };
     // 1. σερί αγώνων με 20+ πόντους
     const s = activeStreak(G, x => x[8] >= 20);
     if (s >= 3) {
@@ -109,15 +109,15 @@ if (D && (!ONLY || ONLY === 'stat') && !state.posted.some(k => k.startsWith(`sta
   // εφεδρικό: ο κορυφαίος σε PIR της βραδιάς (υπάρχει πάντα όταν υπήρξαν αγώνες)
   if (!C.length) {
     const top = all.filter(o => o.G[o.G.length - 1][1] === D).sort((a, b) => b.G[b.G.length - 1][25] - a.G[a.G.length - 1][25])[0];
-    if (top) { const x = top.G[top.G.length - 1], c = teamOf(top.p); C.push({ score: 1, card: { team: team(c), who: `${tn(c)} · MVP της βραδιάς`, player: grName(top.p.n), big: String(x[25]), bigLabel: 'PIR', line: `${x[8]} πόντοι, ${x[15] + x[16]} ριμπάουντ, ${x[17]} ασίστ κόντρα ${vs(x[2])}.`, bars: barsOf(top.G, 25, 5) }, caption: `MVP της βραδιάς ο ${grName(top.p.n)}: ${x[25]} PIR με ${x[8]} πόντους, ${x[15] + x[16]} ριμπάουντ και ${x[17]} ασίστ.` }); }
+    if (top) { const x = top.G[top.G.length - 1], c = teamOf(top.p); C.push({ score: 1, card: { team: team(c), who: `${tn(c)} · MVP της βραδιάς`, player: grName(top.p.n), url: top.p.s ? `${SITE}/paiktis/${top.p.s}/` : '', big: String(x[25]), bigLabel: 'PIR', line: `${x[8]} πόντοι, ${x[15] + x[16]} ριμπάουντ, ${x[17]} ασίστ κόντρα ${vs(x[2])}.`, bars: barsOf(top.G, 25, 5) }, caption: `MVP της βραδιάς ο ${grName(top.p.n)}: ${x[25]} PIR με ${x[8]} πόντους, ${x[15] + x[16]} ριμπάουντ και ${x[17]} ασίστ.` }); }
   }
   C.sort((a, b) => b.score - a.score);
   if (C[0]) {
-    const w = C[0], text = `📊 Στατιστικό της ημέρας\n\n${w.caption}\n\nΌλα τα στατιστικά: basketballstats.eu\n\n#EuroLeague #μπάσκετ #basketball`;
+    const w = C[0], more = w.card.url ? `📈 Όλα τα νούμερά του και η φόρμα του: ${w.card.url}` : 'Όλα τα στατιστικά: basketballstats.eu', text = `📊 Στατιστικό της ημέρας\n\n${w.caption}\n\n${more}\n\n#EuroLeague #μπάσκετ #basketball`;
     await fs.mkdir(outDir, { recursive: true });
     const img = path.join(outDir, 'stat.png'), vid = path.join(outDir, 'stat.mp4');
     if (!DRY) await render(statCardHtml(w.card), img, 1080, 1350), await renderVideo(statStoryHtml(w.card), vid);
-    plan.items.push({ key: `stat:${D}`, ytTitle: w.caption.split(/(?<=[.!])\s/)[0].replace(/[.!]$/, ''), image: path.relative(ROOT, img), video: path.relative(ROOT, vid), text, short: `📊 ${w.caption.split('\n')[0]} basketballstats.eu`, kinds: ['post', 'reel', 'story'], alt: w.caption.split('\n')[0] });
+    plan.items.push({ key: `stat:${D}`, ytTitle: w.caption.split(/(?<=[.!])\s/)[0].replace(/[.!]$/, ''), image: path.relative(ROOT, img), video: path.relative(ROOT, vid), text, short: `📊 ${w.caption.split('\n')[0]} basketballstats.eu`, textIg: w.card.url ? text.replace(more, '📈 Όλα τα νούμερά του στο basketballstats.eu (link στο προφίλ)') : text, link: w.card.url || undefined, kinds: ['post', 'reel', 'story'], alt: w.caption.split('\n')[0] });
     console.log(`Στατιστικό της ημέρας (${D}, ${C.length} υποψήφια, βαθμός ${w.score}):\n${w.caption}`);
   }
 }
@@ -291,6 +291,32 @@ if ((!ONLY || ONLY === 'pick') && !state.posted.some(k => k.startsWith(`pick:${t
     plan.items.push({ key: `pick:${today}`, image: path.relative(ROOT, img), video: path.relative(ROOT, vid), text, textIg: text.replace(`📝 Η ανάλυση: ${link}`, '📝 Η ανάλυση στο basketballstats.eu (link στο προφίλ)'),
       short: `🎯 Pick της ημέρας: ${tn(t.h)} – ${tn(t.a)} · ${t.l}${t.o ? ` @${Number(t.o).toFixed(2)}` : ''} · ανάλυση στο basketballstats.eu · 21+ Παίζουμε υπεύθυνα`, link, kinds: ['post', 'story'], gameStart: t.start.toISOString(), pick: true });
     console.log(`Pick της ημέρας: ${tn(t.h)} – ${tn(t.a)} · ${t.l}`);
+  }
+}
+// Νέο άρθρο: το καθημερινό άρθρο παίκτη (articles/*.md με date σήμερα ή χθες) πάει σε όλα τα δίκτυα με link προς το site.
+// Μόνο όταν η σελίδα είναι ήδη live (το άρθρο ανεβαίνει μετά την έγκριση του Νίκου· αν δεν είναι έτοιμο, το πιάνει η εκτέλεση των 18:10).
+if (!ONLY || ONLY === 'art') {
+  const { parseArticle, articleCardHtml } = await import('./article-card.mjs');
+  const files = (await fs.readdir(path.join(ROOT, 'articles')).catch(() => [])).filter(f => f.endsWith('.md') && !f.startsWith('_'));
+  const A = [];
+  for (const f of files) { const a = parseArticle(await fs.readFile(path.join(ROOT, 'articles', f), 'utf8')); if (a && a.title && a.slug && a.draft !== 'true' && [today, yesterday].includes(a.date)) A.push(a); }
+  for (const a of A.sort((x, y) => x.date.localeCompare(y.date)).slice(-2)) {
+    if (state.posted.some(k => k.startsWith(`art:${a.slug}:`))) continue;
+    const link = `${SITE}/arthra/${a.slug}/`;
+    if (!DRY && !(await fetch(link, { method: 'HEAD' }).then(r => r.ok).catch(() => false))) { console.log('Άρθρο όχι ακόμη live, αργότερα:', link); continue; }
+    const pl = a.players[0] && data.players.find(p => p.s === a.players[0][1]), c = pl && pl.t.split(';').pop();
+    const card = { title: a.title, description: a.description, player: pl ? grName(pl.n) : '', who: c ? `${tn(c)} · EuroLeague ${SEAS}` : '', team: c ? team(c) : null };
+    const q = a.heads.find(h => /[;?]$/.test(h));   // π.χ. «Αξίζει στο Fantasy;» → δόλωμα για το κλικ
+    const hook = q ? `${q.replace(/\?$/, ';')} Η απάντηση στο άρθρο 👇` : 'Όλη η ιστορία και τα νούμερα στο άρθρο 👇';
+    const tags = `#EuroLeague #μπάσκετ${/fantasy/i.test(a.body) ? ' #EuroLeagueFantasy' : ''}`;
+    const text = `📰 Νέο άρθρο\n\n${a.title}\n\n${a.description}\n\n${hook}\n${link}\n\n${tags}`;
+    await fs.mkdir(outDir, { recursive: true });
+    const img = path.join(outDir, `art-${a.slug.slice(0, 40)}.png`), vid = path.join(outDir, `art-${a.slug.slice(0, 40)}.mp4`);
+    if (!DRY) { await render(articleCardHtml(card), img, 1080, 1350); await stillVideo(img, vid); }
+    plan.items.push({ key: `art:${a.slug}`, image: path.relative(ROOT, img), video: path.relative(ROOT, vid), text,
+      textIg: text.replace(`\n${link}`, '\nΤο άρθρο: basketballstats.eu (link στο προφίλ)'),
+      short: `📰 ${a.title} · ${link}`, link, linkText: link, kinds: ['post', 'story'], nets: ['fb', 'ig', 'telegram', 'discord', 'threads', 'bluesky', 'x', 'viber'], discord: 'news', alt: a.title });
+    console.log('Νέο άρθρο στα social:', a.title);
   }
 }
 await fs.mkdir(path.dirname(PLAN), { recursive: true });
