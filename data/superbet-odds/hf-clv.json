@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-10T18:08:08.933Z",
+ "updated": "2026-12-10T19:38:40.781Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
-  "n": 6,
+  "n": 7,
   "better": 3,
-  "worse": 3,
-  "avgClv": -0.0467
+  "worse": 4,
+  "avgClv": -0.0615
  },
  "byKind": {
   "ml": {
@@ -28,10 +28,10 @@
    "avgClv": -0.0007
   },
   "prop": {
-   "n": 3,
+   "n": 4,
    "better": 1,
-   "worse": 2,
-   "avgClv": -0.0892
+   "worse": 3,
+   "avgClv": -0.1046
   }
  },
  "picks": [
@@ -356,7 +356,12 @@
    "sel": "Mirotic πόντοι under 13.5",
    "odds": 1.72,
    "kind": "prop",
-   "s": "open"
+   "s": "worse",
+   "close": 1.85,
+   "pc": 0.5027,
+   "clv": -0.1354,
+   "move": -0.0703,
+   "at": "2026-12-10T19:28:36.068Z"
   }
  ]
 }
