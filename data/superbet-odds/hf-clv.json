@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-10T19:38:40.781Z",
+ "updated": "2026-12-10T19:48:44.218Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
-  "n": 7,
-  "better": 3,
+  "n": 9,
+  "better": 5,
   "worse": 4,
-  "avgClv": -0.0615
+  "avgClv": -0.0241
  },
  "byKind": {
   "ml": {
@@ -16,10 +16,10 @@
    "avgClv": null
   },
   "hc": {
-   "n": 2,
-   "better": 1,
+   "n": 3,
+   "better": 2,
    "worse": 1,
-   "avgClv": -0.0272
+   "avgClv": -0.0074
   },
   "tot": {
    "n": 1,
@@ -28,10 +28,10 @@
    "avgClv": -0.0007
   },
   "prop": {
-   "n": 4,
-   "better": 1,
+   "n": 5,
+   "better": 2,
    "worse": 3,
-   "avgClv": -0.1046
+   "avgClv": -0.0425
   }
  },
  "picks": [
@@ -319,7 +319,12 @@
    "sel": "1 +4.5",
    "odds": 1.85,
    "kind": "hc",
-   "s": "open"
+   "s": "better",
+   "close": 1.68,
+   "pc": 0.5579,
+   "clv": 0.0321,
+   "move": 0.1012,
+   "at": "2026-12-10T16:37:32.720Z"
   },
   {
    "round": 16,
@@ -348,7 +353,12 @@
    "sel": "Campazzo ασίστ under 6.5",
    "odds": 1.93,
    "kind": "prop",
-   "s": "open"
+   "s": "better",
+   "close": 1.56,
+   "pc": 0.5927,
+   "clv": 0.1439,
+   "move": 0.2372,
+   "at": "2026-12-10T16:37:32.720Z"
   },
   {
    "round": 16,
