@@ -1070,3 +1070,28 @@ Facundo Campazzo arka adale sorununun ardından dönüyor. Beş hafta (10–14) 
 Bu sezon maç başına 4.9 asist yapıyor ve 10 maçının yalnızca **2'sinde** 6.5'i geçti (Hapoel'e karşı 7, Fenerbahçe'ye karşı 10). Model alta yaklaşık %59 veriyor. Piyasa da şimdiden bu yöne gidiyor: Superbet'te alt oranı bir günde 1.95'ten 1.60'a düştü.
 
 Risk: Maledon sakat, bu yüzden top Campazzo'nun elinde daha fazla kalabilir. Paris de çok hücumlu, hızlı bir oyun oynuyor. Uzatma dahildir.
+
+16 | PAM-RED | Mirotic πόντοι under 13.5 | 1.72
+Ο Νίκολα Μίροτιτς παίζει σταθερά περίπου **17 λεπτά** ανά ματς από τότε που επέστρεψε από τον τραυματισμό. Στα πέντε τελευταία του παιχνίδια έβαλε **4, 12, 11, 8 και 11** πόντους, όλα κάτω από τη γραμμή. Στο προηγούμενο ματς με την Εφές σταμάτησε στους 11 σε 18 λεπτά.
+
+Φέτος έχει μείνει κάτω από τους 13.5 πόντους σε **9 από τα 11** παιχνίδια του. Τους πέρασε μόνο με 22 και 19, και τα δύο στις πρώτες αγωνιστικές. Το μοντέλο μας τον βλέπει γύρω στους **10.7** πόντους και δίνει περίπου **70%** για το under, ενώ η απόδοση 1.72 αντιστοιχεί σε περίπου 54%.
+
+EN:
+Nikola Mirotic has been playing a steady **17 minutes** or so per game since returning from injury. In his last five games he scored **4, 12, 11, 8 and 11** points, all under the line. Last time out, against Efes, he stopped at 11 in 18 minutes.
+
+He has stayed under 13.5 points in **9 of his 11** games this season, going over only with 22 and 19, both in the opening rounds. Our model sees him at around **10.7** points and gives the under about **70%**, while odds of 1.72 imply about 54%.
+
+ES:
+Nikola Mirotic juega de forma estable unos **17 minutos** por partido desde que volvió de la lesión. En sus últimos cinco partidos anotó **4, 12, 11, 8 y 11** puntos, todos por debajo de la línea. En el último, ante el Efes, se quedó en 11 en 18 minutos.
+
+Se ha quedado por debajo de 13,5 puntos en **9 de sus 11** partidos esta temporada; solo los superó con 22 y 19, ambos en las primeras jornadas. Nuestro modelo lo ve en torno a **10,7** puntos y da al under alrededor de un **70%**, mientras que la cuota 1,72 implica cerca del 54%.
+
+SR:
+Nikola Mirotić od povratka posle povrede igra stabilno oko **17 minuta** po utakmici. U poslednjih pet utakmica postigao je **4, 12, 11, 8 i 11** poena, svaki put ispod linije. Poslednji put, protiv Efesa, stao je na 11 poena za 18 minuta.
+
+Ove sezone ostao je ispod 13,5 poena u **9 od 11** utakmica; prešao ju je samo sa 22 i 19, oba puta u prvim kolima. Naš model ga vidi na oko **10,7** poena i daje andu oko **70%**, dok kvota 1,72 odgovara verovatnoći od oko 54%.
+
+TR:
+Nikola Mirotic sakatlıktan döndüğünden beri maç başına istikrarlı şekilde yaklaşık **17 dakika** oynuyor. Son beş maçında **4, 12, 11, 8 ve 11** sayı attı, hepsi çizginin altında. Son maçında Efes karşısında 18 dakikada 11 sayıda kaldı.
+
+Bu sezon 11 maçının **9'unda** 13.5 sayının altında kaldı; çizgiyi yalnızca 22 ve 19 sayıyla, ikisi de ilk haftalarda geçti. Modelimiz onu yaklaşık **10.7** sayıda görüyor ve alta yaklaşık **%70** veriyor; 1.72 oranı ise yaklaşık %54'e karşılık geliyor.
