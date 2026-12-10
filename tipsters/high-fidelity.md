@@ -1035,3 +1035,38 @@ Kaunas'taki toplam sayı çizgisi 171.5, ama modelimiz yaklaşık **178 sayı** 
 Baskonia'nın kadrosunda artık ilk iki maçında 20 ve 23 PIR yapan Zacharie Perrin var ve Zalgiris yaklaşık 9 sayı farkla favori.
 
 Risk: Zalgiris erken açılırsa sonlarda tempo düşer. Modelin toplamları piyasaya göre ne kadar iyi tahmin ettiğini henüz ölçmedik. Uzatma dahildir.
+
+16 | PRS-MAD | Campazzo ασίστ under 6.5 | 1.93
+Ο Φακούντο Καμπάτσο γυρίζει από πρόβλημα στον οπίσθιο μηριαίο. Έχασε πέντε αγωνιστικές (10η–14η) και στην επιστροφή του με την Μπαρτσελόνα έπαιξε **17 λεπτά**, με 5 πόντους και 5 ασίστ. Το μοντέλο μας τον βλέπει γύρω στα 19 λεπτά στο Παρίσι και περιμένει **4,6 ασίστ**.
+
+Φέτος έχει 4,9 ασίστ ανά αγώνα, και μόνο σε **2 από τους 10** αγώνες του πέρασε τις 6,5 (7 με τη Χάποελ, 10 με τη Φενέρ). Το μοντέλο δίνει περίπου 59% στο under. Η αγορά κινείται ήδη προς τα εκεί: στη Superbet το under έπεσε από 1,95 σε 1,60 μέσα σε μία μέρα.
+
+Το ρίσκο: ο Μαλεντόν λείπει τραυματίας, οπότε η μπάλα μπορεί να μείνει περισσότερο στα χέρια του Καμπάτσο. Και η Παρί παίζει γρήγορα, με πολλές κατοχές. Μετράει και η παράταση.
+
+EN:
+Facundo Campazzo is coming back from a hamstring problem. He missed five rounds (10 to 14), and in his return against Barcelona he played **17 minutes**, with 5 points and 5 assists. Our model expects about 19 minutes in Paris and **4.6 assists**.
+
+This season he averages 4.9 assists, and he has gone over 6.5 in only **2 of his 10** games (7 against Hapoel, 10 against Fenerbahce). The model gives the under about 59%. The market is already moving that way: at Superbet the under dropped from 1.95 to 1.60 in a single day.
+
+The risk: Maledon is out injured, so the ball may stay in Campazzo's hands more. And Paris play fast, with a lot of possessions. Overtime counts.
+
+ES:
+Facundo Campazzo vuelve de un problema en el isquiotibial. Se perdió cinco jornadas (de la 10 a la 14) y en su regreso ante el Barça jugó **17 minutos**, con 5 puntos y 5 asistencias. Nuestro modelo espera unos 19 minutos en París y **4,6 asistencias**.
+
+Esta temporada promedia 4,9 asistencias y solo ha superado las 6,5 en **2 de sus 10** partidos (7 ante el Hapoel y 10 ante el Fenerbahçe). El modelo da al under alrededor de un 59%. El mercado ya va en esa dirección: en Superbet el under bajó de 1,95 a 1,60 en un solo día.
+
+El riesgo: Maledon está lesionado, así que el balón puede pasar más tiempo en manos de Campazzo. Y el Paris juega rápido, con muchas posesiones. La prórroga cuenta.
+
+SR:
+Fakundo Kampaco se vraća posle problema sa zadnjom ložom. Propustio je pet kola (od 10. do 14), a u povratku protiv Barselone igrao je **17 minuta**, uz 5 poena i 5 asistencija. Naš model očekuje oko 19 minuta u Parizu i **4,6 asistencija**.
+
+Ove sezone ima 4,9 asistencija po utakmici, a preko 6,5 je otišao samo na **2 od 10** utakmica (7 protiv Hapoela, 10 protiv Fenerbahčea). Model daje andu oko 59%. Tržište se već kreće u tom pravcu: u Superbetu je kvota na andu pala sa 1,95 na 1,60 za samo jedan dan.
+
+Rizik: Maledon je povređen, pa lopta može duže da ostaje u Kampacovim rukama. A Pariz igra brzo, sa mnogo napada. Produžetak se računa.
+
+TR:
+Facundo Campazzo arka adale sorununun ardından dönüyor. Beş hafta (10–14) kaçırdı ve Barcelona karşısındaki dönüşünde **17 dakika** oynayıp 5 sayı, 5 asist üretti. Modelimiz Paris'te yaklaşık 19 dakika ve **4.6 asist** bekliyor.
+
+Bu sezon maç başına 4.9 asist yapıyor ve 10 maçının yalnızca **2'sinde** 6.5'i geçti (Hapoel'e karşı 7, Fenerbahçe'ye karşı 10). Model alta yaklaşık %59 veriyor. Piyasa da şimdiden bu yöne gidiyor: Superbet'te alt oranı bir günde 1.95'ten 1.60'a düştü.
+
+Risk: Maledon sakat, bu yüzden top Campazzo'nun elinde daha fazla kalabilir. Paris de çok hücumlu, hızlı bir oyun oynuyor. Uzatma dahildir.
