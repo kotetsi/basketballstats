@@ -1,7 +1,7 @@
 {
  "oddspapi": {
   "month": "2026-12",
-  "calls": 122,
+  "calls": 127,
   "fixtures": [
    {
     "id": "id1100013873263238",
@@ -139,10 +139,12 @@
   "fixturesDay": "2026-12-10",
   "done": {
    "id1100013873263238": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263242": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263240": [
     "mid"
@@ -164,25 +166,39 @@
    ],
    "id1100013873263248": [
     "mid"
+   ],
+   "id1100013873263250": [
+    "mid"
+   ],
+   "id1100013873263254": [
+    "mid"
+   ],
+   "id1100013873263564": [
+    "mid"
    ]
   },
   "props": {
-   "id1100013873263238": 6916,
-   "id1100013873263242": 6251,
+   "id1100013873263238": 8072,
+   "id1100013873263242": 7115,
    "id1100013873263240": 6503,
    "id1100013873263244": 0,
    "id1100013873263252": 5823,
    "id1100013873263256": 0,
    "id1100013874158086": 5773,
    "id1100013873263246": 6266,
-   "id1100013873263248": 4374
+   "id1100013873263248": 4374,
+   "id1100013873263250": 8930,
+   "id1100013873263254": 3666,
+   "id1100013873263564": 5107
   },
   "propDone": {
    "id1100013873263238": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263242": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263240": [
     "mid"
@@ -200,6 +216,15 @@
    ],
    "id1100013873263248": [
     "mid"
+   ],
+   "id1100013873263250": [
+    "mid"
+   ],
+   "id1100013873263254": [
+    "mid"
+   ],
+   "id1100013873263564": [
+    "mid"
    ]
   },
   "propAttempts": {
@@ -207,12 +232,20 @@
     "mid": {
      "count": 1,
      "lastAttempt": "2026-12-10T00:14:46.309Z"
+    },
+    "close": {
+     "count": 1,
+     "lastAttempt": "2026-12-10T14:28:39.992Z"
     }
    },
    "id1100013873263242": {
     "mid": {
      "count": 1,
      "lastAttempt": "2026-12-10T00:14:46.309Z"
+    },
+    "close": {
+     "count": 1,
+     "lastAttempt": "2026-12-10T14:28:39.992Z"
     }
    },
    "id1100013873263240": {
@@ -256,24 +289,42 @@
      "count": 1,
      "lastAttempt": "2026-12-10T10:33:08.260Z"
     }
+   },
+   "id1100013873263250": {
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-10T14:28:39.992Z"
+    }
+   },
+   "id1100013873263254": {
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-10T14:28:39.992Z"
+    }
+   },
+   "id1100013873263564": {
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-10T14:28:39.992Z"
+    }
    }
   }
  },
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-10T12:09:38.455Z",
- "lastSuccess": "2026-12-10T12:09:38.455Z",
- "events": 0,
- "matched": 0,
- "added": 0,
+ "lastCall": "2026-12-10T14:28:49.289Z",
+ "lastSuccess": "2026-12-10T14:28:49.289Z",
+ "events": 5,
+ "matched": 5,
+ "added": 8877,
  "quota": {
-  "used": 122,
+  "used": 127,
   "cap": 240,
   "month": "2026-12"
  },
- "lastChange": "2026-12-10T10:33:11.520Z",
- "propAdded": 0,
+ "lastChange": "2026-12-10T14:28:49.289Z",
+ "propAdded": 8116,
  "playerNames": {
   "607378": "Papanikolaou, Kostas",
   "607568": "Larkin, Shane",
@@ -302,6 +353,7 @@
   "921804": "Kramer, David",
   "922124": "Lessort, Mathias",
   "922446": "Ntilikina, Frank",
+  "923020": "Fall, Moustapha",
   "923180": "Lighty, David",
   "924294": "Yabusele, Guerschon",
   "924336": "Brizuela, Dario",
@@ -377,7 +429,7 @@
   "1304652": "Wright, Moses",
   "1304676": "Walker IV, Lonnie",
   "1307672": "Waters, Tremont",
-  "1307712": "Brissett, Oshea",
+  "1307712": "Brissett, Oshae",
   "1307752": "Carr, Marcus",
   "1318564": "McKinley Wright",
   "1319308": "Ayayi, Joel",
@@ -425,6 +477,7 @@
   "1607956": "Besson, Hugo",
   "1608026": "Vildoza, Luca",
   "1608032": "Shields, Shavon",
+  "1608042": "Sedekerskis, Tadas",
   "1608076": "Maledon, Theo",
   "1608256": "Marinkovic, Vanja",
   "1608324": "Ndiaye, Mbaye",
@@ -505,22 +558,22 @@
  "providers": {
   "theoddsapi": {
    "provider": "theoddsapi",
-   "lastCall": "2026-12-10T00:14:57.187Z",
-   "lastSuccess": "2026-12-10T00:14:57.187Z",
+   "lastCall": "2026-12-10T14:28:49.938Z",
+   "lastSuccess": "2026-12-10T14:28:49.938Z",
    "events": 10,
    "matched": 10,
-   "added": 230,
+   "added": 174,
    "propAdded": 0,
    "quota": {
-    "remaining": "413",
-    "used": "87"
+    "remaining": "404",
+    "used": "96"
    },
    "error": null,
-   "lastChange": "2026-12-10T00:14:57.187Z"
+   "lastChange": "2026-12-10T14:28:49.938Z"
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-10T12:09:39.074Z",
+   "lastRun": "2026-12-10T14:28:50.411Z",
    "checked": "2026-12-10T09:00:00.000Z",
    "games": 20,
    "unmatched": 70,
