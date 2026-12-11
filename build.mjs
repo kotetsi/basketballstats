@@ -1374,6 +1374,8 @@ async function main() {
   await fs.writeFile(path.join(OUT, 'assets', 'app.sr.js'), translate(appSrc, SR.APP_CODE, 'app.js (sr)', SR.PHRASES));
   await fs.writeFile(path.join(OUT, 'assets', 'app.tr.js'), translate(appSrc, TRL.APP_CODE, 'app.js (tr)', TRL.PHRASES));
   await fs.copyFile(path.join(ROOT, 'src', 'app.css'), path.join(OUT, 'assets', 'app.css'));
+  await fs.mkdir(path.join(OUT, 'assets', 'fonts'), { recursive: true });   // γραμματοσειρές Hi-Fi (self-hosted, src/brand.mjs)
+  for (const f of await fs.readdir(path.join(ROOT, 'src', 'fonts'))) if (f.endsWith('.woff2')) await fs.copyFile(path.join(ROOT, 'src', 'fonts', f), path.join(OUT, 'assets', 'fonts', f));
   if (LEDL.length) { await fs.mkdir(path.join(OUT, 'api', 'ledger'), { recursive: true }); await fs.copyFile(path.join(ROOT, 'data', 'ledger', 'predictions.jsonl'), path.join(OUT, 'api', 'ledger', 'predictions.jsonl')); }
   await fs.mkdir(path.join(OUT, 'assets', 'account'), { recursive: true });
   await fs.copyFile(path.join(ROOT, 'src', 'account', 'account.js'), path.join(OUT, 'assets', 'account', 'account.js'));
