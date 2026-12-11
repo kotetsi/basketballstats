@@ -1,0 +1,286 @@
+{
+ "date": "2026-12-11",
+ "theme": "gbl",
+ "league": "Stoiximan GBL",
+ "video": "social/tiktok/2026-12-11/stop-gbl.mp4",
+ "caption": "Σταμάτα το βίντεο 5 φορές ποια πεντάδα σου έπεσε; γράψ' την στα σχόλια η καλύτερη σε PIR μπαίνει καρφιτσωμένη #gbl #basketleague #μπάσκετ #basketball #fyp",
+ "sound": "πρωτότυπη μουσική (scripts/tiktok-beat.mjs) μέσα στο βίντεο· στο TikTok ανεβαίνει ως έχει, χωρίς άλλον ήχο",
+ "pool": {
+  "G": [
+   {
+    "f": "De’Vion",
+    "s": "Harmon",
+    "team": "Δόξα Λευκάδας",
+    "col": "#3ecf8e",
+    "no": "2",
+    "pos": "G",
+    "pir": "18.8"
+   },
+   {
+    "f": "Jermaine",
+    "s": "Love",
+    "team": "Μύκονος",
+    "col": "#2a9df4",
+    "no": "22",
+    "pos": "G",
+    "pir": "16.2"
+   },
+   {
+    "f": "Nenad",
+    "s": "Dimitrijevic",
+    "team": "Άρης",
+    "col": "#f2c200",
+    "no": "7",
+    "pos": "G",
+    "pir": "15.0"
+   },
+   {
+    "f": "Jordan",
+    "s": "Walker",
+    "team": "Μαρούσι",
+    "col": "#ffcc00",
+    "no": "1",
+    "pos": "G",
+    "pir": "14.0"
+   },
+   {
+    "f": "Ty",
+    "s": "Nichols",
+    "team": "Περιστέρι",
+    "col": "#1f5fbf",
+    "no": "0",
+    "pos": "G",
+    "pir": "13.3"
+   },
+   {
+    "f": "Justin",
+    "s": "Turner",
+    "team": "Καρδίτσα",
+    "col": "#2a9df4",
+    "no": "1",
+    "pos": "G",
+    "pir": "13.0"
+   },
+   {
+    "f": "Frank",
+    "s": "Bartley",
+    "team": "ΑΕΚ",
+    "col": "#f2c200",
+    "no": "24",
+    "pos": "G",
+    "pir": "12.9"
+   },
+   {
+    "f": "Γιώργος",
+    "s": "Καμπερίδης",
+    "team": "Κολοσσός",
+    "col": "#1f5fbf",
+    "no": "21",
+    "pos": "G",
+    "pir": "12.7"
+   },
+   {
+    "f": "Matt",
+    "s": "Morgan",
+    "team": "Άρης",
+    "col": "#f2c200",
+    "no": "30",
+    "pos": "G",
+    "pir": "12.6"
+   },
+   {
+    "f": "Hassan",
+    "s": "Diarra",
+    "team": "Ηρακλής",
+    "col": "#4a7bd0",
+    "no": "10",
+    "pos": "G",
+    "pir": "12.3"
+   }
+  ],
+  "F": [
+   {
+    "f": "Σάσα",
+    "s": "Βεζένκοφ",
+    "team": "Ολυμπιακός",
+    "col": "#c8102e",
+    "no": "14",
+    "pos": "F",
+    "pir": "17.4"
+   },
+   {
+    "f": "Jeremiah",
+    "s": "Robinson-Earl",
+    "team": "Άρης",
+    "col": "#f2c200",
+    "no": "3",
+    "pos": "F",
+    "pir": "17.0"
+   },
+   {
+    "f": "Κώστας",
+    "s": "Μήτογλου",
+    "team": "Παναθηναϊκός",
+    "col": "#1f8a3b",
+    "no": "44",
+    "pos": "F",
+    "pir": "15.3"
+   },
+   {
+    "f": "Dontrez",
+    "s": "Styles",
+    "team": "Ηρακλής",
+    "col": "#4a7bd0",
+    "no": "3",
+    "pos": "F",
+    "pir": "15.2"
+   },
+   {
+    "f": "E.J.",
+    "s": "Liddell",
+    "team": "Άρης",
+    "col": "#f2c200",
+    "no": "32",
+    "pos": "F",
+    "pir": "14.6"
+   },
+   {
+    "f": "Kendal",
+    "s": "Coleman",
+    "team": "Προμηθέας",
+    "col": "#e4572e",
+    "no": "4",
+    "pos": "F",
+    "pir": "14.5"
+   },
+   {
+    "f": "Jakeenan",
+    "s": "Gant",
+    "team": "Δόξα Λευκάδας",
+    "col": "#3ecf8e",
+    "no": "23",
+    "pos": "F",
+    "pir": "13.7"
+   },
+   {
+    "f": "Trey",
+    "s": "Robinson",
+    "team": "Δόξα Λευκάδας",
+    "col": "#3ecf8e",
+    "no": "1",
+    "pos": "F",
+    "pir": "13.1"
+   },
+   {
+    "f": "Κόουλ",
+    "s": "Σύλλας",
+    "team": "Ηρακλής",
+    "col": "#4a7bd0",
+    "no": "16",
+    "pos": "F",
+    "pir": "12.8"
+   },
+   {
+    "f": "Kyle",
+    "s": "Alexander",
+    "team": "ΠΑΟΚ",
+    "col": "#9aa3b5",
+    "no": "8",
+    "pos": "F",
+    "pir": "12.8"
+   }
+  ],
+  "C": [
+   {
+    "f": "Ja’Vier",
+    "s": "Francis",
+    "team": "Καρδίτσα",
+    "col": "#2a9df4",
+    "no": "10",
+    "pos": "C",
+    "pir": "19.1"
+   },
+   {
+    "f": "Nelly",
+    "s": "Joseph",
+    "team": "ΑΕΚ",
+    "col": "#f2c200",
+    "no": "23",
+    "pos": "C",
+    "pir": "18.9"
+   },
+   {
+    "f": "Νίκολα",
+    "s": "Μιλουτίνοφ",
+    "team": "Ολυμπιακός",
+    "col": "#c8102e",
+    "no": "33",
+    "pos": "C",
+    "pir": "16.0"
+   },
+   {
+    "f": "Silvio",
+    "s": "De Sousa",
+    "team": "Μαρούσι",
+    "col": "#ffcc00",
+    "no": "29",
+    "pos": "C",
+    "pir": "14.4"
+   },
+   {
+    "f": "Josh",
+    "s": "Sharma",
+    "team": "Δόξα Λευκάδας",
+    "col": "#3ecf8e",
+    "no": "20",
+    "pos": "C",
+    "pir": "14.0"
+   },
+   {
+    "f": "D.J.",
+    "s": "Funderburk",
+    "team": "Μύκονος",
+    "col": "#2a9df4",
+    "no": "0",
+    "pos": "C",
+    "pir": "13.3"
+   },
+   {
+    "f": "Omar",
+    "s": "Payne",
+    "team": "Περιστέρι",
+    "col": "#1f5fbf",
+    "no": "4",
+    "pos": "C",
+    "pir": "11.6"
+   },
+   {
+    "f": "Ματίας",
+    "s": "Λεσόρ",
+    "team": "Παναθηναϊκός",
+    "col": "#1f8a3b",
+    "no": "26",
+    "pos": "C",
+    "pir": "11.3"
+   },
+   {
+    "f": "Devonte",
+    "s": "Upson",
+    "team": "Κολοσσός",
+    "col": "#1f5fbf",
+    "no": "9",
+    "pos": "C",
+    "pir": "10.7"
+   },
+   {
+    "f": "Will",
+    "s": "McNair",
+    "team": "Vikos Falcons",
+    "col": "#e4572e",
+    "no": "13",
+    "pos": "C",
+    "pir": "10.7"
+   }
+  ]
+ }
+}
