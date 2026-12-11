@@ -19442,3 +19442,9 @@
 {"provider":"oddspapi","event":"E-16-DUB-BES","book":"virginbet","market":"total","sel":"under","line":173.5,"price":1.88,"t":"2026-12-11T03:52:10.186Z","seen":"2026-12-11T12:41:40.581Z"}
 {"provider":"oddspapi","event":"E-16-DUB-BES","book":"winamax.es","market":"ml","sel":"home","line":null,"price":1.24,"t":"2026-12-10T18:44:18.954Z","seen":"2026-12-11T12:41:40.581Z"}
 {"provider":"oddspapi","event":"E-16-DUB-BES","book":"winamax.es","market":"ml","sel":"away","line":null,"price":4.1,"t":"2026-12-10T18:44:18.954Z","seen":"2026-12-11T12:41:40.581Z"}
+{"provider":"superbetgr","event":"E-16-PAN-OLY","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.31,"t":"2026-12-11T14:46:44.771Z","seen":"2026-12-11T14:46:44.771Z"}
+{"provider":"superbetgr","event":"E-16-PAN-OLY","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":3.45,"t":"2026-12-11T14:46:44.771Z","seen":"2026-12-11T14:46:44.771Z"}
+{"provider":"superbetgr","event":"E-17-IST-PAR","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.51,"t":"2026-12-11T14:46:44.771Z","seen":"2026-12-11T14:46:44.771Z"}
+{"provider":"superbetgr","event":"E-17-IST-PAR","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.55,"t":"2026-12-11T14:46:44.771Z","seen":"2026-12-11T14:46:44.771Z"}
+{"provider":"superbetgr","event":"E-18-IST-MIL","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.66,"t":"2026-12-11T14:46:44.771Z","seen":"2026-12-11T14:46:44.771Z"}
+{"provider":"superbetgr","event":"E-18-IST-MIL","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.22,"t":"2026-12-11T14:46:44.771Z","seen":"2026-12-11T14:46:44.771Z"}
