@@ -1114,8 +1114,18 @@ async function main() {
   let ELIVE = null, ESUM = null;
   try { ELIVE = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'predictions', 'report.json'), 'utf8')); } catch { }
   try { ESUM = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'engine', 'evaluation-summary.json'), 'utf8')); } catch { }
-  const engFor = r => (EIDX.size ? (c, st, o) => BET.engineDist(EIDX, c, st, r, o) : null);
-  console.log('Props engine:', EIDX.size, 'παίκτες', ENGP ? `(αγωνιστική ${ENGP.round})` : '', '· διόρθωση κλίσης:', PCAL ? `a ${PCAL.a}, c ${PCAL.c}` : 'όχι', '· πλαίσιο:', PCTXF(1) ? 'ναι' : 'όχι', '· πύλη EV:', PGATE.open ? 'ανοιχτή' : `κλειστή (${PGATE.reasons.join(', ')})`);
+  // αγωνιστικές με αποδόσεις που δεν είναι αυτή του latest.json (π.χ. οι αγώνες της Παρασκευής όταν το latest.json πέρασε ήδη
+  // στην επόμενη): engine από το κλειδωμένο αρχείο pregame προβλέψεων της αγωνιστικής
+  const EARCH = new Map();
+  if (ENGP?.season === SEASON) for (const [gid, G] of Object.entries(OB.latest?.games || {})) {
+    const r = +gid.split('-')[1];
+    if (new Date(G.t) - Date.now() < -3 * 3600e3) continue;   // ίδιο φίλτρο με τα props παρακάτω
+    if (!r || r === ENGP.round || EARCH.has(r)) continue;
+    try { const rows = (await fs.readFile(path.join(ROOT, 'data', 'predictions', SEASON, `r${r}.jsonl`), 'utf8')).split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } });
+      const ix = BET.engineIndex(BET.archiveProjections(rows, r)); if (ix.size) EARCH.set(r, ix); } catch { }
+  }
+  const engFor = r => { const E = ENGP?.round === r ? EIDX : EARCH.get(r); return E?.size ? (c, st, o) => BET.engineDist(E, c, st, r, o) : null; };
+  console.log('Props engine:', EIDX.size, 'παίκτες', ENGP ? `(αγωνιστική ${ENGP.round})` : '', EARCH.size ? `· από το αρχείο: ${[...EARCH].map(([r, E]) => `αγωνιστική ${r} (${E.size})`).join(', ')}` : '', '· διόρθωση κλίσης:', PCAL ? `a ${PCAL.a}, c ${PCAL.c}` : 'όχι', '· πλαίσιο:', PCTXF(1) ? 'ναι' : 'όχι', '· πύλη EV:', PGATE.open ? 'ανοιχτή' : `κλειστή (${PGATE.reasons.join(', ')})`);
   // πλαίσιο αγώνα για τα props: προβλεπόμενοι πόντοι κάθε ομάδας στον επόμενο αγώνα της (Game Predictor, data/matchups/latest.json)
   const PCTX = {};
   // xPTS: ιστορικό πόντων/τριπόντων «διορθωμένο για τύχη» από τις ζώνες σουτ (PARAMS.xLam, scripts/props-xpts-backtest.mjs)
@@ -4575,7 +4585,7 @@ ${C && C.rows.length ? `<div class="anmetrics"><div class="am"><span>${T('Αγώ
         const PG = PROPSJ[JUR_OF[LG]] || {}, gl = Object.entries(PG).sort((x, y) => x[1].t.localeCompare(y[1].t));
         const SL = { pts: T('Πόντοι', 'Points', 'Puntos', 'Poeni', 'Sayı'), reb: T('Ριμπάουντ', 'Rebounds', 'Rebotes', 'Skokovi', 'Ribaund'), ast: T('Ασίστ', 'Assists', 'Asistencias', 'Asistencije', 'Asist'), fg3: T('Τρίποντα', '3-pointers', 'Triples', 'Trojke', 'Üçlük'), pr: T('Πόντοι+Ριμπάουντ', 'Pts+Reb', 'Pts+Reb', 'Poeni+Skokovi', 'Sayı+Rib'), pa: T('Πόντοι+Ασίστ', 'Pts+Ast', 'Pts+Ast', 'Poeni+Asist.', 'Sayı+Ast'), pra: T('Πόντοι+Ριμπ.+Ασίστ', 'Pts+Reb+Ast', 'Pts+Reb+Ast', 'Poeni+Sk.+As.', 'Sayı+Rib+Ast'), ar: T('Ασίστ+Ριμπάουντ', 'Ast+Reb', 'Ast+Reb', 'Asist.+Skokovi', 'Ast+Rib') };
         const SIDE = { over: 'Over', under: 'Under' };
-        const FL = { gap: T('μεγάλη διαφωνία με την αγορά: έλεγξε ειδήσεις', 'big disagreement with the market: check the news', 'gran desacuerdo con el mercado: revisa noticias', 'veliko neslaganje sa tržištem: proveri vesti', 'piyasayla büyük fark: haberleri kontrol et'), minutes: T('λεπτά προσαρμοσμένα λόγω απουσίας', 'minutes adjusted for an absence', 'minutos ajustados por una baja', 'minuti prilagođeni zbog odsustva', 'eksik oyuncu nedeniyle dakika ayarlandı'), sample: T('μικρό δείγμα', 'small sample', 'muestra pequeña', 'mali uzorak', 'küçük örneklem'), doubtful: T('αμφίβολος', 'doubtful', 'duda', 'neizvestan', 'şüpheli') };
+        const FL = { gap: T('μεγάλη διαφωνία με την αγορά: έλεγξε ειδήσεις', 'big disagreement with the market: check the news', 'gran desacuerdo con el mercado: revisa noticias', 'veliko neslaganje sa tržištem: proveri vesti', 'piyasayla büyük fark: haberleri kontrol et'), minutes: T('λεπτά προσαρμοσμένα λόγω απουσίας', 'minutes adjusted for an absence', 'minutos ajustados por una baja', 'minuti prilagođeni zbog odsustva', 'eksik oyuncu nedeniyle dakika ayarlandı'), sample: T('μικρό δείγμα', 'small sample', 'muestra pequeña', 'mali uzorak', 'küçük örneklem'), doubtful: T('αμφίβολος', 'doubtful', 'duda', 'neizvestan', 'şüpheli'), longshot: T('ακραία απόδοση: εκτός του εύρους που έχει μετρηθεί το μοντέλο', 'long odds: outside the range where the model has been measured', 'cuota alta: fuera del rango medido del modelo', 'visoka kvota: van opsega gde je model meren', 'yüksek oran: modelin ölçüldüğü aralığın dışında') };
         const plA = c => { const pl = players.find(z => z.c === c); return pl ? urlFor(LG, 'player:' + pl.s) : null; };
         const pn = b => { const u = plA(b.c); return u ? `<a href="${u}">${esc(niceName(b.n))}</a>` : esc(niceName(b.n)); };
         const pc = x => (100 * x).toFixed(0) + '%', evs = x => (x >= 0 ? '+' : '−') + (100 * Math.abs(x)).toFixed(1) + '%';

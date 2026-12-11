@@ -56,6 +56,20 @@ export function engineIndex(projections) {
   return m;
 }
 
+/** προβλέψεις μιας αγωνιστικής από το κλειδωμένο αρχείο (data/predictions/<season>/r<round>.jsonl), στη μορφή του
+ *  data/projections/latest.json: για κάθε παίκτη η τελευταία pregame πρόβλεψη (predicted_at < tip).
+ *  Χρειάζεται όταν η αγωνιστική μοιράζεται σε δύο μέρες: μετά τους αγώνες της Πέμπτης το latest.json περνά στην επόμενη
+ *  αγωνιστική (ακολουθεί το Fantasy), και οι αγώνες της Παρασκευής έμεναν χωρίς engine (11/12/2026). */
+export function archiveProjections(rows, round) {
+  const last = new Map();
+  for (const r of rows || []) {
+    if (r?.round !== round || !r.player_id || !r.predicted_at || (r.tip && r.predicted_at >= r.tip)) continue;
+    const cur = last.get(r.player_id);
+    if (!cur || r.predicted_at > cur.predicted_at) last.set(r.player_id, r);
+  }
+  return { round, players: [...last.values()] };
+}
+
 /** κατανομή engine για ένα stat, προσαρμοσμένη για νέες απουσίες της ίδιας ομάδας: αν η ανακατανομή του props μοντέλου
  *  δίνει minAdj αντί για minBase λεπτά, η μέση τιμή και η διασπορά κλιμακώνονται με τον ίδιο λόγο (ίδιος ρυθμός ανά λεπτό).
  *  Επιστρέφει [mean, var] ή null αν το engine δεν έχει πρόβλεψη για αυτό το stat/αγωνιστική. */

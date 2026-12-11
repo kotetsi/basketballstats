@@ -1,7 +1,7 @@
 // Intelligence Engine, Φάση 6: στοίχημα ως καταναλωτής του engine.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { propsGate, engineIndex, engineDist, fairOdds, ev, GATE_RULES } from '../src/engine/betting.mjs';
+import { propsGate, engineIndex, engineDist, fairOdds, ev, GATE_RULES, archiveProjections } from '../src/engine/betting.mjs';
 import { gameProps } from '../src/odds/props.mjs';
 
 const passing = () => ({ generated: 'x', all: { n: 5000, games: 50, engine: { brier: 0.24 }, market: { brier: 0.245 }, blend: { brier: 0.238 },
@@ -72,4 +72,34 @@ test('gameProps: η διόρθωση κλίσης (cal) αλλάζει μόνο 
   assert.deepEqual(liveCal({ live_cal: { a: 0.55, c: 0.1, n: 3294 } }), { a: 0.55, c: 0.1 });
   assert.equal(liveCal({ live_cal: { a: 0.55, c: 0.1, n: 200 } }), null, 'λίγα δεδομένα');
   assert.equal(liveCal({ live_cal: { a: 3, c: 0.1, n: 5000 } }), null, 'παράλογη κλίση');
+});
+
+test('archiveProjections: τελευταία pregame πρόβλεψη κάθε παίκτη της αγωνιστικής, όχι μετά το τζάμπολ', () => {
+  const st = m => ({ pts: { mean: m, sd: 4 }, reb: { mean: 3, sd: 2 }, ast: { mean: 2, sd: 1 }, fg3: { mean: 1, sd: 1 } });
+  const row = (pid, at, m, extra = {}) => ({ round: 16, player_id: pid, tip: '2026-12-11T19:15:00.000Z', predicted_at: at, quality: 'ok', minutes: { if_plays: 25 }, stats: st(m), ...extra });
+  const rows = [row('1', '2026-12-10T10:00:00Z', 10), row('1', '2026-12-10T14:27:00Z', 12), row('1', '2026-12-11T20:00:00Z', 30),
+    row('2', '2026-12-10T14:27:00Z', 8, { round: 17 }), row('3', '2026-12-10T14:27:00Z', 9, { quality: 'out' })];
+  const P = archiveProjections(rows, 16);
+  assert.equal(P.round, 16);
+  assert.deepEqual(P.players.map(p => p.player_id).sort(), ['1', '3']);
+  const E = engineIndex(P);
+  assert.deepEqual(engineDist(E, '1', 'pts', 16), [12, 16], 'η πιο πρόσφατη πριν από το τζάμπολ');
+  assert.equal(engineDist(E, '3', 'pts', 16), null, 'εκτός = χωρίς πρόβλεψη');
+  assert.equal(engineDist(E, '1', 'pts', 17), null);
+});
+
+test('gameProps: απόδοση ≥ maxPrice δεν γίνεται ποτέ πρόταση αξίας (σημαία longshot)', async () => {
+  const { PARAMS } = await import('../src/odds/props.mjs');
+  const r = (round, pts) => { const x = new Array(26).fill(0); Object.assign(x, { 0: round, 2: 'PAN', 3: 1, 7: 1500, 8: pts, 15: 1, 16: 4, 17: 3, 11: 1, 4: 80 }); return x; };
+  const players = [{ c: '1', n: 'ALPHA, A', t: 'OLY', g: [r(1, 10), r(2, 12), r(3, 14), r(4, 11)] }];
+  // engine 12 ± 4, διόρθωση κλίσης που «σπρώχνει» προς το 50%: η ακραία γραμμή βγαίνει με τεράστια «αξία» @36
+  const books = { b: { title: 'B', lic: ['gr'], props: [{ name: 'Alpha, A', stat: 'pts', line: 24.5, over: 36 }, { name: 'Alpha, A', stat: 'pts', line: 10.5, over: 2.4 }] } };
+  const E = engineIndex(proj), engine = (c, s, o) => engineDist(E, c, s, 5, o);
+  const R = gameProps({ h: 'OLY', a: 'PAN', books }, { players, jur: 'gr', priors: { pts: 0.4 }, teamGames: { OLY: [1, 2, 3, 4] }, engine, cal: { a: 0.47, c: 0.07 } });
+  const far = R.best.find(b => b.line === 24.5), near = R.best.find(b => b.line === 10.5);
+  assert.ok(far.ev > 1, 'χωρίς το όριο θα ήταν «αξία» πάνω από 100%');
+  assert.ok(far.flags.includes('longshot'));
+  assert.ok(!R.value.some(b => b.line === 24.5));
+  assert.ok(near.price < PARAMS.maxPrice && !near.flags.includes('longshot'));
+  assert.ok(R.value.some(b => b.line === 10.5), 'κανονική γραμμή με αξία μένει');
 });
