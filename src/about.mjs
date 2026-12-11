@@ -36,11 +36,11 @@ export function aboutPage(h) {
   const main = `<article class="article lead aboutpage">
 <h1>${esc(h1)}</h1>
 <p class="lede2">${esc(t(
-    `Το ${siteName} είναι ένα site στατιστικών για την EuroLeague, με έμφαση στο EuroLeague Fantasy. Το φτιάχνουμε στην Ελλάδα, σε πέντε γλώσσες, και είναι δωρεάν για όλους.`,
-    `${siteName} is a EuroLeague stats site with a focus on EuroLeague Fantasy. We build it in Greece, in five languages, and it is free for everyone.`,
-    `${siteName} es una web de estadísticas de la EuroLeague centrada en el EuroLeague Fantasy. La hacemos en Grecia, en cinco idiomas, y es gratis para todos.`,
-    `${siteName} je sajt statistike Evrolige sa fokusom na EuroLeague Fantasy. Pravimo ga u Grčkoj, na pet jezika, i besplatan je za sve.`,
-    `${siteName}, EuroLeague Fantasy odaklı bir EuroLeague istatistik sitesidir. Yunanistan’da, beş dilde hazırlıyoruz ve herkes için ücretsiz.`))}</p>
+    `Είμαστε μια ομάδα με πάθος για το μπάσκετ και τους αριθμούς. Ασχολούμαστε με το Fantasy από το 2005, και η χειρότερη μέρα του χρόνου για εμάς είναι η επόμενη του τελικού της EuroLeague. Το ${siteName} είναι ένα site στατιστικών για την EuroLeague, με έμφαση στο EuroLeague Fantasy. Το φτιάχνουμε στην Ελλάδα, σε πέντε γλώσσες, και είναι δωρεάν για όλους.`,
+    `We are a team with a passion for basketball and numbers. We have been playing Fantasy since 2005, and the worst day of the year for us is the day after the EuroLeague final. ${siteName} is a EuroLeague stats site with a focus on EuroLeague Fantasy. We build it in Greece, in five languages, and it is free for everyone.`,
+    `Somos un equipo apasionado por el baloncesto y los números. Jugamos al Fantasy desde 2005, y el peor día del año para nosotros es el día después de la final de la EuroLeague. ${siteName} es una web de estadísticas de la EuroLeague centrada en el EuroLeague Fantasy. La hacemos en Grecia, en cinco idiomas, y es gratis para todos.`,
+    `Mi smo tim sa strašću prema košarci i brojevima. Fantasy igramo od 2005. godine, a najgori dan u godini za nas je dan posle finala Evrolige. ${siteName} je sajt statistike Evrolige sa fokusom na EuroLeague Fantasy. Pravimo ga u Grčkoj, na pet jezika, i besplatan je za sve.`,
+    `Basketbola ve sayılara tutkuyla bağlı bir ekibiz. 2005’ten beri Fantasy oynuyoruz ve bizim için yılın en kötü günü EuroLeague finalinin ertesi günü. ${siteName}, EuroLeague Fantasy odaklı bir EuroLeague istatistik sitesidir. Yunanistan’da, beş dilde hazırlıyoruz ve herkes için ücretsiz.`))}</p>
 
 <h2>${esc(t('Ποιος είναι πίσω από το site', 'Who runs the site', 'Quién está detrás', 'Ko stoji iza sajta', 'Siteyi kim yürütüyor'))}</h2>
 <p>${esc(t(
