@@ -253,7 +253,7 @@ ${(w.trades || []).map((x, i) => `<span class="witr">${pName(x.out)} → ${pName
 
 // ---------- Scenarios
 function radarSVG(cmp) {
-  const n = cmp.axes.length, R = 110, cx = 150, cy = 140, cols = ['#e4572e', '#3b6fd8', '#2e9d5b', '#8e44ad', '#e8b730'];
+  const n = cmp.axes.length, R = 110, cx = 150, cy = 140, cols = [(typeof document !== 'undefined' && getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()) || '#111111', '#3b6fd8', '#2e9d5b', '#8e44ad', '#E8CC4A'];
   const pt = (i, v) => [cx + R * v * Math.sin((2 * Math.PI * i) / n), cy - R * v * Math.cos((2 * Math.PI * i) / n)];
   const grid = [0.25, 0.5, 0.75, 1].map(g => `<polygon points="${cmp.axes.map((_, i) => pt(i, g).join(',')).join(' ')}" class="rgrid"/>`).join('');
   const lab = cmp.axes.map((a, i) => { const [x, y] = pt(i, 1.18); return `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="middle" class="rlab">${esc(L.axes[a])}</text>`; }).join('');

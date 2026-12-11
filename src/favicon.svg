@@ -1,17 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#1d2330"/>
-  <g transform="translate(256 236)">
-    <circle r="150" fill="#e9773f"/>
-    <g fill="none" stroke="#1d2330" stroke-width="13" stroke-linecap="round">
-      <path d="M0-150V150"/>
-      <path d="M-150 0H150"/>
-      <path d="M-106-106C-50-60-50 60-106 106"/>
-      <path d="M106-106C50-60 50 60 106 106"/>
-    </g>
+  <!-- Hi-Fi: πρόσοψη αλουμινίου, μαύρη οθόνη με ένδειξη και LED -->
+  <rect width="512" height="512" fill="#D8DBDE"/>
+  <rect x="0" y="0" width="512" height="6" fill="#FFFFFF" opacity=".5"/>
+  <rect x="56" y="96" width="400" height="260" rx="10" fill="#111111"/>
+  <g fill="#2BE36B">
+    <rect x="96" y="250" width="36" height="66"/>
+    <rect x="148" y="214" width="36" height="102"/>
+    <rect x="200" y="178" width="36" height="138"/>
+    <rect x="252" y="142" width="36" height="174"/>
   </g>
-  <g fill="#f3f1ec" stroke="#1d2330" stroke-width="14" paint-order="stroke">
-    <rect x="150" y="360" width="52" height="66" rx="6"/>
-    <rect x="230" y="320" width="52" height="106" rx="6"/>
-    <rect x="310" y="276" width="52" height="150" rx="6"/>
+  <g fill="#464B51">
+    <rect x="304" y="196" width="36" height="120"/>
+    <rect x="356" y="232" width="36" height="84"/>
   </g>
+  <circle cx="106" cy="416" r="22" fill="#2BE36B"/>
+  <circle cx="406" cy="416" r="30" fill="#B3B8BE" stroke="#111111" stroke-width="6"/>
+  <rect x="402" y="390" width="8" height="24" rx="3" fill="#111111"/>
 </svg>

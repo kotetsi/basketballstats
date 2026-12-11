@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const A = new Set(process.argv.slice(2));
 const FULL = A.has('--full'), NO_PY = A.has('--no-python'), REQ_PY = A.has('--require-python');
 // tests που διαβάζουν το dist/ ή το .premium-data/ (τρέχουν μόνο μετά το build)
-const POST_BUILD = new Set(['test/seo.test.mjs', 'test/portal-routes.test.mjs', 'test/premium-public-build.test.mjs']);
+const POST_BUILD = new Set(['test/seo.test.mjs', 'test/rebrand-seo.test.mjs', 'test/brand-shell.test.mjs', 'test/portal-routes.test.mjs', 'test/premium-public-build.test.mjs']);
 const PY = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 
 const results = [];

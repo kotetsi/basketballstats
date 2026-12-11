@@ -14,6 +14,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { soundtrack } from './soundtrack.mjs';
 import { statCardHtml, statStoryHtml, STAT_VIDEO_SECS } from './stat-card.mjs';
 import { upcomingPicks, cardHtml, when, DISC, settledPicks, resultCardHtml, resultLine, recordLine } from './pick-cards.mjs';
 import { shotReelHtml, shotOrder, SHOT_REEL_SECS } from './shot-reel.mjs';
@@ -269,7 +270,7 @@ if (!ONLY || ONLY === 'result') {
     const won = t.res === 'W', [hs, as] = String(t.sc || '').split('-'), got = resultLine(t), link = SITE + '/tipsters/';
     await fs.mkdir(outDir, { recursive: true });
     const img = path.join(outDir, `result-${i + 1}.png`), vid = path.join(outDir, `result-${i + 1}.mp4`);
-    if (!DRY) { await render(resultCardHtml(t, data), img, 1080, 1350); stillVideo(img, vid); }
+    if (!DRY) { await render(resultCardHtml(t, data), img, 1080, 1350); await stillVideo(img, vid); }
     const text = `${won ? '✅ Το είπαμε' : '❌ Δεν βγήκε'} · ${t.n}\n\n🏀 ${tn(t.h)} ${hs}-${as} ${tn(t.a)}\n👉 ${t.l}${t.o ? ` @${Number(t.o).toFixed(2)}` : ''}${got ? `\n📈 ${got}` : ''}\n\n📊 ${recordLine(t)}\nΚάθε επιλογή καταγράφεται πριν από τον αγώνα, μαζί και όσες χάνουν: ${link}\n\n${DISC}\n\n#EuroLeague #μπάσκετ`;
     plan.items.push({ key: `result:${t.u}`, image: path.relative(ROOT, img), video: path.relative(ROOT, vid), text, textIg: text.replace(`: ${link}`, ' στο basketballstats.eu (link στο προφίλ)'),
       short: `${won ? '✅ Το είπαμε' : '❌ Δεν βγήκε'}: ${tn(t.h)} ${hs}-${as} ${tn(t.a)} · ${t.l}${t.o ? ` @${Number(t.o).toFixed(2)}` : ''} · ${recordLine(t)} · basketballstats.eu · 21+`, link, kinds: ['post', 'story'], alt: `${won ? 'Πέτυχε' : 'Δεν βγήκε'}: ${t.l}` });
@@ -286,7 +287,7 @@ if ((!ONLY || ONLY === 'pick') && !state.posted.some(k => k.startsWith(`pick:${t
     const t = P[0].t, link = SITE + t.u;
     await fs.mkdir(outDir, { recursive: true });
     const img = path.join(outDir, 'pick.png'), vid = path.join(outDir, 'pick.mp4');
-    if (!DRY) { await render(cardHtml(t, data), img, 1080, 1350); stillVideo(img, vid); }
+    if (!DRY) { await render(cardHtml(t, data), img, 1080, 1350); await stillVideo(img, vid); }
     const text = `🎯 Το pick της ημέρας · ${t.n}\n\n🏀 ${tn(t.h)} – ${tn(t.a)}\n🕗 ${when(t.start)}\n\n👉 ${t.l}${t.o ? ` @${Number(t.o).toFixed(2)}` : ''}\n\n📝 Η ανάλυση: ${link}\n\n${DISC}\n\n#EuroLeague #μπάσκετ`;
     plan.items.push({ key: `pick:${today}`, image: path.relative(ROOT, img), video: path.relative(ROOT, vid), text, textIg: text.replace(`📝 Η ανάλυση: ${link}`, '📝 Η ανάλυση στο basketballstats.eu (link στο προφίλ)'),
       short: `🎯 Pick της ημέρας: ${tn(t.h)} – ${tn(t.a)} · ${t.l}${t.o ? ` @${Number(t.o).toFixed(2)}` : ''} · ανάλυση στο basketballstats.eu · 21+ Παίζουμε υπεύθυνα`, link, kinds: ['post', 'story'], gameStart: t.start.toISOString(), pick: true });
@@ -344,17 +345,6 @@ async function render(html, file, w, h) {
   const b = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}), pg = await b.newPage({ viewport: { width: w, height: h } });
   await pg.setContent(html); await pg.screenshot({ path: file, type: 'png' }); await b.close();
 }
-function beat(out, secs) {   // δικό μας beat (kick, snare, hi-hat, μπάσο, χαλί), χωρίς δικαιώματα
-  const d = secs;
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error',
-    '-f', 'lavfi', '-i', `aevalsrc='0.9*sin(2*PI*(45+110*exp(-mod(t,1.25)*35))*mod(t,1.25))*exp(-mod(t,1.25)*9)':s=44100:d=${d}`,
-    '-f', 'lavfi', '-i', `aevalsrc='0.35*(2*random(0)-1)*exp(-mod(t-0.625,1.25)*22)*gte(t,0.625)':s=44100:d=${d}`,
-    '-f', 'lavfi', '-i', `aevalsrc='0.12*(2*random(1)-1)*exp(-mod(t,0.3125)*60)':s=44100:d=${d}`,
-    '-f', 'lavfi', '-i', `aevalsrc='0.22*sin(2*PI*if(lt(mod(t,5),2.5),55,if(lt(mod(t,5),3.75),49,41.2))*t)*(0.6+0.4*exp(-mod(t,0.625)*4))':s=44100:d=${d}`,
-    '-f', 'lavfi', '-i', `aevalsrc='0.06*(sin(2*PI*220*t)+sin(2*PI*277.2*t)+sin(2*PI*329.6*t))*(0.5+0.5*sin(2*PI*0.4*t))':s=44100:d=${d}`,
-    '-filter_complex', `[1:a]highpass=f=1200[s];[2:a]highpass=f=7000[h];[4:a]lowpass=f=1500[p];[0:a][s][h][3:a][p]amix=inputs=5:normalize=0,alimiter=limit=0.9,afade=t=in:d=0.3,afade=t=out:st=${d - 1}:d=1,aformat=channel_layouts=stereo[a]`,
-    '-map', '[a]', '-c:a', 'aac', '-b:a', '160k', out]);
-}
 async function renderStill(html, file, t) {   // το τελικό καρέ ενός κινούμενου HTML ως εικόνα 1080×1920
   const { chromium } = await import('playwright');
   const b = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}), pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
@@ -367,13 +357,13 @@ async function renderVideo(html, out, secs = STAT_VIDEO_SECS) {
   await pg.setContent(html);
   for (let i = 0; i < 30 * secs; i++) { await pg.evaluate(t => window.setT(t), i / 30); await pg.screenshot({ path: path.join(dir, String(i).padStart(4, '0') + '.png') }); }
   await b.close();
-  const a = out + '.m4a'; beat(a, secs);
+  const a = out + '.m4a'; await soundtrack(a, secs, { seed: today + ':' + path.basename(out) });
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(dir, '%04d.png'), '-i', a, '-shortest', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out]);
   await fs.rm(dir, { recursive: true, force: true }); await fs.rm(a, { force: true });
 }
-function stillVideo(img, out, secs = 7) {   // κάρτα 4:5 πάνω σε κάθετο φόντο 9:16 (Story), με το ίδιο beat
-  const a = out + '.m4a'; beat(a, secs);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-loop', '1', '-i', img, '-i', a, '-t', String(secs), '-vf', 'scale=1080:-2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x1d2331,format=yuv420p', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', out]);
+async function stillVideo(img, out, secs = 7) {   // κάρτα 4:5 πάνω σε κάθετο φόντο 9:16 (Story), με το ίδιο beat
+  const a = out + '.m4a'; await soundtrack(a, secs, { seed: today + ':' + path.basename(out) });
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-loop', '1', '-i', img, '-i', a, '-t', String(secs), '-vf', 'scale=1080:-2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0xD8DBDE,format=yuv420p', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', out]);
   return fs.rm(a, { force: true });
 }
 

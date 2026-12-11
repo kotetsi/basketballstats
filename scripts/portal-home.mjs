@@ -45,6 +45,7 @@ const NAVICO = [
 const NAVICO_CAL = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>';
 const NAVKEYS = ['home','fantasy','bet','stand','arts'];
 const NAVV = ['today','fantasy','odds','stand','articles'];
+const SWITCHES = new Set(['fantasy','odds']);   // Hi-Fi: τα δύο «δωμάτια» του brand ως διακόπτες με LED
 // ποια ενότητα είναι η τρέχουσα, από τη διαδρομή της σελίδας (χωρίς το πρόθεμα γλώσσας)
 const navSection = (lang, rel) => {
   const seg = rel.split('/').filter(Boolean)[0] || '';
@@ -86,7 +87,7 @@ let HAVE = null;   // ποια πρωταθλήματα υπάρχουν στο 
 // Οι σελίδες GBL/NBA μένουν ζωντανές και κρατούν τον πλήρη διακόπτη, για να γυρνά ο επισκέπτης πίσω.
 const SIDE = new Set(['gbl', 'nba']);
 const switcher = cur => '<nav class="lgsw" aria-label="Πρωταθλήματα">' + SWITCH.filter(([k]) => HAVE.has(k) && (SIDE.has(cur) || !SIDE.has(k))).map(([k, n, u]) => '<a href="' + u + '"' + (k === cur ? ' aria-current="true"' : '') + '>' + n + '</a>').join('') + '</nav>';
-const nav = (lang, cur = '') => '<nav class="nav nav5" aria-label="'+L[lang].lang+'">'+NAV5[lang].map((n,i)=>'<a href="'+route(lang,NAVKEYS[i])+'" data-v="'+NAVV[i]+'"'+(NAVKEYS[i]===cur?' aria-current="page"':'')+'><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAVICO[i]+'</svg><span>'+esc(n)+'</span></a>').join('')+'</nav>';
+const nav = (lang, cur = '') => '<nav class="nav nav5" aria-label="'+L[lang].lang+'">'+NAV5[lang].map((n,i)=>'<a href="'+route(lang,NAVKEYS[i])+'" data-v="'+NAVV[i]+'"'+(SWITCHES.has(NAVV[i])?' class="switch"':'')+(NAVKEYS[i]===cur?' aria-current="page"':'')+'>'+(SWITCHES.has(NAVV[i])?'<i class="led" aria-hidden="true"></i>':'')+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAVICO[i]+'</svg><span>'+esc(n)+'</span></a>').join('')+'</nav>';
 const meta = (html,title,desc,canonical) => html
  .replace(/<title>[\s\S]*?<\/title>/i,'<title>'+esc(title)+'</title>')
  .replace(/<meta name="description" content="[^"]*">/i,'<meta name="description" content="'+esc(desc)+'">')
@@ -111,10 +112,10 @@ for (const [lang,cfg] of Object.entries(L)) {
   const today=old.match(/<section class="todayhome">[\s\S]*?<\/section>/);
   const match=today ? today[0] : '<p><a href="'+route(lang,'today')+'">'+c[9]+' →</a></p>';
   const groups=[
-    [PORTAL_LABELS[lang].groups[0],c[2], [card('📉',c[13],CARD_DESCRIPTIONS[lang][2],route(lang,'clv'),c[7]),card('📊',c[12],CARD_DESCRIPTIONS[lang][1],route(lang,'props'),c[7]),card('🎯',c[11],CARD_DESCRIPTIONS[lang][0],route(lang,'odds'),c[7])]],
-    [PORTAL_LABELS[lang].groups[1],c[3],[card('🧬',c[14],CARD_DESCRIPTIONS[lang][3],route(lang,'compare'),c[7]),card('🧰',c[15],CARD_DESCRIPTIONS[lang][4],route(lang,'tools'),c[7]),card('📈',c[23],CARD_DESCRIPTIONS[lang][10],route(lang,'leaders'),c[7])]],
-    [PORTAL_LABELS[lang].groups[2],c[4],[card('🧠',c[16],CARD_DESCRIPTIONS[lang][6],route(lang,'pred'),c[7]),card('🎯',c[17],CARD_DESCRIPTIONS[lang][7],route(lang,'model'),c[7]),card('✍️',PORTAL_LABELS[lang].tips,CARD_DESCRIPTIONS[lang][8],route(lang,'tips'),c[7])]],
-    [PORTAL_LABELS[lang].groups[3],c[5],[card('🏆',c[18],CARD_DESCRIPTIONS[lang][9],route(lang,'stand'),c[7]),card('📊',c[19],CARD_DESCRIPTIONS[lang][12],route(lang,'leaders'),c[7]),card('📈',c[20],CARD_DESCRIPTIONS[lang][11],route(lang,'analytics'),c[7])]]
+    [PORTAL_LABELS[lang].groups[0],c[2], [card('',c[13],CARD_DESCRIPTIONS[lang][2],route(lang,'clv'),c[7]),card('',c[12],CARD_DESCRIPTIONS[lang][1],route(lang,'props'),c[7]),card('',c[11],CARD_DESCRIPTIONS[lang][0],route(lang,'odds'),c[7])]],
+    [PORTAL_LABELS[lang].groups[1],c[3],[card('',c[14],CARD_DESCRIPTIONS[lang][3],route(lang,'compare'),c[7]),card('',c[15],CARD_DESCRIPTIONS[lang][4],route(lang,'tools'),c[7]),card('',c[23],CARD_DESCRIPTIONS[lang][10],route(lang,'leaders'),c[7])]],
+    [PORTAL_LABELS[lang].groups[2],c[4],[card('',c[16],CARD_DESCRIPTIONS[lang][6],route(lang,'pred'),c[7]),card('',c[17],CARD_DESCRIPTIONS[lang][7],route(lang,'model'),c[7]),card('',PORTAL_LABELS[lang].tips,CARD_DESCRIPTIONS[lang][8],route(lang,'tips'),c[7])]],
+    [PORTAL_LABELS[lang].groups[3],c[5],[card('',c[18],CARD_DESCRIPTIONS[lang][9],route(lang,'stand'),c[7]),card('',c[19],CARD_DESCRIPTIONS[lang][12],route(lang,'leaders'),c[7]),card('',c[20],CARD_DESCRIPTIONS[lang][11],route(lang,'analytics'),c[7])]]
   ];
   let body='<main class="wrap portal-home">';
   body+='<section class="portal-hero"><div class="portal-kicker">'+PORTAL_LABELS[lang].kicker+'</div><h1>'+PORTAL_LABELS[lang].hero+'</h1><p>'+c[0]+'</p><div class="portal-hero-links"><a href="'+route(lang,'today')+'">'+c[9]+' →</a><a href="'+route(lang,'odds')+'">'+c[11]+' →</a></div><div class="portal-ball" aria-hidden="true">🏀</div></section>';

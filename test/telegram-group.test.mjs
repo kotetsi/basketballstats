@@ -42,6 +42,6 @@ test('κάρτες «Το είπαμε»: και τα κερδισμένα κα�
   assert.equal(settledPicks({ teams, tipsDone }, ['high-fidelity'], '2026-12-03').length, 0);
   assert.equal(resultLine(P[1]), 'Έφερε 11 πόντους'); assert.equal(recordLine(P[0]), 'Ρεκόρ High Fidelity: 8-3 · +3,3 μονάδες');
   const w = resultCardHtml(P[0], { teams }), l = resultCardHtml(P[1], { teams });
-  assert.match(w, /Το είπαμε\./); assert.match(w, /ΠΕΤΥΧΕ/); assert.match(l, /Δεν βγήκε\./); assert.match(l, /Έφερε 11 πόντους/);
+  assert.match(w, /Το είπαμε\./); assert.match(w, /Πέτυχε/);   // Hi-Fi: ετικέτες σε πεζά-κεφαλαία assert.match(l, /Δεν βγήκε\./); assert.match(l, /Έφερε 11 πόντους/);
   for (const h of [w, l]) { assert.match(h, /21\+/); assert.match(h, /και τα χαμένα/); }
 });

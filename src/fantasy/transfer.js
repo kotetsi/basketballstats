@@ -51,7 +51,7 @@ function init(root) {
     const L = C.L;
     const h = p.h || [], ph = p.ph || [];
     det.innerHTML = `<td colspan="${r.children.length}"><div class="tmdet">
-      <div><b>${L.pirH}</b>${spark(h.map(x => x[2]), { lbl: L.pirH, col: 'var(--accent,#e4572e)' })}<small>${h.map(x => x[2]).join(' · ')}</small></div>
+      <div><b>${L.pirH}</b>${spark(h.map(x => x[2]), { lbl: L.pirH, col: 'var(--accent)' })}<small>${h.map(x => x[2]).join(' · ')}</small></div>
       <div><b>${L.minH}</b>${spark(h.map(x => x[1]), { lbl: L.minH })}<small>${h.map(x => Math.round(x[1])).join(' · ')}</small></div>
       <div><b>${L.priceH}</b>${spark(ph.map(x => x[1]), { lbl: L.priceH, col: '#3b6fd8' })}<small>${ph.map(x => x[1]).join(' · ')}</small></div>
       <div><b>${L.nextH}</b><ul>${(p.nx || []).map(x => `<li>${L.rd} ${x[0]}: ${x[2] ? 'vs' : '@'} ${C.teams[x[1]] || x[1]} · <b>${x[3]}</b> PIR · ${L.diff} ${x[4]}/5${x[5] ? ' · B2B' : ''}</li>`).join('')}</ul>${p.why?.length ? `<p class="sub">${p.why.map(w => L.why[w] || w).join(' · ')}</p>` : ''}</div>

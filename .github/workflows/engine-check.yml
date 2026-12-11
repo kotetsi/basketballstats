@@ -27,6 +27,14 @@ jobs:
           node-version: 18
       - name: Έλεγχος σύνταξης
         run: for f in build.mjs scripts/*.mjs src/engine/*.mjs; do node --check "$f" || exit 1; done
+      - name: Εργαλεία για τα tests καρτών/βίντεο/ήχου (Chromium, ffmpeg)
+        timeout-minutes: 12
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          which ffmpeg || (sudo -E apt-get update -qq && sudo -E apt-get install -y -qq --no-install-recommends ffmpeg)
+          npm i --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
       - name: Node unit tests
         run: node scripts/run-tests.mjs --no-python
 
@@ -45,6 +53,14 @@ jobs:
           cache-dependency-path: fantasy/requirements.txt
       - name: Βιβλιοθήκες Python
         run: pip install -r fantasy/requirements.txt -r predictor/requirements.txt
+      - name: Εργαλεία για τα tests καρτών/βίντεο/ήχου (Chromium, ffmpeg)
+        timeout-minutes: 12
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          which ffmpeg || (sudo -E apt-get update -qq && sudo -E apt-get install -y -qq --no-install-recommends ffmpeg)
+          npm i --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
       - name: Όλα τα tests, offline build (--readonly), validation, μέγεθος dist
         run: node scripts/run-tests.mjs --full --require-python
       - name: Αναφορά validation δεδομένων
