@@ -240,18 +240,41 @@
   "2026-12-10|Diarra|VIR|?2026-12-11",
   "2026-12-07|Bacot|TEL|-",
   "2026-12-07|Clark III|TEL|?-",
-  "2026-12-10|Pereira|PRS|?-"
+  "2026-12-10|Pereira|PRS|?-",
+  "2026-12-11|Montero|OLY|2027-04",
+  "2026-12-11|Fournier|OLY|+",
+  "2026-12-11|Punter|BAR|2027-01",
+  "2026-12-11|Williams-Goss|ZAL|+",
+  "2026-12-11|Dossou-Yovo|ASV|+",
+  "2026-12-11|Maledon|MAD|+",
+  "2026-12-11|Moneke|RED|+",
+  "2026-12-11|Butler|RED|2026-12-17",
+  "2026-12-11|Klintman|VIR|+",
+  "2026-12-11|Stevens|PAR|-",
+  "2026-12-11|Lo|ZAL|-",
+  "2026-12-11|Sirvydis|ZAL|-",
+  "2026-12-11|Blazevic|ZAL|+",
+  "2026-12-11|Tarpey|PRS|+",
+  "2026-12-11|Carr|VIR|-",
+  "2026-12-11|Birsen|BES|+",
+  "2026-12-11|Kramer|RED|2026-12-17",
+  "2026-12-11|Weiler-Babb|RED|+",
+  "2026-12-11|Diarra|VIR|+",
+  "2026-12-11|Bacot|TEL|?-",
+  "2026-12-11|Brizuela|BAR|-",
+  "2026-12-11|Balcerowski|BAR|+",
+  "2026-12-11|Guduric|MIL|?-"
  ],
  "last": {
   "Montero|OLY": {
    "kind": "out",
-   "ret": "2027-03",
-   "ts": 1796247905981
+   "ret": "2027-04",
+   "ts": 1796987630163
   },
   "Fournier|OLY": {
-   "kind": "out",
-   "ret": "2026-11-10",
-   "ts": 1796247905981
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796987630163
   },
   "Lundberg|TEL": {
    "kind": "out",
@@ -284,9 +307,9 @@
    "ts": 1796247905981
   },
   "Punter|BAR": {
-   "kind": "doubt",
-   "ret": "?2026-12-11",
-   "ts": 1796814895335
+   "kind": "out",
+   "ret": "2027-01",
+   "ts": 1796987630163
   },
   "Gibson|BAR": {
    "kind": "back",
@@ -324,9 +347,9 @@
    "ts": 1796901161706
   },
   "Williams-Goss|ZAL": {
-   "kind": "doubt",
-   "ret": "?2026-12-10",
-   "ts": 1796814895335
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796987630163
   },
   "Miljenovic|RED": {
    "kind": "out",
@@ -354,9 +377,9 @@
    "ts": 1796247905982
   },
   "Dossou-Yovo|ASV": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1796382636225
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796987630163
   },
   "Makoundou|BAR": {
    "kind": "out",
@@ -444,9 +467,9 @@
    "ts": 1796728074769
   },
   "Maledon|MAD": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796814895335
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796987630163
   },
   "Rogkavopoulos|PAN": {
    "kind": "back",
@@ -474,9 +497,9 @@
    "ts": 1796901161706
   },
   "Moneke|RED": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796555305189
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796987630163
   },
   "Lauvergne|PAR": {
    "kind": "other",
@@ -520,7 +543,7 @@
   },
   "Butler|RED": {
    "kind": "out",
-   "ret": "-",
+   "ret": "2026-12-17",
    "ts": 1796901161706
   },
   "Jones|RED": {
@@ -530,7 +553,7 @@
   },
   "Kramer|RED": {
    "kind": "out",
-   "ret": "-",
+   "ret": "2026-12-17",
    "ts": 1796901161706
   },
   "Jones|OLY": {
@@ -569,9 +592,9 @@
    "ts": 1796247905982
   },
   "Klintman|VIR": {
-   "kind": "doubt",
-   "ret": "?2026-12-11",
-   "ts": 1796901161706
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796987630163
   },
   "Rivero|PAM": {
    "kind": "back",
@@ -594,9 +617,9 @@
    "ts": 1796901161706
   },
   "Stevens|PAR": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796728074769
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796987630163
   },
   "Bolmaro|MIL": {
    "kind": "doubt",
@@ -609,19 +632,19 @@
    "ts": 1796814895335
   },
   "Lo|ZAL": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796247905982
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796987630163
   },
   "Sirvydis|ZAL": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1796247905982
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796987630163
   },
   "Blazevic|ZAL": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1796247905982
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796987630163
   },
   "Giedraitis|ZAL": {
    "kind": "out",
@@ -664,9 +687,9 @@
    "ts": 1796901161706
   },
   "Tarpey|PRS": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796296319289
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796987630163
   },
   "Theis|TEL": {
    "kind": "back",
@@ -699,9 +722,9 @@
    "ts": 1796633939894
   },
   "Carr|VIR": {
-   "kind": "doubt",
-   "ret": "?2026-12-11",
-   "ts": 1796901161706
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796987630163
   },
   "Forrest|ULK": {
    "kind": "back",
@@ -714,9 +737,9 @@
    "ts": 1796468859482
   },
   "Birsen|BES": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796468859482
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796987630163
   },
   "Mills|ASV": {
    "kind": "other",
@@ -734,9 +757,9 @@
    "ts": 1796633939894
   },
   "Weiler-Babb|RED": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796901161706
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796987630163
   },
   "Madar|TEL": {
    "kind": "back",
@@ -754,24 +777,24 @@
    "ts": 1796633939894
   },
   "Diarra|VIR": {
-   "kind": "doubt",
-   "ret": "?2026-12-11",
-   "ts": 1796728074769
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796987630163
   },
   "Bacot|TEL": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796728074769
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796987630163
   },
   "Brizuela|BAR": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796814895335
+   "kind": "out",
+   "ret": "-",
+   "ts": 1796987630163
   },
   "Balcerowski|BAR": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796814895335
+   "kind": "back",
+   "ret": "+",
+   "ts": 1796987630163
   },
   "Clark III|TEL": {
    "kind": "doubt",
@@ -782,6 +805,11 @@
    "kind": "doubt",
    "ret": "?-",
    "ts": 1796901161706
+  },
+  "Guduric|MIL": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1796987630163
   }
  }
 }
