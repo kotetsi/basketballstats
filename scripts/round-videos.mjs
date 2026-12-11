@@ -4,21 +4,21 @@
 //   top5Html     «Το Top 5 της αγωνιστικής»: αντίστροφη μέτρηση 5→1 με βάση το PIR
 //   raceHtml     «Η κούρσα των σκόρερ»: bar race των συνολικών πόντων, αγωνιστική προς αγωνιστική
 // Μόνο επίσημα δεδομένα EuroLeague και οι πιθανότητες του δικού μας μοντέλου· καμία απόδοση στοιχηματικής.
+import { cardHead, brandMark, teamTag, C } from './brand-card.mjs';
 
-const vis = c => { const m = /^#?([0-9a-f]{6})$/i.exec(c || ''); if (!m) return '#e4572e'; const n = parseInt(m[1], 16), [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255]; return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 70 ? '#' + m[1] : '#e4572e'; };
+const vis = c => { const m = /^#?([0-9a-f]{6})$/i.exec(c || ''); if (!m) return C.dim; const n = parseInt(m[1], 16), [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255]; return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 70 ? '#' + m[1] : C.dim; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-const BASE_CSS = `*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;background:#1d2331;color:#fff;font-family:'Liberation Sans','DejaVu Sans',Arial,sans-serif;overflow:hidden;position:relative}
+const BASE_CSS = `*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;background:#111111;color:#fff;font-family:'Sofia Sans Semi Condensed',Arial,sans-serif;overflow:hidden;position:relative}
 .wrap{position:absolute;inset:0;padding:150px 70px 220px;display:flex;flex-direction:column}
-.bar{position:absolute;left:0;top:0;height:22px;background:#e4572e}
-.brand{font-size:50px;font-weight:800;letter-spacing:1px}.brand i{font-style:normal;color:#e4572e}
-.tag{display:inline-block;margin-top:24px;background:#e4572e;border-radius:44px;padding:14px 30px;font-size:34px;font-weight:700}
+.brand{font-size:50px}
+.tag{display:inline-block;margin-top:24px;background:#D8DBDE;color:#111111;border-radius:4px;padding:14px 30px;font-size:34px;font-weight:700}
 .title{margin-top:30px;font-size:76px;font-weight:800;line-height:1.05}
-.foot{margin-top:auto;padding-top:30px}.site{font-size:50px;font-weight:700}.note{margin-top:10px;font-size:29px;color:#aeb6c8;line-height:1.3}
+.foot{margin-top:auto;padding-top:30px}.site{font-size:50px;font-weight:700}.note{margin-top:10px;font-size:29px;color:#9AA0A6;line-height:1.3}
 .f{opacity:0}`;
 const BASE_JS = `const $=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x)), ez=x=>1-Math.pow(1-cl(x),3);
 const fade=(id,t0,t,d=.5)=>{const e=typeof id==='string'?$(id):id; if(!e) return; const p=ez((t-t0)/d); e.style.opacity=p; e.style.transform='translateY('+(30*(1-p))+'px)';};`;
-const head = (tag, title) => `<div class="f" id="hd"><div class="brand">BASKETBALL<i>STATS</i></div><div class="tag">${tag}</div></div><div class="title f" id="tt">${title}</div>`;
+const head = (tag, title) => `<div class="f" id="hd">${brandMark()}<div class="tag">${tag}</div></div><div class="title f" id="tt">${title}</div>`;
 const foot = note => `<div class="foot f" id="ft"><div class="site">basketballstats.eu</div><div class="note">${esc(note)}</div></div>`;
 
 // ---------------------------------------------------------------- 1. Προεπισκόπηση αγωνιστικής
@@ -30,20 +30,20 @@ export function previewHtml(o) {
   let i = 0;
   const rows = o.days.map(d => `<div class="day f" data-i="${i}">${esc(d.label)}</div>` + d.games.map(g => {
     const ph = g.ph == null ? null : Math.round(g.ph * 100);
-    const fav = ph == null ? '' : ph >= 50 ? 'h' : 'a', hc = fav === 'a' ? '#5d6782' : '#e4572e', ac = fav === 'a' ? '#e4572e' : '#5d6782';
+    const fav = ph == null ? '' : ph >= 50 ? 'h' : 'a', hc = fav === 'a' ? '#5B6168' : '#2BE36B', ac = fav === 'a' ? '#2BE36B' : '#5B6168';
     return `<div class="g f" data-i="${i++}"><div class="tm"><span class="${fav === 'h' ? 'fav' : ''}">${esc(g.h[0])}</span><em>${esc(g.time)}</em><span class="r ${fav === 'a' ? 'fav' : ''}">${esc(g.a[0])}</span></div>
 <div class="pb"><b class="ph">${ph == null ? '' : ph + '%'}</b><div class="tr"><i class="hb" style="background:${hc}" data-w="${ph ?? 50}"></i><i class="ab" style="background:${ac}" data-w="${ph == null ? 50 : 100 - ph}"></i></div><b class="pa">${ph == null ? '' : 100 - ph + '%'}</b></div></div>`;
   }).join('')).join('');
-  return `<!doctype html><html lang="el"><head><meta charset="utf-8"><style>${BASE_CSS}
+  return `<!doctype html><html lang="el"><head><meta charset="utf-8">${cardHead({ frame: 28 })}<style>${BASE_CSS}
 .list{margin-top:34px;display:flex;flex-direction:column}
-.day{font-size:30px;color:#aeb6c8;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:14px 0 6px}
-.g{height:${rowH}px;display:flex;flex-direction:column;justify-content:center;border-bottom:2px solid #2b3347}
-.tm{display:flex;align-items:baseline;font-size:${fs}px;font-weight:700}.tm span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfd5e2}.tm span.r{text-align:right}.tm span.fav{color:#fff}
-.tm em{font-style:normal;font-size:26px;color:#8d96ab;padding:0 18px}
+.day{font-size:30px;color:#9AA0A6;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:14px 0 6px}
+.g{height:${rowH}px;display:flex;flex-direction:column;justify-content:center;border-bottom:2px solid #2B2E32}
+.tm{display:flex;align-items:baseline;font-size:${fs}px;font-weight:700}.tm span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9CED3}.tm span.r{text-align:right}.tm span.fav{color:#fff}
+.tm em{font-style:normal;font-size:26px;color:#9AA0A6;padding:0 18px}
 .pb{display:flex;align-items:center;gap:16px;margin-top:10px}.pb b{width:86px;font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}.pb b.pa{text-align:right}
-.tr{flex:1;height:20px;border-radius:10px;background:#2b3347;display:flex;overflow:hidden;gap:4px}.tr i{display:block;height:100%;width:0}
+.tr{flex:1;height:20px;border-radius:10px;background:#2B2E32;display:flex;overflow:hidden;gap:4px}.tr i{display:block;height:100%;width:0}
 </style></head><body><div class="bar" id="bar"></div><div class="wrap">
-${head(`🔮 ${o.round}η ΑΓΩΝΙΣΤΙΚΗ`, 'Ποιος είναι φαβορί;')}
+${head(`${o.round}η ΑΓΩΝΙΣΤΙΚΗ`, 'Ποιος είναι φαβορί;')}
 <div class="list">${rows}</div>
 ${foot('Πιθανότητες νίκης από το μοντέλο του BasketballStats · όχι εγγύηση αποτελέσματος')}
 </div><script>${BASE_JS}
@@ -68,17 +68,17 @@ export function top5Html(o) {
 <div class="rk">#${p.rank}</div><div class="nm">${esc(p.name)}</div><div class="tn">${esc(p.team[0])}${p.opp ? ` · κόντρα ${esc(p.opp)}` : ''}</div>
 <div class="pir"><b data-v="${p.pir}">0</b><span>PIR</span></div><div class="ln">${esc(p.line)}</div></div>`).join('');
   const sum = P.map((p, i) => `<div class="sr f" id="s${i}" style="--c:${vis(p.team[1])}"><b>${i + 1}</b><span>${esc(p.name)}<small>${esc(p.team[0])}</small></span><em>${p.pir}</em></div>`).join('');
-  return `<!doctype html><html lang="el"><head><meta charset="utf-8"><style>${BASE_CSS}
+  return `<!doctype html><html lang="el"><head><meta charset="utf-8">${cardHead({ frame: 28 })}<style>${BASE_CSS}
 .stage{position:relative;flex:1;margin-top:20px}
-.card{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;justify-content:center;border-left:16px solid var(--c);padding-left:44px}
-.rk{font-size:150px;font-weight:800;color:var(--c);line-height:1}.nm{margin-top:20px;font-size:92px;font-weight:800;line-height:1.05}.tn{margin-top:16px;font-size:40px;color:#aeb6c8}
-.pir{margin-top:50px;display:flex;align-items:baseline;gap:24px}.pir b{font-size:230px;font-weight:800;line-height:.85;font-variant-numeric:tabular-nums}.pir span{font-size:60px;font-weight:700;color:#aeb6c8}
-.ln{margin-top:40px;font-size:44px;color:#cfd5e2}
+.card{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;justify-content:center;border-left:16px solid #2BE36B;padding-left:44px}
+.rk{font-family:'JetBrains Mono',monospace;font-size:150px;font-weight:800;color:#2BE36B;line-height:1}.nm{margin-top:20px;font-size:92px;font-weight:800;line-height:1.05}.tn{margin-top:16px;font-size:40px;color:#9AA0A6}
+.pir{margin-top:50px;display:flex;align-items:baseline;gap:24px}.pir b{font-size:230px;font-weight:800;line-height:.85;font-variant-numeric:tabular-nums}.pir span{font-size:60px;font-weight:700;color:#9AA0A6}
+.ln{margin-top:40px;font-size:44px;color:#C9CED3}
 .sum{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:26px}
-.sr{display:flex;align-items:center;gap:30px;background:#262d3f;border-radius:24px;padding:26px 34px;border-left:12px solid var(--c)}
-.sr b{font-size:64px;font-weight:800;width:60px;color:var(--c)}.sr span{flex:1;font-size:46px;font-weight:800;line-height:1.1}.sr small{display:block;font-size:30px;font-weight:400;color:#aeb6c8;margin-top:6px}.sr em{font-style:normal;font-size:64px;font-weight:800}
+.sr{display:flex;align-items:center;gap:30px;background:#2A2D31;border-radius:4px;padding:26px 34px;border-left:12px solid var(--c)}
+.sr b{font-family:'JetBrains Mono',monospace;font-size:64px;font-weight:800;width:60px;color:#2BE36B}.sr span{flex:1;font-size:46px;font-weight:800;line-height:1.1}.sr small{display:block;font-size:30px;font-weight:400;color:#9AA0A6;margin-top:6px}.sr em{font-style:normal;font-size:64px;font-weight:800}
 </style></head><body><div class="bar" id="bar"></div><div class="wrap">
-${head(`🏆 ${o.round}η ΑΓΩΝΙΣΤΙΚΗ`, 'Το Top 5 της αγωνιστικής')}
+${head(`${o.round}η ΑΓΩΝΙΣΤΙΚΗ`, 'Το Top 5 της αγωνιστικής')}
 <div class="stage">${cards}<div class="sum">${sum}</div></div>
 ${foot('Κατάταξη με βάση το PIR · επίσημα στατιστικά EuroLeague')}
 </div><script>${BASE_JS}
@@ -100,8 +100,8 @@ export const raceSecs = o => Math.min(24, 2.4 + o.frames.length * 1.05 + 3.4);
 export function raceHtml(o) {
   const top = o.top || 10, secs = raceSecs(o);
   const who = Object.fromEntries(Object.entries(o.who).map(([k, [n, t, c]]) => [k, [n, t, vis(c)]]));
-  return `<!doctype html><html lang="el"><head><meta charset="utf-8"><style>${BASE_CSS}
-.rd{margin-top:18px;font-size:44px;color:#aeb6c8;font-weight:700;font-variant-numeric:tabular-nums}
+  return `<!doctype html><html lang="el"><head><meta charset="utf-8">${cardHead({ frame: 28 })}<style>${BASE_CSS}
+.rd{margin-top:18px;font-size:44px;color:#9AA0A6;font-weight:700;font-variant-numeric:tabular-nums}
 .chart{position:relative;margin-top:34px;height:${top * 104}px;overflow:hidden}
 .row{position:absolute;left:0;right:0;height:88px;display:flex;align-items:center}
 .row i{display:block;height:100%;border-radius:0 16px 16px 0;min-width:8px}
@@ -109,7 +109,7 @@ export function raceHtml(o) {
 .row .lb small{font-size:24px;font-weight:400;color:#e8ebf2}
 .row em{font-style:normal;font-size:38px;font-weight:800;margin-left:16px;font-variant-numeric:tabular-nums}
 </style></head><body><div class="bar" id="bar"></div><div class="wrap">
-${head('🏁 Η ΚΟΥΡΣΑ', esc(o.label))}
+${head('Η ΚΟΥΡΣΑ', esc(o.label))}
 <div class="rd f" id="rd"></div>
 <div class="chart f" id="ch"></div>
 ${foot('Σύνολο πόντων στη σεζόν · επίσημα στατιστικά EuroLeague')}
@@ -148,27 +148,27 @@ ${jersey(vis(p.team[1]), p.no)}<div class="pn">${esc(p.name)}</div><div class="p
   const rows = ['C', 'F', 'G'].map(k => o.five.map((p, i) => ({ p, i })).filter(x => x.p.pos === k)).filter(r => r.length);
   const order = o.five.map((p, i) => i).sort((a, b) => (o.five[a].cap ? 1 : 0) - (o.five[b].cap ? 1 : 0));   // ο αρχηγός τελευταίος
   const say = o.five.map(p => `${p.name}${p.cap ? ': ο αρχηγός (×2)' : ''} · ${p.home ? 'εντός με' : 'εκτός με'} ${p.oppFull || p.opp}`);
-  return `<!doctype html><html lang="el"><head><meta charset="utf-8"><style>${BASE_CSS}
+  return `<!doctype html><html lang="el"><head><meta charset="utf-8">${cardHead({ frame: 28 })}<style>${BASE_CSS}
 .wrap{padding:110px 50px 120px}
 .title{font-size:70px}
-.hook{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px;background:radial-gradient(circle at 50% 45%,#2b3550,#1d2331 70%)}
-.hook .k1{font-size:44px;font-weight:700;letter-spacing:6px;color:#f2b134}.hook .k2{font-size:128px;font-weight:800;line-height:1}.hook .k3{font-size:58px;font-weight:700;border:4px solid #f2b134;border-radius:22px;padding:14px 34px;color:#f2b134}
-.court{position:relative;flex:none;margin-top:26px;height:960px;border-radius:30px;background:linear-gradient(#3a2a18,#24190f);border:4px solid rgba(242,177,52,.35);overflow:hidden}
-.court:before{content:'';position:absolute;left:50%;top:-4px;width:380px;height:440px;transform:translateX(-50%);border:4px solid rgba(242,177,52,.35);border-top:none}
-.court:after{content:'';position:absolute;left:50%;top:-560px;width:1000px;height:1100px;transform:translateX(-50%);border:4px solid rgba(242,177,52,.3);border-radius:50%}
+.hook{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px;background:radial-gradient(circle at 50% 45%,#2A2D31,#111111 70%)}
+.hook .k1{font-size:44px;font-weight:700;letter-spacing:6px;color:#2BE36B}.hook .k2{font-size:128px;font-weight:800;line-height:1}.hook .k3{font-size:58px;font-weight:700;border:4px solid #2BE36B;border-radius:22px;padding:14px 34px;color:#2BE36B}
+.court{position:relative;flex:none;margin-top:26px;height:960px;border-radius:30px;background:linear-gradient(#1A1C1F,#111111);border:4px solid rgba(43,227,107,.35);overflow:hidden}
+.court:before{content:'';position:absolute;left:50%;top:-4px;width:380px;height:440px;transform:translateX(-50%);border:4px solid rgba(43,227,107,.35);border-top:none}
+.court:after{content:'';position:absolute;left:50%;top:-560px;width:1000px;height:1100px;transform:translateX(-50%);border:4px solid rgba(43,227,107,.3);border-radius:50%}
 .rw{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:40px;z-index:2}
-.pc{position:relative;width:290px;background:rgba(20,24,34,.88);border:3px solid var(--c);border-radius:26px;padding:16px 12px 18px;text-align:center}
-.pc.cap{border-color:#f2b134;box-shadow:0 0 40px rgba(242,177,52,.55)}
-.cb{position:absolute;right:-14px;top:-14px;width:64px;height:64px;border-radius:50%;background:#f2b134;color:#1d2331;font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pc{position:relative;width:290px;background:rgba(17,17,17,.88);border:3px solid #3A3E43;border-radius:26px;padding:16px 12px 18px;text-align:center}
+.pc.cap{border-color:#2BE36B;box-shadow:0 0 40px rgba(43,227,107,.55)}
+.cb{position:absolute;right:-14px;top:-14px;width:64px;height:64px;border-radius:50%;background:#2BE36B;color:#111111;font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .js{width:92px;height:92px}.pn{font-size:38px;font-weight:800;line-height:1.05;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pm{margin-top:10px;display:flex;justify-content:center;gap:12px}.pm span{font-size:28px;font-weight:800;border-radius:30px;padding:5px 14px}.pr{background:#2e7d4f}.pj{background:#e4572e}
-.po{margin-top:10px;font-size:26px;color:#cfd5e2}
+.pm{margin-top:10px;display:flex;justify-content:center;gap:12px}.pm span{font-size:28px;font-weight:800;border-radius:30px;padding:5px 14px}.pr{background:#3A3E43}.pj{background:#2BE36B}
+.po{margin-top:10px;font-size:26px;color:#C9CED3}
 .bn{display:flex;gap:16px;margin-top:26px}.bn .pc{width:auto;flex:1;padding:10px 6px 12px}.bn .js{width:70px;height:70px}.bn .pn{font-size:25px}.bn .pm span{font-size:20px;padding:3px 8px}.bn .po{font-size:19px}
-.lb{position:absolute;left:8px;top:-18px;background:#f2b134;color:#1d2331;font-size:20px;font-weight:800;border-radius:12px;padding:2px 10px}
+.lb{position:absolute;left:8px;top:-18px;background:#2BE36B;color:#111111;font-size:20px;font-weight:800;border-radius:12px;padding:2px 10px}
 .co{border-style:dashed}
-.say{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;background:rgba(29,35,49,.92);border:3px solid #f2b134;border-radius:40px;padding:14px 34px;font-size:34px;font-weight:700;color:#f2b134;white-space:nowrap}
-.sm{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px;background:rgba(29,35,49,.94);border-radius:30px}
-.sm .n{font-size:200px;font-weight:800;line-height:.9;color:#f2b134}.sm .u{font-size:46px;font-weight:700}.sm .r{font-size:36px;color:#aeb6c8}.sm .q{margin-top:30px;font-size:62px;font-weight:800;line-height:1.15}
+.say{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;background:rgba(17,17,17,.92);border:3px solid #2BE36B;border-radius:40px;padding:14px 34px;font-size:34px;font-weight:700;color:#2BE36B;white-space:nowrap}
+.sm{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px;background:rgba(17,17,17,.94);border-radius:30px}
+.sm .n{font-size:200px;font-weight:800;line-height:.9;color:#2BE36B}.sm .u{font-size:46px;font-weight:700}.sm .r{font-size:36px;color:#9AA0A6}.sm .q{margin-top:30px;font-size:62px;font-weight:800;line-height:1.15}
 .foot{padding-top:20px}
 </style></head><body><div class="bar" id="bar"></div><div class="wrap">
 ${head(`EUROLEAGUE FANTASY · ${o.round}η ΑΓΩΝΙΣΤΙΚΗ`, 'Η ομάδα του μοντέλου')}

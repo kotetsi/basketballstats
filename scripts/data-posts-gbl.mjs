@@ -8,6 +8,7 @@
 // leaders (κορυφαίοι σε PIR και πόντους), ratings (επίθεση/άμυνα όλων των ομάδων), profile (θέση μιας ομάδας στις 14 σε 7 κατηγορίες).
 // Η GBL δεν δίνει θέσεις σουτ ούτε +/−, οπότε δεν υπάρχει ανάλυση σουτ και η κούρσα MVP είναι μόνο με PIR/πόντους.
 import fs from 'node:fs/promises';
+import { cardHead, brandMark, teamTag, C } from './brand-card.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { card, esc, f1, pc, sg } from './data-cards.mjs';
@@ -34,8 +35,8 @@ const hhmm = d => d.toLocaleTimeString('el-GR', { timeZone: 'Europe/Athens', hou
 // ------------------------------------------------------------------ ομάδες: ονόματα, χρώματα, σύνολα
 const NAME = new Map(); for (const g of games) { NAME.set(g.home.logo, g.home.name); NAME.set(g.away.logo, g.away.name); }
 const tn = id => shortName(NAME.get(id));
-const COL = { 'Παναθηναϊκός': '#1f8a3b', 'Ολυμπιακός': '#c8102e', 'ΑΕΚ': '#f2c200', 'Άρης': '#f2c200', 'ΠΑΟΚ': '#9aa3b5', 'Περιστέρι': '#1f5fbf', 'Προμηθέας': '#e4572e', 'Κολοσσός': '#1f5fbf', 'Μαρούσι': '#ffcc00', 'Καρδίτσα': '#2a9df4', 'Μύκονος': '#2a9df4', 'Ηρακλής': '#4a7bd0', 'Δόξα Λευκάδας': '#3ecf8e', 'Vikos Falcons': '#e4572e' };
-const col = id => COL[tn(id)] || '#e4572e';
+const COL = { 'Παναθηναϊκός': '#1f8a3b', 'Ολυμπιακός': '#c8102e', 'ΑΕΚ': '#E8CC4A', 'Άρης': '#E8CC4A', 'ΠΑΟΚ': '#9AA0A6', 'Περιστέρι': '#1f5fbf', 'Προμηθέας': '#2BE36B', 'Κολοσσός': '#1f5fbf', 'Μαρούσι': '#E8CC4A', 'Καρδίτσα': '#2a9df4', 'Μύκονος': '#2a9df4', 'Ηρακλής': '#4a7bd0', 'Δόξα Λευκάδας': '#2BE36B', 'Vikos Falcons': '#2BE36B' };
+const col = id => COL[tn(id)] || C.dim;
 const MASC = { 'Παναθηναϊκός': ['ο', 'του Παναθηναϊκού', 'τον Παναθηναϊκό'], 'Ολυμπιακός': ['ο', 'του Ολυμπιακού', 'τον Ολυμπιακό'], 'Άρης': ['ο', 'του Άρη', 'τον Άρη'], 'ΠΑΟΚ': ['ο', 'του ΠΑΟΚ', 'τον ΠΑΟΚ'], 'Προμηθέας': ['ο', 'του Προμηθέα', 'τον Προμηθέα'], 'Κολοσσός': ['ο', 'του Κολοσσού', 'τον Κολοσσό'], 'Ηρακλής': ['ο', 'του Ηρακλή', 'τον Ηρακλή'] };
 const NEUT = { 'Περιστέρι': ['το', 'του Περιστερίου', 'το Περιστέρι'], 'Μαρούσι': ['το', 'του Αμαρουσίου', 'το Μαρούσι'] };
 const art = id => MASC[tn(id)] || NEUT[tn(id)] || ['η', `της ${tn(id)}`, `τη ${tn(id)}`];
@@ -67,7 +68,7 @@ const ST = standings(G.seasons[S]), stand = Object.fromEntries(ST.map(s => [s.id
 const rec = id => stand[id] ? `${stand[id].w}-${stand[id].l}` : '';
 const pos = id => stand[id]?.pos;
 const LAST_R = Math.max(0, ...played.map(g => g.round || 0));
-const rkCol = r => r <= 3 ? '#3ecf8e' : r <= 6 ? '#e4572e' : r >= NT - 2 ? '#ff6b6b' : '#5b6478';
+const rkCol = r => r <= 3 ? '#2BE36B' : r <= 6 ? '#2BE36B' : r >= NT - 2 ? '#FF5A4E' : '#5B6168';
 const ACTIVE = new Set(TL.filter(t => /Παναθηναϊκός|Ολυμπιακός/.test(tn(t.id))).map(t => t.id));
 const NOTE = `Stoiximan GBL ${SEAS} · box scores esake.gr`;
 const items = [];
@@ -87,15 +88,15 @@ function recap() {
   const why = `Το ${qn(best.i)} το κέρδισε ${best.x[wi]}-${best.x[1 - wi]} (${best.d > 0 ? '+' : ''}${best.d}).`;
   const lead = id => { const t = box[g.id].teams[id === H ? 0 : 1]; const p = [...(t?.players || [])].sort((a, b) => b.pir - a.pir || b.pts - a.pts)[0]; return p ? { n: displayName(p.pid, p.name, G), ...p } : null; };
   const lw = lead(W), ll = lead(Lo);
-  const qrow = (id, i) => `<tr><td style="font-weight:800;color:${col(id)}">${esc(tn(id))}</td>${q.map((x, j) => `<td class="n" style="${j === best.i ? 'color:#e4572e' : ''}">${x[i]}</td>`).join('')}<td class="n" style="font-size:40px">${i ? g.as : g.hs}</td></tr>`;
-  const ln = (id, p) => p ? `<div style="margin-top:22px;font-size:32px"><b style="color:${col(id)}">${esc(p.n)}</b> <span class="muted">· ${p.pts} πόντοι, ${p.reb} ριμπ., ${p.ast} ασίστ, ${p.pir} PIR</span></div>` : '';
+  const qrow = (id, i) => `<tr><td style="font-weight:800;color:${C.onScreen}">${esc(tn(id))}</td>${q.map((x, j) => `<td class="n" style="${j === best.i ? 'color:#2BE36B' : ''}">${x[i]}</td>`).join('')}<td class="n" style="font-size:40px">${i ? g.as : g.hs}</td></tr>`;
+  const ln = (id, p) => p ? `<div style="margin-top:22px;font-size:32px"><b style="color:${C.onScreen}">${esc(p.n)}</b> <span class="muted">· ${p.pts} πόντοι, ${p.reb} ριμπ., ${p.ast} ασίστ, ${p.pir} PIR</span></div>` : '';
   const body = `<div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
-    <div style="text-align:center;flex:1"><div style="font-size:150px;font-weight:800;line-height:1;color:${W === H ? '#fff' : '#aeb6c8'}">${g.hs}</div><div style="font-size:32px;margin-top:8px">${esc(tn(H))}</div></div>
-    <div style="font-size:60px;color:#5b6478">–</div>
-    <div style="text-align:center;flex:1"><div style="font-size:150px;font-weight:800;line-height:1;color:${W === A ? '#fff' : '#aeb6c8'}">${g.as}</div><div style="font-size:32px;margin-top:8px">${esc(tn(A))}</div></div></div>
+    <div style="text-align:center;flex:1"><div style="font-size:150px;font-weight:800;line-height:1;color:${W === H ? '#fff' : '#9AA0A6'}">${g.hs}</div><div style="font-size:32px;margin-top:8px">${esc(tn(H))}</div></div>
+    <div style="font-size:60px;color:#5B6168">–</div>
+    <div style="text-align:center;flex:1"><div style="font-size:150px;font-weight:800;line-height:1;color:${W === A ? '#fff' : '#9AA0A6'}">${g.as}</div><div style="font-size:32px;margin-top:8px">${esc(tn(A))}</div></div></div>
     <table style="margin-top:44px"><tr><td></td>${q.map((_, j) => `<td class="n muted" style="font-size:24px">${j < 4 ? j + 1 + 'ο' : 'Π' + (j - 3)}</td>`).join('')}<td class="n muted" style="font-size:24px">ΤΕΛ</td></tr>${qrow(H, 0)}${qrow(A, 1)}</table>
     <div style="margin-top:34px;font-size:34px;line-height:1.35">${esc(why)} ${Nom(W)} πάει στο <b>${rec(W)}</b>${pos(W) ? ` (${pos(W)}η θέση)` : ''}.</div>${ln(W, lw)}${ln(Lo, ll)}`;
-  const text = `🏀 ${tn(H)} – ${tn(A)} ${g.hs}-${g.as}: ${head.charAt(0).toUpperCase() + head.slice(1).toLowerCase()}\n\n${why}\n${lw ? `Κορυφαίος ο ${lw.n} με ${lw.pts} πόντους και ${lw.pir} PIR.` : ''}\n\n${Nom(W)} πάει στο ${rec(W)}, ${nom(Lo)} στο ${rec(Lo)}. Τι κράτησες από το ματς; 👇\n\nΌλο το box score: basketballstats.eu\n\n#GBL #μπάσκετ #basketleague`;
+  const text = `${tn(H)} – ${tn(A)} ${g.hs}-${g.as}: ${head.charAt(0).toUpperCase() + head.slice(1).toLowerCase()}\n\n${why}\n${lw ? `Κορυφαίος ο ${lw.n} με ${lw.pts} πόντους και ${lw.pir} PIR.` : ''}\n\n${Nom(W)} πάει στο ${rec(W)}, ${nom(Lo)} στο ${rec(Lo)}. Τι κράτησες από το ματς; \n\nΌλο το box score: basketballstats.eu\n\n#GBL #μπάσκετ #basketleague`;
   items.push({ fmt: 'recap', key, html: card({ col: col(W), tag: 'ΤΟ ΜΑΤΣ', kicker: `Stoiximan GBL · ${g.round ? g.round + 'η αγωνιστική' : g.stage || ''}`, title: esc(head), body, note: NOTE }), text, alt: `${tn(H)} – ${tn(A)} ${g.hs}-${g.as}, σκορ ανά δεκάλεπτο` });
 }
 
@@ -110,11 +111,11 @@ function matchup() {
   const cell = (id, k, low, f) => `<td class="n" style="font-size:29px;padding:11px 10px">${f(T[id][k])} <span class="rk" style="background:${rkCol(rank(id, k, low))};font-size:20px;min-width:56px">${rank(id, k, low)}η</span></td>`;
   const t = hhmm(gTime(g));
   const body = `<div style="display:flex;justify-content:space-between;align-items:flex-end">
-    <div><div style="font-size:26px" class="muted">ΕΠΙΘΕΣΗ</div><div style="font-size:46px;font-weight:800;color:${col(O)}">${esc(tn(O))}</div><div style="font-size:110px;font-weight:800;line-height:1">${f1(T[O].ortg)}</div><div class="muted" style="font-size:26px">${rank(O, 'ortg')}η επίθεση στις ${NT}</div></div>
-    <div style="text-align:right"><div style="font-size:26px" class="muted">ΑΜΥΝΑ</div><div style="font-size:46px;font-weight:800;color:${col(D)}">${esc(tn(D))}</div><div style="font-size:110px;font-weight:800;line-height:1">${f1(T[D].drtg)}</div><div class="muted" style="font-size:26px">${rank(D, 'drtg', true)}η άμυνα στις ${NT}</div></div></div>
-    <table style="margin-top:34px"><tr><td></td><td class="n" style="color:${col(H)};font-size:26px;padding:8px 10px">${esc(tn(H))}</td><td class="n" style="color:${col(A)};font-size:26px;padding:8px 10px">${esc(tn(A))}</td></tr>
+    <div><div style="font-size:26px" class="muted">ΕΠΙΘΕΣΗ</div><div style="font-size:46px;font-weight:800;color:${C.onScreen}">${esc(tn(O))}</div><div style="font-size:110px;font-weight:800;line-height:1">${f1(T[O].ortg)}</div><div class="muted" style="font-size:26px">${rank(O, 'ortg')}η επίθεση στις ${NT}</div></div>
+    <div style="text-align:right"><div style="font-size:26px" class="muted">ΑΜΥΝΑ</div><div style="font-size:46px;font-weight:800;color:${C.onScreen}">${esc(tn(D))}</div><div style="font-size:110px;font-weight:800;line-height:1">${f1(T[D].drtg)}</div><div class="muted" style="font-size:26px">${rank(D, 'drtg', true)}η άμυνα στις ${NT}</div></div></div>
+    <table style="margin-top:34px"><tr><td></td><td class="n" style="color:${C.onScreen};font-size:26px;padding:8px 10px">${esc(tn(H))}</td><td class="n" style="color:${C.onScreen};font-size:26px;padding:8px 10px">${esc(tn(A))}</td></tr>
     ${rows.map(([l, k, low, f]) => `<tr><td style="font-size:27px;padding:11px 10px">${l}</td>${cell(H, k, low, f)}${cell(A, k, low, f)}</tr>`).join('')}</table>`;
-  const text = `⚔️ Το ματς της ημέρας στη GBL: ${tn(H)} – ${tn(A)} (${t})\n\nΕπίθεση ${gen(O)}: ${f1(T[O].ortg)} πόντοι ανά 100 κατοχές (${rank(O, 'ortg')}η στη λίγκα).\nΆμυνα ${gen(D)}: ${f1(T[D].drtg)} πόντοι ανά 100 κατοχές (${rank(D, 'drtg', true)}η).\n\nΡυθμός: ${f1(T[H].pace)} – ${f1(T[A].pace)} κατοχές ανά αγώνα. Ρεκόρ: ${rec(H)} – ${rec(A)}.\n\nΠοιο θα επικρατήσει, η επίθεση ή η άμυνα; 👇\n\nΌλα τα στατιστικά της GBL: basketballstats.eu\n\n#GBL #μπάσκετ #basketleague`;
+  const text = `Το ματς της ημέρας στη GBL: ${tn(H)} – ${tn(A)} (${t})\n\nΕπίθεση ${gen(O)}: ${f1(T[O].ortg)} πόντοι ανά 100 κατοχές (${rank(O, 'ortg')}η στη λίγκα).\nΆμυνα ${gen(D)}: ${f1(T[D].drtg)} πόντοι ανά 100 κατοχές (${rank(D, 'drtg', true)}η).\n\nΡυθμός: ${f1(T[H].pace)} – ${f1(T[A].pace)} κατοχές ανά αγώνα. Ρεκόρ: ${rec(H)} – ${rec(A)}.\n\nΠοιο θα επικρατήσει, η επίθεση ή η άμυνα; \n\nΌλα τα στατιστικά της GBL: basketballstats.eu\n\n#GBL #μπάσκετ #basketleague`;
   items.push({ fmt: 'matchup', key, html: card({ col: col(O), tag: 'ΤΟ ΜΑΤΣ ΤΗΣ ΗΜΕΡΑΣ', kicker: `Stoiximan GBL · ${g.round}η αγωνιστική · ${t}`, title: `${esc(tn(H))} – ${esc(tn(A))}`, sub: `${rank(D, 'drtg', true)}η άμυνα απέναντι στην ${rank(O, 'ortg')}η επίθεση · ρεκόρ ${rec(H)} – ${rec(A)}`, body, note: `Κατοχές: FGA + 0,44·FTA − επιθ. ριμπάουντ + λάθη<br>Μέχρι και την ${LAST_R}η αγωνιστική` }), text, alt: `${tn(H)} – ${tn(A)}: επίθεση και άμυνα` });
 }
 
@@ -127,11 +128,11 @@ function leaders() {
   const L = Object.values(P).filter(o => o.n >= minG).map(o => ({ ...o, name: displayName(o.pid, o.raw, G), pir: o.pir / o.n, pts: o.pts / o.n }));
   const A = [...L].sort((a, b) => b.pir - a.pir).slice(0, 5), B = [...L].sort((a, b) => b.pts - a.pts).slice(0, 5), both = A.filter(a => B.includes(a));
   const last = n => n.split(' ').slice(-1)[0];
-  const colm = (X, k, lab) => `<div style="flex:1"><div class="muted" style="font-size:26px;letter-spacing:1px;margin-bottom:14px">${lab}</div>${X.map((o, i) => `<div style="display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid #2e3648"><b style="font-size:30px;color:#e4572e;width:34px">${i + 1}</b><div style="flex:1"><div style="font-size:34px;font-weight:800;${both.includes(o) ? 'color:#3ecf8e' : ''}">${esc(last(o.name))}</div><div class="muted" style="font-size:22px">${esc(tn(o.team))}</div></div><b style="font-size:38px">${f1(o[k])}</b></div>`).join('')}</div>`;
+  const colm = (X, k, lab) => `<div style="flex:1"><div class="muted" style="font-size:26px;letter-spacing:1px;margin-bottom:14px">${lab}</div>${X.map((o, i) => `<div style="display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid #2B2E32"><b style="font-size:30px;color:#2BE36B;width:34px">${i + 1}</b><div style="flex:1"><div style="font-size:34px;font-weight:800;${both.includes(o) ? 'color:#2BE36B' : ''}">${esc(last(o.name))}</div><div class="muted" style="font-size:22px">${esc(tn(o.team))}</div></div><b style="font-size:38px">${f1(o[k])}</b></div>`).join('')}</div>`;
   const body = `<div style="display:flex;gap:56px">${colm(A, 'pir', 'PIR ΑΝΑ ΑΓΩΝΑ')}${colm(B, 'pts', 'ΠΟΝΤΟΙ ΑΝΑ ΑΓΩΝΑ')}</div>
     <div style="margin-top:40px;font-size:30px;line-height:1.4">${both.length ? `<span class="gr">Και στις δύο λίστες:</span> ${both.map(o => esc(last(o.name))).join(', ')}.` : 'Κανείς δεν είναι στο Top 5 και των δύο λιστών.'}<br><span class="muted" style="font-size:26px">PIR: όλη η συνεισφορά. Πόντοι: μόνο το σκοράρισμα.</span></div>`;
   const head = A[0] === B[0] ? `${last(A[0].name)} πρώτος και στα δύο` : `${last(A[0].name)} ή ${last(B[0].name)};`;
-  const text = `🏆 Οι κορυφαίοι της Stoiximan GBL μετά από ${LAST_R} αγωνιστικές\n\nPIR ανά αγώνα:\n${A.map((o, i) => `${i + 1}. ${o.name} (${tn(o.team)}) ${f1(o.pir)}`).join('\n')}\n\nΠόντοι ανά αγώνα:\n${B.map((o, i) => `${i + 1}. ${o.name} (${tn(o.team)}) ${f1(o.pts)}`).join('\n')}\n\n${both.length ? `Και στις δύο λίστες: ${both.map(o => o.name).join(', ')}.` : 'Κανείς δεν είναι και στις δύο λίστες.'}\nΠοιος είναι ο MVP μέχρι τώρα; 👇\n\n(τουλάχιστον ${minG} αγώνες) · basketballstats.eu\n\n#GBL #μπάσκετ #basketleague`;
+  const text = `Οι κορυφαίοι της Stoiximan GBL μετά από ${LAST_R} αγωνιστικές\n\nPIR ανά αγώνα:\n${A.map((o, i) => `${i + 1}. ${o.name} (${tn(o.team)}) ${f1(o.pir)}`).join('\n')}\n\nΠόντοι ανά αγώνα:\n${B.map((o, i) => `${i + 1}. ${o.name} (${tn(o.team)}) ${f1(o.pts)}`).join('\n')}\n\n${both.length ? `Και στις δύο λίστες: ${both.map(o => o.name).join(', ')}.` : 'Κανείς δεν είναι και στις δύο λίστες.'}\nΠοιος είναι ο MVP μέχρι τώρα; \n\n(τουλάχιστον ${minG} αγώνες) · basketballstats.eu\n\n#GBL #μπάσκετ #basketleague`;
   items.push({ fmt: 'leaders', key, html: card({ tag: 'ΚΟΡΥΦΑΙΟΙ GBL', kicker: `Stoiximan GBL ${SEAS} · μετά από ${LAST_R} αγωνιστικές`, title: esc(head), sub: 'PIR και πόντοι ανά αγώνα', body, note: `Τουλάχιστον ${minG} αγώνες · ${NOTE}` }), text, alt: 'Κορυφαίοι της GBL σε PIR και πόντους ανά αγώνα' });
 }
 
@@ -139,9 +140,9 @@ function leaders() {
 function ratings() {
   const key = `gbl:ratings-r${LAST_R}`; if (done(key)) return;
   const L = [...TL].sort((a, b) => b.net - a.net), bo = [...TL].sort((a, b) => b.ortg - a.ortg)[0], bd = [...TL].sort((a, b) => a.drtg - b.drtg)[0];
-  const row = (t, i) => `<tr><td style="font-size:26px;color:#8f98ad;width:40px;padding:9px 6px">${i + 1}</td><td style="font-size:30px;font-weight:700;padding:9px 6px;color:${ACTIVE.has(t.id) ? '#e4572e' : '#fff'}">${esc(tn(t.id))}</td><td class="n" style="font-size:30px;padding:9px 6px">${f1(t.ortg)}</td><td class="n" style="font-size:30px;padding:9px 6px">${f1(t.drtg)}</td><td class="n" style="font-size:30px;padding:9px 6px;color:${t.net >= 0 ? '#3ecf8e' : '#ff6b6b'}">${sg(t.net)}</td></tr>`;
+  const row = (t, i) => `<tr><td style="font-size:26px;color:#9AA0A6;width:40px;padding:9px 6px">${i + 1}</td><td style="font-size:30px;font-weight:700;padding:9px 6px;color:${ACTIVE.has(t.id) ? '#2BE36B' : '#fff'}">${esc(tn(t.id))}</td><td class="n" style="font-size:30px;padding:9px 6px">${f1(t.ortg)}</td><td class="n" style="font-size:30px;padding:9px 6px">${f1(t.drtg)}</td><td class="n" style="font-size:30px;padding:9px 6px;color:${t.net >= 0 ? '#2BE36B' : '#FF5A4E'}">${sg(t.net)}</td></tr>`;
   const body = `<table><tr><td></td><td class="muted" style="font-size:22px;padding:6px">ΟΜΑΔΑ</td><td class="n muted" style="font-size:22px;padding:6px">ΕΠΙΘΕΣΗ</td><td class="n muted" style="font-size:22px;padding:6px">ΑΜΥΝΑ</td><td class="n muted" style="font-size:22px;padding:6px">ΔΙΑΦΟΡΑ</td></tr>${L.map(row).join('')}</table>`;
-  const text = `📈 Επίθεση και άμυνα: όλες οι ομάδες της Stoiximan GBL μετά από ${LAST_R} αγωνιστικές\n\nΠόντοι ανά 100 κατοχές, για να μη μετράει ο ρυθμός.\n\n⚡ Καλύτερη επίθεση: ${tn(bo.id)} (${f1(bo.ortg)})\n🛡️ Καλύτερη άμυνα: ${tn(bd.id)} (${f1(bd.drtg)})\n🥇 Καλύτερη διαφορά: ${tn(L[0].id)} (${sg(L[0].net)})\n\nΠοια ομάδα σε ξαφνιάζει; 👇\n\nbasketballstats.eu\n\n#GBL #μπάσκετ #basketleague`;
+  const text = `Επίθεση και άμυνα: όλες οι ομάδες της Stoiximan GBL μετά από ${LAST_R} αγωνιστικές\n\nΠόντοι ανά 100 κατοχές, για να μη μετράει ο ρυθμός.\n\nΚαλύτερη επίθεση: ${tn(bo.id)} (${f1(bo.ortg)})\nΚαλύτερη άμυνα: ${tn(bd.id)} (${f1(bd.drtg)})\nΚαλύτερη διαφορά: ${tn(L[0].id)} (${sg(L[0].net)})\n\nΠοια ομάδα σε ξαφνιάζει; \n\nbasketballstats.eu\n\n#GBL #μπάσκετ #basketleague`;
   items.push({ fmt: 'ratings', key, html: card({ tag: 'ΕΠΙΘΕΣΗ & ΑΜΥΝΑ', kicker: `Stoiximan GBL · μετά από ${LAST_R} αγωνιστικές`, title: 'Πόντοι ανά 100 κατοχές', body, note: 'Κατοχές: FGA + 0,44·FTA − επιθ. ριμπάουντ + λάθη' }).replace('<h1>', '<h1 style="font-size:54px">'), text, alt: 'Επίθεση και άμυνα όλων των ομάδων της GBL ανά 100 κατοχές' });
 }
 
@@ -159,7 +160,7 @@ function profile(n = 1) {
     const opp = ng ? (ng.home.logo === id ? ng.away.logo : ng.home.logo) : null;
     const body = `<table>${rs.map(o => `<tr><td>${o.l}</td><td class="n">${o.v}</td><td style="width:240px;padding-left:24px"><div class="trk"><i style="width:${Math.round(100 * (NT + 1 - o.r) / NT)}%;background:${rkCol(o.r)}"></i></div></td><td class="n" style="width:110px"><span class="rk" style="background:${rkCol(o.r)}">${o.r}η</span></td></tr>`).join('')}</table>
       <div style="margin-top:36px;font-size:30px;line-height:1.4">Δυνατό σημείο: <span class="gr">${b.l.toLowerCase()} (${b.r}η)</span>. Αδύνατο: <span class="rd">${w.l.toLowerCase()} (${w.r}η)</span>.${ng ? `<br><span class="muted">Επόμενος αγώνας: ${esc(tn(opp))} (${ng.home.logo === id ? 'εντός' : 'εκτός'}), ${gTime(ng).toLocaleDateString('el-GR', { timeZone: 'Europe/Athens', weekday: 'long', day: 'numeric', month: 'numeric' })} ${hhmm(gTime(ng))}</span>` : ''}</div>`;
-    const text = `📋 Τα βασικά ${gen(id)} στη Stoiximan GBL μετά από ${t.g} αγώνες (${rec(id)})\n\nΘέση ανάμεσα στις ${NT} ομάδες:\n${rs.map(o => `• ${o.l}: ${o.v} (${o.r}η)`).join('\n')}\n\n💪 Δυνατό σημείο: ${b.l.toLowerCase()}. ⚠️ Αδύνατο: ${w.l.toLowerCase()}.${opp ? `\nΕπόμενος αγώνας με ${acc(opp)}.` : ''}\n\nΣυμφωνείς; Τι πρέπει να διορθώσει; 👇\n\nΌλα τα στατιστικά της ομάδας: basketballstats.eu\n\n#GBL #μπάσκετ #basketleague`;
+    const text = `Τα βασικά ${gen(id)} στη Stoiximan GBL μετά από ${t.g} αγώνες (${rec(id)})\n\nΘέση ανάμεσα στις ${NT} ομάδες:\n${rs.map(o => `• ${o.l}: ${o.v} (${o.r}η)`).join('\n')}\n\nΔυνατό σημείο: ${b.l.toLowerCase()}. Αδύνατο: ${w.l.toLowerCase()}.${opp ? `\nΕπόμενος αγώνας με ${acc(opp)}.` : ''}\n\nΣυμφωνείς; Τι πρέπει να διορθώσει; \n\nΌλα τα στατιστικά της ομάδας: basketballstats.eu\n\n#GBL #μπάσκετ #basketleague`;
     items.push({ fmt: 'profile', key: `gbl:profile-${id}-r${nr}`, html: card({ col: col(id), tag: 'ΠΡΟΦΙΛ ΟΜΑΔΑΣ', kicker: `${tn(id)} · Stoiximan GBL ${SEAS}`, title: 'Τα βασικά', sub: `Ρεκόρ ${rec(id)}${pos(id) ? ` · ${pos(id)}η θέση` : ''} · θέση ανάμεσα στις ${NT} ομάδες`, body, note: `Ανά αγώνα · μέχρι και την ${LAST_R}η αγωνιστική` }), text, alt: `Προφίλ ${gen(id)}: θέση σε 7 κατηγορίες` });
   }
 }

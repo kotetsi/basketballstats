@@ -21,7 +21,7 @@ body{width:1080px;height:1350px;overflow:hidden;display:flex;flex-direction:colu
 .foot{margin-top:auto}.site{font-size:36px;font-weight:700}.note{margin-top:14px;font-size:28px;color:${C.muted};line-height:1.35}
 </style></head><body><div class="bar"></div>
 <div class="top">${brandMark()}<div class="tag">Στατιστικό της ημέρας</div></div>
-<div class="who">${s.team?.[0] ? teamTag(s.team[0], s.team[1]) : ''}<span>${esc(s.who)}</span></div><div class="player">${esc(s.player)}</div>
+<div class="who">${s.team?.[0] ? teamTag(String(s.who || '').includes(s.team[0]) ? '' : s.team[0], s.team[1]) : ''}<span>${esc(s.who)}</span></div><div class="player">${esc(s.player)}</div>
 <div class="big"><b>${esc(s.big)}</b><span>${s.bigLabel}</span></div>
 <div class="line">${s.line}</div>
 ${s.bars?.length ? `<div class="bars">${s.bars.map(([l, v]) => `<div><em>${esc(v)}</em><i style="height:${Math.round(150 * v / max)}px"></i><small>${esc(l)}</small></div>`).join('')}</div>` : ''}
@@ -38,7 +38,6 @@ export function statStoryHtml(s) {
   return `<!doctype html><html lang="el"><head><meta charset="utf-8">${cardHead({ frame: 28 })}<style>
 body{width:1080px;height:1920px;overflow:hidden;position:relative}
 .wrap{position:absolute;inset:0;padding:190px 84px 260px;display:flex;flex-direction:column}
-.bar{width:0;right:auto}
 .brand{font-size:52px}
 .tag{margin-top:30px;font-size:32px;padding:14px 26px}
 .who{margin-top:80px;font-size:38px;color:${C.muted};display:flex;gap:18px;align-items:center;flex-wrap:wrap}.player{margin-top:16px;font-size:92px;font-weight:800;line-height:1.05;overflow-wrap:anywhere}
@@ -51,7 +50,7 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative}
 .f{opacity:0}
 </style></head><body><div class="bar" id="bar"></div><div class="wrap">
 <div class="f" id="hd">${brandMark()}<div class="tag">Στατιστικό της ημέρας</div></div>
-<div class="f" id="pl"><div class="who">${s.team?.[0] ? teamTag(s.team[0], s.team[1]) : ''}<span>${esc(s.who)}</span></div><div class="player">${esc(s.player)}</div></div>
+<div class="f" id="pl"><div class="who">${s.team?.[0] ? teamTag(String(s.who || '').includes(s.team[0]) ? '' : s.team[0], s.team[1]) : ''}<span>${esc(s.who)}</span></div><div class="player">${esc(s.player)}</div></div>
 <div class="big f" id="bg"><b id="num">0</b><span>${s.bigLabel}</span></div>
 <div class="line f" id="ln">${s.line}</div>
 ${bars.length ? `<div class="bars">${bars.map(([l, v], k) => `<div><em class="f" id="e${k}">${esc(v)}</em><i id="b${k}" style="height:0"></i><small class="f" id="s${k}">${esc(l)}</small></div>`).join('')}</div>` : ''}
@@ -61,7 +60,7 @@ const BIG=${JSON.stringify(Number(s.big) || 0)}, BIGS=${JSON.stringify(String(s.
 const $=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x)), ez=x=>1-Math.pow(1-cl(x),3);
 const fade=(id,t0,t,d=.5)=>{const e=$(id); if(!e) return; const p=ez((t-t0)/d); e.style.opacity=p; e.style.transform='translateY('+(30*(1-p))+'px)';};
 window.setT=t=>{
-  $('bar').style.width='calc('+(100*ez(t/.8))+'% - '+(56*ez(t/.8))+'px)';
+  $('bar').style.width=(100*ez(t/.8))+'%';
   fade('hd',.1,t); fade('pl',.6,t); fade('bg',1.2,t);
   $('num').textContent=BIG?Math.round(BIG*ez((t-1.2)/1.2)):BIGS;
   fade('ln',2.4,t,.7);

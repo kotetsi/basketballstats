@@ -15,12 +15,12 @@ export function cardHead({ frame = 24 } = {}) {
 *{box-sizing:border-box;margin:0}
 body{background:${C.screen};color:${C.onScreen};font-family:'${BRAND.font.text}',Arial,sans-serif;font-weight:500;box-shadow:inset 0 0 0 ${frame}px ${C.face},inset 0 0 0 ${frame + 2}px ${C.lineFace}}
 .mono{font-family:'${BRAND.font.mono}',monospace;letter-spacing:-.03em}
-.bar{position:absolute;left:${frame}px;right:${frame}px;top:${frame}px;height:10px;background:${C.led}}
+.bar{position:absolute;left:${frame}px;right:auto;top:${frame}px;height:10px;width:calc(100% - ${2 * frame}px);max-width:calc(100% - ${2 * frame}px);background:${C.led}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:24px}
-.brand{display:inline-flex;align-items:center;gap:16px;font-size:44px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.brand{display:flex;width:max-content;align-items:center;gap:16px;font-size:44px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .led{display:inline-block;width:18px;height:18px;border-radius:50%;background:${C.led};box-shadow:0 0 14px ${C.led};flex:none}
 .tag{display:inline-flex;align-items:center;gap:12px;background:${C.face};color:${C.ink};border-radius:4px;padding:12px 22px;font-size:26px;font-weight:800;white-space:nowrap}
-.tag::before{content:"";width:12px;height:12px;border-radius:50%;background:${C.led};box-shadow:0 0 0 2px ${C.ink}}
+.tag::before{content:"";display:inline-block;vertical-align:middle;margin-right:12px;width:12px;height:12px;border-radius:50%;background:${C.led};box-shadow:0 0 0 2px ${C.ink}}
 .teamtag{display:inline-flex;align-items:center;gap:12px;font-weight:700}.teamtag i{display:inline-block;width:12px;height:1.1em;border-radius:2px}
 .vu{display:flex;gap:8px;align-items:flex-end}.vu i{flex:1 1 0;display:block;height:100%;background:${C.dim};border-radius:2px}.vu i.vu-on{background:${C.led}}
 </style>`;
