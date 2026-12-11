@@ -2,6 +2,7 @@
 // Χρειάζεται ODDS_API_KEY στα GitHub Secrets. Χωρίς κλειδί δεν κάνει τίποτα.
 //
 //   ODDS_PROVIDER = oddspapi (προεπιλογή)     · adapters: oddspapi, theoddsapi, generic (JSON σε ODDS_GENERIC_URL)
+//   ODDSPAPI_MID_H = 24                    · παράθυρο «mid»: ώρες πριν από το τζάμπολ (props της ημέρας από την εκτέλεση των 02:15)
 //   ODDS_MIN_INTERVAL_MIN = 180               · rate limiting ανάμεσα σε κλήσεις (εξοικονόμηση quota, όχι για oddspapi)
 //   node scripts/odds.mjs [--force]           · --force: αγνοεί το rate limit
 //
@@ -137,7 +138,12 @@ const ADAPTERS = {
       const WINS = (process.env.ODDSPAPI_WINDOWS || 'mid,close').split(',');
       // player props συνήθως ανεβαίνουν ~1 μέρα πριν: αν η πρώτη λήψη δεν είχε props, παίρνουμε και το «mid» παράθυρο
       if ((st.props ||= {})[f.id] === 0 && !WINS.includes('mid')) WINS.push('mid');
-      const win = hrs <= 4 ? 'close' : hrs <= 30 ? 'mid' : 'open';
+      // «mid» = έως ODDSPAPI_MID_H ώρες πριν (προεπιλογή 24). Με 30 ώρες, οι αγώνες της Παρασκευής έπαιρναν το «mid» από την εκτέλεση
+      // της Πέμπτης 17:00 και καμία νεότερη τιμή props πριν από το τζάμπολ (η εκτέλεση των 17:00 της Παρασκευής είναι >4 ώρες πριν,
+      // οπότε ούτε «close»)· το build πετάει τιμές >12 ωρών, άρα 0 επιλογές (11/12/2026). Με 24 ώρες το «mid» πέφτει στην εκτέλεση
+      // των 02:15 της ίδιας μέρας του αγώνα. Ίδιος αριθμός κλήσεων.
+      const MID_H = +(process.env.ODDSPAPI_MID_H || 24);
+      const win = hrs <= 4 ? 'close' : hrs <= MID_H ? 'mid' : 'open';
       if (!WINS.includes(win) && !FORCE) continue;   // χειροκίνητη λήψη (--force): και το «open», π.χ. όταν ανοίγουν props νωρίς
       const done = (st.done[f.id] ||= []);
       const propDone = (st.propDone[f.id] ||= []);

@@ -29,6 +29,12 @@ export const PARAMS = {
   // 22/11/2026, μετά το xPTS (scripts/props-calshift-eval.mjs, 4.179 γραμμές Stoiximan/Superbet με αποτέλεσμα, αγων. 9–13):
   // καλύτερη μετατόπιση 0,04 (0,02 στις μονές, 0,07 στις ζυγές αγωνιστικές)· log-loss μοντέλου 0,6853 → 0,6840, μείξης 0,6812 → 0,6798.
   calShift: 0.04,
+  // ανώτατη απόδοση για πρόταση αξίας: η διόρθωση κλίσης (cal, a≈0,47) εκτιμήθηκε σε κύριες γραμμές (πιθανότητα ~35–65%) και
+  // «σπρώχνει» κάθε πιθανότητα προς το 50%. Σε ακραίες γραμμές δίνει παράλογες τιμές (10/12/2026: 178 overs της bet365 @26–36
+  // σε γραμμές ~2× την προβολή, «αξία» έως +431%, π.χ. 44,5 πόντοι με προβολή 21). Η βαθμονόμηση εκεί δεν έχει μετρηθεί ποτέ.
+  // Όριο 4 δεν έφτανε: οι κλίμακες γραμμών της bet365 @3,2–3,9 έβγαιναν ακόμα +40–54% (π.χ. over 0,5 τρίποντα @3,65 με προβολή 0,35).
+  // 3,0 = πιθανότητα αγοράς ≥ ~33%, το εύρος των κύριων γραμμών.
+  maxPrice: 3,
   blend: 0.5,      // τελική πιθανότητα = blend·μοντέλο + (1−blend)·αγορά χωρίς vig (η αγορά ξέρει πράγματα που δεν ξέρουμε)
   share: 0.45,     // ποσοστό των λεπτών μιας νέας απουσίας που πάει στους συμπαίκτες (backtest)
   disp: { pts: 3, reb: 1, ast: 1, fg3: 1.15, pr: 2, pa: 2, pra: 2, ar: 1 },  // υπερδιασπορά (var/mean) για δεδομένα λεπτά
@@ -324,8 +330,9 @@ export function gameProps({ h, a, books }, { players, fx = [], inj = {}, teamGam
     if (b.gp < 5) b.flags.push('sample');
     if (b.mkt != null && Math.abs((b.side === 'over' ? b.mkt : 1 - b.mkt) - b.pm) > 0.2) b.flags.push('gap');   // μεγάλη διαφωνία με την αγορά: πιθανή είδηση που δεν ξέρουμε
     if (Math.abs(b.min - b.base) >= 2) b.flags.push('minutes');
+    if (b.price >= PARAMS.maxPrice) b.flags.push('longshot');   // εκτός του εύρους όπου μετρήθηκε η βαθμονόμηση: ποτέ πρόταση αξίας
   }
-  const value = all.filter(b => b.ev >= minEv && !b.flags.includes('doubtful')).sort((x, y) => y.ev - x.ev);
+  const value = all.filter(b => b.ev >= minEv && !b.flags.includes('doubtful') && !b.flags.includes('longshot')).sort((x, y) => y.ev - x.ev);
   const shifts = Object.entries(teams).flatMap(([t, T]) => T.roster.filter(p => !p.isOut && T.M[p.c] - p.min >= 0.5).map(p => ({ c: p.c, n: p.n, t, base: +p.min.toFixed(1), adj: +T.M[p.c].toFixed(1) }))).sort((x, y) => (y.adj - y.base) - (x.adj - x.base));
   return { rows, best: all, value, absences, shifts };
 }
