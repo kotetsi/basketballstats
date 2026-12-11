@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-11T15:01:02.386Z",
+ "generated": "2026-12-11T22:30:50.316Z",
  "season": "E2026",
  "method": "last quote seen before tip-off; locked pregame archive where it exists (else engine as-of round); void if not played",
  "counts": {
-  "lines": 15607,
-  "archive_lines": 7910,
+  "lines": 16894,
+  "archive_lines": 9197,
   "archive_rounds": [
    14,
    15,
@@ -12,421 +12,421 @@
    17
   ],
   "unmatched": 633,
-  "unplayed": 1333,
+  "unplayed": 0,
   "no_minutes": 0,
   "no_archive": 50,
   "insufficient": 173,
-  "void_dnp": 786
+  "void_dnp": 832
  },
  "out_of_sample": {
-  "n": 7910,
-  "games": 24,
-  "players": 166,
+  "n": 9197,
+  "games": 28,
+  "players": 174,
   "engine": {
-   "brier": 0.248,
-   "logloss": 0.6894
+   "brier": 0.2479,
+   "logloss": 0.6895
   },
   "market": {
-   "brier": 0.2473,
-   "logloss": 0.6876
+   "brier": 0.2471,
+   "logloss": 0.6872
   },
   "blend": {
-   "brier": 0.2455,
-   "logloss": 0.684
+   "brier": 0.2453,
+   "logloss": 0.6837
   },
   "brier_engine_minus_market_ci95": [
-   -0.0093,
+   -0.0081,
    0.0091
   ],
   "brier_blend_minus_market_ci95": [
-   -0.007,
+   -0.0063,
    0.0025
   ],
-  "ece_engine": 0.0513,
-  "ece_blend": 0.0163,
-  "ece_market": 0.0199,
+  "ece_engine": 0.046,
+  "ece_blend": 0.0171,
+  "ece_market": 0.0151,
   "picks": {
    "ev3": {
     "engine": {
-     "n": 4256,
-     "roi": 0.029,
+     "n": 4941,
+     "roi": 0.03,
      "roi_ci95": [
-      -0.082,
-      0.16
+      -0.08,
+      0.125
      ],
      "naive": {
-      "under": -0.055,
-      "over": -0.091
+      "under": -0.062,
+      "over": -0.082
      },
-     "edge_vs_naive": 0.083,
+     "edge_vs_naive": 0.092,
      "edge_vs_naive_ci95": [
-      -0.068,
-      0.139
+      -0.069,
+      0.147
      ]
     },
     "blend": {
-     "n": 1744,
-     "roi": 0.05,
+     "n": 2037,
+     "roi": 0.06,
      "roi_ci95": [
-      -0.139,
-      0.26
+      -0.126,
+      0.213
      ],
      "naive": {
-      "under": -0.055,
-      "over": -0.091
+      "under": -0.062,
+      "over": -0.082
      },
-     "edge_vs_naive": 0.105,
+     "edge_vs_naive": 0.122,
      "edge_vs_naive_ci95": [
-      -0.109,
-      0.221
+      -0.102,
+      0.226
      ]
     }
    },
    "ev5": {
     "engine": {
-     "n": 3708,
-     "roi": 0.031,
+     "n": 4289,
+     "roi": 0.035,
      "roi_ci95": [
-      -0.086,
-      0.175
+      -0.085,
+      0.139
      ],
      "naive": {
-      "under": -0.055,
-      "over": -0.091
+      "under": -0.062,
+      "over": -0.082
      },
-     "edge_vs_naive": 0.085,
+     "edge_vs_naive": 0.097,
      "edge_vs_naive_ci95": [
-      -0.078,
-      0.142
+      -0.07,
+      0.155
      ]
     },
     "blend": {
-     "n": 1170,
-     "roi": 0.053,
+     "n": 1396,
+     "roi": 0.062,
      "roi_ci95": [
-      -0.163,
-      0.293
+      -0.159,
+      0.242
      ],
      "naive": {
-      "under": -0.055,
-      "over": -0.091
+      "under": -0.062,
+      "over": -0.082
      },
-     "edge_vs_naive": 0.108,
+     "edge_vs_naive": 0.124,
      "edge_vs_naive_ci95": [
-      -0.137,
-      0.264
+      -0.12,
+      0.258
      ]
     }
    },
    "ev8": {
     "engine": {
-     "n": 2924,
-     "roi": 0.059,
+     "n": 3394,
+     "roi": 0.063,
      "roi_ci95": [
-      -0.078,
-      0.219
+      -0.068,
+      0.185
      ],
      "naive": {
-      "under": -0.055,
-      "over": -0.091
+      "under": -0.062,
+      "over": -0.082
      },
-     "edge_vs_naive": 0.114,
+     "edge_vs_naive": 0.125,
      "edge_vs_naive_ci95": [
-      -0.055,
-      0.186
+      -0.06,
+      0.2
      ]
     },
     "blend": {
-     "n": 625,
-     "roi": 0.096,
+     "n": 758,
+     "roi": 0.109,
      "roi_ci95": [
-      -0.168,
-      0.357
+      -0.145,
+      0.32
      ],
      "naive": {
-      "under": -0.055,
-      "over": -0.091
+      "under": -0.062,
+      "over": -0.082
      },
-     "edge_vs_naive": 0.151,
+     "edge_vs_naive": 0.171,
      "edge_vs_naive_ci95": [
-      -0.123,
-      0.34
+      -0.103,
+      0.347
      ]
     }
    }
   }
  },
  "all": {
-  "n": 15607,
-  "games": 44,
-  "players": 188,
+  "n": 16894,
+  "games": 48,
+  "players": 194,
   "engine": {
-   "brier": 0.2446,
-   "logloss": 0.6821
+   "brier": 0.2448,
+   "logloss": 0.6827
   },
   "market": {
    "brier": 0.2455,
-   "logloss": 0.6838
+   "logloss": 0.6839
   },
   "blend": {
-   "brier": 0.2428,
-   "logloss": 0.6783
+   "brier": 0.2429,
+   "logloss": 0.6786
   },
   "brier_engine_minus_market_ci95": [
-   -0.0062,
-   0.0049
+   -0.0052,
+   0.0045
   ],
   "brier_blend_minus_market_ci95": [
-   -0.0054,
-   0.0003
+   -0.0049,
+   0.0001
   ],
-  "ece_engine": 0.0418,
-  "ece_blend": 0.0178,
-  "ece_market": 0.0184,
+  "ece_engine": 0.0401,
+  "ece_blend": 0.0175,
+  "ece_market": 0.0158,
   "picks": {
    "ev3": {
     "engine": {
-     "n": 8397,
+     "n": 9082,
      "roi": 0.039,
      "roi_ci95": [
-      -0.033,
-      0.107
+      -0.031,
+      0.108
      ],
      "naive": {
-      "under": -0.04,
-      "over": -0.11
+      "under": -0.045,
+      "over": -0.104
      },
-     "edge_vs_naive": 0.079,
+     "edge_vs_naive": 0.084,
      "edge_vs_naive_ci95": [
-      0.012,
-      0.116
+      0.015,
+      0.124
      ]
     },
     "blend": {
-     "n": 3633,
-     "roi": 0.07,
+     "n": 3926,
+     "roi": 0.074,
      "roi_ci95": [
-      -0.026,
-      0.165
+      -0.025,
+      0.169
      ],
      "naive": {
-      "under": -0.04,
-      "over": -0.11
+      "under": -0.045,
+      "over": -0.104
      },
-     "edge_vs_naive": 0.111,
+     "edge_vs_naive": 0.119,
      "edge_vs_naive_ci95": [
       0.023,
-      0.172
+      0.183
      ]
     }
    },
    "ev5": {
     "engine": {
-     "n": 7307,
-     "roi": 0.046,
+     "n": 7888,
+     "roi": 0.047,
      "roi_ci95": [
-      -0.03,
-      0.117
+      -0.027,
+      0.115
      ],
      "naive": {
-      "under": -0.04,
-      "over": -0.11
+      "under": -0.045,
+      "over": -0.104
      },
-     "edge_vs_naive": 0.086,
+     "edge_vs_naive": 0.092,
      "edge_vs_naive_ci95": [
-      0.017,
-      0.125
+      0.018,
+      0.132
      ]
     },
     "blend": {
-     "n": 2505,
-     "roi": 0.085,
+     "n": 2731,
+     "roi": 0.087,
      "roi_ci95": [
-      -0.038,
+      -0.021,
       0.202
      ],
      "naive": {
-      "under": -0.04,
-      "over": -0.11
+      "under": -0.045,
+      "over": -0.104
      },
-     "edge_vs_naive": 0.125,
+     "edge_vs_naive": 0.132,
      "edge_vs_naive_ci95": [
-      0.017,
-      0.208
+      0.02,
+      0.214
      ]
     }
    },
    "ev8": {
     "engine": {
-     "n": 5852,
-     "roi": 0.067,
+     "n": 6322,
+     "roi": 0.069,
      "roi_ci95": [
-      -0.023,
-      0.152
+      -0.02,
+      0.146
      ],
      "naive": {
-      "under": -0.04,
-      "over": -0.11
+      "under": -0.045,
+      "over": -0.104
      },
-     "edge_vs_naive": 0.108,
+     "edge_vs_naive": 0.114,
      "edge_vs_naive_ci95": [
-      0.031,
-      0.154
+      0.034,
+      0.166
      ]
     },
     "blend": {
-     "n": 1337,
-     "roi": 0.119,
+     "n": 1470,
+     "roi": 0.124,
      "roi_ci95": [
-      -0.014,
-      0.261
+      -0.008,
+      0.26
      ],
      "naive": {
-      "under": -0.04,
-      "over": -0.11
+      "under": -0.045,
+      "over": -0.104
      },
-     "edge_vs_naive": 0.159,
+     "edge_vs_naive": 0.169,
      "edge_vs_naive_ci95": [
-      0.034,
-      0.274
+      0.036,
+      0.27
      ]
     }
    }
   }
  },
  "greece_licensed": {
-  "n": 7940,
-  "games": 44,
-  "players": 188,
+  "n": 8580,
+  "games": 48,
+  "players": 194,
   "engine": {
-   "brier": 0.2428,
-   "logloss": 0.6781
+   "brier": 0.2431,
+   "logloss": 0.679
   },
   "market": {
-   "brier": 0.2434,
-   "logloss": 0.6794
+   "brier": 0.2437,
+   "logloss": 0.68
   },
   "blend": {
-   "brier": 0.2409,
-   "logloss": 0.6741
+   "brier": 0.2412,
+   "logloss": 0.6749
   },
   "brier_engine_minus_market_ci95": [
-   -0.0056,
-   0.0047
+   -0.0051,
+   0.0044
   ],
   "brier_blend_minus_market_ci95": [
-   -0.0052,
-   0.0002
+   -0.0048,
+   0.0001
   ],
-  "ece_engine": 0.0402,
-  "ece_blend": 0.0163,
-  "ece_market": 0.0202,
+  "ece_engine": 0.0393,
+  "ece_blend": 0.016,
+  "ece_market": 0.0167,
   "picks": {
    "ev3": {
     "engine": {
-     "n": 4120,
-     "roi": 0.029,
+     "n": 4438,
+     "roi": 0.033,
      "roi_ci95": [
-      -0.042,
-      0.098
+      -0.036,
+      0.101
      ],
      "naive": {
-      "under": -0.042,
-      "over": -0.118
+      "under": -0.048,
+      "over": -0.108
      },
-     "edge_vs_naive": 0.071,
+     "edge_vs_naive": 0.081,
      "edge_vs_naive_ci95": [
-      0.012,
-      0.109
+      0.018,
+      0.123
      ]
     },
     "blend": {
-     "n": 1651,
-     "roi": 0.092,
+     "n": 1785,
+     "roi": 0.101,
      "roi_ci95": [
-      -0.008,
-      0.188
+      0.006,
+      0.193
      ],
      "naive": {
-      "under": -0.042,
-      "over": -0.118
+      "under": -0.048,
+      "over": -0.108
      },
-     "edge_vs_naive": 0.133,
+     "edge_vs_naive": 0.149,
      "edge_vs_naive_ci95": [
-      0.055,
-      0.197
+      0.053,
+      0.21
      ]
     }
    },
    "ev5": {
     "engine": {
-     "n": 3544,
-     "roi": 0.04,
+     "n": 3817,
+     "roi": 0.045,
      "roi_ci95": [
-      -0.036,
-      0.115
+      -0.025,
+      0.113
      ],
      "naive": {
-      "under": -0.042,
-      "over": -0.118
+      "under": -0.048,
+      "over": -0.108
      },
-     "edge_vs_naive": 0.081,
+     "edge_vs_naive": 0.094,
      "edge_vs_naive_ci95": [
-      0.023,
-      0.126
+      0.026,
+      0.135
      ]
     },
     "blend": {
-     "n": 1130,
-     "roi": 0.113,
+     "n": 1234,
+     "roi": 0.121,
      "roi_ci95": [
-      -0.013,
-      0.233
+      0.006,
+      0.235
      ],
      "naive": {
-      "under": -0.042,
-      "over": -0.118
+      "under": -0.048,
+      "over": -0.108
      },
-     "edge_vs_naive": 0.155,
+     "edge_vs_naive": 0.169,
      "edge_vs_naive_ci95": [
-      0.055,
-      0.247
+      0.058,
+      0.255
      ]
     }
    },
    "ev8": {
     "engine": {
-     "n": 2824,
-     "roi": 0.067,
+     "n": 3046,
+     "roi": 0.072,
      "roi_ci95": [
-      -0.019,
-      0.153
+      -0.01,
+      0.148
      ],
      "naive": {
-      "under": -0.042,
-      "over": -0.118
+      "under": -0.048,
+      "over": -0.108
      },
-     "edge_vs_naive": 0.108,
+     "edge_vs_naive": 0.121,
      "edge_vs_naive_ci95": [
-      0.041,
-      0.156
+      0.044,
+      0.176
      ]
     },
     "blend": {
-     "n": 615,
-     "roi": 0.152,
+     "n": 674,
+     "roi": 0.165,
      "roi_ci95": [
-      0.013,
-      0.3
+      0.038,
+      0.298
      ],
      "naive": {
-      "under": -0.042,
-      "over": -0.118
+      "under": -0.048,
+      "over": -0.108
      },
-     "edge_vs_naive": 0.194,
+     "edge_vs_naive": 0.214,
      "edge_vs_naive_ci95": [
-      0.066,
-      0.319
+      0.076,
+      0.331
      ]
     }
    }
@@ -434,552 +434,552 @@
  },
  "by_stat": {
   "pts": {
-   "n": 5492,
-   "games": 44,
-   "players": 174,
+   "n": 5930,
+   "games": 48,
+   "players": 181,
    "engine": {
-    "brier": 0.2496,
-    "logloss": 0.6928
+    "brier": 0.2501,
+    "logloss": 0.6939
    },
    "market": {
-    "brier": 0.2492,
-    "logloss": 0.6915
+    "brier": 0.2494,
+    "logloss": 0.692
    },
    "blend": {
-    "brier": 0.2472,
-    "logloss": 0.6874
+    "brier": 0.2475,
+    "logloss": 0.6881
    },
    "brier_engine_minus_market_ci95": [
-    -0.0075,
-    0.0093
+    -0.0062,
+    0.0091
    ],
    "brier_blend_minus_market_ci95": [
-    -0.006,
+    -0.0055,
     0.0024
    ],
-   "ece_engine": 0.0404,
-   "ece_blend": 0.0069,
-   "ece_market": 0.0219,
+   "ece_engine": 0.0439,
+   "ece_blend": 0.0108,
+   "ece_market": 0.0173,
    "picks": {
     "ev3": {
      "engine": {
-      "n": 3128,
-      "roi": 0.025,
+      "n": 3329,
+      "roi": 0.021,
       "roi_ci95": [
-       -0.095,
-       0.13
+       -0.09,
+       0.133
       ],
       "naive": {
-       "under": -0.038,
-       "over": -0.112
+       "under": -0.047,
+       "over": -0.103
       },
-      "edge_vs_naive": 0.063,
+      "edge_vs_naive": 0.067,
       "edge_vs_naive_ci95": [
-       -0.064,
-       0.129
+       -0.067,
+       0.14
       ]
      },
      "blend": {
-      "n": 1307,
-      "roi": 0.054,
+      "n": 1415,
+      "roi": 0.064,
       "roi_ci95": [
-       -0.099,
-       0.183
+       -0.08,
+       0.186
       ],
       "naive": {
-       "under": -0.038,
-       "over": -0.112
+       "under": -0.047,
+       "over": -0.103
       },
-      "edge_vs_naive": 0.092,
+      "edge_vs_naive": 0.111,
       "edge_vs_naive_ci95": [
-       -0.047,
-       0.176
+       -0.031,
+       0.202
       ]
      }
     },
     "ev5": {
      "engine": {
-      "n": 2725,
+      "n": 2879,
       "roi": 0.027,
       "roi_ci95": [
-       -0.091,
-       0.141
+       -0.082,
+       0.145
       ],
       "naive": {
-       "under": -0.038,
-       "over": -0.112
+       "under": -0.047,
+       "over": -0.103
       },
-      "edge_vs_naive": 0.065,
+      "edge_vs_naive": 0.074,
       "edge_vs_naive_ci95": [
-       -0.061,
-       0.13
+       -0.056,
+       0.144
       ]
      },
      "blend": {
-      "n": 874,
-      "roi": 0.088,
+      "n": 963,
+      "roi": 0.09,
       "roi_ci95": [
-       -0.071,
-       0.262
+       -0.084,
+       0.244
       ],
       "naive": {
-       "under": -0.038,
-       "over": -0.112
+       "under": -0.047,
+       "over": -0.103
       },
-      "edge_vs_naive": 0.127,
+      "edge_vs_naive": 0.136,
       "edge_vs_naive_ci95": [
-       -0.051,
-       0.255
+       -0.039,
+       0.251
       ]
      }
     },
     "ev8": {
      "engine": {
-      "n": 2168,
-      "roi": 0.058,
+      "n": 2300,
+      "roi": 0.061,
       "roi_ci95": [
-       -0.071,
-       0.18
+       -0.065,
+       0.178
       ],
       "naive": {
-       "under": -0.038,
-       "over": -0.112
+       "under": -0.047,
+       "over": -0.103
       },
-      "edge_vs_naive": 0.097,
+      "edge_vs_naive": 0.108,
       "edge_vs_naive_ci95": [
-       -0.035,
-       0.167
+       -0.026,
+       0.183
       ]
      },
      "blend": {
-      "n": 413,
-      "roi": 0.07,
+      "n": 475,
+      "roi": 0.093,
       "roi_ci95": [
-       -0.14,
-       0.305
+       -0.124,
+       0.262
       ],
       "naive": {
-       "under": -0.038,
-       "over": -0.112
+       "under": -0.047,
+       "over": -0.103
       },
-      "edge_vs_naive": 0.109,
+      "edge_vs_naive": 0.14,
       "edge_vs_naive_ci95": [
-       -0.099,
-       0.284
+       -0.057,
+       0.291
       ]
      }
     }
    }
   },
   "reb": {
-   "n": 3983,
-   "games": 44,
-   "players": 157,
+   "n": 4330,
+   "games": 48,
+   "players": 160,
    "engine": {
-    "brier": 0.2467,
-    "logloss": 0.6863
+    "brier": 0.2462,
+    "logloss": 0.6856
    },
    "market": {
-    "brier": 0.245,
-    "logloss": 0.6824
+    "brier": 0.2451,
+    "logloss": 0.6828
    },
    "blend": {
-    "brier": 0.2435,
-    "logloss": 0.6794
+    "brier": 0.2433,
+    "logloss": 0.6791
    },
    "brier_engine_minus_market_ci95": [
-    -0.007,
-    0.0112
+    -0.0067,
+    0.0101
    ],
    "brier_blend_minus_market_ci95": [
-    -0.0057,
-    0.0032
+    -0.0056,
+    0.0023
    ],
-   "ece_engine": 0.0734,
-   "ece_blend": 0.0577,
-   "ece_market": 0.0158,
+   "ece_engine": 0.0673,
+   "ece_blend": 0.053,
+   "ece_market": 0.0148,
    "picks": {
     "ev3": {
      "engine": {
-      "n": 2118,
-      "roi": -0.012,
+      "n": 2342,
+      "roi": 0.006,
       "roi_ci95": [
-       -0.123,
-       0.09
+       -0.099,
+       0.11
       ],
       "naive": {
-       "under": -0.084,
-       "over": -0.072
+       "under": -0.077,
+       "over": -0.077
       },
-      "edge_vs_naive": 0.061,
+      "edge_vs_naive": 0.082,
       "edge_vs_naive_ci95": [
-       -0.132,
-       0.14
+       -0.058,
+       0.152
       ]
      },
      "blend": {
-      "n": 989,
-      "roi": 0.001,
+      "n": 1078,
+      "roi": 0,
       "roi_ci95": [
-       -0.172,
-       0.163
+       -0.149,
+       0.176
       ],
       "naive": {
-       "under": -0.084,
-       "over": -0.072
+       "under": -0.077,
+       "over": -0.077
       },
-      "edge_vs_naive": 0.073,
+      "edge_vs_naive": 0.076,
       "edge_vs_naive_ci95": [
-       -0.17,
-       0.209
+       -0.127,
+       0.192
       ]
      }
     },
     "ev5": {
      "engine": {
-      "n": 1882,
-      "roi": -0.004,
+      "n": 2081,
+      "roi": 0.011,
       "roi_ci95": [
-       -0.125,
-       0.094
+       -0.095,
+       0.12
       ],
       "naive": {
-       "under": -0.084,
-       "over": -0.072
+       "under": -0.077,
+       "over": -0.077
       },
-      "edge_vs_naive": 0.068,
+      "edge_vs_naive": 0.088,
       "edge_vs_naive_ci95": [
-       -0.13,
-       0.157
+       -0.058,
+       0.168
       ]
      },
      "blend": {
-      "n": 688,
-      "roi": -0.055,
+      "n": 747,
+      "roi": -0.052,
       "roi_ci95": [
-       -0.274,
-       0.166
+       -0.239,
+       0.159
       ],
       "naive": {
-       "under": -0.084,
-       "over": -0.072
+       "under": -0.077,
+       "over": -0.077
       },
-      "edge_vs_naive": 0.017,
+      "edge_vs_naive": 0.024,
       "edge_vs_naive_ci95": [
-       -0.28,
-       0.182
+       -0.225,
+       0.183
       ]
      }
     },
     "ev8": {
      "engine": {
-      "n": 1507,
-      "roi": 0.006,
+      "n": 1667,
+      "roi": 0.014,
       "roi_ci95": [
-       -0.129,
-       0.12
+       -0.105,
+       0.142
       ],
       "naive": {
-       "under": -0.084,
-       "over": -0.072
+       "under": -0.077,
+       "over": -0.077
       },
-      "edge_vs_naive": 0.078,
+      "edge_vs_naive": 0.091,
       "edge_vs_naive_ci95": [
-       -0.152,
+       -0.074,
        0.183
       ]
      },
      "blend": {
-      "n": 394,
-      "roi": -0.007,
+      "n": 429,
+      "roi": 0.012,
       "roi_ci95": [
-       -0.263,
-       0.264
+       -0.232,
+       0.277
       ],
       "naive": {
-       "under": -0.084,
-       "over": -0.072
+       "under": -0.077,
+       "over": -0.077
       },
-      "edge_vs_naive": 0.065,
+      "edge_vs_naive": 0.089,
       "edge_vs_naive_ci95": [
-       -0.261,
-       0.281
+       -0.192,
+       0.294
       ]
      }
     }
    }
   },
   "ast": {
-   "n": 2930,
-   "games": 44,
-   "players": 140,
+   "n": 3192,
+   "games": 48,
+   "players": 144,
    "engine": {
-    "brier": 0.242,
-    "logloss": 0.6762
+    "brier": 0.2406,
+    "logloss": 0.6736
    },
    "market": {
-    "brier": 0.2431,
-    "logloss": 0.6789
+    "brier": 0.242,
+    "logloss": 0.6768
    },
    "blend": {
-    "brier": 0.2402,
-    "logloss": 0.6729
+    "brier": 0.239,
+    "logloss": 0.6705
    },
    "brier_engine_minus_market_ci95": [
-    -0.0112,
-    0.0091
+    -0.0096,
+    0.009
    ],
    "brier_blend_minus_market_ci95": [
-    -0.0081,
-    0.0024
+    -0.0075,
+    0.0023
    ],
-   "ece_engine": 0.067,
-   "ece_blend": 0.0194,
-   "ece_market": 0.0284,
+   "ece_engine": 0.059,
+   "ece_blend": 0.0153,
+   "ece_market": 0.0242,
    "picks": {
     "ev3": {
      "engine": {
-      "n": 1487,
-      "roi": 0.036,
+      "n": 1623,
+      "roi": 0.043,
       "roi_ci95": [
-       -0.079,
-       0.181
+       -0.089,
+       0.17
       ],
       "naive": {
-       "under": -0.02,
-       "over": -0.128
+       "under": -0.032,
+       "over": -0.118
       },
-      "edge_vs_naive": 0.056,
+      "edge_vs_naive": 0.075,
       "edge_vs_naive_ci95": [
-       -0.058,
-       0.157
+       -0.067,
+       0.178
       ]
      },
      "blend": {
-      "n": 701,
-      "roi": 0.09,
+      "n": 754,
+      "roi": 0.1,
       "roi_ci95": [
-       -0.148,
-       0.294
+       -0.094,
+       0.308
       ],
       "naive": {
-       "under": -0.02,
-       "over": -0.128
+       "under": -0.032,
+       "over": -0.118
       },
-      "edge_vs_naive": 0.11,
+      "edge_vs_naive": 0.132,
       "edge_vs_naive_ci95": [
-       -0.047,
-       0.27
+       -0.065,
+       0.304
       ]
      }
     },
     "ev5": {
      "engine": {
-      "n": 1301,
-      "roi": 0.031,
+      "n": 1416,
+      "roi": 0.042,
       "roi_ci95": [
-       -0.087,
-       0.176
+       -0.092,
+       0.177
       ],
       "naive": {
-       "under": -0.02,
-       "over": -0.128
+       "under": -0.032,
+       "over": -0.118
       },
-      "edge_vs_naive": 0.051,
+      "edge_vs_naive": 0.074,
       "edge_vs_naive_ci95": [
-       -0.065,
-       0.153
+       -0.071,
+       0.18
       ]
      },
      "blend": {
-      "n": 505,
-      "roi": 0.136,
+      "n": 548,
+      "roi": 0.146,
       "roi_ci95": [
-       -0.095,
-       0.367
+       -0.062,
+       0.365
       ],
       "naive": {
-       "under": -0.02,
-       "over": -0.128
+       "under": -0.032,
+       "over": -0.118
       },
-      "edge_vs_naive": 0.156,
+      "edge_vs_naive": 0.179,
       "edge_vs_naive_ci95": [
-       -0.038,
-       0.339
+       -0.045,
+       0.358
       ]
      }
     },
     "ev8": {
      "engine": {
-      "n": 1068,
-      "roi": 0.068,
+      "n": 1165,
+      "roi": 0.077,
       "roi_ci95": [
-       -0.089,
-       0.247
+       -0.071,
+       0.238
       ],
       "naive": {
-       "under": -0.02,
-       "over": -0.128
+       "under": -0.032,
+       "over": -0.118
       },
-      "edge_vs_naive": 0.088,
+      "edge_vs_naive": 0.11,
       "edge_vs_naive_ci95": [
-       -0.042,
-       0.202
+       -0.053,
+       0.235
       ]
      },
      "blend": {
-      "n": 284,
-      "roi": 0.273,
+      "n": 307,
+      "roi": 0.253,
       "roi_ci95": [
-       -0.013,
-       0.538
+       -0.011,
+       0.502
       ],
       "naive": {
-       "under": -0.02,
-       "over": -0.128
+       "under": -0.032,
+       "over": -0.118
       },
-      "edge_vs_naive": 0.293,
+      "edge_vs_naive": 0.286,
       "edge_vs_naive_ci95": [
-       0.058,
-       0.568
+       0.008,
+       0.525
       ]
      }
     }
    }
   },
   "fg3": {
-   "n": 3202,
-   "games": 44,
-   "players": 133,
+   "n": 3442,
+   "games": 48,
+   "players": 138,
    "engine": {
-    "brier": 0.2358,
-    "logloss": 0.6638
+    "brier": 0.2377,
+    "logloss": 0.6683
    },
    "market": {
-    "brier": 0.2421,
-    "logloss": 0.6769
+    "brier": 0.2425,
+    "logloss": 0.678
    },
    "blend": {
-    "brier": 0.237,
-    "logloss": 0.6663
+    "brier": 0.2382,
+    "logloss": 0.669
    },
    "brier_engine_minus_market_ci95": [
-    -0.0127,
-    0.0016
+    -0.0111,
+    0.0029
    ],
    "brier_blend_minus_market_ci95": [
-    -0.0085,
-    -0.0009
+    -0.0075,
+    -0.0004
    ],
-   "ece_engine": 0.0365,
-   "ece_blend": 0.012,
-   "ece_market": 0.0358,
+   "ece_engine": 0.0349,
+   "ece_blend": 0.0076,
+   "ece_market": 0.0324,
    "picks": {
     "ev3": {
      "engine": {
-      "n": 1664,
-      "roi": 0.133,
+      "n": 1788,
+      "roi": 0.113,
       "roi_ci95": [
-       0.003,
-       0.252
+       -0.018,
+       0.222
       ],
       "naive": {
-       "under": -0.009,
-       "over": -0.138
+       "under": -0.016,
+       "over": -0.126
       },
-      "edge_vs_naive": 0.141,
+      "edge_vs_naive": 0.129,
       "edge_vs_naive_ci95": [
-       0.012,
-       0.253
+       0.017,
+       0.219
       ]
      },
      "blend": {
-      "n": 636,
-      "roi": 0.189,
+      "n": 679,
+      "roi": 0.182,
       "roi_ci95": [
-       0.013,
-       0.381
+       -0.01,
+       0.362
       ],
       "naive": {
-       "under": -0.009,
-       "over": -0.138
+       "under": -0.016,
+       "over": -0.126
       },
-      "edge_vs_naive": 0.197,
+      "edge_vs_naive": 0.198,
       "edge_vs_naive_ci95": [
-       0.003,
-       0.357
+       0.023,
+       0.359
       ]
      }
     },
     "ev5": {
      "engine": {
-      "n": 1399,
-      "roi": 0.163,
+      "n": 1512,
+      "roi": 0.139,
       "roi_ci95": [
-       0.025,
-       0.305
+       -0.004,
+       0.261
       ],
       "naive": {
-       "under": -0.009,
-       "over": -0.138
+       "under": -0.016,
+       "over": -0.126
       },
-      "edge_vs_naive": 0.172,
+      "edge_vs_naive": 0.155,
       "edge_vs_naive_ci95": [
        0.034,
-       0.292
+       0.256
       ]
      },
      "blend": {
-      "n": 438,
-      "roi": 0.24,
+      "n": 473,
+      "roi": 0.233,
       "roi_ci95": [
-       0,
-       0.481
+       0.027,
+       0.416
       ],
       "naive": {
-       "under": -0.009,
-       "over": -0.138
+       "under": -0.016,
+       "over": -0.126
       },
-      "edge_vs_naive": 0.248,
+      "edge_vs_naive": 0.249,
       "edge_vs_naive_ci95": [
        0.017,
-       0.439
+       0.425
       ]
      }
     },
     "ev8": {
      "engine": {
-      "n": 1109,
-      "roi": 0.168,
+      "n": 1190,
+      "roi": 0.152,
       "roi_ci95": [
-       0.02,
-       0.315
+       0.007,
+       0.277
       ],
       "naive": {
-       "under": -0.009,
-       "over": -0.138
+       "under": -0.016,
+       "over": -0.126
       },
-      "edge_vs_naive": 0.176,
+      "edge_vs_naive": 0.168,
       "edge_vs_naive_ci95": [
-       0.019,
-       0.313
+       0.029,
+       0.29
       ]
      },
      "blend": {
-      "n": 246,
-      "roi": 0.225,
+      "n": 259,
+      "roi": 0.211,
       "roi_ci95": [
-       -0.066,
-       0.508
+       -0.042,
+       0.478
       ],
       "naive": {
-       "under": -0.009,
-       "over": -0.138
+       "under": -0.016,
+       "over": -0.126
       },
-      "edge_vs_naive": 0.233,
+      "edge_vs_naive": 0.227,
       "edge_vs_naive_ci95": [
-       -0.053,
-       0.517
+       -0.022,
+       0.479
       ]
      }
     }
@@ -1540,138 +1540,138 @@
    }
   },
   "16": {
-   "n": 2371,
-   "games": 6,
-   "players": 82,
+   "n": 3658,
+   "games": 10,
+   "players": 144,
    "engine": {
-    "brier": 0.2515,
-    "logloss": 0.6968
+    "brier": 0.2499,
+    "logloss": 0.6944
    },
    "market": {
-    "brier": 0.248,
-    "logloss": 0.6891
+    "brier": 0.2471,
+    "logloss": 0.6876
    },
    "blend": {
-    "brier": 0.2476,
-    "logloss": 0.6882
+    "brier": 0.2463,
+    "logloss": 0.686
    },
    "brier_engine_minus_market_ci95": [
-    -0.0169,
-    0.0254
+    -0.0113,
+    0.0182
    ],
    "brier_blend_minus_market_ci95": [
-    -0.0105,
-    0.0102
+    -0.0078,
+    0.0069
    ],
-   "ece_engine": 0.0644,
-   "ece_blend": 0.0323,
-   "ece_market": 0.0342,
+   "ece_engine": 0.0565,
+   "ece_blend": 0.0306,
+   "ece_market": 0.0168,
    "picks": {
     "ev3": {
      "engine": {
-      "n": 1385,
-      "roi": 0.016,
+      "n": 2070,
+      "roi": 0.023,
       "roi_ci95": [
-       -0.179,
-       0.245
+       -0.152,
+       0.187
       ],
       "naive": {
-       "under": -0.07,
-       "over": -0.082
+       "under": -0.083,
+       "over": -0.063
       },
       "edge_vs_naive": 0.086,
       "edge_vs_naive_ci95": [
-       -0.276,
-       0.177
+       -0.214,
+       0.191
       ]
      },
      "blend": {
-      "n": 526,
-      "roi": -0.033,
+      "n": 819,
+      "roi": 0.021,
       "roi_ci95": [
-       -0.258,
-       0.332
+       -0.237,
+       0.31
       ],
       "naive": {
-       "under": -0.07,
-       "over": -0.082
+       "under": -0.083,
+       "over": -0.063
       },
-      "edge_vs_naive": 0.037,
+      "edge_vs_naive": 0.083,
       "edge_vs_naive_ci95": [
-       -0.34,
-       0.283
+       -0.233,
+       0.313
       ]
      }
     },
     "ev5": {
      "engine": {
-      "n": 1215,
-      "roi": 0.017,
+      "n": 1796,
+      "roi": 0.032,
       "roi_ci95": [
-       -0.183,
-       0.285
+       -0.164,
+       0.22
       ],
       "naive": {
-       "under": -0.07,
-       "over": -0.082
+       "under": -0.083,
+       "over": -0.063
       },
-      "edge_vs_naive": 0.087,
+      "edge_vs_naive": 0.095,
       "edge_vs_naive_ci95": [
-       -0.273,
-       0.206
+       -0.207,
+       0.231
       ]
      },
      "blend": {
-      "n": 316,
-      "roi": -0.109,
+      "n": 542,
+      "roi": -0.018,
       "roi_ci95": [
-       -0.463,
-       0.379
+       -0.337,
+       0.329
       ],
       "naive": {
-       "under": -0.07,
-       "over": -0.082
+       "under": -0.083,
+       "over": -0.063
       },
-      "edge_vs_naive": -0.039,
+      "edge_vs_naive": 0.045,
       "edge_vs_naive_ci95": [
-       -0.479,
-       0.285
+       -0.31,
+       0.33
       ]
      }
     },
     "ev8": {
      "engine": {
-      "n": 983,
-      "roi": 0.023,
+      "n": 1453,
+      "roi": 0.044,
       "roi_ci95": [
-       -0.168,
-       0.288
+       -0.162,
+       0.259
       ],
       "naive": {
-       "under": -0.07,
-       "over": -0.082
+       "under": -0.083,
+       "over": -0.063
       },
-      "edge_vs_naive": 0.093,
+      "edge_vs_naive": 0.107,
       "edge_vs_naive_ci95": [
-       -0.265,
-       0.231
+       -0.179,
+       0.274
       ]
      },
      "blend": {
-      "n": 161,
-      "roi": -0.133,
+      "n": 294,
+      "roi": 0.005,
       "roi_ci95": [
-       -0.609,
-       0.527
+       -0.435,
+       0.425
       ],
       "naive": {
-       "under": -0.07,
-       "over": -0.082
+       "under": -0.083,
+       "over": -0.063
       },
-      "edge_vs_naive": -0.063,
+      "edge_vs_naive": 0.067,
       "edge_vs_naive_ci95": [
-       -0.622,
-       0.468
+       -0.397,
+       0.419
       ]
      }
     }
@@ -1679,18 +1679,18 @@
   }
  },
  "vs_props_model": {
-  "n": 1849,
-  "games": 38,
+  "n": 2344,
+  "games": 48,
   "brier": {
-   "engine": 0.2421,
-   "props_today": 0.2418,
-   "market": 0.2421,
-   "engine_blend": 0.2397,
-   "props_blend": 0.2399
+   "engine": 0.2427,
+   "props_today": 0.2415,
+   "market": 0.242,
+   "engine_blend": 0.24,
+   "props_blend": 0.2398
   },
   "ci_engine_minus_props": [
-   -0.003,
-   0.0037
+   -0.0021,
+   0.005
   ]
  }
 }
