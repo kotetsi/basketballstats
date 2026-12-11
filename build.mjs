@@ -1635,7 +1635,7 @@ var T=${JSON.stringify(CC[lg])};
 function set(v){try{localStorage.setItem('bsConsent',v);}catch(e){}gtag('consent','update',{analytics_storage:v==='y'?'granted':'denied'});var b=document.getElementById('ccb');if(b)b.remove();}
 function show(){if(document.getElementById('ccb'))return;var d=document.createElement('div');d.id='ccb';d.setAttribute('role','dialog');d.setAttribute('aria-label',T[4]);
 d.style.cssText='position:relative;box-sizing:border-box;width:calc(100% - 32px);max-width:760px;margin:10px auto;padding:10px 14px;z-index:1;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px rgba(20,32,50,.08);font:13px/1.4 Sofia Sans Semi Condensed,system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center';
-d.innerHTML='<span style="flex:1 1 260px">'+T[0]+' <a href="${legalUrl}" style="color:#9fc3ff">'+T[3]+'</a></span><span style="display:flex;gap:8px"><button type="button" data-v="n" style="background:transparent;color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer">'+T[2]+'</button><button type="button" data-v="y" style="background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer">'+T[1]+'</button></span>';
+d.innerHTML='<span style="flex:1 1 260px">'+T[0]+' <a href="${legalUrl}" style="color:var(--accent)">'+T[3]+'</a></span><span style="display:flex;gap:8px"><button type="button" data-v="n" style="background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer">'+T[2]+'</button><button type="button" data-v="y" style="background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer">'+T[1]+'</button></span>';
 d.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-v');if(v)set(v);});document.body.insertBefore(d,document.body.firstChild);}
 window.bsCookies=show;
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cc]');if(a){e.preventDefault();show();}});
@@ -1785,7 +1785,7 @@ ${pwaStyle}`;
       const alts = have.length > 1 ? have.map(l => `<link rel="alternate" hreflang="${l}" href="${esc(SITE_URL + all[l])}">\n`).join('') +
         `<link rel="alternate" hreflang="x-default" href="${esc(SITE_URL + (all.el || all.en || url))}">\n` : '';
       return `<!doctype html>
-<html lang="${LG}">
+<html lang="${LG}" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -5678,7 +5678,7 @@ ${smIdx.join('\n')}
 `);
   if (AD_CLIENT) await fs.writeFile(path.join(OUT, 'ads.txt'), `google.com, ${AD_CLIENT.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`);
   await fs.writeFile(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}${BASE}sitemap.xml\n`);
-  await fs.writeFile(path.join(OUT, '404.html'), `<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Η σελίδα δεν βρέθηκε · Page not found | ${SITE_NAME}</title><link rel="stylesheet" href="${BASE}assets/app.css"></head><body><main class="wrap one" style="padding-block:60px"><section><h2>Η σελίδα δεν βρέθηκε</h2><p class="sub">Ίσως ο παίκτης άλλαξε ομάδα ή η διεύθυνση γράφτηκε λάθος.</p><p><a href="${BASE}">Πίσω στη βαθμολογία</a></p></section><section lang="en"><h2>Page not found</h2><p class="sub">The player may have changed teams or the address may be wrong.</p><p><a href="${BASE}en/">Back to the standings</a></p></section></main></body></html>\n`);
+  await fs.writeFile(path.join(OUT, '404.html'), `<!doctype html><html lang="el" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Η σελίδα δεν βρέθηκε · Page not found | ${SITE_NAME}</title><link rel="stylesheet" href="${BASE}assets/app.css"></head><body><main class="wrap one" style="padding-block:60px"><section><h2>Η σελίδα δεν βρέθηκε</h2><p class="sub">Ίσως ο παίκτης άλλαξε ομάδα ή η διεύθυνση γράφτηκε λάθος.</p><p><a href="${BASE}">Πίσω στη βαθμολογία</a></p></section><section lang="en"><h2>Page not found</h2><p class="sub">The player may have changed teams or the address may be wrong.</p><p><a href="${BASE}en/">Back to the standings</a></p></section></main></body></html>\n`);
   console.log(`Έτοιμο: ${urls.length} σελίδες στον φάκελο dist/ (${UPD.el}).`);
 }
 
