@@ -14,7 +14,7 @@ const pg = await b.newPage();
 for (const [f, n, k] of OUT) {
   await pg.setViewportSize({ width: n, height: n });
   const inner = Math.round(n * k), off = Math.round((n - inner) / 2);
-  await pg.setContent(`<html><body style="margin:0;width:${n}px;height:${n}px;background:#D8DBDE"><div style="position:absolute;left:${off}px;top:${off}px;width:${inner}px;height:${inner}px">${svg.replace('<svg ', `<svg width="${inner}" height="${inner}" `)}</div></body></html>`);
+  await pg.setContent(`<html><body style="margin:0;width:${n}px;height:${n}px;background:#2A2D31"><div style="position:absolute;left:${off}px;top:${off}px;width:${inner}px;height:${inner}px">${svg.replace('<svg ', `<svg width="${inner}" height="${inner}" `)}</div></body></html>`);
   await pg.screenshot({ path: path.join(SRC, f), omitBackground: false });
 }
 await b.close();

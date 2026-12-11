@@ -22,7 +22,7 @@ export function shotReelHtml(o) {
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;background:#111111;color:#fff;font-family:'Sofia Sans Semi Condensed',Arial,sans-serif;overflow:hidden;position:relative}
 .wrap{position:absolute;inset:0;padding:170px 80px 230px;display:flex;flex-direction:column}
 .brand{font-size:52px}
-.tag{display:inline-block;margin-top:26px;background:#D8DBDE;color:#111111;border-radius:4px;padding:14px 30px;font-size:34px;font-weight:700}
+.tag{display:inline-block;margin-top:26px;background:#33373C;color:#E9ECEF;border-radius:4px;padding:14px 30px;font-size:34px;font-weight:700}
 .who{margin-top:56px;font-size:38px;color:#9AA0A6}.player{margin-top:12px;font-size:90px;font-weight:800;line-height:1.05}
 svg{display:block;margin:44px auto 0;width:920px;height:${Math.round(920 * (Y1 - Y0) / (2 * W))}px}
 .court rect,.court path,.court circle,.court line{stroke:#5B6168;stroke-width:6;fill:none}.court .rimc{stroke:#2BE36B;stroke-width:8}

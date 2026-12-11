@@ -12,7 +12,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const BASE_CSS = `*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;background:#111111;color:#fff;font-family:'Sofia Sans Semi Condensed',Arial,sans-serif;overflow:hidden;position:relative}
 .wrap{position:absolute;inset:0;padding:150px 70px 220px;display:flex;flex-direction:column}
 .brand{font-size:50px}
-.tag{display:inline-block;margin-top:24px;background:#D8DBDE;color:#111111;border-radius:4px;padding:14px 30px;font-size:34px;font-weight:700}
+.tag{display:inline-block;margin-top:24px;background:#33373C;color:#E9ECEF;border-radius:4px;padding:14px 30px;font-size:34px;font-weight:700}
 .title{margin-top:30px;font-size:76px;font-weight:800;line-height:1.05}
 .foot{margin-top:auto;padding-top:30px}.site{font-size:50px;font-weight:700}.note{margin-top:10px;font-size:29px;color:#9AA0A6;line-height:1.3}
 .f{opacity:0}`;

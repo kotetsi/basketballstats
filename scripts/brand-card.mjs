@@ -1,10 +1,10 @@
 // Κοινά Hi-Fi για όλες τις κάρτες και τα βίντεο social (HTML → Playwright → PNG/MP4).
-// Η κάρτα είναι μια «οθόνη» (#111111) μέσα σε πλαίσιο αλουμινίου. LED (#2BE36B) μόνο για ό,τι μετράει.
+// Η κάρτα είναι μια «οθόνη» (#111111) μέσα σε σκούρο πλαίσιο γραφίτη (#2A2D31). LED (#2BE36B) μόνο για ό,τι μετράει.
 // Χρώμα ομάδας: ΜΟΝΟ μέσα στο teamTag(). Γραμματοσειρές ενσωματωμένες (data:), χωρίς δίκτυο.
 import { BRAND, fontFaceCss } from '../src/brand.mjs';
 
-const B = BRAND.light;
-export const C = { face: B.face, screen: B.screen, ink: B.ink, onScreen: B.inkOnScreen, muted: B.mutedOnScreen, mutedFace: B.muted, line: '#2B2E32', lineFace: B.line, led: B.led, ledInk: B.ledInk, bad: B.bad, badInk: B.badInk, dim: '#3A3E43' };
+const B = BRAND.dark;   // σκούρο, όπως το site (απόφαση 11/12)
+export const C = { face: B.face, screen: '#111111', ink: B.ink, onScreen: B.inkOnScreen, muted: B.mutedOnScreen, mutedFace: B.muted, line: '#2B2E32', lineFace: B.line, led: B.led, ledInk: B.ledInk, bad: B.bad, badInk: B.badInk, dim: '#3A3E43' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 let FONTS;
 

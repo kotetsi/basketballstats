@@ -363,7 +363,7 @@ async function renderVideo(html, out, secs = STAT_VIDEO_SECS) {
 }
 async function stillVideo(img, out, secs = 7) {   // κάρτα 4:5 πάνω σε κάθετο φόντο 9:16 (Story), με το ίδιο beat
   const a = out + '.m4a'; await soundtrack(a, secs, { seed: today + ':' + path.basename(out) });
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-loop', '1', '-i', img, '-i', a, '-t', String(secs), '-vf', 'scale=1080:-2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0xD8DBDE,format=yuv420p', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', out]);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-loop', '1', '-i', img, '-i', a, '-t', String(secs), '-vf', 'scale=1080:-2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x2A2D31,format=yuv420p', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', out]);
   return fs.rm(a, { force: true });
 }
 

@@ -9,7 +9,7 @@ const size = f => { const b = fs.readFileSync(src(f)); assert.equal(b.toString('
 test('icons', () => {
   const svg = fs.readFileSync(src('favicon.svg'), 'utf8');
   assert.match(svg, /#2BE36B/i);
-  assert.match(svg, /#111111|#D8DBDE/i);
+  assert.match(svg, /#111111|#2A2D31/i);
   for (const old of ['#1d2330', '#e9773f', '#f3f1ec']) assert.doesNotMatch(svg, new RegExp(old, 'i'));
   assert.deepEqual(size('icon-192.png'), [192, 192]);
   assert.deepEqual(size('icon-512.png'), [512, 512]);

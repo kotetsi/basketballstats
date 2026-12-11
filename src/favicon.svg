@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Hi-Fi: πρόσοψη αλουμινίου, μαύρη οθόνη με ένδειξη και LED -->
-  <rect width="512" height="512" fill="#D8DBDE"/>
+  <!-- Hi-Fi: σκούρα πρόσοψη γραφίτη, μαύρη οθόνη με ένδειξη και LED -->
+  <rect width="512" height="512" fill="#2A2D31"/>
   <rect x="0" y="0" width="512" height="6" fill="#FFFFFF" opacity=".5"/>
   <rect x="56" y="96" width="400" height="260" rx="10" fill="#111111"/>
   <g fill="#2BE36B">
