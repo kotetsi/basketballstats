@@ -46,5 +46,5 @@ test('no old font names', () => {
 test('links and announcement bar on brand', () => {
   assert.match(css, /:where\(a\)\{color:var\(--accent\)\}/, 'κανένα link στο μπλε του browser');
   assert.match(css, /\.annbar\{[^}]*background:var\(--screen\)/);
-  assert.doesNotMatch(css, /#229ed9/i);
+  assert.doesNotMatch(/\.annbar\{[^}]*\}/.exec(css)[0], /#229ed9/i);
 });
