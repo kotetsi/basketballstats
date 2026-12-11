@@ -13,6 +13,7 @@ export function pageSeo(html) {
     canonical: one(/<link rel="canonical" href="([^"]*)"/, head),
     hreflang: [...head.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]*)"/g)].map(m => m[1] + ' ' + m[2]),
     jsonld: [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n'),
+    links: [...html.matchAll(/<nav class="(?:nav|foot)[^"]*"[\s\S]*?<\/nav>/g)].flatMap(m => [...m[0].matchAll(/href="([^"]*)"/g)].map(x => x[1])),
   };
 }
 export function seoSnapshot(dist) {

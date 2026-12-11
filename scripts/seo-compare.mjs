@@ -1,5 +1,6 @@
 // Γράφει το test/fixtures/seo-snapshot-pre-rebrand.json από τον κώδικα του origin/main με το data/ αυτού του φακέλου,
 // ώστε το test/rebrand-seo.test.mjs να συγκρίνει μόνο αλλαγές που οφείλονται σε κώδικα.
+// Πριν από το test: node build.mjs --offline && node scripts/portal-home.mjs (όπως στο update.yml).
 // Χρήση: node scripts/seo-compare.mjs [ref=origin/main]
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -17,6 +18,7 @@ try {
   fs.rmSync(path.join(tmp, 'data'), { recursive: true, force: true });
   fs.cpSync(path.join(ROOT, 'data'), path.join(tmp, 'data'), { recursive: true });
   sh('node', ['build.mjs', '--offline'], tmp);
+  sh('node', ['scripts/portal-home.mjs'], tmp);   // όπως στο update.yml: η αρχική και το μενού της παραγωγής
   const snap = seoSnapshot(path.join(tmp, 'dist'));
   fs.mkdirSync(path.join(ROOT, 'test', 'fixtures'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'test', 'fixtures', 'seo-snapshot-pre-rebrand.json'), JSON.stringify(snap));

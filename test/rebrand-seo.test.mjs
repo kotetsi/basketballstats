@@ -15,7 +15,7 @@ test('seo unchanged by rebrand', { skip: !fs.existsSync(FIX) && 'χωρίς fixt
   const diff = [];
   for (const k of Object.keys(before)) {
     if (!now[k]) { diff.push(k + ': λείπει'); continue; }
-    for (const f of ['title', 'description', 'canonical', 'hreflang', 'jsonld'])
+    for (const f of ['title', 'description', 'canonical', 'hreflang', 'jsonld', 'links'])
       if (JSON.stringify(now[k][f]) !== JSON.stringify(before[k][f])) diff.push(`${k}: ${f}`);
   }
   assert.equal(Object.keys(before).length > 1000, true, 'fixture με λίγες σελίδες');
@@ -27,5 +27,5 @@ test('seoSnapshot reads the five fields', () => {
   fs.mkdirSync(dir + '/a', { recursive: true });
   fs.writeFileSync(dir + '/a/index.html', '<html><head><title>Τ &amp; Χ</title><meta name="description" content="Δ"><link rel="canonical" href="https://x/a/"><link rel="alternate" hreflang="en" href="https://x/en/a/"><script type="application/ld+json">{"a":1}</script></head></html>');
   const s = seoSnapshot(dir);
-  assert.deepEqual(s['a/index.html'], { title: 'Τ &amp; Χ', description: 'Δ', canonical: 'https://x/a/', hreflang: ['en https://x/en/a/'], jsonld: '{"a":1}' });
+  assert.deepEqual(s['a/index.html'], { title: 'Τ &amp; Χ', description: 'Δ', canonical: 'https://x/a/', hreflang: ['en https://x/en/a/'], jsonld: '{"a":1}', links: [] });
 });
