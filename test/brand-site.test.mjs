@@ -42,3 +42,9 @@ test('no old font names', () => {
   for (const f of ['build.mjs', ...walk('src')].filter(f => /\.(mjs|js|css|html)$/.test(f)))
     assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /Fira Sans|Liberation Sans/, f);
 });
+
+test('links and announcement bar on brand', () => {
+  assert.match(css, /:where\(a\)\{color:var\(--accent\)\}/, 'κανένα link στο μπλε του browser');
+  assert.match(css, /\.annbar\{[^}]*background:var\(--screen\)/);
+  assert.doesNotMatch(css, /#229ed9/i);
+});

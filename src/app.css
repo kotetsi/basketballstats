@@ -45,6 +45,7 @@
   --good:var(--led-ink); --low:var(--bad-ink); --hot:var(--bad-ink);
   --accent-soft:#173A24; --on-accent:#111111; --ok:#B5C95C; --mid:#E2BE5A; --warm:#F0A060; --flat:#9AA0A6; --cool:#79B4E8; --cold:#9CC4F0; color-scheme:dark}
 *{box-sizing:border-box}
+:where(a){color:var(--accent)}   /* Hi-Fi: κανένα link στο μπλε του browser */
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .band{background:var(--band);color:var(--band-ink)}
@@ -834,10 +835,10 @@ table.cmpfx td.cmpbest{background:rgba(34,160,90,.14);font-weight:700}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cmpd.d3{background:#444;color:#eee}}
 :root[data-theme="dark"] .cmpd.d3{background:#444;color:#eee}
 /* ανακοίνωση στην κορυφή (site.config.json → announce) */
-.annbar{position:relative;background:#229ed9;color:#fff;font-size:.92rem;line-height:1.35}
-.annbar a{display:block;color:#fff!important;text-decoration:none;text-align:center;padding:9px 44px}
+.annbar{position:relative;background:var(--screen);color:var(--ink-screen);border-bottom:2px solid var(--led);font-size:.92rem;line-height:1.35}
+.annbar a{display:block;color:var(--ink-screen)!important;text-decoration:none;text-align:center;padding:9px 44px}
 .annbar a b{white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
-.annbar button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:1.4rem;line-height:1;width:36px;height:36px;cursor:pointer;opacity:.85}
+.annbar button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--ink-screen);font-size:1.4rem;line-height:1;width:36px;height:36px;cursor:pointer;opacity:.85}
 .annbar button:hover{opacity:1}
 /* ---- εργαλεία: ερωτήσεις Fantasy, καρτέλες οικογενειών, σελίδα «Όλα τα εργαλεία» */
 .nav a.navtools{border:1px solid var(--line)}
