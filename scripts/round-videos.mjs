@@ -161,7 +161,7 @@ ${jersey(vis(p.team[1]), p.no)}<div class="pn">${esc(p.name)}</div><div class="p
 .pc.cap{border-color:#2BE36B;box-shadow:0 0 40px rgba(43,227,107,.55)}
 .cb{position:absolute;right:-14px;top:-14px;width:64px;height:64px;border-radius:50%;background:#2BE36B;color:#111111;font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .js{width:92px;height:92px}.pn{font-size:38px;font-weight:800;line-height:1.05;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pm{margin-top:10px;display:flex;justify-content:center;gap:12px}.pm span{font-size:28px;font-weight:800;border-radius:30px;padding:5px 14px}.pr{background:#3A3E43}.pj{background:#2BE36B}
+.pm{margin-top:10px;display:flex;justify-content:center;gap:12px}.pm span{font-size:28px;font-weight:800;border-radius:30px;padding:5px 14px}.pr{background:#3A3E43}.pj{background:#2BE36B;color:#111111}
 .po{margin-top:10px;font-size:26px;color:#C9CED3}
 .bn{display:flex;gap:16px;margin-top:26px}.bn .pc{width:auto;flex:1;padding:10px 6px 12px}.bn .js{width:70px;height:70px}.bn .pn{font-size:25px}.bn .pm span{font-size:20px;padding:3px 8px}.bn .po{font-size:19px}
 .lb{position:absolute;left:8px;top:-18px;background:#2BE36B;color:#111111;font-size:20px;font-weight:800;border-radius:12px;padding:2px 10px}

@@ -32,7 +32,7 @@ if (THEME === 'el') {
   LEAGUE = 'EuroLeague'; SEAS = `${String(data.season || 'E2026').replace(/\D/g, '')}-${String(+String(data.season || 'E2026').replace(/\D/g, '') + 1).slice(2)}`;
 } else {
   const G = await loadGbl(ROOT), S = G.cur, games = G.seasons[S].filter(g => g.played && G.box[g.id]);
-  const COL = { 'Παναθηναϊκός': '#1f8a3b', 'Ολυμπιακός': '#c8102e', 'ΑΕΚ': '#E8CC4A', 'Άρης': '#E8CC4A', 'ΠΑΟΚ': '#9AA0A6', 'Περιστέρι': '#1f5fbf', 'Προμηθέας': '#2BE36B', 'Κολοσσός': '#1f5fbf', 'Μαρούσι': '#E8CC4A', 'Καρδίτσα': '#2a9df4', 'Μύκονος': '#2a9df4', 'Ηρακλής': '#4a7bd0', 'Δόξα Λευκάδας': '#2BE36B', 'Vikos Falcons': '#2BE36B' };
+  const COL = { 'Παναθηναϊκός': '#1f8a3b', 'Ολυμπιακός': '#c8102e', 'ΑΕΚ': '#f2c200', 'Άρης': '#f2c200', 'ΠΑΟΚ': '#9aa3b5', 'Περιστέρι': '#1f5fbf', 'Προμηθέας': '#e4572e', 'Κολοσσός': '#1f5fbf', 'Μαρούσι': '#ffcc00', 'Καρδίτσα': '#2a9df4', 'Μύκονος': '#2a9df4', 'Ηρακλής': '#4a7bd0', 'Δόξα Λευκάδας': '#3ecf8e', 'Vikos Falcons': '#e4572e' };   // team-colours: χρώματα ομάδων, όχι brand
   const P = {}, R = Math.max(...games.map(g => g.round || 0));
   for (const g of games) G.box[g.id].teams.forEach((t, i) => { const tm = shortName((i ? g.away : g.home).name); for (const p of t.players) { if (!(p.secs > 0)) continue; const o = (P[p.pid] ||= { pid: p.pid, raw: p.name, no: p.no, n: 0, pir: 0, team: tm }); o.n++; o.pir += p.pir; o.team = tm; o.no = p.no; } });
   pool = Object.values(P).filter(o => o.n >= Math.ceil(R * 0.6)).map(o => { // για τα βίντεο, όσοι υπάρχουν στα ελληνικά ονόματα της EuroLeague (π.χ. Βεζένκοφ) γράφονται στα ελληνικά
@@ -45,16 +45,13 @@ const POOL = { G: top('G'), F: top('F'), C: top('C') };
 if (Object.values(POOL).some(L => L.length < 6)) { console.log('λίγοι παίκτες σε κάποια θέση, δεν φτιάχνεται βίντεο'); process.exit(0); }
 
 // ------------------------------------------------------------------ σελίδα
-const font = f => fs.readFileSync(path.join(ROOT, 'scripts', 'fonts', f)).toString('base64');
-const ff = (fam, w, base) => ['greek', 'latin'].map(s => `@font-face{font-family:${fam};font-weight:${w};src:url(data:font/woff2;base64,${font(`${base}-${s}-${w}-normal.woff2`)}) format('woff2');${s === 'greek' ? 'unicode-range:U+0370-03FF,U+1F00-1FFF' : ''}}`).join('');
 // χρόνοι στον ρυθμό της μουσικής (150 BPM): εισαγωγή 1 μέτρο, θέση 6 χτύποι, «Κλείδωσε» 1 χτύπος
 const DUR = 19, FPS = 30, W = 1080, H = 1920, T0 = 4 * BEAT, SL = 6 * BEAT, GAP = BEAT, END = T0 + 5 * (SL + GAP);
 const html = `<!doctype html><html lang="el"><head><meta charset="utf-8">${cardHead({ frame: 28 })}<style>
-${ff('X', 900, 'fira-sans-extra-condensed')}${ff('F', 700, 'fira-sans')}${ff('F', 500, 'fira-sans')}
-*{box-sizing:border-box;margin:0}body{width:${W}px;height:${H}px;overflow:hidden;background:#0B0C0D;color:#fff;font-family:F,'Noto Color Emoji',sans-serif;position:relative}
+*{box-sizing:border-box;margin:0}body{width:${W}px;height:${H}px;overflow:hidden;background:#0B0C0D;color:#fff;font-family:'Sofia Sans Semi Condensed','Noto Color Emoji',sans-serif;position:relative}
 #stage{position:absolute;inset:0}#glow{position:absolute;left:50%;top:42%;width:1500px;height:1500px;margin:-750px;border-radius:50%}
 #court{position:absolute;inset:0;opacity:.12}.l{position:absolute;left:50px;right:50px;text-align:center}
-.X{font-family:X;font-weight:900;text-transform:uppercase;letter-spacing:-1px;line-height:.92}
+.X{font-family:'Sofia Sans Semi Condensed';font-weight:800;font-weight:900;text-transform:uppercase;letter-spacing:-1px;line-height:.92}
 .cap{display:inline-block;background:#fff;color:#0B0C0D;padding:10px 26px 14px;border-radius:14px;font-weight:700;font-size:50px;line-height:1.15}
 .acc{color:#2BE36B}#flash{position:absolute;inset:0;background:#fff;opacity:0}
 #grain{position:absolute;inset:0;opacity:.06;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 4px)}#bar{position:absolute;top:0;left:0;height:14px;background:#2BE36B}

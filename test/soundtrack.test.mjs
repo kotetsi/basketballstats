@@ -53,3 +53,17 @@ test('licenses', () => {
     assert.match(row, /CC0|Pixabay Content License|YouTube Audio Library \(χωρίς αναφορά\)|δική μας ηχογράφηση/, f);
   }
 });
+
+test('daily videos vary the track by day', () => {
+  const s = fs.readFileSync(new URL('../scripts/daily-social.mjs', import.meta.url), 'utf8');
+  const calls = [...s.matchAll(/soundtrack\(a, secs, \{ seed: ([^}]+)\}\)/g)].map(m => m[1]);
+  assert.ok(calls.length >= 2);
+  for (const c of calls) assert.match(c, /TODAY|today|day/, 'το seed περιέχει την ημέρα: ' + c);
+});
+
+test('a broken audio file falls back instead of crashing', async () => {
+  const d = tmp(); fs.writeFileSync(path.join(d, 'base-1.mp3'), 'not audio');
+  const out = path.join(tmp(), 'b.m4a');
+  await soundtrack(out, 7, { dir: d });
+  assert.ok(Math.abs(dur(out) - 7) <= 0.1);
+});

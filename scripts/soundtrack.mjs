@@ -19,7 +19,12 @@ export function pickVariant(list, seed = '') {
   return list[h % list.length];
 }
 
-export async function soundtrack(out, secs, { dir = DIR, seed = '' } = {}) {
+export async function soundtrack(out, secs, opts = {}) {
+  try { await mix(out, secs, opts); }
+  catch (e) { console.warn('soundtrack: σφάλμα στο μείγμα (' + String(e.message).split('\n')[0] + '), παλιό beat'); fallbackBeat(out, secs); }
+}
+
+async function mix(out, secs, { dir = DIR, seed = '' } = {}) {
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => AUD.test(f)).sort() : [];
   const of = p => files.filter(f => f.startsWith(p)).map(f => path.join(dir, f));
   const bases = of('base-');

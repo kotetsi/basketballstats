@@ -48,3 +48,16 @@ test('links and announcement bar on brand', () => {
   assert.match(css, /\.annbar\{[^}]*background:var\(--screen\)/);
   assert.doesNotMatch(/\.annbar\{[^}]*\}/.exec(css)[0], /#229ed9/i);
 });
+
+test('first chart series follows the theme ink', () => {
+  for (const f of ['src/compare/ui.js', 'src/fantasy/manager.js']) {
+    const s = fs.readFileSync(f, 'utf8');
+    assert.doesNotMatch(s, /(COLORS = |cols = )\['#111111'/, f + ': το #111111 χάνεται στο σκοτεινό θέμα');
+    assert.match(s, /getPropertyValue\('--ink'\)/, f);
+  }
+});
+
+test('buttons on accent use on-accent text', () => {
+  const b = fs.readFileSync('build.mjs', 'utf8');
+  assert.doesNotMatch(b, /background:var\(--accent\);color:#fff/);
+});

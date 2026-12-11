@@ -357,13 +357,13 @@ async function renderVideo(html, out, secs = STAT_VIDEO_SECS) {
   await pg.setContent(html);
   for (let i = 0; i < 30 * secs; i++) { await pg.evaluate(t => window.setT(t), i / 30); await pg.screenshot({ path: path.join(dir, String(i).padStart(4, '0') + '.png') }); }
   await b.close();
-  const a = out + '.m4a'; await soundtrack(a, secs, { seed: path.basename(out) });
+  const a = out + '.m4a'; await soundtrack(a, secs, { seed: today + ':' + path.basename(out) });
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(dir, '%04d.png'), '-i', a, '-shortest', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out]);
   await fs.rm(dir, { recursive: true, force: true }); await fs.rm(a, { force: true });
 }
 async function stillVideo(img, out, secs = 7) {   // κάρτα 4:5 πάνω σε κάθετο φόντο 9:16 (Story), με το ίδιο beat
-  const a = out + '.m4a'; await soundtrack(a, secs, { seed: path.basename(out) });
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-loop', '1', '-i', img, '-i', a, '-t', String(secs), '-vf', 'scale=1080:-2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x1d2331,format=yuv420p', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', out]);
+  const a = out + '.m4a'; await soundtrack(a, secs, { seed: today + ':' + path.basename(out) });
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-loop', '1', '-i', img, '-i', a, '-t', String(secs), '-vf', 'scale=1080:-2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0xD8DBDE,format=yuv420p', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', out]);
   return fs.rm(a, { force: true });
 }
 

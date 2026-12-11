@@ -52,8 +52,26 @@ test('setT and long names', async () => {
 
 test('data posts and tiktok scripts use brand', () => {
   for (const f of ['scripts/data-posts.mjs', 'scripts/data-posts-gbl.mjs', 'scripts/tiktok-stop.mjs']) {
-    const s = fs.readFileSync(f, 'utf8');
+    const s = fs.readFileSync(f, 'utf8').split('\n').filter(l => !l.includes('team-colours')).join('\n');
     assert.doesNotMatch(s, LEGACY, f);
     assert.match(s, /brand-card\.mjs/, f);
+  }
+});
+
+test('team colours are not the LED', () => {
+  for (const f of ['scripts/data-posts-gbl.mjs', 'scripts/tiktok-stop.mjs']) {
+    const line = fs.readFileSync(f, 'utf8').split('\n').find(l => /const COL = \{/.test(l));
+    assert.ok(line, f); assert.doesNotMatch(line, /#2BE36B/i, f); assert.match(line, /team-colours/, f + ': σήμανση για τα tests');
+  }
+  const pal = f => /const PAL = (\[[^\]]*\])/.exec(fs.readFileSync(f, 'utf8'))[1].replace(/\/\/[^\n]*/g, '').replace(/\s/g, '');
+  assert.equal(pal('build.mjs'), pal('src/gbl/pages.mjs'), 'ίδια παλέτα EuroCup/GBL');
+  assert.doesNotMatch(pal('build.mjs'), /#2BE36B/i);
+  assert.doesNotMatch(fs.readFileSync('scripts/data-posts.mjs', 'utf8'), /data\.teams\[c\] \|\| \[c, '#2BE36B'\]/);
+});
+
+test('no old fonts or navy in video scripts', () => {
+  for (const f of ['scripts/tiktok-stop.mjs', 'scripts/daily-social.mjs', 'scripts/shot-reel.mjs', 'scripts/round-videos.mjs', 'scripts/stat-card.mjs', 'scripts/pick-cards.mjs', 'scripts/data-cards.mjs', 'scripts/article-card.mjs', 'scripts/data-posts.mjs', 'scripts/data-posts-gbl.mjs']) {
+    const s = fs.readFileSync(f, 'utf8');
+    assert.doesNotMatch(s, /fira-sans|Fira Sans|Liberation Sans|0x1d2331|#1d2331/i, f);
   }
 });

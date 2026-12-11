@@ -44,7 +44,7 @@ test('no legacy colours', () => {
   for (const f of FILES) {
     let s = fs.readFileSync(f, 'utf8');
     if (f === 'src/app.css') s = s.slice(s.indexOf('*{box-sizing'));
-    s = s.split('\n').filter(l => !/^\s*[A-Z]{3}: \['/.test(l)).join('\n');   // χρώματα ομάδων (TEAMS)
+    s = s.split('\n').filter(l => !/^\s*[A-Z]{3}: \['/.test(l) && !l.includes('team-colours')).join('\n');   // χρώματα ομάδων (TEAMS)
     for (const h of s.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g) || []) { const k = legacyKind(h); if (k) bad.push(`${f} ${h} ${k}`); }
   }
   assert.deepEqual([...new Set(bad)].slice(0, 30), [], `${bad.length} παλιά χρώματα`);

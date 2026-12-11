@@ -1635,7 +1635,7 @@ var T=${JSON.stringify(CC[lg])};
 function set(v){try{localStorage.setItem('bsConsent',v);}catch(e){}gtag('consent','update',{analytics_storage:v==='y'?'granted':'denied'});var b=document.getElementById('ccb');if(b)b.remove();}
 function show(){if(document.getElementById('ccb'))return;var d=document.createElement('div');d.id='ccb';d.setAttribute('role','dialog');d.setAttribute('aria-label',T[4]);
 d.style.cssText='position:relative;box-sizing:border-box;width:calc(100% - 32px);max-width:760px;margin:10px auto;padding:10px 14px;z-index:1;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px rgba(20,32,50,.08);font:13px/1.4 Sofia Sans Semi Condensed,system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center';
-d.innerHTML='<span style="flex:1 1 260px">'+T[0]+' <a href="${legalUrl}" style="color:#9fc3ff">'+T[3]+'</a></span><span style="display:flex;gap:8px"><button type="button" data-v="n" style="background:transparent;color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer">'+T[2]+'</button><button type="button" data-v="y" style="background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer">'+T[1]+'</button></span>';
+d.innerHTML='<span style="flex:1 1 260px">'+T[0]+' <a href="${legalUrl}" style="color:#9fc3ff">'+T[3]+'</a></span><span style="display:flex;gap:8px"><button type="button" data-v="n" style="background:transparent;color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer">'+T[2]+'</button><button type="button" data-v="y" style="background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer">'+T[1]+'</button></span>';
 d.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-v');if(v)set(v);});document.body.insertBefore(d,document.body.firstChild);}
 window.bsCookies=show;
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cc]');if(a){e.preventDefault();show();}});
@@ -1683,7 +1683,7 @@ self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil
 .appbox>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
 .appbox h3{margin:0 0 8px;font-family:var(--display);font-size:20px}
 .appbox ol{margin:0;padding-left:20px}.appbox li{margin:4px 0}
-.appbtn{align-items:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 18px;font:600 16px var(--body);cursor:pointer}
+.appbtn{align-items:center;gap:8px;background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:12px 18px;font:600 16px var(--body);cursor:pointer}
 .ioshint{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:12px;align-items:center;background:var(--screen);color:var(--ink-screen);border-radius:12px;padding:12px 10px 12px 12px;box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:14px;line-height:1.35}
 .ioshint img{width:42px;height:42px;border-radius:10px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.2)}.ioshint span{flex:1}.ioshint b{display:block;font-size:15px}
 .ioshint svg{width:15px;height:18px;vertical-align:-3px;color:var(--accent)}.ioshint button{background:none;border:0;color:inherit;font-size:26px;line-height:1;padding:4px 8px;cursor:pointer;opacity:.8}
@@ -5456,7 +5456,8 @@ ${roundAw.map(a => `<section class="award"><h3>${esc(rdTxt0(a.r))}</h3><p>MVP: <
       const ecName = c => (LG === 'el' && EC_GR[c]) || (ET[c] ? ET[c][1] : c);
       const ecFull = c => (LG === 'el' && EC_GR[c]) || (ET[c] ? ET[c][0] : c);
       const ecSlug = c => slugify(ET[c] ? ET[c][0] : c);
-      const PAL = ['#c8102e', '#00529b', '#007a3d', '#2BE36B', '#5b2c83', '#00838f', '#8d6e63', '#d81b60', '#3949ab', '#2e7d32', '#6d4c41', '#ad1457'];
+      const PAL = ['#c8102e', '#00529b', '#007a3d', '#f28c00',   // team-colours
+        '#5b2c83', '#00838f', '#8d6e63', '#d81b60', '#3949ab', '#2e7d32', '#6d4c41', '#ad1457'];
       const ecCol = c => PAL[[...c].reduce((s, ch) => s + ch.charCodeAt(0), 0) % PAL.length];
       const crest = (c, big) => `<span class="${big ? 'bigcrest' : 'crest'}" style="${crestStyle(ET[c] ? ET[c][0] : c, ecCol(c))}">${esc(ET[c] ? ET[c][2] : c)}</span>`;
       const tlink = c => `<a href="${urlFor(LG, 'ec:' + ecSlug(c))}">${esc(ecName(c))}</a>`;
@@ -5570,7 +5571,7 @@ ${mates.length ? `<h2>${T('Συμπαίκτες', 'Teammates', 'Compañeros', 'S
       };
       const cardsHtml = `<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Κάρτες για social | ${SITE_NAME}</title>
 <style>${fontFaceCss({ base: BASE + 'assets/fonts/' })}</style>
-<style>body{margin:0;background:#D8DBDE;font:15px/1.5 'Sofia Sans Semi Condensed',system-ui,sans-serif;color:#111111}main{max-width:1100px;margin:0 auto;padding:16px}h1{font-family:'Sofia Sans Semi Condensed';font-size:34px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}figure{margin:0;background:#fff;border-radius:10px;padding:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}canvas{width:100%;height:auto;display:block;border-radius:6px}figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px}button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer}.sub{color:#6b7280}</style></head>
+<style>body{margin:0;background:#D8DBDE;font:15px/1.5 'Sofia Sans Semi Condensed',system-ui,sans-serif;color:#111111}main{max-width:1100px;margin:0 auto;padding:16px}h1{font-family:'Sofia Sans Semi Condensed';font-size:34px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}figure{margin:0;background:#fff;border-radius:10px;padding:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}canvas{width:100%;height:auto;display:block;border-radius:6px}figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px}button{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer}.sub{color:#6b7280}</style></head>
 <body><main><h1>Κάρτες για social</h1><p class="sub">Έτοιμες εικόνες για Facebook, Instagram και X. Ενημερώνονται μόνες τους μετά από κάθε αγωνιστική. Πάτα «Λήψη» και ανέβασέ τες με link στο ${SITE_NAME}.</p><div class="grid" id="g"></div></main>
 <script>const D=${JSON.stringify(CD).replace(/</g, '\\u003c')};
 const W=1080;const tn=c=>(D.teams[c]||[c])[0], tc=c=>(D.teams[c]||[0,'#444'])[1];

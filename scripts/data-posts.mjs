@@ -35,7 +35,7 @@ const GRN = await readJ(path.join(ROOT, 'data', 'greek-names.json'), {});
 const state = await readJ(STATE, { posted: [] });
 
 // ------------------------------------------------------------------ ονόματα
-const team = c => data.teams[c] || [c, '#2BE36B'];
+const team = c => data.teams[c] || [c, C.dim];
 const tn = c => team(c)[0];
 const MASC = { OLY: ['ο', 'του Ολυμπιακού', 'τον Ολυμπιακό'], PAN: ['ο', 'του Παναθηναϊκού', 'τον Παναθηναϊκό'], RED: ['ο', 'του Ερυθρού Αστέρα', 'τον Ερυθρό Αστέρα'] };
 const nom = c => MASC[c] ? `ο ${tn(c)}` : `η ${tn(c)}`;                       // ο Ολυμπιακός / η Ρεάλ Μαδρίτης
