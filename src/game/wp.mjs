@@ -51,7 +51,7 @@ export function wpSeries(sc, { mu = 0, sigma = 12, end = null } = {}) {
 }
 
 // SVG της γραμμής (0..100% για τον γηπεδούχο)
-export function wpSVG(S, { W = 760, H = 240, home = 'H', away = 'A', clock = t => '', colH = 'var(--accent,#e4572e)', colA = '#3b6fd8' } = {}) {
+export function wpSVG(S, { W = 760, H = 240, home = 'H', away = 'A', clock = t => '', colH = 'var(--accent)', colA = '#3b6fd8' } = {}) {
   const L = 34, R = 8, T = 12, B = 24, iw = W - L - R, ih = H - T - B;
   const x = t => L + (iw * t) / S.end, y = p => T + ih * (1 - p);
   const line = S.pts.map((q, i) => `${i ? 'L' : 'M'}${x(q.t).toFixed(1)},${y(q.p).toFixed(1)}`).join('');

@@ -124,7 +124,7 @@ function bars(items, max, fmt = f1) {
   return `<div class="cbars">${items.map(x => `<div class="cbar"><span class="cl">${x.label}</span><span class="ct"><i style="width:${Math.max(1, (100 * Math.abs(x.v)) / (max || 1))}%" class="${x.cls || ''}"></i></span><b>${fmt(x.v)}</b></div>`).join('')}</div>`;
 }
 function stacked(C) {
-  const cols = { start: '#e4572e', sixth: '#f2a07b', bench: '#9aa5b1', captain: '#8a1c14', coach: '#3b6fd8' };
+  const cols = { start: '#2BE36B', sixth: '#8FD9A8', bench: '#9AA0A6', captain: '#8a1c14', coach: '#3b6fd8' };
   const parts = [...C.rows.map(x => ({ k: x.slot, v: x.base, c: x.c })), ...C.rows.filter(x => x.captain).map(x => ({ k: 'captain', v: x.captainExtra, c: x.c })), ...(C.coach ? [{ k: 'coach', v: C.coach.points, c: C.coach.t }] : [])].filter(x => x.v > 0);
   const tot = parts.reduce((s, x) => s + x.v, 0) || 1;
   const agg = {}; for (const p of parts) agg[p.k] = (agg[p.k] || 0) + p.v;
