@@ -264,7 +264,22 @@
   "2026-12-11|Brizuela|BAR|-",
   "2026-12-11|Balcerowski|BAR|+",
   "2026-12-11|Guduric|MIL|?-",
-  "2026-12-12|Vezenkov|OLY|?2026-12-15"
+  "2026-12-12|Vezenkov|OLY|?2026-12-15",
+  "2026-12-12|Dorsey|OLY|!-",
+  "2026-12-12|Mantzoukas|PAN|-",
+  "2026-12-12|Mitoglou|PAN|2026-12-27",
+  "2026-12-12|Brizuela|BAR|?-",
+  "2026-12-12|Bacot|TEL|+",
+  "2026-12-12|Willis|PAR|!-",
+  "2026-12-12|Osmani|IST|-",
+  "2026-12-12|Lo|ZAL|!-",
+  "2026-12-12|Sirvydis|ZAL|!-",
+  "2026-12-12|Micic|HTA|!-",
+  "2026-12-12|Ginat|HTA|?-",
+  "2026-12-12|Caboclo|HTA|?-",
+  "2026-12-12|Guduric|MIL|?-",
+  "2026-12-12|Peters|MIL|?2026-12-18",
+  "2026-12-12|Baugh|BAS|!-"
  ],
  "last": {
   "Montero|OLY": {
@@ -333,9 +348,9 @@
    "ts": 1796633939894
   },
   "Willis|PAR": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796555305189
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1797074181591
   },
   "Satoransky|HTA": {
    "kind": "back",
@@ -508,9 +523,9 @@
    "ts": 1796247905982
   },
   "Caboclo|HTA": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796555305189
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797074181591
   },
   "Kondic|DUB": {
    "kind": "back",
@@ -608,9 +623,9 @@
    "ts": 1796382636225
   },
   "Peters|MIL": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796247905982
+   "kind": "doubt",
+   "ret": "?2026-12-18",
+   "ts": 1797074181591
   },
   "Vildoza|PAR": {
    "kind": "out",
@@ -633,14 +648,14 @@
    "ts": 1796814895335
   },
   "Lo|ZAL": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796988477020
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1797074181591
   },
   "Sirvydis|ZAL": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796988477020
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1797074181591
   },
   "Blazevic|ZAL": {
    "kind": "back",
@@ -783,14 +798,14 @@
    "ts": 1796988477020
   },
   "Bacot|TEL": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796988477020
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797074181591
   },
   "Brizuela|BAR": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796988477020
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797074181591
   },
   "Balcerowski|BAR": {
    "kind": "back",
@@ -816,6 +831,21 @@
    "kind": "doubt",
    "ret": "?2026-12-15",
    "ts": 1797036975552
+  },
+  "Micic|HTA": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1797074181591
+  },
+  "Ginat|HTA": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797074181591
+  },
+  "Baugh|BAS": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1797074181591
   }
  }
 }
