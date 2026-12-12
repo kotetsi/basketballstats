@@ -264,7 +264,7 @@
   "2026-12-11|Brizuela|BAR|-",
   "2026-12-11|Balcerowski|BAR|+",
   "2026-12-11|Guduric|MIL|?-",
-  "2026-12-12|Vezenkov|OLY|-"
+  "2026-12-12|Vezenkov|OLY|?2026-12-15"
  ],
  "last": {
   "Montero|OLY": {
@@ -813,9 +813,9 @@
    "ts": 1796988477020
   },
   "Vezenkov|OLY": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797036527780
+   "kind": "doubt",
+   "ret": "?2026-12-15",
+   "ts": 1797036975552
   }
  }
 }
