@@ -263,7 +263,8 @@
   "2026-12-11|Bacot|TEL|?-",
   "2026-12-11|Brizuela|BAR|-",
   "2026-12-11|Balcerowski|BAR|+",
-  "2026-12-11|Guduric|MIL|?-"
+  "2026-12-11|Guduric|MIL|?-",
+  "2026-12-12|Vezenkov|OLY|-"
  ],
  "last": {
   "Montero|OLY": {
@@ -810,6 +811,11 @@
    "kind": "doubt",
    "ret": "?-",
    "ts": 1796988477020
+  },
+  "Vezenkov|OLY": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797036527780
   }
  }
 }
