@@ -19580,3 +19580,7 @@
 {"provider":"theoddsapi","event":"E-17-PAN-RED","book":"toa_paddypower","market":"ml","sel":"away","line":null,"price":3.5,"t":"2026-12-12T11:11:51Z","seen":"2026-12-12T11:12:59.223Z"}
 {"provider":"theoddsapi","event":"E-17-PAN-RED","book":"toa_unibet_uk","market":"ml","sel":"home","line":null,"price":1.3,"t":"2026-12-12T11:12:42Z","seen":"2026-12-12T11:12:59.223Z"}
 {"provider":"theoddsapi","event":"E-17-PAN-RED","book":"toa_unibet_uk","market":"ml","sel":"away","line":null,"price":3.6,"t":"2026-12-12T11:12:42Z","seen":"2026-12-12T11:12:59.223Z"}
+{"provider":"superbetgr","event":"E-17-VIR-ASV","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.44,"t":"2026-12-12T13:46:56.929Z","seen":"2026-12-12T13:46:56.929Z"}
+{"provider":"superbetgr","event":"E-17-VIR-ASV","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.8,"t":"2026-12-12T13:46:56.929Z","seen":"2026-12-12T13:46:56.929Z"}
+{"provider":"superbetgr","event":"E-17-PAM-DUB","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.59,"t":"2026-12-12T13:46:56.929Z","seen":"2026-12-12T13:46:56.929Z"}
+{"provider":"superbetgr","event":"E-17-PAM-DUB","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.35,"t":"2026-12-12T13:46:56.929Z","seen":"2026-12-12T13:46:56.929Z"}

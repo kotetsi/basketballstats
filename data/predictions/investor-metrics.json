@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T11:52:39.776Z",
+ "generated": "2026-12-12T14:47:20.032Z",
  "note": "μόνο συγκεντρωτικές μετρήσεις, χωρίς γραμμές ή αποδόσεις",
  "leagues": [
   {
@@ -13,8 +13,8 @@
    "league": "Stoiximan GBL",
    "games": 378,
    "accuracy": 0.7513,
-   "brier": 0.1596,
-   "margin_mae": 9.7123
+   "brier": 0.1597,
+   "margin_mae": 9.721
   },
   {
    "league": "NBA",
