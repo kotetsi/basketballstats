@@ -29,3 +29,20 @@ CREATE TABLE IF NOT EXISTS premium_billing_events (
   processed_at INTEGER NOT NULL,
   claim TEXT NOT NULL
 );
+
+-- BasketballStats PRO: picks που μένουν ιδιωτικά μέχρι το τζάμπολ. Στο τζάμπολ ανοίγουν για όλους (/pro/feed)
+-- και το workflow pro-release τα γράφει στο δημόσιο tipsters/<tipster>.md (released = πότε γράφτηκαν).
+CREATE TABLE IF NOT EXISTS pro_picks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  tipster TEXT NOT NULL,
+  round INTEGER NOT NULL,
+  game TEXT NOT NULL,
+  selection TEXT NOT NULL,
+  odds REAL,
+  block TEXT NOT NULL,
+  start INTEGER NOT NULL,
+  created INTEGER NOT NULL,
+  released INTEGER,
+  UNIQUE (tipster, round, game, selection)
+);
+CREATE INDEX IF NOT EXISTS pro_picks_start ON pro_picks (start);

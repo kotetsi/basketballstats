@@ -9,6 +9,8 @@ on:
       - 'test/account*.mjs'
       - 'test/billing.test.mjs'
       - 'test/premium-gate.test.mjs'
+      - 'test/pro-picks.test.mjs'
+      - 'scripts/pro-release.mjs'
       - '.github/workflows/account-test.yml'
   workflow_dispatch:
 permissions:
@@ -21,4 +23,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --check src/account/account.js && node --check src/account/premium-gate.mjs && node --check src/props/ui.js && node --check src/compare/ui.js && node --check workers/account/worker.js && node --check workers/account/billing.mjs && node --test test/account.test.mjs test/account-worker.test.mjs test/billing.test.mjs test/premium-gate.test.mjs
+      - run: node --check src/account/account.js && node --check src/account/premium-gate.mjs && node --check src/props/ui.js && node --check src/compare/ui.js && node --check workers/account/worker.js && node --check workers/account/billing.mjs && node --check workers/account/pro.mjs && node --check src/account/pro.js && node --check scripts/pro-release.mjs && node --test test/account.test.mjs test/account-worker.test.mjs test/billing.test.mjs test/premium-gate.test.mjs test/pro-picks.test.mjs

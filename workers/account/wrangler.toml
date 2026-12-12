@@ -5,9 +5,14 @@ compatibility_date = "2026-10-01"
 [vars]
 ALLOWED_ORIGINS = "https://basketballstats.eu,https://www.basketballstats.eu"
 SITE = "https://basketballstats.eu"
-PADDLE_ENV = "sandbox"                 # production remains off until explicitly configured and approved
+# Stripe: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_ID μπαίνουν ως secrets (ποτέ εδώ). Πρώτα test mode (sk_test_…).
 FB_APP_ID = "1450163443756295"
 TELEGRAM_BOT = "eubasketball_bot"
+# PRO
+PRO_ADMIN_EMAILS = "ntsiblakos@gmail.com,basketballstatseu@gmail.com"   # ποιοι καταχωρούν picks από τη σελίδα /pro/
+PUBLIC_TELEGRAM_CHAT = "@eubasketballstats_eu"                          # «🔒 νέο pick» στο δημόσιο κανάλι
+PRO_TELEGRAM_CHAT = ""                                                  # id του ιδιωτικού καναλιού PRO (-100…), όταν δημιουργηθεί
+# Secrets στο Cloudflare (Settings → Variables and Secrets), ποτέ εδώ: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_ID, PRO_RELEASE_TOKEN
 GOOGLE_CLIENT_ID = ""                 # το συμπληρώνει το workflow από το site.config.json (account.googleClientId)
 
 [[d1_databases]]
