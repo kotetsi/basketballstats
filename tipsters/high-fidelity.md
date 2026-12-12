@@ -1130,3 +1130,28 @@ Efes–Partizan maçının çizgisi 171.5 sayı, ancak modelimiz yaklaşık **16
 İki takımın rakamları da düşük skoru gösteriyor. Efes'in bu sezonki maçlarında ortalama **171**, Partizan'ın maçlarında ise yalnızca **158** sayı atılıyor. Son beş maçlarında 171.5, Efes maçlarında yalnızca bir kez, Partizan maçlarında iki kez geçildi.
 
 Partizan, şubata kadar el kırığı nedeniyle sahalardan uzak kalacak oyun kurucusu **Vildoza** ve **Stevens** olmadan oynayacak.
+
+17 | VIR-ASV | 1 -5.5 | 1.90
+Η Superbet δίνει τη Βίρτους φαβορί με 5.5 πόντους, αλλά το μοντέλο μας τη βλέπει να κερδίζει με περίπου **11.6**. Είναι η μεγαλύτερη διαφορά ανάμεσα στο μοντέλο και τη γραμμή σε χάντικαπ την Τρίτη της 17ης αγωνιστικής.
+
+Η Βιλερμπάν έρχεται στη Μπολόνια με σοβαρές απουσίες. Ο **Πονς** είναι εκτός για δύο με τρεις μήνες με διάστρεμμα στον αστράγαλο και ο **Μιλς** έχει μείνει στις ΗΠΑ λόγω προβλήματος με τη βίζα. Αμφίβολοι είναι ο **Κράουντερ** και ο **Λάιτι**. Η Βίρτους παίζει χωρίς τον Καζαρίν.
+
+EN:
+Superbet have Virtus as 5.5-point favourites, but our model sees them winning by about **11.6**. It is the biggest gap between the model and the line on a handicap on the Tuesday of Round 17.
+
+ASVEL arrive in Bologna with serious absences. **Pons** is out for two to three months with an ankle sprain, and **Mills** has stayed in the US because of a visa problem. **Crowder** and **Lighty** are doubtful. Virtus are without Casarin.
+
+ES:
+Superbet da a la Virtus como favorita por 5,5 puntos, pero nuestro modelo la ve ganando por unos **11,6**. Es la mayor diferencia entre el modelo y la línea en un hándicap del martes de la jornada 17.
+
+El ASVEL llega a Bolonia con bajas importantes. **Pons** está de baja dos o tres meses por un esguince de tobillo y **Mills** se ha quedado en Estados Unidos por un problema con el visado. **Crowder** y **Lighty** son duda. La Virtus juega sin Casarin.
+
+SR:
+Superbet vidi Virtus kao favorita sa 5,5 poena, ali naš model ga vidi kao pobednika sa oko **11,6** poena razlike. To je najveća razlika između modela i linije na hendikepu u utorak u 17. kolu.
+
+ASVEL dolazi u Bolonju sa ozbiljnim odsustvima. **Pons** pauzira dva do tri meseca zbog uganuća skočnog zgloba, a **Mils** je ostao u SAD zbog problema sa vizom. Pod znakom pitanja su **Krauder** i **Lajti**. Virtus igra bez Kazarina.
+
+TR:
+Superbet Virtus'u 5.5 sayı favori gösteriyor, ancak modelimiz Virtus'un yaklaşık **11.6** farkla kazanmasını bekliyor. 17. haftanın salı günü handikapta model ile çizgi arasındaki en büyük fark bu maçta.
+
+ASVEL, Bologna'ya ciddi eksiklerle geliyor. **Pons** ayak bileği burkulması nedeniyle iki üç ay yok, **Mills** ise vize sorunu yüzünden ABD'de kaldı. **Crowder** ve **Lighty**'nin durumu belirsiz. Virtus, Casarin'den yoksun.
