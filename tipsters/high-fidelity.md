@@ -1095,3 +1095,38 @@ TR:
 Nikola Mirotic sakatlıktan döndüğünden beri maç başına istikrarlı şekilde yaklaşık **17 dakika** oynuyor. Son beş maçında **4, 12, 11, 8 ve 11** sayı attı, hepsi çizginin altında. Son maçında Efes karşısında 18 dakikada 11 sayıda kaldı.
 
 Bu sezon 11 maçının **9'unda** 13.5 sayının altında kaldı; çizgiyi yalnızca 22 ve 19 sayıyla, ikisi de ilk haftalarda geçti. Modelimiz onu yaklaşık **10.7** sayıda görüyor ve alta yaklaşık **%70** veriyor; 1.72 oranı ise yaklaşık %54'e karşılık geliyor.
+
+17 | IST-PAR | under 171.5 | 1.90
+Η γραμμή στο Εφές–Παρτιζάν είναι 171.5 πόντοι, αλλά το μοντέλο μας περιμένει περίπου **162**. Είναι η μεγαλύτερη απόκλιση σε σύνολο σε όλη την Τρίτη της 17ης αγωνιστικής.
+
+Τα νούμερα των δύο ομάδων δείχνουν προς τα κάτω. Τα ματς της Εφές φέτος βγάζουν κατά μέσο όρο **171** πόντους και της Παρτιζάν μόλις **158**. Στα πέντε τελευταία τους ματς, το 171.5 το ξεπέρασε μόνο μία φορά η Εφές και δύο φορές η Παρτιζάν.
+
+Η Παρτιζάν παίζει χωρίς τον βασικό της πλέι μέικερ **Βιλντόσα**, που είναι εκτός ως τον Φεβρουάριο με κάταγμα στο χέρι, και χωρίς τον **Στίβενς**.
+
+EN:
+The line for Efes–Partizan is 171.5 points, but our model expects about **162**. It is the biggest gap on a total on the Tuesday of Round 17.
+
+Both teams' numbers point down. Efes games this season average **171** points and Partizan games just **158**. In their last five games, 171.5 was beaten only once in Efes games and twice in Partizan games.
+
+Partizan are without their starting point guard **Vildoza**, out until February with a broken hand, and without **Stevens**.
+
+ES:
+La línea del Efes–Partizan está en 171,5 puntos, pero nuestro modelo espera unos **162**. Es la mayor diferencia en un total del martes de la jornada 17.
+
+Los números de ambos equipos apuntan hacia abajo. Los partidos del Efes esta temporada promedian **171** puntos y los del Partizan solo **158**. En sus últimos cinco partidos, el 171,5 se superó solo una vez en los del Efes y dos veces en los del Partizan.
+
+El Partizan juega sin su base titular **Vildoza**, de baja hasta febrero por una fractura en la mano, y sin **Stevens**.
+
+SR:
+Linija za Efes–Partizan je 171,5 poena, ali naš model očekuje oko **162**. To je najveća razlika na totalu u utorak u 17. kolu.
+
+Brojke oba tima ukazuju na manje poena. Utakmice Efesa ove sezone u proseku imaju **171** poen, a Partizana samo **158**. U poslednjih pet utakmica, 171,5 je pređen samo jednom u utakmicama Efesa i dva puta u utakmicama Partizana.
+
+Partizan igra bez startnog plejmejkera **Vildoze**, koji pauzira do februara zbog preloma šake, i bez **Stivensa**.
+
+TR:
+Efes–Partizan maçının çizgisi 171.5 sayı, ancak modelimiz yaklaşık **162** sayı bekliyor. 17. haftanın salı günü toplam sayıda en büyük fark bu maçta.
+
+İki takımın rakamları da düşük skoru gösteriyor. Efes'in bu sezonki maçlarında ortalama **171**, Partizan'ın maçlarında ise yalnızca **158** sayı atılıyor. Son beş maçlarında 171.5, Efes maçlarında yalnızca bir kez, Partizan maçlarında iki kez geçildi.
+
+Partizan, şubata kadar el kırığı nedeniyle sahalardan uzak kalacak oyun kurucusu **Vildoza** ve **Stevens** olmadan oynayacak.
