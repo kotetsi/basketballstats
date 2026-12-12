@@ -19512,3 +19512,5 @@
 {"provider":"theoddsapi","event":"E-17-BAS-BAR","book":"toa_williamhill","market":"spread","sel":"away","line":-2.5,"price":1.85,"t":"2026-12-11T22:31:51Z","seen":"2026-12-11T22:32:08.626Z"}
 {"provider":"theoddsapi","event":"E-17-BAS-BAR","book":"toa_paddypower","market":"ml","sel":"home","line":null,"price":2.2,"t":"2026-12-11T22:30:29Z","seen":"2026-12-11T22:32:08.626Z"}
 {"provider":"theoddsapi","event":"E-17-BAS-BAR","book":"toa_paddypower","market":"ml","sel":"away","line":null,"price":1.62,"t":"2026-12-11T22:30:29Z","seen":"2026-12-11T22:32:08.626Z"}
+{"provider":"superbetgr","event":"E-17-PRS-OLY","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":2.05,"t":"2026-12-12T03:45:25.876Z","seen":"2026-12-12T03:45:25.876Z"}
+{"provider":"superbetgr","event":"E-17-PRS-OLY","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.78,"t":"2026-12-12T03:45:25.876Z","seen":"2026-12-12T03:45:25.876Z"}
