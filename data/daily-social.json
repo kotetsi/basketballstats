@@ -286,6 +286,23 @@
   "hf5of5:16:telegram",
   "hf5of5:16:viber",
   "hf5of5:16:discord",
-  "hf5of5:16:yt"
+  "hf5of5:16:yt",
+  "stat:2026-12-11:fb",
+  "stat:2026-12-11:ig",
+  "stat:2026-12-11:telegram",
+  "stat:2026-12-11:viber",
+  "stat:2026-12-11:discord",
+  "stat:2026-12-11:yt",
+  "shots:2026-12-11:fb",
+  "shots:2026-12-11:ig",
+  "shots:2026-12-11:yt",
+  "top5:16:fb",
+  "top5:16:ig",
+  "top5:16:yt",
+  "art:pari-apo-to-1-6-stis-ennia-seri-nikes:fb",
+  "art:pari-apo-to-1-6-stis-ennia-seri-nikes:ig",
+  "art:pari-apo-to-1-6-stis-ennia-seri-nikes:telegram",
+  "art:pari-apo-to-1-6-stis-ennia-seri-nikes:viber",
+  "art:pari-apo-to-1-6-stis-ennia-seri-nikes:discord"
  ]
 }
