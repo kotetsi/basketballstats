@@ -47,6 +47,7 @@ import * as TURNS from './src/fantasy/turns.mjs';
 import * as EXPL from './src/fantasy/explain.mjs';
 import * as INS from './src/fantasy/insight.mjs';
 import { pickSplits } from './src/tipsters/splits.mjs';
+import * as TCOMP from './src/tipsters/comps.mjs';
 import { describe as shDescribe } from './src/shots/zones.mjs';
 import { miniHeat } from './src/shots/court.mjs';
 import * as CB from './src/compare/build-compare.mjs';
@@ -407,8 +408,8 @@ function parsePick(sel) {
   if ((m = s.match(/^(over|under|o|u|πάνω|πανω|κάτω|κατω)\s*(\d+(?:\.\d+)?)$/))) return { kind: 'tot', over: /^(over|o|πάνω|πανω)$/.test(m[1]), line: parseFloat(m[2]) };
   return null;
 }
-function pickLabel(p, h, a, lg) {
-  const tn = c => (TEAMS[c] ? TEAMS[c][TEAM_IDX[lg][0]] : c), L = PROP_LABEL[lg];
+function pickLabel(p, h, a, lg, names = null) {
+  const tn = c => (names && names[c] ? names[c] : TEAMS[c] ? TEAMS[c][TEAM_IDX[lg][0]] : c), L = PROP_LABEL[lg];
   if (p.kind === 'prop') return p.min != null ? `${p.name} ${p.min}+ ${L[p.stat]}` : `${p.name} ${p.over ? 'over' : 'under'} ${p.line} ${L[p.stat]}`;
   if (p.kind === 'ml') return { el: `Νίκη ${tn(p.side === 1 ? h : a)}`, en: `${tn(p.side === 1 ? h : a)} to win`, es: `Gana ${tn(p.side === 1 ? h : a)}`, sr: `Pobeda: ${tn(p.side === 1 ? h : a)}`, tr: `Kazanır: ${tn(p.side === 1 ? h : a)}` }[lg];
   if (p.kind === 'hc') return `${tn(p.side === 1 ? h : a)} ${p.line > 0 ? '+' : ''}${p.line}`;
@@ -535,7 +536,45 @@ async function secondHalf(h, a) {
   }
   return H2CACHE[`${h}-${a}`] || null;
 }
-async function loadTipsters(games, players) {
+async function loadTipsters(games, players, extra = {}) {
+  // EuroCup και GBL (src/tipsters/comps.mjs): αγώνες και ονόματα ομάδων για τις γραμμές «EC …» και «GBL …»
+  const ecGames = extra.ec?.games || [], ecTeams = extra.ec?.teams || {};
+  const gblGames = extra.gbl?.seasons?.[extra.gbl?.cur] || [], gblBox = extra.gbl?.box || {};
+  const gblRosterC = new Map(); const gblRosterOf = (hn, an) => { const k = hn + '|' + an; if (!gblRosterC.has(k)) gblRosterC.set(k, TCOMP.gblRoster(gblBox, [hn, an])); return gblRosterC.get(k); };
+  // γραμμή EuroCup ή GBL → { h, a, hn, an, date, score, res, val } ή null (με το σφάλμα στο errors)
+  const otherCompPick = (comp, round, gtxt, p, line, errors) => {
+    if (p.kind === 'h2') { errors.push(line + '  (το 2ο ημίχρονο υποστηρίζεται μόνο στην EuroLeague)'); return null; }
+    if (comp === 'U') {
+      const gm = gtxt.toUpperCase().match(/^([A-Z]{3})\s*-\s*([A-Z]{3})$/);
+      if (!gm) { errors.push(line + '  (γράψε τους κωδικούς ομάδων EuroCup, π.χ. BLK-BCR)'); return null; }
+      if (p.kind === 'prop') { errors.push(line + '  (τα picks παικτών στο EuroCup δεν υποστηρίζονται ακόμα)'); return null; }
+      const [, h, a] = gm, g = ecGames.find(x => x[0] === round && x[2] === h && x[3] === a);
+      const hn = ecTeams[h]?.[1] || ecTeams[h]?.[0] || h, an = ecTeams[a]?.[1] || ecTeams[a]?.[0] || a;
+      if (!g) { errors.push(line + '  (δεν βρέθηκε αυτός ο αγώνας EuroCup σε αυτή την αγωνιστική: έλεγξε ποιος είναι γηπεδούχος)'); return { h, a, hn, an, date: '', score: '', res: 'unknown', val: null }; }
+      const done = !!g[6];
+      return { h, a, hn, an, date: TCOMP.dateToEnc(new Date(g[1])), score: done ? `${g[4]}-${g[5]}` : '', res: done ? gradePick(p, g[4], g[5]) : 'pending', val: null };
+    }
+    // GBL
+    const f = TCOMP.findGblGame(gblGames, round, gtxt);
+    if (!f.game) { errors.push(line + `  (${f.error})`); return null; }
+    const g = f.game, hn = TCOMP.shortNameGbl(g.home?.name), an = TCOMP.shortNameGbl(g.away?.name);
+    const h = slugify(hn) || 'h', a = slugify(an) || 'a';
+    const date = TCOMP.dateToEnc(TCOMP.athensLocalToDate(g.date)), done = !!g.played && g.hs != null;
+    let res = 'pending', val = null;
+    if (p.kind === 'prop') {
+      const c = TCOMP.matchGblPlayer(gblRosterOf(hn, an), p.who);
+      if (c.length !== 1) { errors.push(line + (c.length ? '  (βρέθηκαν πολλοί παίκτες GBL με αυτό το όνομα: γράψε και το μικρό όνομα)' : '  (δεν βρέθηκε παίκτης με αυτό το όνομα στις δύο ομάδες: γράψε το επώνυμο με λατινικά, όπως στο esake.gr)')); return null; }
+      p.name = c[0].nice;
+      if (done) {
+        const bx = gblBox[g.id];
+        if (!bx) res = 'pending';   // δεν έχει κατέβει ακόμα το box score
+        else { const row = TCOMP.gblBoxLine(bx, c[0].key);
+          if (!row) res = 'P';     // δεν αγωνίστηκε: η επιλογή ακυρώνεται
+          else { const v = TCOMP.gblPropValue(p.stat, row); const d = p.min != null ? v - p.min + 0.5 : (p.over ? v - p.line : p.line - v); res = d > 0 ? 'W' : d < 0 ? 'L' : 'P'; val = v; } }
+      }
+    } else if (done) res = gradePick(p, g.hs, g.as);
+    return { h, a, hn, an, date, score: done ? `${g.hs}-${g.as}` : '', res, val };
+  };
   const dir = path.join(ROOT, 'tipsters');
   let files = [];
   try { files = (await fs.readdir(dir)).filter(f => f.endsWith('.md') && !f.startsWith('_')); } catch { return []; }
@@ -558,10 +597,20 @@ async function loadTipsters(games, players) {
       if (!line.includes('|')) { if (cur) cur.text[cur.lang].push(line); continue; }
       cur = null;
       const parts = line.split('|').map(x => x.trim());
-      const round = parseInt(parts[0], 10);
-      const gm = (parts[1] || '').toUpperCase().match(/^([A-Z]{3})\s*-\s*([A-Z]{3})$/);
+      const rc = TCOMP.parseRoundCol(parts[0]);
+      const round = rc ? rc.round : 0, comp = rc ? rc.comp : 'E';
       const p = parsePick(parts[2] || '');
       const odds = parts[3] ? parseFloat(parts[3].replace(',', '.')) : null;
+      if (comp !== 'E') {
+        if (!round || !p) { errors.push(line + '  (δεν διαβάστηκε: έλεγξε τη μορφή)'); continue; }
+        const xp = otherCompPick(comp, round, parts[1] || '', p, line, errors);
+        if (!xp) continue;
+        cur = { round, comp, h: xp.h, a: xp.a, hn: xp.hn, an: xp.an, text: { el: [], en: [], es: [], sr: [], tr: [] }, lang: 'el', label: Object.fromEntries(LANGS.map(lg => [lg, pickLabel(p, xp.h, xp.a, lg, { [xp.h]: xp.hn, [xp.a]: xp.an })])), odds: odds && odds > 1 ? odds : null, res: xp.res, kind: p.kind,
+          ov: p.kind === 'prop' ? (p.min != null || !!p.over) : !!p.over, score: xp.score, val: xp.val, stat: p.stat, date: xp.date, close: null };
+        picks.push(cur);
+        continue;
+      }
+      const gm = (parts[1] || '').toUpperCase().match(/^([A-Z]{3})\s*-\s*([A-Z]{3})$/);
       if (!round || !gm || !p) { errors.push(line + '  (δεν διαβάστηκε: έλεγξε τη μορφή)'); continue; }
       const [, h, a] = gm;
       const g = games.find(x => x[0] === round && x[2] === h && x[3] === a);
@@ -581,13 +630,13 @@ async function loadTipsters(games, players) {
       }
       else if (g[6] && p.kind === 'h2') { const sh = await secondHalf(h, a); if (sh) { res = gradePick({ kind: 'ml', side: p.side }, sh[0], sh[1]); p.h2 = sh; } }
       else if (g[6]) res = gradePick(p, g[4], g[5]);
-      cur = { round, h, a, text: { el: [], en: [], es: [], sr: [], tr: [] }, lang: 'el', label: Object.fromEntries(LANGS.map(lg => [lg, pickLabel(p, h, a, lg)])), odds: odds && odds > 1 ? odds : null, res, kind: p.kind, ov: p.kind === 'prop' ? (p.min != null || !!p.over) : !!p.over,
+      cur = { round, comp: 'E', h, a, text: { el: [], en: [], es: [], sr: [], tr: [] }, lang: 'el', label: Object.fromEntries(LANGS.map(lg => [lg, pickLabel(p, h, a, lg)])), odds: odds && odds > 1 ? odds : null, res, kind: p.kind, ov: p.kind === 'prop' ? (p.min != null || !!p.over) : !!p.over,
         score: g && g[6] ? `${g[4]}-${g[5]}` : '', val: p.kind === 'prop' && p.val != null ? p.val : null, stat: p.stat, date: g ? g[1] : '',
         close: g ? await closingFor(round, h, a, p, odds && odds > 1 ? odds : null, g[1]) : null };
       picks.push(cur);
     }
     picks.forEach((x, i) => {
-      x.id = `${x.round}-${x.h}-${x.a}-${i + 1}`.toLowerCase();
+      x.id = `${x.comp === 'U' ? 'ec-' : x.comp === 'G' ? 'gbl-' : ''}${x.round}-${x.h}-${x.a}-${i + 1}`.toLowerCase();
       x.url = Object.fromEntries(LANGS.map(lg => [lg, BASE + (lg === 'el' ? '' : lg + '/') + 'tipsters/' + slug + '/' + x.id + '/']));
       x.html = {}; x.excerpt = {};
       for (const lg of LANGS) {
@@ -1084,7 +1133,7 @@ async function main() {
   const articles = await loadArticles();
   // ανάλυση Fantasy ανά αγωνιστική (fantasy/editorial/rN.md): μπαίνει στην κορυφή της σελίδας «Fantasy: ποιους να πάρεις» της αγωνιστικής
   const FEDIT = Object.fromEntries((await loadArticles('fantasy/editorial')).filter(x => x.round).map(x => [x.round, x]));
-  const tipsters = await loadTipsters(league.games, players);
+  const tipsters = await loadTipsters(league.games, players, { ec: data.ec, gbl: GBLD });
   const INJ = await loadInjuries(players, league.games);
   const TRF = await loadTransfers(players);
   // όποιος έφυγε επίσημα από την ομάδα του (metagrafes.md «-», χωρίς νεότερο «+») δεν είναι τραυματίας/απών: βγαίνει από τη λίστα
@@ -1349,9 +1398,9 @@ async function main() {
     return H.rounds || {};
   })();
   const INJL = { el: 'Εκτός (τραυματίες ή απόντες):', en: 'Out (injured or absent):', es: 'Bajas (lesionados o ausentes):', sr: 'Van terena (povređeni ili odsutni):', tr: 'Forma giyemeyecekler (sakat veya eksik):' };
-  const pendingTips = lg => tipsters.flatMap(t => t.picks.filter(p => p.res === 'pending').map(p => ({ g: p.h + '-' + p.a, r: p.round, n: t.name, s: t.slug, l: p.label[lg], u: p.url[lg], o: p.odds })));
+  const pendingTips = lg => tipsters.flatMap(t => t.picks.filter(p => p.res === 'pending' && p.comp === 'E').map(p => ({ g: p.h + '-' + p.a, r: p.round, n: t.name, s: t.slug, l: p.label[lg], u: p.url[lg], o: p.odds })));
   // κριμένα picks (τα πιο πρόσφατα) για τις κάρτες αποτελέσματος στα social (scripts/daily-social.mjs, «Το είπαμε»)
-  const doneTips = lg => tipsters.flatMap(t => t.picks.filter(p => ['W', 'L', 'P'].includes(p.res)).slice(0, 12).map(p => ({ g: p.h + '-' + p.a, r: p.round, n: t.name, s: t.slug, l: p.label[lg], u: p.url[lg], o: p.odds, res: p.res, sc: p.score, v: p.val, st: p.stat, d: p.date,
+  const doneTips = lg => tipsters.flatMap(t => t.picks.filter(p => ['W', 'L', 'P'].includes(p.res) && p.comp === 'E').slice(0, 12).map(p => ({ g: p.h + '-' + p.a, r: p.round, n: t.name, s: t.slug, l: p.label[lg], u: p.url[lg], o: p.odds, res: p.res, sc: p.score, v: p.val, st: p.stat, d: p.date,
     rec: { W: t.W, L: t.L, units: +t.units.toFixed(2) } })));
   const artList = lg => articles.filter(a => a[lg]).map(a => ({ title: a[lg].title, desc: a[lg].desc, type: a.type, round: a.round, game: a.game, author: a.author, date: a.date, dateText: a[lg].dateText, slug: a[lg].slug, url: a[lg].url }));
   await fs.writeFile(path.join(OUT, 'assets', 'data.json'), JSON.stringify({ tho: THO, mp: Object.fromEntries((MPRED?.games || []).filter(g => g.comp === 'E').map(g => [`${g.h}|${g.a}`, [g.hs, g.as, g.p_home, g.total]])), updated: UPD.el, teams: TEAMS, players, grn: Object.fromEntries(players.filter(p => GRN[p.n]).map(p => [p.c, GRN[p.n]])), league, season: SEASON,
@@ -3812,13 +3861,16 @@ ${a.type === 'prognostiko' ? `<p class="note">${T('Τα προγνωστικά �
     const pctTxt = v => (v == null ? '–' : Math.round(v * 100) + '%');
     const unitsTxt = v => (v > 0 ? '+' : '') + v.toFixed(2);
     const resChip = r => r === 'W' ? `<span class="res w">${T('Ν', 'W', 'V', 'P', 'G')}</span>` : r === 'L' ? `<span class="res l">${T('Η', 'L', 'D', 'I', 'M')}</span>` : r === 'P' ? '<span class="res p">=</span>' : '<span class="res q">…</span>';
-    const gameTxt = p => `${esc(tName(p.h))} – ${esc(tName(p.a))}`;
+    // ομάδες του pick: EuroLeague από το TEAMS, EuroCup/GBL από τα ονόματα που κράτησε το loadTipsters
+    const pTeam = (p, side) => (p.comp && p.comp !== 'E' ? (side === 'h' ? p.hn : p.an) : tName(side === 'h' ? p.h : p.a));
+    const gameTxt = p => `${esc(pTeam(p, 'h'))} – ${esc(pTeam(p, 'a'))}`;
+    const compPre = p => (p.comp && p.comp !== 'E' ? TCOMP.COMP_NAME[p.comp] + ' · ' : '');
     const scoreTxt = p => p.score ? p.score + (p.val != null ? ` · ${p.val} ${PROP_LABEL[LG][p.stat]}` : '') : '';
     const disclaimer = `<p class="note">${T('Οι επιλογές των tipsters είναι προσωπικές απόψεις και όχι συμβουλή. Οι μονάδες υπολογίζονται με 1 μονάδα ποντάρισμα ανά επιλογή και μόνο όπου δηλώθηκε απόδοση. Το στοίχημα επιτρέπεται μόνο σε άτομα άνω των 21 ετών. Παίξτε υπεύθυνα.',
       'Tipster picks are personal opinions, not advice. Units assume a 1-unit stake per pick and only count picks with odds. Betting is for adults only (21+ in Greece, 18+ in most other countries). Gamble responsibly.', 'Las apuestas de los tipsters son opiniones personales, no consejos. Las unidades se calculan con 1 unidad apostada por pronóstico y solo cuentan los que tienen cuota. Las apuestas son solo para adultos (+21 en Grecia, +18 en España y la mayoría de países). Juega con responsabilidad.', 'Tipovi tipstera su lično mišljenje, a ne savet. Jedinice se računaju sa ulogom od 1 jedinice po tipu i samo za tipove sa kvotom. Klađenje je dozvoljeno samo punoletnim osobama (21+ u Grčkoj, 18+ u Srbiji i većini zemalja). Igrajte odgovorno.', 'Tipster seçimleri kişisel görüştür, tavsiye değildir. Birimler, seçim başına 1 birimlik bahis varsayar ve yalnızca oranı olan seçimleri sayar. Bahis yalnızca yetişkinler içindir (Yunanistan’da 21+, diğer çoğu ülkede 18+). Sorumlu oyna.')}</p>`;
     const upcoming = tipsters.flatMap(t => t.picks.filter(p => p.res === 'pending').map(p => ({ ...p, t })));
     const byGame = {};
-    for (const p of upcoming) (byGame[`${p.round}|${p.h}|${p.a}`] ||= []).push(p);
+    for (const p of upcoming) (byGame[`${p.comp || 'E'}|${p.round}|${p.h}|${p.a}`] ||= []).push(p);
     const roundTxt = r => T(`${r}η αγωνιστική`, `Round ${r}`, `Jornada ${r}`, `${r}. kolo`, `${r}. hafta`);
     // ημερομηνία και ώρα αγώνα (ώρα Ελλάδας) από την κωδικοποίηση MMDDHHmmY των games
     const pDate = p => { const s = p.date; return s && s.length >= 9 ? new Date(Date.UTC(2020 + +s[8], +s.slice(0, 2) - 1, +s.slice(2, 4), +s.slice(4, 6), +s.slice(6, 8))) : null; };
@@ -3836,7 +3888,7 @@ ${tipsters.map((t, i) => `<tr><td>${i + 1}</td><td class="l"><a class="tlink" hr
 </tbody></table></div>` : `<p class="sub">${T('Δεν υπάρχουν ακόμη tipsters.', 'No tipsters yet.', 'Todavía no hay tipsters.', 'Još nema tipstera.', 'Henüz tipster yok.')}</p>`}
 </section>
 <section class="article wide"><h2>${T('Οι επιλογές για τους επόμενους αγώνες', 'Picks for the upcoming games', 'Apuestas para los próximos partidos', 'Tipovi za naredne utakmice', 'Yaklaşan maçlar için seçimler')}</h2>
-${Object.keys(byGame).length ? `<div class="tipgames">${Object.values(byGame).sort((x, y) => (pDate(x[0]) || 0) - (pDate(y[0]) || 0)).map(ps => `<div class="fx"><span class="when">${ps[0].date ? esc(whenLong(ps[0])) + ' · ' : ''}${roundTxt(ps[0].round)}</span><div class="row"><b>${gameTxt(ps[0])}</b></div>${ps.map(p => `<a class="row tippick" href="${p.url[LG]}"><span class="tn">${esc(p.t.name)}</span><span class="tl">${esc(p.label[LG])}${p.odds ? ` @ ${p.odds.toFixed(2)}` : ''}${p.html[LG] ? ` <i>${T('Ανάλυση', 'Analysis', 'Análisis', 'Analiza', 'Analiz')} →</i>` : ''}</span></a>`).join('')}</div>`).join('')}</div>` : `<p class="sub">${T('Δεν έχουν δηλωθεί ακόμη επιλογές για τους επόμενους αγώνες.', 'No picks for the upcoming games yet.', 'Todavía no hay apuestas para los próximos partidos.', 'Još nema tipova za naredne utakmice.', 'Yaklaşan maçlar için henüz seçim yok.')}</p>`}
+${Object.keys(byGame).length ? `<div class="tipgames">${Object.values(byGame).sort((x, y) => (pDate(x[0]) || 0) - (pDate(y[0]) || 0)).map(ps => `<div class="fx"><span class="when">${ps[0].date ? esc(whenLong(ps[0])) + ' · ' : ''}${esc(compPre(ps[0]))}${roundTxt(ps[0].round)}</span><div class="row"><b>${gameTxt(ps[0])}</b></div>${ps.map(p => `<a class="row tippick" href="${p.url[LG]}"><span class="tn">${esc(p.t.name)}</span><span class="tl">${esc(p.label[LG])}${p.odds ? ` @ ${p.odds.toFixed(2)}` : ''}${p.html[LG] ? ` <i>${T('Ανάλυση', 'Analysis', 'Análisis', 'Analiza', 'Analiz')} →</i>` : ''}</span></a>`).join('')}</div>`).join('')}</div>` : `<p class="sub">${T('Δεν έχουν δηλωθεί ακόμη επιλογές για τους επόμενους αγώνες.', 'No picks for the upcoming games yet.', 'Todavía no hay apuestas para los próximos partidos.', 'Još nema tipova za naredne utakmice.', 'Yaklaşan maçlar için henüz seçim yok.')}</p>`}
 ${disclaimer}</section>` });
     for (const t of tipsters) {
       const bio = T(t.bio, t.bioEn, t.bioEs, t.bioSr, t.bioTr);
@@ -3862,24 +3914,25 @@ ${SP.bands.map(r => `<tr><td class="l">${band(r)}</td><td>${cell(r.all)}</td><td
 <div class="adv tipstats"><div><span>${T('Επιλογές', 'Picks', 'Apuestas', 'Tipovi', 'Seçimler')}</span><b>${t.W + t.L + t.P}</b></div><div><span>${T('Ν-Η', 'W-L', 'V-D', 'P-I', 'G-M')}</span><b>${t.W}-${t.L}</b></div><div><span>${T('Επιτυχία', 'Hit rate', 'Acierto', 'Uspešnost', 'İsabet oranı')}</span><b>${pctTxt(t.pct)}</b></div><div><span>${T('Μονάδες', 'Units', 'Unidades', 'Jedinice', 'Birim')}</span><b>${unitsTxt(t.units)}</b></div></div>
 ${splitsHtml}
 <div class="tbl"><table class="tiptbl"><thead><tr><th>${T('Ημερομηνία', 'Date', 'Fecha', 'Datum', 'Tarih')}</th><th>${T('Αγώνας', 'Game', 'Partido', 'Utakmica', 'Maç')}</th><th>${T('Επιλογή', 'Pick', 'Apuesta', 'Tip', 'Seçim')}</th><th>${T('Απόδοση', 'Odds', 'Cuota', 'Kvota', 'Oran')}</th><th>${T('Σκορ', 'Score', 'Marcador', 'Rezultat', 'Skor')}</th><th>${T('Αποτέλεσμα', 'Result', 'Resultado', 'Ishod', 'Sonuç')}</th></tr></thead><tbody>
-${t.picks.map(p => `<tr><td class="tdate">${p.date ? esc(whenShort(p)) : ''}<small>${esc(roundTxt(p.round))}</small></td><td class="l">${gameTxt(p)}</td><td class="l"><a class="pklink" href="${p.url[LG]}">${esc(p.label[LG])}</a>${p.html[LG] ? ` <span class="rk">· ${T('ανάλυση', 'analysis', 'análisis', 'analiza', 'analiz')}</span>` : ''}</td><td>${p.odds ? p.odds.toFixed(2) : '–'}</td><td>${scoreTxt(p) || '–'}</td><td>${p.res === 'unknown' ? `<span class="res q" title="${T('Δεν βρέθηκε ο αγώνας', 'Game not found', 'Partido no encontrado', 'Utakmica nije pronađena', 'Maç bulunamadı')}">?</span>` : resChip(p.res === 'pending' ? 'Q' : p.res)}</td></tr>`).join('')}
+${t.picks.map(p => `<tr><td class="tdate">${p.date ? esc(whenShort(p)) : ''}<small>${esc(compPre(p) + roundTxt(p.round))}</small></td><td class="l">${gameTxt(p)}</td><td class="l"><a class="pklink" href="${p.url[LG]}">${esc(p.label[LG])}</a>${p.html[LG] ? ` <span class="rk">· ${T('ανάλυση', 'analysis', 'análisis', 'analiza', 'analiz')}</span>` : ''}</td><td>${p.odds ? p.odds.toFixed(2) : '–'}</td><td>${scoreTxt(p) || '–'}</td><td>${p.res === 'unknown' ? `<span class="res q" title="${T('Δεν βρέθηκε ο αγώνας', 'Game not found', 'Partido no encontrado', 'Utakmica nije pronađena', 'Maç bulunamadı')}">?</span>` : resChip(p.res === 'pending' ? 'Q' : p.res)}</td></tr>`).join('')}
 </tbody></table></div>${disclaimer}</section>` });
       for (const p of t.picks) {
-        const game = `${tName(p.h)} – ${tName(p.a)}`;
+        const game = `${pTeam(p, 'h')} – ${pTeam(p, 'a')}`;
+        const CN = TCOMP.COMP_NAME[p.comp || 'E'];
         const status = p.res === 'W' ? T('Κερδισμένο', 'Won', 'Ganada', 'Dobitan', 'Kazandı') : p.res === 'L' ? T('Χαμένο', 'Lost', 'Perdida', 'Gubitan', 'Kaybetti') : p.res === 'P' ? T('Ακυρώθηκε', 'Void', 'Anulada', 'Poništen', 'İptal') : p.res === 'unknown' ? T('Δεν βρέθηκε ο αγώνας', 'Game not found', 'Partido no encontrado', 'Utakmica nije pronađena', 'Maç bulunamadı') : T('Σε εξέλιξη', 'Pending', 'Pendiente', 'Na čekanju', 'Bekliyor');
         const when = p.date ? (() => { const s = p.date; const d = new Date(Date.UTC(2020 + +s[8], +s.slice(0, 2) - 1, +s.slice(2, 4), +s.slice(4, 6), +s.slice(6, 8)));
           return d.toLocaleString(T('el-GR', 'en-GB', 'es-ES', 'sr-Latn-RS', 'tr-TR'), { timeZone: 'Europe/Athens', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + T('', ' (Athens time)', ' (hora de Atenas)', ' (po atinskom vremenu)', ' (Atina saati)'); })() : '';
         const html = p.html[LG], label = p.label[LG];
         await simplePage('pick:' + t.slug + '/' + p.id, { view: 'tipsters',
           title: T(`${game} προγνωστικό: ${label} | ${t.name} | ${SITE_NAME}`, `${game} prediction: ${label} | ${t.name} | ${SITE_NAME}`, `Pronóstico ${game}: ${label} | ${t.name} | ${SITE_NAME}`, `${game} prognoza: ${label} | ${t.name} | ${SITE_NAME}`, `${game} tahmini: ${label} | ${t.name} | ${SITE_NAME}`),
-          desc: p.excerpt[LG] || T(`${t.name}: ${label}${p.odds ? ' @ ' + p.odds.toFixed(2) : ''} για το ${game}, ${p.round}η αγωνιστική EuroLeague.`,
-            `${t.name}: ${label}${p.odds ? ' @ ' + p.odds.toFixed(2) : ''} for ${game}, EuroLeague Round ${p.round}.`, `${t.name}: ${label}${p.odds ? ' @ ' + p.odds.toFixed(2) : ''} para el ${game}, jornada ${p.round} de la EuroLeague.`, `${t.name}: ${label}${p.odds ? ' @ ' + p.odds.toFixed(2) : ''} za utakmicu ${game}, ${p.round}. kolo Evrolige.`, `${t.name}: ${label}${p.odds ? ' @ ' + p.odds.toFixed(2) : ''} – maç: ${game}, EuroLeague ${p.round}. hafta.`),
+          desc: p.excerpt[LG] || T(`${t.name}: ${label}${p.odds ? ' @ ' + p.odds.toFixed(2) : ''} για το ${game}, ${p.round}η αγωνιστική ${CN}.`,
+            `${t.name}: ${label}${p.odds ? ' @ ' + p.odds.toFixed(2) : ''} for ${game}, ${CN} Round ${p.round}.`, `${t.name}: ${label}${p.odds ? ' @ ' + p.odds.toFixed(2) : ''} para el ${game}, jornada ${p.round} de la ${CN}.`, `${t.name}: ${label}${p.odds ? ' @ ' + p.odds.toFixed(2) : ''} za utakmicu ${game}, ${p.round}. kolo (${CN}).`, `${t.name}: ${label}${p.odds ? ' @ ' + p.odds.toFixed(2) : ''} – maç: ${game}, ${CN} ${p.round}. hafta.`),
           main: `<article class="article"><p class="sub"><a href="${urlFor(LG, 'tipsters')}">Tipsters</a> · <a href="${urlFor(LG, 'tipster:' + t.slug)}">${esc(t.name)}</a></p>
 <h1>${esc(game)}</h1>
-<div class="byline">${T(`${p.round}η αγωνιστική EuroLeague`, `EuroLeague Round ${p.round}`, `EuroLeague, jornada ${p.round}`, `Evroliga, ${p.round}. kolo`, `EuroLeague ${p.round}. hafta`)}${when ? ' · ' + esc(when) : ''}</div>
+<div class="byline">${T(`${p.round}η αγωνιστική ${CN}`, `${CN} Round ${p.round}`, `${CN}, jornada ${p.round}`, `${CN}, ${p.round}. kolo`, `${CN} ${p.round}. hafta`)}${when ? ' · ' + esc(when) : ''}</div>
 <div class="pickbox ${p.res}"><div><span>${T('Επιλογή', 'Pick', 'Apuesta', 'Tip', 'Seçim')}</span><b>${esc(label)}</b></div><div><span>${T('Απόδοση', 'Odds', 'Cuota', 'Kvota', 'Oran')}</span><b>${p.odds ? p.odds.toFixed(2) : '–'}</b></div><div><span>${T('Αποτέλεσμα', 'Result', 'Resultado', 'Ishod', 'Sonuç')}</span><b>${esc(status)}</b>${p.score ? `<small>${esc(scoreTxt(p))}</small>` : ''}</div></div>
 ${html ? `<div class="prose">${html}</div>` : `<p class="sub">${T(`Ο ${esc(t.name)} δεν έχει γράψει ανάλυση για αυτή την επιλογή.`, `${esc(t.name)} has not written an analysis for this pick${p.html.el ? ' in English (it is available in Greek)' : ''}.`, `${esc(t.name)} no ha escrito un análisis de esta apuesta${p.html.el ? ' en español (está disponible en griego' + (p.html.en ? ' y en inglés' : '') + ')' : ''}.`, `${esc(t.name)} nije napisao analizu ovog tipa${p.html.el ? ' na srpskom (dostupna je na grčkom' + (p.html.en ? ' i engleskom' : '') + ')' : ''}.`, `${esc(t.name)} bu seçim için analiz yazmadı${p.html.el ? ' (Türkçe analiz yok; Yunanca olarak mevcut)' : ''}.`)}</p>`}
-<p><a class="pread" href="${urlFor(LG, 'team:' + p.h)}">${esc(tName(p.h))}: ${T('στατιστικά', 'stats', 'estadísticas', 'statistika', 'istatistikler')} →</a> &nbsp; <a class="pread" href="${urlFor(LG, 'team:' + p.a)}">${esc(tName(p.a))}: ${T('στατιστικά', 'stats', 'estadísticas', 'statistika', 'istatistikler')} →</a> &nbsp; <a class="pread" href="${urlFor(LG, 'preds')}">${T('Εκτιμήσεις αγωνιστικής', 'Round projections', 'Estimaciones de la jornada', 'Procene za kolo', 'Haftanın tahminleri')} →</a></p>
+${(p.comp || 'E') === 'E' ? `<p><a class="pread" href="${urlFor(LG, 'team:' + p.h)}">${esc(tName(p.h))}: ${T('στατιστικά', 'stats', 'estadísticas', 'statistika', 'istatistikler')} →</a> &nbsp; <a class="pread" href="${urlFor(LG, 'team:' + p.a)}">${esc(tName(p.a))}: ${T('στατιστικά', 'stats', 'estadísticas', 'statistika', 'istatistikler')} →</a> &nbsp; <a class="pread" href="${urlFor(LG, 'preds')}">${T('Εκτιμήσεις αγωνιστικής', 'Round projections', 'Estimaciones de la jornada', 'Procene za kolo', 'Haftanın tahminleri')} →</a></p>` : ''}
 ${disclaimer}</article>` });
       }
     }
@@ -3910,7 +3963,7 @@ ${disclaimer}</article>` });
       ].map(([k, ic, l]) => `<a href="${urlFor(LG, k)}"${k === cur ? ' aria-current="page"' : ''}>${ic}${esc(l)}</a>`).join('')}</nav>`;
       const headB = `<header class="bthead"><span class="btico">${ICO.ticket}</span><div><h1>${T('Στοίχημα', 'Betting', 'Apuestas', 'Klađenje', 'Bahis')}</h1>${dayLbl ? `<p class="sub">${esc(dayLbl)}${dayG[0] ? ' · ' + esc(rdTxt0(dayG[0][0])) : ''}</p>` : ''}</div></header>`;
       // Η εκτίμησή μας για κάθε επιλογή, σε απλά λόγια
-      const estFor = p => { const m = MPK[`E|${p.round}|${p.h}|${p.a}`]; if (!m) return '';
+      const estFor = p => { if ((p.comp || 'E') !== 'E') return ''; const m = MPK[`E|${p.round}|${p.h}|${p.a}`]; if (!m) return '';
         return T(`Η εκτίμησή μας: ${tName(p.h)} ${Math.round(m.p_home * 100)}% · σύνολο ${Math.round(m.total)}`, `Our estimate: ${tName(p.h)} ${Math.round(m.p_home * 100)}% · total ${Math.round(m.total)}`, `Nuestra estimación: ${tName(p.h)} ${Math.round(m.p_home * 100)}% · total ${Math.round(m.total)}`, `Naša procena: ${tName(p.h)} ${Math.round(m.p_home * 100)}% · ukupno ${Math.round(m.total)}`, `Tahminimiz: ${tName(p.h)} %${Math.round(m.p_home * 100)} · toplam ${Math.round(m.total)}`); };
       const closeTxt = c => { if (!c) return '';
         const ok = c.s === 'better', same = c.s === 'same';
@@ -3921,8 +3974,8 @@ ${disclaimer}</article>` });
       const hf = tipsters.find(t => t.slug === 'high-fidelity') || tipsters[0];
       const nextTips = tipsters.flatMap(t => t.picks.filter(p => p.res === 'pending' && p.date && encDate(p.date) && encDate(p.date).getTime() > now - 3 * 3600e3).map(p => ({ ...p, t }))).sort((x, y) => encDate(x.date) - encDate(y.date));
       const settled = hf ? hf.picks.filter(p => ['W', 'L', 'P'].includes(p.res)).slice(0, 6) : [];
-      const tipCard = p => `<a class="btcard" href="${p.url[LG]}"><span class="btmeta">${ICO.clock} ${esc(whenShort(p))} · ${esc(tName(p.h))} – ${esc(tName(p.a))}</span><span class="btrow"><b>${esc(p.label[LG])}</b>${p.odds ? `<b class="btodds">${fmt(p.odds)}</b>` : ''}</span><span class="sub">${esc(p.t.name)}${estFor(p) ? ' · ' + esc(estFor(p)) : ''}</span></a>`;
-      const doneCard = p => `<a class="btcard" href="${p.url[LG]}"><span class="btrow"><b>${esc(p.label[LG])}${p.odds ? ` @ ${fmt(p.odds)}` : ''}</b><span class="btres ${p.res}">${p.res === 'W' ? T('Κέρδος', 'Won', 'Ganada', 'Dobitan', 'Kazandı') : p.res === 'L' ? T('Χάθηκε', 'Lost', 'Perdida', 'Gubitan', 'Kaybetti') : T('Άκυρο', 'Void', 'Nula', 'Poništen', 'İptal')}${p.score ? ' · ' + esc(scoreTxt(p)) : ''}</span></span><span class="sub">${esc(tName(p.h))} – ${esc(tName(p.a))}</span>${p.close ? `<span>${closeTxt(p.close)}</span>` : ''}</a>`;
+      const tipCard = p => `<a class="btcard" href="${p.url[LG]}"><span class="btmeta">${ICO.clock} ${esc(whenShort(p))} · ${esc(compPre(p))}${esc(pTeam(p, 'h'))} – ${esc(pTeam(p, 'a'))}</span><span class="btrow"><b>${esc(p.label[LG])}</b>${p.odds ? `<b class="btodds">${fmt(p.odds)}</b>` : ''}</span><span class="sub">${esc(p.t.name)}${estFor(p) ? ' · ' + esc(estFor(p)) : ''}</span></a>`;
+      const doneCard = p => `<a class="btcard" href="${p.url[LG]}"><span class="btrow"><b>${esc(p.label[LG])}${p.odds ? ` @ ${fmt(p.odds)}` : ''}</b><span class="btres ${p.res}">${p.res === 'W' ? T('Κέρδος', 'Won', 'Ganada', 'Dobitan', 'Kazandı') : p.res === 'L' ? T('Χάθηκε', 'Lost', 'Perdida', 'Gubitan', 'Kaybetti') : T('Άκυρο', 'Void', 'Nula', 'Poništen', 'İptal')}${p.score ? ' · ' + esc(scoreTxt(p)) : ''}</span></span><span class="sub">${esc(compPre(p))}${esc(pTeam(p, 'h'))} – ${esc(pTeam(p, 'a'))}</span>${p.close ? `<span>${closeTxt(p.close)}</span>` : ''}</a>`;
       const mainTips = `<article class="btpage">${headB}${tabs('bet')}
 ${hf ? `<section class="btbox"><h2>${esc(hf.name)}</h2><div class="btstats"><div><b>${hf.W}-${hf.L}</b><span>${T('Νίκες-Ήττες', 'Won-Lost', 'Ganadas-Perdidas', 'Dobitni-Gubitni', 'Kazanç-Kayıp')}</span></div><div><b class="${hf.units > 0 ? 'up' : hf.units < 0 ? 'down' : ''}">${(hf.units > 0 ? '+' : '') + fmt(hf.units)}</b><span>${T('Μονάδες', 'Units', 'Unidades', 'Jedinice', 'Birim')}</span></div><div><b class="${hf.closeN && hf.closeW / hf.closeN >= 0.5 ? 'up' : 'down'}">${hf.closeW} / ${hf.closeN}</b><span>${T('Η αγορά μάς έδωσε δίκιο', 'The market agreed', 'El mercado nos dio la razón', 'Tržište nam je dalo za pravo', 'Piyasa bize hak verdi')}</span></div></div>
 <p class="sub">${T('<b>«Η αγορά μάς έδωσε δίκιο»</b>: αφού δόθηκε το tip, οι εταιρείες κατέβασαν την απόδοση ή μετακίνησαν τη γραμμή προς τη μεριά μας, δηλαδή το πιάσαμε σε καλύτερη τιμή από όσο έκλεισε. Είναι το πιο σίγουρο σημάδι ότι ένα tip ήταν σωστό, ακόμα κι όταν τελικά χάνει.', '<b>“The market agreed”</b>: after the tip was posted, bookmakers cut the odds or moved the line our way, so we got a better price than the close. It is the surest sign a tip was right, even when it loses.', '<b>«El mercado nos dio la razón»</b>: tras publicar el tip, las casas bajaron la cuota o movieron la línea a nuestro favor; conseguimos mejor precio que el de cierre. Es la señal más fiable de que un tip era bueno, aunque pierda.', '<b>„Tržište nam je dalo za pravo”</b>: posle objave tipa kladionice su spustile kvotu ili pomerile liniju u našu korist, pa smo dobili bolju cenu od zatvaranja. To je najsigurniji znak da je tip bio dobar, čak i kad izgubi.', '<b>“Piyasa bize hak verdi”</b>: tip paylaşıldıktan sonra şirketler oranı düşürdü veya çizgiyi bizim lehimize kaydırdı; kapanıştan daha iyi fiyat aldık. Kaybetse bile bir tipin doğru olduğunun en güvenilir işaretidir.')}</p></section>` : ''}
@@ -4006,7 +4059,7 @@ ${ptHist}${rgNote}</article>`;
           cal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
           trend: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>'
         };
-        const tipFor = g => tipsters.flatMap(t => t.picks.filter(p => p.round === g[0] && p.h === g[2] && p.a === g[3]).map(p => ({ ...p, t })))[0];
+        const tipFor = g => tipsters.flatMap(t => t.picks.filter(p => (p.comp || 'E') === 'E' && p.round === g[0] && p.h === g[2] && p.a === g[3]).map(p => ({ ...p, t })))[0];
         const cardFor = g => cards.find(c => c.g === g);
         const gameCard = g => { const m = MPK[`E|${g[0]}|${g[2]}|${g[3]}`]; const ph = m ? Math.round(m.p_home * 100) : null; const tp = tipFor(g), pc = !tp && cardFor(g);
           const row = tp ? `<a class="hmtip" href="${tp.url[LG]}">${ICO.ticket.replace('width="26" height="26"', 'width="18" height="18"')}<span>Tip: <b>${esc(tp.label[LG])}</b></span>${tp.odds ? `<b class="btodds">${fmt(tp.odds)}</b>` : ''}</a>`

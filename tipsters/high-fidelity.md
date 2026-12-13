@@ -8,6 +8,9 @@ bio_sr:
 
 # Επιλογές του High Fidelity, μία ανά γραμμή:
 # αγωνιστική | ΓΗΠΕΔΟΥΧΟΣ-ΦΙΛΟΞΕΝΟΥΜΕΝΟΣ | επιλογή | απόδοση
+# EuroCup: «EC» πριν από την αγωνιστική και κωδικοί ομάδων, π.χ.  EC 10 | BLK-BCR | 1 -3.5 | 1.85  (όχι ακόμα picks παικτών)
+# Stoiximan GBL: «GBL» πριν από την αγωνιστική και ονόματα ομάδων, π.χ.  GBL 11 | Παναθηναϊκός-Δόξα | under 158.5 | 1.85
+#   Picks παικτών στη GBL με το επώνυμο με λατινικά, όπως στο esake.gr: GBL 11 | Άρης-Προμηθέας | Jones πόντοι over 9.5 | 1.85
 # Από κάτω, όσες γραμμές θέλεις με την ανάλυση της επιλογής.
 # Για την αγγλική έκδοση: γραμμή «EN:» και από κάτω η ανάλυση στα αγγλικά. Για την ισπανική: γραμμή «ES:». Για τη σερβική: «SR:».
 
@@ -1155,3 +1158,38 @@ TR:
 Superbet Virtus'u 5.5 sayı favori gösteriyor, ancak modelimiz Virtus'un yaklaşık **11.6** farkla kazanmasını bekliyor. 17. haftanın salı günü handikapta model ile çizgi arasındaki en büyük fark bu maçta.
 
 ASVEL, Bologna'ya ciddi eksiklerle geliyor. **Pons** ayak bileği burkulması nedeniyle iki üç ay yok, **Mills** ise vize sorunu yüzünden ABD'de kaldı. **Crowder** ve **Lighty**'nin durumu belirsiz. Virtus, Casarin'den yoksun.
+
+EC 10 | CLU-SIA | over 168.5 | 1.74
+Η Superbet βάζει το σύνολο στο Κλουζ–Σιαουλιάι στους 170.5, ενώ το μοντέλο μας περιμένει γύρω στους **178** πόντους. Παίρνουμε τη χαμηλότερη γραμμή, το over **168.5**, για περισσότερο περιθώριο.
+
+Στο EuroCup το μοντέλο βγάζει συνήθως τα σύνολα λίγο πιο ψηλά από όσο τελικά μπαίνουν, γι' αυτό δεν πάμε στη βασική γραμμή. Ακόμα και με αυτή τη διόρθωση, η εκτίμηση μένει πάνω από τους 170.
+
+Το ρίσκο: η Κλουζ είναι μεγάλο φαβορί και, αν ξεφύγει νωρίς, το τελευταίο δεκάλεπτο μπορεί να παιχτεί με χαμηλό ρυθμό.
+
+EN:
+Superbet has the Cluj–Siauliai total at 170.5, while our model expects around **178** points. We take the lower line, over **168.5**, for extra margin.
+
+In the EuroCup our model tends to put totals a little higher than they end up, so we stay below the main line. Even after that correction, the estimate stays above 170.
+
+The risk: Cluj are big favourites, and if they pull away early the last quarter can be played at a slow pace.
+
+ES:
+Superbet sitúa el total del Cluj–Siauliai en 170.5, mientras que nuestro modelo espera unos **178** puntos. Tomamos la línea más baja, más de **168.5**, para tener más margen.
+
+En la EuroCup nuestro modelo suele dar totales algo más altos de lo que acaban siendo, por eso nos quedamos por debajo de la línea principal. Incluso con esa corrección, la estimación sigue por encima de 170.
+
+El riesgo: el Cluj es claro favorito y, si se escapa pronto, el último cuarto puede jugarse a ritmo lento.
+
+SR:
+Superbet postavlja ukupno za Kluž–Šjauljaj na 170.5, dok naš model očekuje oko **178** poena. Uzimamo nižu liniju, više od **168.5**, radi veće sigurnosti.
+
+U Evrokupu naš model obično daje malo veće ukupno nego što na kraju bude, zato ostajemo ispod glavne linije. Čak i posle te korekcije, procena ostaje iznad 170.
+
+Rizik: Kluž je veliki favorit i, ako rano pobegne, poslednja četvrtina može da se igra sporim ritmom.
+
+TR:
+Superbet, Cluj–Siauliai maçının toplamını 170.5 olarak veriyor; modelimiz ise yaklaşık **178** sayı bekliyor. Daha fazla pay için daha düşük çizgiyi, **168.5 üstü**nü alıyoruz.
+
+EuroCup'ta modelimiz toplamları genelde sonuçtan biraz yüksek tahmin ediyor, bu yüzden ana çizginin altında kalıyoruz. Bu düzeltmeden sonra bile tahmin 170'in üzerinde.
+
+Risk: Cluj büyük favori; erken açılırsa son çeyrek yavaş tempoda oynanabilir.
