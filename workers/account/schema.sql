@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS pro_picks (
   start INTEGER NOT NULL,
   created INTEGER NOT NULL,
   released INTEGER,
+  free INTEGER NOT NULL DEFAULT 0,          -- 1 = δωρεάν pick: ανοιχτό για όλους από την αρχή (π.χ. 4 από τα 14 της εβδομάδας)
   UNIQUE (tipster, round, game, selection)
 );
 CREATE INDEX IF NOT EXISTS pro_picks_start ON pro_picks (start);

@@ -100,3 +100,18 @@ test('a subscription that stops being active removes the member from the PRO cha
   assert.deepEqual(tg.map(x => x.method), ['banChatMember', 'unbanChatMember']);
   assert.equal(tg[0].body.user_id, 424242);
 });
+
+test('a free pick is open to everyone before tip-off and goes in full to the public channel', async () => {
+  const admin = user('admin', 'admin@example.com');
+  tg.length = 0;
+  const block = '17 | MAD-BAR | over 160.5 | 1.90\nΔύο γρήγορες ομάδες.';
+  const r = await call('/pro/picks', { method: 'POST', token: admin, body: { block, start: now() + 7200, free: true } });
+  assert.equal(r.status, 200);
+  const pub = tg.find(x => x.body.chat_id === '@pub');
+  assert.match(pub.body.text, /over 160\.5/);
+  const f = await (await call('/pro/feed')).json();
+  const p = f.picks.find(x => x.game === 'MAD-BAR');
+  assert.equal(p.locked, false);
+  assert.equal(p.free, true);
+  assert.equal(p.selection, 'over 160.5');
+});

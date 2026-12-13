@@ -1,6 +1,7 @@
 // BasketballStats PRO: τα picks του High Fidelity μένουν ιδιωτικά μέχρι το τζάμπολ.
 //   - Καταχώριση: μόνο συνδεδεμένος admin (email στο PRO_ADMIN_EMAILS) από τη σελίδα /pro/.
 //   - Πριν το τζάμπολ: οι συνδρομητές βλέπουν όλο το pick· οι υπόλοιποι μόνο αγώνα και ώρα καταχώρισης («🔒»).
+//     Εξαίρεση: τα δωρεάν picks (free) είναι ανοιχτά για όλους από την αρχή και πάνε ολόκληρα και στο δημόσιο κανάλι.
 //   - Στο τζάμπολ: ανοίγει για όλους. Το workflow pro-release το γράφει στο δημόσιο tipsters/<tipster>.md,
 //     ώστε βαθμολόγηση, ιστορικό και κάρτες «Το είπαμε» να δουλεύουν όπως πριν.
 //   - Telegram: το pick πάει αμέσως στο ιδιωτικό κανάλι (PRO_TELEGRAM_CHAT) και ένα «🔒 νέο pick» στο δημόσιο
@@ -43,13 +44,21 @@ export async function addPick(env, body) {
   const tipster = TIPSTERS.includes(body?.tipster) ? body.tipster : 'high-fidelity';
   const start = Number(body?.start);
   if (!Number.isFinite(start) || start <= now() + 60 || start > now() + 21 * 86400) return { error: 'bad_start', status: 400 };
-  const res = await env.DB.prepare('INSERT OR IGNORE INTO pro_picks (tipster, round, game, selection, odds, block, start, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-    .bind(tipster, p.round, p.game, p.selection, p.odds, p.text, start, now()).run();
+  const free = body?.free === true ? 1 : 0;
+  const res = await env.DB.prepare('INSERT OR IGNORE INTO pro_picks (tipster, round, game, selection, odds, block, start, created, free) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(tipster, p.round, p.game, p.selection, p.odds, p.text, start, now(), free).run();
   if (!res.meta?.changes) return { error: 'duplicate', status: 409 };
   const id = res.meta.last_row_id;
   const [h, a] = p.game.split('-'), site = env.SITE || 'https://basketballstats.eu';
   const analysis = p.text.split('\n').slice(1).join('\n').split(/\n(?:EN|ES|SR|TR):\s*\n/)[0].trim().replace(/\*\*(.+?)\*\*/g, '$1');
   const sends = [];
+  const full = title => `${title}\n\n🏀 ${esc(h)} – ${esc(a)}\n🕗 ${esc(athens(start))}\n\n👉 <b>${esc(p.selection)}</b>${p.odds ? ` @${p.odds.toFixed(2)}` : ''}\n\n${esc(analysis).slice(0, 3000)}\n\n${RG}`;
+  if (free) {
+    if (env.PRO_TELEGRAM_CHAT) sends.push(tg(env, 'sendMessage', { chat_id: env.PRO_TELEGRAM_CHAT, parse_mode: 'HTML', disable_web_page_preview: true, text: full('🎁 <b>Δωρεάν pick · High Fidelity</b>') }));
+    if (env.PUBLIC_TELEGRAM_CHAT) sends.push(tg(env, 'sendMessage', { chat_id: env.PUBLIC_TELEGRAM_CHAT, parse_mode: 'HTML', disable_web_page_preview: true, text: full('🎁 <b>Δωρεάν pick · High Fidelity</b>') + `\n\nΤα υπόλοιπα picks της εβδομάδας είναι στο PRO: ${site}/pro/` }));
+    await Promise.allSettled(sends);
+    return { ok: true, id };
+  }
   if (env.PRO_TELEGRAM_CHAT) sends.push(tg(env, 'sendMessage', { chat_id: env.PRO_TELEGRAM_CHAT, parse_mode: 'HTML', disable_web_page_preview: true,
     text: `🎯 <b>PRO pick · High Fidelity</b>\n\n🏀 ${esc(h)} – ${esc(a)}\n🕗 ${esc(athens(start))}\n\n👉 <b>${esc(p.selection)}</b>${p.odds ? ` @${p.odds.toFixed(2)}` : ''}\n\n${esc(analysis).slice(0, 3000)}\n\n${RG}` }));
   if (env.PUBLIC_TELEGRAM_CHAT) sends.push(tg(env, 'sendMessage', { chat_id: env.PUBLIC_TELEGRAM_CHAT, parse_mode: 'HTML', disable_web_page_preview: true,
@@ -67,10 +76,10 @@ export async function deletePick(env, id) {
 export async function feed(env, user) {
   const full = !!user && ((await premiumStatus(env.DB, user.id)).premium || isProAdmin(env, user));
   const t = now();
-  const rows = (await env.DB.prepare('SELECT id, tipster, round, game, selection, odds, block, start, created FROM pro_picks WHERE start > ? ORDER BY start').bind(t - 3 * 86400).all()).results || [];
+  const rows = (await env.DB.prepare('SELECT id, tipster, round, game, selection, odds, block, start, created, free FROM pro_picks WHERE start > ? ORDER BY start').bind(t - 3 * 86400).all()).results || [];
   return { premium: full, admin: !!user && isProAdmin(env, user), now: t, picks: rows.map(r => {
-    const open = full || r.start <= t;
-    return { id: r.id, tipster: r.tipster, round: r.round, game: r.game, start: r.start, created: r.created, locked: !open, ...(open ? { selection: r.selection, odds: r.odds, block: r.block } : {}) };
+    const open = full || r.start <= t || r.free === 1;
+    return { id: r.id, tipster: r.tipster, round: r.round, game: r.game, start: r.start, created: r.created, free: r.free === 1, locked: !open, ...(open ? { selection: r.selection, odds: r.odds, block: r.block } : {}) };
   }) };
 }
 
