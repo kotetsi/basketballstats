@@ -1193,3 +1193,73 @@ Superbet, Cluj–Siauliai maçının toplamını 170.5 olarak veriyor; modelimiz
 EuroCup'ta modelimiz toplamları genelde sonuçtan biraz yüksek tahmin ediyor, bu yüzden ana çizginin altında kalıyoruz. Bu düzeltmeden sonra bile tahmin 170'in üzerinde.
 
 Risk: Cluj büyük favori; erken açılırsa son çeyrek yavaş tempoda oynanabilir.
+
+17 | IST-PAR | 2 +4.5 | 1.92
+Η Superbet δίνει την Εφές φαβορί με 4.5 πόντους, αλλά το μοντέλο μας βλέπει σχεδόν ισόπαλο αγώνα, με την Εφές μπροστά μόλις κατά **1-2** πόντους. Παίρνουμε την Παρτιζάν με τους πόντους.
+
+Η Εφές έχει πολλές απουσίες: ο **Μάλκολμ** είναι εκτός για 4-6 εβδομάδες με ρήξη στον μηριαίο, ο **Οσμάνι** έχασε και τον αγώνα με τη Φενέρ, ενώ λείπουν και οι **Τζέιμς** και **Κορντινιέ**.
+
+Το ρίσκο: η Εφές παίζει στην έδρα της, όπου είναι πάντα δύσκολη, και η γραμμή έχει μόνο λίγους πόντους περιθώριο.
+
+EN:
+Superbet have Efes as 4.5-point favourites, but our model sees an almost even game, with Efes ahead by just **1-2** points. We take Partizan with the points.
+
+Efes have a long injury list: **Malcolm** is out for 4-6 weeks with a hamstring tear, **Osmani** also missed the Fenerbahce game, and **James** and **Cordinier** are out too.
+
+The risk: Efes are at home, where they are always tough, and the line leaves only a few points of margin.
+
+ES:
+Superbet da al Efes como favorito por 4.5 puntos, pero nuestro modelo ve un partido casi igualado, con el Efes por delante por apenas **1-2** puntos. Tomamos al Partizan con los puntos.
+
+El Efes tiene muchas bajas: **Malcolm** estará fuera 4-6 semanas por una rotura en el isquiotibial, **Osmani** también se perdió el partido ante el Fenerbahçe, y tampoco están **James** ni **Cordinier**.
+
+El riesgo: el Efes juega en casa, donde siempre es difícil, y la línea deja solo unos pocos puntos de margen.
+
+SR:
+Superbet daje Efesu prednost od 4.5 poena, ali naš model vidi skoro izjednačenu utakmicu, sa Efesom u plusu za samo **1-2** poena. Uzimamo Partizan sa poenima.
+
+Efes ima mnogo odsutnih: **Malkolm** pauzira 4-6 nedelja zbog pucanja zadnje lože, **Osmani** je propustio i meč sa Fenerbahčeom, a nema ni **Džejmsa** ni **Kordinijea**.
+
+Rizik: Efes igra kod kuće, gde je uvek težak, a linija ostavlja samo nekoliko poena prostora.
+
+TR:
+Superbet, Efes'i 4.5 sayı favori gösteriyor; modelimiz ise neredeyse dengeli bir maç bekliyor ve Efes'i sadece **1-2** sayı önde görüyor. Partizan'ı sayılarla alıyoruz.
+
+Efes'in eksik listesi uzun: **Malcolm** arka adale yırtığıyla 4-6 hafta yok, **Osmani** Fenerbahçe maçını da kaçırdı, **James** ve **Cordinier** de forma giyemiyor.
+
+Risk: Efes kendi sahasında oynuyor ve orada her zaman zorlu; çizgi de sadece birkaç sayılık pay bırakıyor.
+
+17 | BES-MIL | 2 +3.5 | 1.92
+Η Superbet δίνει τη Μπεσίκτας φαβορί με 3.5 πόντους, ενώ το μοντέλο μας βλέπει τη Μιλάνο ελαφρώς μπροστά, κατά περίπου **2** πόντους. Παίρνουμε τη Μιλάνο με τους πόντους.
+
+Η Μπεσίκτας έρχεται από **4 σερί ήττες** και στον τελευταίο αγώνα στο Ντουμπάι τραυματίστηκαν ο **Ζίζιτς** και ο **Γουόκερ**, χωρίς ακόμα διάγνωση. Ο **Γκάμπριελ** είναι εκτός για τη σεζόν.
+
+Το ρίσκο: αν Ζίζιτς και Γουόκερ παίξουν κανονικά, η Μπεσίκτας είναι πιο δυνατή. Η Μιλάνο είναι χωρίς τον **Μπούκερ** και ο **Πίτερς** δεν αναμένεται να επιστρέψει πριν από την Παρασκευή.
+
+EN:
+Superbet have Besiktas as 3.5-point favourites, while our model has Milan slightly ahead, by about **2** points. We take Milan with the points.
+
+Besiktas come in on a **four-game losing streak**, and in their last game in Dubai **Zizic** and **Walker** both got hurt, with no diagnosis yet. **Gabriel** is out for the season.
+
+The risk: if Zizic and Walker play as normal, Besiktas are stronger. Milan are without **Booker**, and **Peters** is not expected back before Friday.
+
+ES:
+Superbet da al Besiktas como favorito por 3.5 puntos, mientras que nuestro modelo ve ligeramente por delante al Milán, por unos **2** puntos. Tomamos al Milán con los puntos.
+
+El Besiktas llega con **cuatro derrotas seguidas**, y en su último partido en Dubái se lesionaron **Zizic** y **Walker**, aún sin diagnóstico. **Gabriel** está fuera para toda la temporada.
+
+El riesgo: si Zizic y Walker juegan con normalidad, el Besiktas es más fuerte. El Milán no cuenta con **Booker**, y no se espera a **Peters** antes del viernes.
+
+SR:
+Superbet daje Bešiktašu prednost od 3.5 poena, dok naš model vidi Milano blago ispred, za oko **2** poena. Uzimamo Milano sa poenima.
+
+Bešiktaš dolazi posle **četiri uzastopna poraza**, a u poslednjoj utakmici u Dubaiju povredili su se **Zižić** i **Voker**, još bez dijagnoze. **Gabrijel** je van terena do kraja sezone.
+
+Rizik: ako Zižić i Voker igraju normalno, Bešiktaš je jači. Milano je bez **Bukera**, a **Piters** se ne očekuje pre petka.
+
+TR:
+Superbet, Beşiktaş'ı 3.5 sayı favori gösteriyor; modelimiz ise Milano'yu yaklaşık **2** sayı önde görüyor. Milano'yu sayılarla alıyoruz.
+
+Beşiktaş **üst üste 4 yenilgiyle** geliyor ve Dubai'deki son maçta **Zizic** ile **Walker** sakatlandı, henüz teşhis açıklanmadı. **Gabriel** sezonu kapattı.
+
+Risk: Zizic ve Walker normal şekilde oynarsa Beşiktaş daha güçlü. Milano'da **Booker** yok ve **Peters**'ın cumadan önce dönmesi beklenmiyor.
