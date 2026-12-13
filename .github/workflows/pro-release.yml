@@ -1,7 +1,7 @@
 # BasketballStats PRO: κάθε 15 λεπτά ελέγχει αν ξεκίνησε αγώνας με ιδιωτικό pick. Αν ναι, γράφει το pick στο
 # δημόσιο tipsters/*.md, το ανακοινώνει στο δημόσιο κανάλι και ξαναχτίζει το site. Στο ίδιο το site το pick
 # ανοίγει αμέσως στο τζάμπολ (το δίνει ο worker)· αυτό εδώ ενημερώνει ιστορικό και βαθμολόγηση.
-# Χωρίς το secret PRO_RELEASE_TOKEN δεν κάνει τίποτα.
+# Όσο το site.config.json → premium.enabled δεν είναι true, δεν κάνει τίποτα. Ταυτότητα προς τον worker: OIDC του GitHub (χωρίς secret).
 name: PRO – άνοιγμα picks στο τζάμπολ
 
 on:
@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   actions: write
+  id-token: write
 
 concurrency:
   group: pro-release
@@ -29,7 +30,6 @@ jobs:
         run: node scripts/pro-release.mjs
         env:
           PRO_API: "https://bs-account.ntsiblakos.workers.dev"
-          PRO_RELEASE_TOKEN: ${{ secrets.PRO_RELEASE_TOKEN }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT: "@eubasketballstats_eu"
       - if: steps.rel.outputs.released != '0'

@@ -41,15 +41,16 @@
 
 ## Ενεργοποίηση — με τη σειρά, όλα πρώτα σε test mode
 
-1. **Stripe (Νίκος):** λογαριασμός για τη SPORT FANATICS Ι.Κ.Ε. Products → «BasketballStats PRO», recurring 9,90 € EUR/μήνα → `price_…`. Settings → Customer portal: ενεργό, με ακύρωση στο τέλος περιόδου.
-2. **Webhook (Stripe → Developers → Webhooks):** `https://bs-account.ntsiblakos.workers.dev/billing/webhook`, events `customer.subscription.created`, `.updated`, `.deleted`, `.paused`, `.resumed` → `whsec_…`.
-3. **Telegram:** ιδιωτικό κανάλι «BasketballStats PRO», με το @eubasketball_bot admin (δικαιώματα invite και ban). Το id του (`-100…`) μπαίνει στο `PRO_TELEGRAM_CHAT` στο `wrangler.toml`.
-4. **Cloudflare → bs-account → Variables and Secrets:** `STRIPE_SECRET_KEY` (`sk_test_…`), `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID`, `PRO_RELEASE_TOKEN` (τυχαία μεγάλη συμβολοσειρά). Το ίδιο `PRO_RELEASE_TOKEN` μπαίνει και στο GitHub → Secrets → Actions.
-5. Merge, deploy του worker (workflow «Λογαριασμοί (deploy)», που εφαρμόζει και τον πίνακα `pro_picks`), `premium.enabled: true`.
-6. Δοκιμαστική αγορά με κάρτα δοκιμής `4242 4242 4242 4242`, δοκιμαστικό pick, έλεγχος ανοίγματος στο τζάμπολ και ακύρωσης. Μετά live κλειδιά.
+1. **Stripe (Νίκος):** λογαριασμός για τη SPORT FANATICS Ι.Κ.Ε. Μετά το Claude μπορεί από τον browser, με έγκριση, να φτιάξει το προϊόν «BasketballStats PRO» (recurring 9,90 € EUR/μήνα → `price_…`), το Customer portal (ακύρωση στο τέλος περιόδου) και το webhook `https://bs-account.ntsiblakos.workers.dev/billing/webhook` με events `customer.subscription.created`, `.updated`, `.deleted`, `.paused`, `.resumed`.
+2. **Το `price_…`** μπαίνει στο `STRIPE_PRICE_ID` στο `workers/account/wrangler.toml`. Δεν είναι μυστικό, το βάζει το Claude.
+3. **Cloudflare → bs-account → Variables and Secrets (Νίκος, δύο επικολλήσεις):** `STRIPE_SECRET_KEY` (`sk_test_…`) και `STRIPE_WEBHOOK_SECRET` (`whsec_…`).
+4. **Telegram:** ιδιωτικό κανάλι «BasketballStats PRO», με το @eubasketball_bot admin (δικαιώματα invite και ban). Ο worker το εντοπίζει μόνος του. Στη σελίδα `/pro/` (ως admin) πατάς «Αυτό είναι το κανάλι PRO». Κανείς τρίτος δεν μπορεί να βάλει το bot στο δικό του κανάλι και να πάρει τα picks.
+5. **Merge, deploy και άνοιγμα:** merge, deploy του worker (workflow «Λογαριασμοί (deploy)», που εφαρμόζει και τον πίνακα `pro_picks`), `premium.enabled: true`. Το `pro-release` αρχίζει να τρέχει μόνο του. Αποδεικνύει ποιο είναι στον worker με το OIDC token του GitHub, χωρίς κοινό μυστικό, και ο worker δέχεται μόνο το `pro-release.yml` του `main`.
+6. **Δοκιμή:** αγορά με κάρτα δοκιμής `4242 4242 4242 4242`, δοκιμαστικό pick, έλεγχος ανοίγματος στο τζάμπολ και ακύρωσης. Μετά live κλειδιά και live `price_…`.
+
+Η πολιτική απορρήτου παίρνει αυτόματα ενότητα «Συνδρομή PRO και πληρωμές» (5 γλώσσες) όταν `premium.enabled: true`.
 
 ## Ανοιχτά πριν από τα live κλειδιά
 
 - **Παραστατικά/myDATA:** με Stripe η SPORT FANATICS εκδίδει απόδειξη για κάθε χρέωση. Να συμφωνηθεί με τον λογιστή (πάροχος ηλεκτρονικής τιμολόγησης, ΦΠΑ 24%, OSS για πελάτες εκτός Ελλάδας).
 - **Φιλοξενία:** οι όροι του GitHub Pages δεν επιτρέπουν site που κάνει κυρίως πωλήσεις. Οι πληρωμές γίνονται στο Stripe και τα δεδομένα PRO στον worker, αλλά να εξεταστεί μεταφορά σε Cloudflare Pages (δωρεάν).
-- Ενημέρωση της πολιτικής απορρήτου με την ενότητα συνδρομής και Stripe.

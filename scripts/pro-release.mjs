@@ -2,20 +2,26 @@
 // Παίρνει από τον worker λογαριασμών τα picks που ξεκίνησαν και δεν έχουν γραφτεί, τα προσθέτει στο τέλος του
 // tipsters/<tipster>.md (ίδια μορφή με πριν, οπότε βαθμολόγηση και ιστορικό δουλεύουν χωρίς αλλαγή), στέλνει
 // «🔓 Ανοιχτό pick» στο δημόσιο κανάλι Telegram και δηλώνει στον worker ότι γράφτηκαν.
-//   PRO_API (π.χ. https://bs-account.ntsiblakos.workers.dev) · PRO_RELEASE_TOKEN (secret) · TELEGRAM_TOKEN · TELEGRAM_CHAT
-//   Βγάζει released=N στο GITHUB_OUTPUT. Χωρίς PRO_RELEASE_TOKEN δεν κάνει τίποτα.
+//   Ταυτότητα: OIDC token του GitHub Actions (audience bs-account) — κανένα κοινό μυστικό. Ο worker δέχεται μόνο το
+//   pro-release.yml του main του kotetsi/basketballstats.
+//   PRO_API (π.χ. https://bs-account.ntsiblakos.workers.dev) · TELEGRAM_TOKEN · TELEGRAM_CHAT
+//   Βγάζει released=N στο GITHUB_OUTPUT. Όσο το site.config.json → premium.enabled δεν είναι true, δεν κάνει τίποτα.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const API = String(process.env.PRO_API || '').replace(/\/$/, ''), TOKEN = process.env.PRO_RELEASE_TOKEN || '';
+const API = String(process.env.PRO_API || '').replace(/\/$/, '');
 const TG = String(process.env.TELEGRAM_TOKEN || '').trim(), CHAT = String(process.env.TELEGRAM_CHAT || '').trim();
 const SITE = 'https://basketballstats.eu';
 const out = async n => { if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `released=${n}\n`); };
-if (!API || !TOKEN) { console.log('PRO release: δεν έχουν οριστεί PRO_API / PRO_RELEASE_TOKEN, παράλειψη.'); await out(0); process.exit(0); }
-
-const H = { authorization: 'Bearer ' + TOKEN, 'content-type': 'application/json' };
+const CONF = JSON.parse(await fs.readFile(path.join(ROOT, 'site.config.json'), 'utf8'));
+if (CONF.premium?.enabled !== true) { console.log('PRO release: η συνδρομή είναι κλειστή (premium.enabled), παράλειψη.'); await out(0); process.exit(0); }
+const RU = process.env.ACTIONS_ID_TOKEN_REQUEST_URL, RT = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
+if (!API || !RU || !RT) { console.log('PRO release: χωρίς PRO_API ή OIDC (id-token: write), παράλειψη.'); await out(0); process.exit(0); }
+const oidc = await (await fetch(RU + '&audience=bs-account', { headers: { authorization: 'bearer ' + RT } })).json();
+if (!oidc?.value) throw new Error('PRO release: δεν δόθηκε OIDC token');
+const H = { authorization: 'Bearer ' + oidc.value, 'content-type': 'application/json' };
 const r = await fetch(API + '/pro/release/due', { headers: H });
 if (!r.ok) throw new Error('PRO release: ' + r.status);
 const { picks = [] } = await r.json();

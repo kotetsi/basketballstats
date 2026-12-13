@@ -1,4 +1,4 @@
-import { addPick, deletePick, duePicks, feed, isProAdmin, markReleased, releaseAuth, syncTelegramAccess, telegramInvite } from './pro.mjs';
+import { addPick, deletePick, duePicks, feed, isProAdmin, markReleased, onBotMembership, releaseAuth, setChannel, syncTelegramAccess, telegramInvite } from './pro.mjs';
 import { billingConfigured, createCheckout, createPortal, stripeWebhook, premiumStatus, STILL_BILLED } from './billing.mjs';
 // Λογαριασμοί χρηστών του basketballstats.eu: σύνδεση με Google/Facebook, αποθήκευση της ομάδας Fantasy,
 // σύνδεση Telegram και ειδοποιήσεις στον browser. Οι ίδιες οι ειδοποιήσεις υπολογίζονται στο GitHub Actions
@@ -102,9 +102,9 @@ async function tgSend(env, chat, text) {
 const tgSecret = env => sha('tg-webhook:' + env.TELEGRAM_BOT_TOKEN).then(s => s.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64));
 async function tgEnsureWebhook(env, origin) {
   if (!env.TELEGRAM_BOT_TOKEN) return;
-  const want = origin + '/tg/hook', cur = await env.DB.prepare("SELECT v FROM config WHERE k = 'tg_hook'").first();
+  const want = origin + '/tg/hook#mcm', cur = await env.DB.prepare("SELECT v FROM config WHERE k = 'tg_hook'").first();
   if (cur?.v === want) return;
-  const r = await (await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/setWebhook`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: want, secret_token: await tgSecret(env), allowed_updates: ['message'] }) })).json();
+  const r = await (await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/setWebhook`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: want.split('#')[0], secret_token: await tgSecret(env), allowed_updates: ['message', 'my_chat_member'] }) })).json();
   if (r.ok) await env.DB.prepare("INSERT OR REPLACE INTO config (k, v) VALUES ('tg_hook', ?)").bind(want).run();
 }
 
@@ -114,7 +114,7 @@ export default {
     if (p === '/billing/webhook' && req.method === 'POST') return stripeWebhook(req, env, uid => ctx.waitUntil(syncTelegramAccess(env, uid).catch(() => { })));
     // PRO: το workflow pro-release (GitHub Actions, χωρίς browser) παίρνει τα picks που ξεκίνησαν για να τα γράψει στο δημόσιο .md
     if (p === '/pro/release/due' || p === '/pro/release/done') {
-      if (!await releaseAuth(req, env)) return J({ error: 'auth' }, 401);
+      if (!await releaseAuth(req)) return J({ error: 'auth' }, 401);
       if (p === '/pro/release/due' && req.method === 'GET') return J(await duePicks(env));
       if (p === '/pro/release/done' && req.method === 'POST') return J(await markReleased(env, (await req.json().catch(() => ({}))).ids));
       return J({ error: 'method_not_allowed' }, 405);
@@ -125,6 +125,7 @@ export default {
     if (p === '/tg/hook') {                                     // από τους servers του Telegram (όχι από browser)
       if (req.method !== 'POST' || req.headers.get('x-telegram-bot-api-secret-token') !== await tgSecret(env)) return new Response('no', { status: 403 });
       const up = await req.json().catch(() => ({})), m = up.message;
+      if (up.my_chat_member) { await onBotMembership(env, up.my_chat_member); return new Response('ok'); }   // κανάλι PRO: υποψήφιο για τον admin
       if (!m?.chat?.id || m.chat.type !== 'private') return new Response('ok');
       const lg = String(m.from?.language_code || '').startsWith('el') ? 'el' : 'en', T = TGT[lg], text = String(m.text || '').trim();
       const st = /^\/start\s+([A-Za-z0-9_-]{8,64})$/.exec(text);
@@ -195,6 +196,10 @@ export default {
         return out(await deletePick(env, p.slice('/pro/picks/'.length)));
       }
       if (p === '/pro/telegram' && req.method === 'POST') return out(await telegramInvite(env, u));
+      if (p === '/pro/channel' && req.method === 'POST') {
+        if (!isProAdmin(env, u)) return R({ error: 'forbidden' }, 403);
+        return out(await setChannel(env, (await req.json().catch(() => ({}))).id));
+      }
       if (p.startsWith('/premium/data/')) {
         if (req.method !== 'GET') return R({ error: 'method_not_allowed' }, 405);
         const entitlement = await premiumStatus(env.DB, u.id);

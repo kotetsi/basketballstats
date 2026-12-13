@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { makeD1 } from './d1-shim.mjs';
-import { parseBlock } from '../workers/account/pro.mjs';
+import { parseBlock, __setGithubKeys } from '../workers/account/pro.mjs';
 import Worker from '../workers/account/worker.js';
 
 const db = makeD1(new URL('../workers/account/schema.sql', import.meta.url));
@@ -18,8 +18,17 @@ globalThis.fetch = async (url, init) => {
   }
   return realFetch(url, init);
 };
-const env = { DB: db, ALLOWED_ORIGINS: ORIGIN, TELEGRAM_BOT_TOKEN: 'tg', PRO_TELEGRAM_CHAT: '-100pro', PUBLIC_TELEGRAM_CHAT: '@pub', PRO_ADMIN_EMAILS: 'Admin@Example.com', PRO_RELEASE_TOKEN: 'release-secret', STRIPE_PRICE_ID: 'price_pro' };
+const env = { DB: db, ALLOWED_ORIGINS: ORIGIN, TELEGRAM_BOT_TOKEN: 'tg', PRO_TELEGRAM_CHAT: '-100pro', PUBLIC_TELEGRAM_CHAT: '@pub', PRO_ADMIN_EMAILS: 'Admin@Example.com', STRIPE_PRICE_ID: 'price_pro' };
 const now = () => Math.floor(Date.now() / 1000);
+// GitHub OIDC: δικό μας ζεύγος κλειδιών στη θέση των κλειδιών του GitHub
+const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+__setGithubKeys([{ ...publicKey.export({ format: 'jwk' }), kid: 'k1' }]);
+const b64u = o => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
+function oidc(over = {}, key = privateKey) {
+  const t = now(), head = b64u({ alg: 'RS256', kid: 'k1', typ: 'JWT' });
+  const pay = b64u({ iss: 'https://token.actions.githubusercontent.com', aud: 'bs-account', exp: t + 300, nbf: t - 5, repository: 'kotetsi/basketballstats', ref: 'refs/heads/main', workflow_ref: 'kotetsi/basketballstats/.github/workflows/pro-release.yml@refs/heads/main', ...over });
+  return head + '.' + pay + '.' + crypto.sign('sha256', Buffer.from(head + '.' + pay), key).toString('base64url');
+}
 
 function user(id, email = null, status = null) {
   db.raw.prepare('INSERT OR IGNORE INTO users (id, provider, sub, name, email, created, prefs) VALUES (?, ?, ?, ?, ?, ?, ?)').run(id, 'google', id, id, email, 1, '{}');
@@ -67,12 +76,17 @@ test('at tip-off the pick opens for everyone and the release job gets it once', 
   assert.equal(f.picks[0].locked, false);
   assert.equal(f.picks[0].selection, '1 -3.5');
   assert.equal((await call('/pro/release/due')).status, 401);
-  assert.equal((await call('/pro/release/due', { auth: 'wrong-secret!' })).status, 401);
-  const due = await (await call('/pro/release/due', { auth: 'release-secret' })).json();
+  assert.equal((await call('/pro/release/due', { auth: 'not-a-jwt' })).status, 401);
+  assert.equal((await call('/pro/release/due', { auth: oidc({ repository: 'someone/fork' }) })).status, 401, 'other repositories are rejected');
+  assert.equal((await call('/pro/release/due', { auth: oidc({ workflow_ref: 'kotetsi/basketballstats/.github/workflows/other.yml@refs/heads/main' }) })).status, 401, 'other workflows are rejected');
+  assert.equal((await call('/pro/release/due', { auth: oidc({ ref: 'refs/heads/feature' }) })).status, 401, 'other branches are rejected');
+  assert.equal((await call('/pro/release/due', { auth: oidc({ exp: now() - 10 }) })).status, 401, 'expired tokens are rejected');
+  assert.equal((await call('/pro/release/due', { auth: oidc({}, crypto.generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey) })).status, 401, 'bad signature');
+  const due = await (await call('/pro/release/due', { auth: oidc() })).json();
   assert.equal(due.picks.length, 1);
   assert.equal(due.picks[0].block, BLOCK);
-  await call('/pro/release/done', { method: 'POST', auth: 'release-secret', body: { ids: [due.picks[0].id] } });
-  assert.equal((await (await call('/pro/release/due', { auth: 'release-secret' })).json()).picks.length, 0);
+  await call('/pro/release/done', { method: 'POST', auth: oidc(), body: { ids: [due.picks[0].id] } });
+  assert.equal((await (await call('/pro/release/due', { auth: oidc() })).json()).picks.length, 0);
 });
 
 test('Telegram invite only for active subscribers with linked Telegram', async () => {
@@ -114,4 +128,30 @@ test('a free pick is open to everyone before tip-off and goes in full to the pub
   assert.equal(p.locked, false);
   assert.equal(p.free, true);
   assert.equal(p.selection, 'over 160.5');
+});
+
+test('the PRO channel is only used after the admin picks it from the bot memberships', async () => {
+  const e2 = { ...env, PRO_TELEGRAM_CHAT: '' };
+  const admin = user('admin', 'admin@example.com'), free = user('free');
+  const hook = async upd => {
+    const { default: W } = await import('../workers/account/worker.js');
+    const sec = crypto.createHash('sha256').update('tg-webhook:' + e2.TELEGRAM_BOT_TOKEN).digest('base64url').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
+    return W.fetch(new Request('https://worker.example/tg/hook', { method: 'POST', headers: { 'x-telegram-bot-api-secret-token': sec }, body: JSON.stringify(upd) }), e2, { waitUntil() {} });
+  };
+  const mcm = (id, title, status) => ({ my_chat_member: { chat: { id, title, type: 'channel' }, new_chat_member: { status, user: { id: 1, is_bot: true } } } });
+  assert.equal((await hook(mcm(-1001, 'Ξένο κανάλι', 'administrator'))).status, 200);
+  assert.equal((await hook(mcm(-1002, 'BasketballStats PRO', 'administrator'))).status, 200);
+  const c2 = (path, o = {}) => Worker.fetch(new Request('https://worker.example' + path, { method: o.method || 'GET', body: o.body ? JSON.stringify(o.body) : undefined, headers: { origin: ORIGIN, authorization: 'Bearer ' + o.token } }), e2, { waitUntil: p => p });
+  let f = await (await c2('/pro/feed', { token: admin })).json();
+  assert.equal(f.channel.current, null, 'nothing is used until the admin chooses');
+  assert.deepEqual(f.channel.candidates.map(x => x.id), ['-1002', '-1001']);
+  assert.equal((await c2('/pro/channel', { method: 'POST', token: free, body: { id: '-1002' } })).status, 403);
+  assert.equal((await c2('/pro/channel', { method: 'POST', token: admin, body: { id: '-9999' } })).status, 404);
+  assert.equal((await c2('/pro/channel', { method: 'POST', token: admin, body: { id: '-1002' } })).status, 200);
+  f = await (await c2('/pro/feed', { token: admin })).json();
+  assert.equal(f.channel.current, '-1002');
+  assert.equal('channel' in (await (await c2('/pro/feed', { token: free })).json()), false, 'only admins see channel info');
+  await hook(mcm(-1002, 'BasketballStats PRO', 'left'));
+  f = await (await c2('/pro/feed', { token: admin })).json();
+  assert.equal(f.channel.current, null, 'removing the bot clears the PRO channel');
 });

@@ -44,9 +44,10 @@
 - `POST /billing/portal` → Stripe Customer Portal για τον πελάτη του συνδεδεμένου χρήστη.
 - `POST /billing/webhook` → έλεγχος `Stripe-Signature` (HMAC-SHA256, ανοχή 5'), idempotent ενημέρωση της D1 και αφαίρεση από το κανάλι PRO όταν η συνδρομή πάψει να είναι active.
 - `GET /pro/feed` (δημόσιο, προαιρετική συνεδρία) · `POST /pro/picks`, `DELETE /pro/picks/:id` (admin) · `POST /pro/telegram` (συνδρομητής).
-- `GET /pro/release/due`, `POST /pro/release/done` (Bearer `PRO_RELEASE_TOKEN`, για το workflow pro-release).
+- `POST /pro/channel` (admin): επιλογή του καναλιού PRO από όσα το bot είναι admin (το `my_chat_member` του webhook του Telegram τα καταγράφει).
+- `GET /pro/release/due`, `POST /pro/release/done` (Bearer OIDC token του GitHub Actions, μόνο από το `pro-release.yml` του `main`).
 
-Secrets μόνο στο Cloudflare: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID`, `PRO_RELEASE_TOKEN`.
+Secrets μόνο στο Cloudflare: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`. Το `STRIPE_PRICE_ID` είναι απλή ρύθμιση στο `wrangler.toml`.
 
 ### Προστασία δεδομένων Premium (υπό υλοποίηση)
 
