@@ -324,6 +324,8 @@
   "dp:profile-PAN-r17@2026-12-13:fb",
   "dp:profile-PAN-r17@2026-12-13:ig",
   "gbl:profile-00000010-r10@2026-12-13:fb",
-  "gbl:profile-00000010-r10@2026-12-13:ig"
+  "gbl:profile-00000010-r10@2026-12-13:ig",
+  "dp:profile-TEL-r17@2026-12-13:fb",
+  "dp:profile-TEL-r17@2026-12-13:ig"
  ]
 }
