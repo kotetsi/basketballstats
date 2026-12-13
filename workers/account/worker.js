@@ -1,4 +1,5 @@
-import { createCheckout, createPortal, paddleWebhook, premiumStatus } from './billing.mjs';
+import { addPick, deletePick, duePicks, feed, isProAdmin, markReleased, onBotMembership, releaseAuth, setChannel, syncTelegramAccess, telegramInvite } from './pro.mjs';
+import { billingConfigured, createCheckout, createPortal, stripeWebhook, premiumStatus, STILL_BILLED } from './billing.mjs';
 // Λογαριασμοί χρηστών του basketballstats.eu: σύνδεση με Google/Facebook, αποθήκευση της ομάδας Fantasy,
 // σύνδεση Telegram και ειδοποιήσεις στον browser. Οι ίδιες οι ειδοποιήσεις υπολογίζονται στο GitHub Actions
 // (scripts/account-alerts.mjs), ώστε ο worker να μένει μικρός και μέσα στα όρια του δωρεάν πλάνου.
@@ -101,22 +102,30 @@ async function tgSend(env, chat, text) {
 const tgSecret = env => sha('tg-webhook:' + env.TELEGRAM_BOT_TOKEN).then(s => s.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64));
 async function tgEnsureWebhook(env, origin) {
   if (!env.TELEGRAM_BOT_TOKEN) return;
-  const want = origin + '/tg/hook', cur = await env.DB.prepare("SELECT v FROM config WHERE k = 'tg_hook'").first();
+  const want = origin + '/tg/hook#mcm', cur = await env.DB.prepare("SELECT v FROM config WHERE k = 'tg_hook'").first();
   if (cur?.v === want) return;
-  const r = await (await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/setWebhook`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: want, secret_token: await tgSecret(env), allowed_updates: ['message'] }) })).json();
+  const r = await (await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/setWebhook`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: want.split('#')[0], secret_token: await tgSecret(env), allowed_updates: ['message', 'my_chat_member'] }) })).json();
   if (r.ok) await env.DB.prepare("INSERT OR REPLACE INTO config (k, v) VALUES ('tg_hook', ?)").bind(want).run();
 }
 
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname, h = cors(req, env);
-    if (p === '/billing/webhook' && req.method === 'POST') return paddleWebhook(req, env);
+    if (p === '/billing/webhook' && req.method === 'POST') return stripeWebhook(req, env, uid => ctx.waitUntil(syncTelegramAccess(env, uid).catch(() => { })));
+    // PRO: το workflow pro-release (GitHub Actions, χωρίς browser) παίρνει τα picks που ξεκίνησαν για να τα γράψει στο δημόσιο .md
+    if (p === '/pro/release/due' || p === '/pro/release/done') {
+      if (!await releaseAuth(req)) return J({ error: 'auth' }, 401);
+      if (p === '/pro/release/due' && req.method === 'GET') return J(await duePicks(env));
+      if (p === '/pro/release/done' && req.method === 'POST') return J(await markReleased(env, (await req.json().catch(() => ({}))).ids));
+      return J({ error: 'method_not_allowed' }, 405);
+    }
     // Webhook καναλιών Viber (basketballstats + zodiasimera): το Viber δέχεται αναρτήσεις σε κανάλι μόνο αφού δηλωθεί
     // μία φορά μια διεύθυνση https που απαντά 200. Απαντάμε απλώς «ok» και δεν διαβάζουμε ούτε κρατάμε τίποτα.
     if (p === '/viber/hook') return new Response('ok', { headers: { 'cache-control': 'no-store' } });
     if (p === '/tg/hook') {                                     // από τους servers του Telegram (όχι από browser)
       if (req.method !== 'POST' || req.headers.get('x-telegram-bot-api-secret-token') !== await tgSecret(env)) return new Response('no', { status: 403 });
       const up = await req.json().catch(() => ({})), m = up.message;
+      if (up.my_chat_member) { await onBotMembership(env, up.my_chat_member); return new Response('ok'); }   // κανάλι PRO: υποψήφιο για τον admin
       if (!m?.chat?.id || m.chat.type !== 'private') return new Response('ok');
       const lg = String(m.from?.language_code || '').startsWith('el') ? 'el' : 'en', T = TGT[lg], text = String(m.text || '').trim();
       const st = /^\/start\s+([A-Za-z0-9_-]{8,64})$/.exec(text);
@@ -141,7 +150,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     const R = (o, s = 200) => J(o, s, h);
     try {
-      if (p === '/config') return R({ google: env.GOOGLE_CLIENT_ID || null, facebook: env.FB_APP_SECRET ? env.FB_APP_ID : null, telegram: !!env.TELEGRAM_BOT_TOKEN, billing: !!env.PADDLE_API_KEY && !!env.PADDLE_PRICE_ID, vapid: (await vapidKeys(env.DB)).pub, bot: env.TELEGRAM_BOT || null });
+      if (p === '/config') return R({ google: env.GOOGLE_CLIENT_ID || null, facebook: env.FB_APP_SECRET ? env.FB_APP_ID : null, telegram: !!env.TELEGRAM_BOT_TOKEN, billing: billingConfigured(env), vapid: (await vapidKeys(env.DB)).pub, bot: env.TELEGRAM_BOT || null });
       if (p === '/auth/google' && req.method === 'POST') {
         if (!env.GOOGLE_CLIENT_ID) return R({ error: 'google_off' }, 400);
         const { credential } = await req.json(); const who = await verifyGoogle(credential, env.GOOGLE_CLIENT_ID);
@@ -174,8 +183,23 @@ export default {
         const r = await env.DB.prepare('SELECT pp.topics FROM push_subs ps JOIN pub_prefs pp ON pp.sub_id = ps.id WHERE ps.endpoint = ?').bind(ep).first();
         return R({ topics: r ? JSON.parse(r.topics) : null });
       }
+      if (p === '/pro/feed' && req.method === 'GET') return R(await feed(env, await auth(req, env)));
       const u = await auth(req, env);
       if (!u) return R({ error: 'auth' }, 401);
+      const out = r => r.error ? R({ error: r.error }, r.status || 400) : R(r);
+      if (p === '/pro/picks' && req.method === 'POST') {
+        if (!isProAdmin(env, u)) return R({ error: 'forbidden' }, 403);
+        return out(await addPick(env, await req.json().catch(() => ({}))));
+      }
+      if (p.startsWith('/pro/picks/') && req.method === 'DELETE') {
+        if (!isProAdmin(env, u)) return R({ error: 'forbidden' }, 403);
+        return out(await deletePick(env, p.slice('/pro/picks/'.length)));
+      }
+      if (p === '/pro/telegram' && req.method === 'POST') return out(await telegramInvite(env, u));
+      if (p === '/pro/channel' && req.method === 'POST') {
+        if (!isProAdmin(env, u)) return R({ error: 'forbidden' }, 403);
+        return out(await setChannel(env, (await req.json().catch(() => ({}))).id));
+      }
       if (p.startsWith('/premium/data/')) {
         if (req.method !== 'GET') return R({ error: 'method_not_allowed' }, 405);
         const entitlement = await premiumStatus(env.DB, u.id);
@@ -202,17 +226,18 @@ export default {
       if (p === '/billing/checkout' && req.method === 'POST') {
         const status = await premiumStatus(env.DB, u.id);
         if (status.premium) return R({ error: 'already_premium' }, 409);
-        return R({ url: await createCheckout(env, u, env.SITE || 'https://basketballstats.eu') });
+        const b = await req.json().catch(() => ({}));
+        return R({ url: await createCheckout(env, env.DB, u, env.SITE || 'https://basketballstats.eu', { waiver: b?.waiver === true, lang: typeof b?.lang === 'string' ? b.lang : 'el' }) });
       }
       if (p === '/billing/portal' && req.method === 'POST') {
-        const portal = await createPortal(env, env.DB, u.id);
+        const portal = await createPortal(env, env.DB, u.id, env.SITE);
         return portal ? R({ url: portal }) : R({ error: 'subscription_not_found' }, 404);
       }
       if (p === '/logout' && req.method === 'POST') { const m = /^Bearer (.+)$/.exec(req.headers.get('authorization')); await env.DB.prepare('DELETE FROM sessions WHERE hash = ?').bind(await sha(m[1])).run(); return R({ ok: true }); }
       if (p === '/me' && req.method === 'DELETE') {                 // διαγραφή λογαριασμού: όλα τα δεδομένα, αμέσως
-        // ενεργή συνδρομή: πρώτα ακύρωση από τη διαχείριση συνδρομής, αλλιώς το Paddle θα συνέχιζε να χρεώνει έναν λογαριασμό που δεν υπάρχει
+        // ενεργή συνδρομή: πρώτα ακύρωση από τη διαχείριση συνδρομής, αλλιώς το Stripe θα συνέχιζε να χρεώνει έναν λογαριασμό που δεν υπάρχει
         const sub = await premiumStatus(env.DB, u.id);
-        if (['active', 'trialing', 'past_due', 'paused'].includes(sub.status)) return R({ error: 'active_subscription', status: sub.status }, 409);
+        if (STILL_BILLED.includes(sub.status)) return R({ error: 'active_subscription', status: sub.status }, 409);
         const id = u.id, s = sql => env.DB.prepare(sql).bind(id);
         const subs = (await env.DB.prepare('SELECT id FROM push_subs WHERE user_id = ?').bind(id).all()).results || [];
         await env.DB.batch([...subs.map(x => env.DB.prepare('DELETE FROM push_queue WHERE sub_id = ?').bind(x.id)), s('DELETE FROM push_subs WHERE user_id = ?'), s('DELETE FROM telegram WHERE user_id = ?'), s('DELETE FROM tg_codes WHERE user_id = ?'), s('DELETE FROM sent WHERE user_id = ?'), s('DELETE FROM premium_subscriptions WHERE user_id = ?'), s('DELETE FROM state WHERE user_id = ?'), s('DELETE FROM sessions WHERE user_id = ?'), s('DELETE FROM users WHERE id = ?')]);

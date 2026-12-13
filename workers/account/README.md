@@ -36,29 +36,18 @@
 - Web Push χωρίς περιεχόμενο (VAPID): το service worker φέρνει το κείμενο από τον worker. Τα κλειδιά VAPID δημιουργούνται και μένουν στη D1.
 - «Διαγραφή λογαριασμού» σβήνει αμέσως όλα τα δεδομένα. Στο Telegram, `/stop` σταματά τα μηνύματα.
 
-## BasketballStats Premium (Paddle, sandbox-first)
+## BasketballStats PRO (Stripe)
 
-The Worker includes a Paddle integration in `billing.mjs`:
+Συνδρομή στα picks του High Fidelity: βλ. `docs/premium-billing-plan.md`. Routes:
 
-- `POST /billing/checkout` requires an existing account session and creates a transaction for the configured fixed price.
-- `POST /billing/portal` creates a short-lived hosted customer-portal link only for the signed-in user's stored Paddle customer.
-- `GET /billing/status` and `GET /me` return the locally stored entitlement.
-- `POST /billing/webhook` verifies the raw request body using Paddle's HMAC-SHA256 signature and a timestamp tolerance, then stores subscription state idempotently.
-- Premium is granted only for a signed, matching-price subscription with status `active`. There is no trial or annual product in the first version.
+- `POST /billing/checkout` (συνεδρία + `{ waiver: true, lang }`) → Stripe Checkout σε λειτουργία subscription για τη σταθερή τιμή `STRIPE_PRICE_ID`.
+- `POST /billing/portal` → Stripe Customer Portal για τον πελάτη του συνδεδεμένου χρήστη.
+- `POST /billing/webhook` → έλεγχος `Stripe-Signature` (HMAC-SHA256, ανοχή 5'), idempotent ενημέρωση της D1 και αφαίρεση από το κανάλι PRO όταν η συνδρομή πάψει να είναι active.
+- `GET /pro/feed` (δημόσιο, προαιρετική συνεδρία) · `POST /pro/picks`, `DELETE /pro/picks/:id` (admin) · `POST /pro/telegram` (συνδρομητής).
+- `POST /pro/channel` (admin): επιλογή του καναλιού PRO από όσα το bot είναι admin (το `my_chat_member` του webhook του Telegram τα καταγράφει).
+- `GET /pro/release/due`, `POST /pro/release/done` (Bearer OIDC token του GitHub Actions, μόνο από το `pro-release.yml` του `main`).
 
-### Paddle configuration
-
-1. Create and verify a Paddle seller account. Create the Premium product and a single monthly €9.90 price. Confirm how Paddle presents tax and the payout/transaction fees in your account.
-2. Use Paddle **sandbox** credentials first. Create a notification destination for `https://<worker-host>/billing/webhook` and subscribe to `subscription.created`, `subscription.updated`, and `subscription.past_due`. The dedicated `subscription.past_due` event revokes Premium immediately after a failed payment. Keep the destination's secret private.
-3. After the Worker code and D1 schema are deployed under a separately approved release, add these values as **Worker secrets directly in the Cloudflare dashboard** for `bs-account` (Settings → Variables and Secrets):
-   - `PADDLE_API_KEY` — sandbox API key with transaction and customer-portal permissions.
-   - `PADDLE_WEBHOOK_SECRET` — signing secret for that sandbox notification destination.
-   - `PADDLE_PRICE_ID` — sandbox monthly Premium price ID.
-   - Keep `PADDLE_ENV=sandbox`, which is the checked-in default. Do not add live credentials until a separate production release is approved.
-4. The existing account deploy workflow applies the D1 schema. Adding or changing Worker secrets affects the deployed Worker, so do this only as part of an approved release.
-5. Run the Paddle webhook simulator and account/billing tests. Do not enable real checkout until protected Premium data and calculations are enforced server-side and production settings have been reviewed.
-
-Never put Paddle keys or webhook secrets in `site.config.json`, source files, or browser JavaScript. Checkout remains unavailable unless the server has the API key and fixed price ID. Sandbox is the configured default. Setting production credentials or deploying the Worker is a separate release action and is not done by this change.
+Secrets μόνο στο Cloudflare: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`. Το `STRIPE_PRICE_ID` είναι απλή ρύθμιση στο `wrangler.toml`.
 
 ### Προστασία δεδομένων Premium (υπό υλοποίηση)
 
@@ -80,4 +69,4 @@ Never put Paddle keys or webhook secrets in `site.config.json`, source files, or
 Το workflow τρέχει μετά από επιτυχημένη ενημέρωση του site στο `main` ή χειροκίνητα. Μέχρι να προστεθούν οι μεταβλητές/secrets και να γεμίσει το bucket, το Premium data endpoint παραμένει κλειστό.
 
 ## Tests
-`node --test test/account.test.mjs test/account-worker.test.mjs test/billing.test.mjs test/premium-gate.test.mjs` (D1 σε node:sqlite, ψεύτικοι Google/Telegram, χωρίς δίκτυο).
+`node --test test/account.test.mjs test/account-worker.test.mjs test/billing.test.mjs test/premium-gate.test.mjs test/pro-picks.test.mjs` (D1 σε node:sqlite, ψεύτικοι Google/Telegram, χωρίς δίκτυο).

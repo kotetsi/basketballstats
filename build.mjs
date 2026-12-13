@@ -47,6 +47,7 @@ import * as TURNS from './src/fantasy/turns.mjs';
 import * as EXPL from './src/fantasy/explain.mjs';
 import * as INS from './src/fantasy/insight.mjs';
 import { pickSplits } from './src/tipsters/splits.mjs';
+import { proPage, proTermsPage } from './src/account/pro-page.mjs';
 import { describe as shDescribe } from './src/shots/zones.mjs';
 import { miniHeat } from './src/shots/court.mjs';
 import * as CB from './src/compare/build-compare.mjs';
@@ -98,9 +99,11 @@ const writeData = (f, s) => (DATA_RO ? Promise.resolve() : fs.writeFile(f, s));
 const ASK_SK = r => [Math.round(r[7] / 6) / 10, r[8], r[15] + r[16], r[17], r[18], r[20], r[19], r[9], r[10], r[11], r[12], r[13], r[14], r[22], r[25]];
 const OUT = path.join(ROOT, 'dist');
 const PREMIUM_OUT = path.join(ROOT, '.premium-data');
-// Premium: όσο είναι κλειστό (site.config.json premium.enabled !== true) τα δεδομένα των εργαλείων μένουν και δημόσια,
-// ώστε το merge του κώδικα πληρωμών να μη σβήνει το Prop Analyzer και τις συγκρίσεις πριν στηθούν R2 και Paddle.
-const PREMIUM_ON = CONF.premium?.enabled === true;
+// Κλείδωμα εργαλείων (Prop Analyzer, συγκρίσεις): site.config.json premium.tools. Απόφαση 13/12/2026: τα εργαλεία μένουν
+// δωρεάν, άρα false — τα δεδομένα τους μένουν δημόσια.
+const PREMIUM_ON = CONF.premium?.tools === true;
+// Συνδρομή PRO (picks του High Fidelity μέχρι το τζάμπολ): premium.enabled. Κλειστό = καμία αναφορά σε συνδρομή στο site.
+const PRO_ON = CONF.premium?.enabled === true;
 const PROPS_UI = await fs.readFile(path.join(ROOT, 'src', 'props', 'ui.js'));
 // ελληνική γραφή ονομάτων παικτών για τις ελληνικές σελίδες (data/greek-names.json)
 const GRN = await fs.readFile(path.join(ROOT, 'data', 'greek-names.json'), 'utf8').then(JSON.parse).catch(() => ({}));
@@ -143,11 +146,11 @@ const TEAMS = {
 const LANGS = ['el', 'en', 'es', 'sr', 'tr'];
 const TEAM_IDX = { el: [0, 2], en: [3, 4], es: [5, 6], sr: [7, 8], tr: [9, 10] }; // θέση ονόματος και slug στο TEAMS
 const PATHS = {
-  el: { today: 'simera', guess: 'mantepse-ton-paikti', odds: 'apodoseis', shots: 'shot-charts', mc: 'matchup', ana: 'analytika', onoff: 'on-off', lu: 'lineups', hist: 'istoriko', lead: 'koryfaioi', team: 'omada', player: 'paiktis', form: 'thermometro', fantasy: 'fantasy', preds: 'prognostika', articles: 'arthra', tipsters: 'tipsters', legal: 'politiki-aporritou', app: 'efarmogi', game: 'agonas', widgets: 'widget', compare: 'sygkrisi', model: 'montelo' },
-  en: { today: 'today', guess: 'guess-the-player', odds: 'odds', shots: 'shot-charts', mc: 'matchup', ana: 'team-analytics', onoff: 'on-off', lu: 'lineups', hist: 'history', lead: 'leaders', team: 'team', player: 'player', form: 'thermometer', fantasy: 'fantasy', preds: 'predictions', articles: 'articles', tipsters: 'tipsters', legal: 'privacy', app: 'app', game: 'game', widgets: 'widget', compare: 'compare', model: 'model' },
-  es: { today: 'hoy', guess: 'adivina-el-jugador', odds: 'cuotas', shots: 'shot-charts', mc: 'matchup', ana: 'analitica', onoff: 'on-off', lu: 'quintetos', hist: 'historico', lead: 'lideres', team: 'equipo', player: 'jugador', form: 'termometro', fantasy: 'fantasy', preds: 'pronosticos', articles: 'articulos', tipsters: 'tipsters', legal: 'privacidad', app: 'app', game: 'partido', widgets: 'widget', compare: 'comparar', model: 'modelo' },
-  sr: { today: 'danas', guess: 'pogodi-igraca', odds: 'kvote', shots: 'shot-charts', mc: 'matchup', ana: 'analitika', onoff: 'on-off', lu: 'postave', hist: 'istorija', lead: 'lideri', team: 'tim', player: 'igrac', form: 'termometar', fantasy: 'fantasy', preds: 'prognoze', articles: 'clanci', tipsters: 'tipsters', legal: 'privatnost', app: 'aplikacija', game: 'utakmica', widgets: 'widget', compare: 'poredjenje', model: 'model' },
-  tr: { today: 'bugun', guess: 'oyuncuyu-tahmin-et', odds: 'oranlar', shots: 'shot-charts', mc: 'matchup', ana: 'takim-analizi', onoff: 'on-off', lu: 'besliler', hist: 'tarihce', lead: 'liderler', team: 'takim', player: 'oyuncu', form: 'termometre', fantasy: 'fantasy', preds: 'tahminler', articles: 'makaleler', tipsters: 'tipsters', legal: 'gizlilik', app: 'uygulama', game: 'mac', widgets: 'widget', compare: 'karsilastir', model: 'model' },
+  el: { today: 'simera', guess: 'mantepse-ton-paikti', odds: 'apodoseis', shots: 'shot-charts', mc: 'matchup', ana: 'analytika', onoff: 'on-off', lu: 'lineups', hist: 'istoriko', lead: 'koryfaioi', team: 'omada', player: 'paiktis', form: 'thermometro', fantasy: 'fantasy', preds: 'prognostika', articles: 'arthra', tipsters: 'tipsters', pro: 'pro', proterms: 'oroi-syndromis', legal: 'politiki-aporritou', app: 'efarmogi', game: 'agonas', widgets: 'widget', compare: 'sygkrisi', model: 'montelo' },
+  en: { today: 'today', guess: 'guess-the-player', odds: 'odds', shots: 'shot-charts', mc: 'matchup', ana: 'team-analytics', onoff: 'on-off', lu: 'lineups', hist: 'history', lead: 'leaders', team: 'team', player: 'player', form: 'thermometer', fantasy: 'fantasy', preds: 'predictions', articles: 'articles', tipsters: 'tipsters', pro: 'pro', proterms: 'subscription-terms', legal: 'privacy', app: 'app', game: 'game', widgets: 'widget', compare: 'compare', model: 'model' },
+  es: { today: 'hoy', guess: 'adivina-el-jugador', odds: 'cuotas', shots: 'shot-charts', mc: 'matchup', ana: 'analitica', onoff: 'on-off', lu: 'quintetos', hist: 'historico', lead: 'lideres', team: 'equipo', player: 'jugador', form: 'termometro', fantasy: 'fantasy', preds: 'pronosticos', articles: 'articulos', tipsters: 'tipsters', pro: 'pro', proterms: 'condiciones-suscripcion', legal: 'privacidad', app: 'app', game: 'partido', widgets: 'widget', compare: 'comparar', model: 'modelo' },
+  sr: { today: 'danas', guess: 'pogodi-igraca', odds: 'kvote', shots: 'shot-charts', mc: 'matchup', ana: 'analitika', onoff: 'on-off', lu: 'postave', hist: 'istorija', lead: 'lideri', team: 'tim', player: 'igrac', form: 'termometar', fantasy: 'fantasy', preds: 'prognoze', articles: 'clanci', tipsters: 'tipsters', pro: 'pro', proterms: 'uslovi-pretplate', legal: 'privatnost', app: 'aplikacija', game: 'utakmica', widgets: 'widget', compare: 'poredjenje', model: 'model' },
+  tr: { today: 'bugun', guess: 'oyuncuyu-tahmin-et', odds: 'oranlar', shots: 'shot-charts', mc: 'matchup', ana: 'takim-analizi', onoff: 'on-off', lu: 'besliler', hist: 'tarihce', lead: 'liderler', team: 'takim', player: 'oyuncu', form: 'termometre', fantasy: 'fantasy', preds: 'tahminler', articles: 'makaleler', tipsters: 'tipsters', pro: 'pro', proterms: 'abonelik-kosullari', legal: 'gizlilik', app: 'uygulama', game: 'mac', widgets: 'widget', compare: 'karsilastir', model: 'model' },
 };
 const LEAD_SUB = {
   el: { pts: 'pontoi', reb: 'ribaount', ast: 'asist', pir: 'pir', tpm: 'triponta', stl: 'klepsimata', blk: 'kopsimata', rec: 'rekor-agona', gr: 'ellines-paiktes', yg: 'neoteroi-paiktes' },
@@ -1382,6 +1385,7 @@ async function main() {
   await fs.copyFile(path.join(ROOT, 'src', 'account', 'account.js'), path.join(OUT, 'assets', 'account', 'account.js'));
   await fs.copyFile(path.join(ROOT, 'src', 'account', 'notify.js'), path.join(OUT, 'assets', 'account', 'notify.js'));
   await fs.copyFile(path.join(ROOT, 'src', 'account', 'premium-gate.mjs'), path.join(OUT, 'assets', 'account', 'premium-gate.mjs'));
+  if (PRO_ON) await fs.copyFile(path.join(ROOT, 'src', 'account', 'pro.js'), path.join(OUT, 'assets', 'account', 'pro.js'));
   await fs.mkdir(path.join(OUT, 'assets', 'fantasy'), { recursive: true });
   for (const f of ['compare.mjs', 'compare.js', 'optimizer.mjs', 'render.mjs', 'fx.js', 'transfer.js', 'manager.mjs', 'manager.js', 'captain.mjs', 'whatif.mjs', 'value.mjs', 'rules.mjs', 'solver.mjs', 'turns.mjs', 'explain.mjs', 'opt.js', 'insight.mjs', 'live.mjs', 'livetracker.js', 'assistant.mjs', 'assistant.js', 'ask.mjs', 'ask.js']) await fs.copyFile(path.join(ROOT, 'src', 'fantasy', f), path.join(OUT, 'assets', 'fantasy', f));
   await fs.mkdir(path.join(OUT, 'assets', 'analytics'), { recursive: true });
@@ -1759,11 +1763,18 @@ ${pwaStyle}`;
     const footer = shellB.slice(shellB.lastIndexOf('{{AD}}<footer')).replace('{{AD}}', adUnit(LG));
     const LNAME = { el: ['ΕΛ', 'Ελληνικά'], en: ['EN', 'English'], es: ['ES', 'Español'], sr: ['SR', 'Srpski'], tr: ['TR', 'Türkçe'] };
     // λογαριασμός χρήστη (workers/account): κουμπί «Σύνδεση» δίπλα στις γλώσσες, μόνο όταν έχει γίνει deploy (site.config.json → account.api)
-    const ACCJ = ACC_API ? `<script type="application/json" id="acctx">${JSON.stringify({ api: ACC_API, premium: PREMIUM_ON, base: BASE, lg: LG, legal: urlFor(LG, 'legal'), manager: urlFor(LG, 'fx:manager'), assistant: urlFor(LG, 'fx:assistant') })}</script><script type="module" src="${BASE}assets/account/account.js?v=${ver}"></script><script type="module" src="${BASE}assets/account/notify.js?v=${ver}"></script>` : '';
+    const ACCJ = ACC_API ? `<script type="application/json" id="acctx">${JSON.stringify({ api: ACC_API, premium: PREMIUM_ON, pro: PRO_ON, proUrl: urlFor(LG, 'pro'), base: BASE, lg: LG, legal: urlFor(LG, 'legal'), manager: urlFor(LG, 'fx:manager'), assistant: urlFor(LG, 'fx:assistant') })}</script><script type="module" src="${BASE}assets/account/account.js?v=${ver}"></script><script type="module" src="${BASE}assets/account/notify.js?v=${ver}"></script>` : '';
     const langSw = alts => `<span class="langs">${OTHERS.map(o => `<a class="langsw" href="${alts[o] || B(o)}" hreflang="${o}" lang="${o}" title="${LNAME[o][1]}">${LNAME[o][0]}</a>`).join('')}</span>${ACCJ}`;
     const script = `<script src="${BASE}assets/${LG === 'el' ? 'app.js' : 'app.' + LG + '.js'}?v=${ver}" defer></script>`;
     // εργαλεία: ποιες σελίδες υπάρχουν σε αυτό το build, οικογένειες με καρτέλες, κατάλογος (src/tools.mjs)
     const HAS = { shop: !!SHOP, fx: !!FXD?.players?.length, mc: !!MPRED?.games?.length, ana: !!AN.E, ref: REFROWS.length > 0, daytip: !!(DAYT.day || Object.keys(DAYT.hist).length), hist: Object.values(data.hist || {}).some(h => h.rows?.length), transfers: TRF.length > 0 };
+    // Συνδρομή PRO στην πολιτική απορρήτου: μόνο όταν είναι ανοιχτή
+    const PROLEGAL = () => !PRO_ON ? '' : `<h2>${esc(T('Συνδρομή PRO και πληρωμές', 'PRO subscription and payments', 'Suscripción PRO y pagos', 'PRO pretplata i plaćanja', 'PRO abonelik ve ödemeler'))}</h2><p>${esc(T(
+      'Αν γίνετε συνδρομητής PRO, κρατάμε την κατάσταση της συνδρομής σας (ενεργή ή όχι, λήξη περιόδου) και τα αναγνωριστικά πελάτη και συνδρομής της Stripe, συνδεδεμένα με τον λογαριασμό σας. Την πληρωμή την επεξεργάζεται η Stripe Payments Europe Ltd ως ανεξάρτητος υπεύθυνος επεξεργασίας: εμείς δεν βλέπουμε ούτε κρατάμε τον αριθμό της κάρτας σας. Τα στοιχεία χρέωσης (όνομα, διεύθυνση, χώρα) τα χρειαζόμαστε για την έκδοση παραστατικού και τα διατηρούμε όσο ορίζει η φορολογική νομοθεσία. Αν συνδέσετε το Telegram, το αναγνωριστικό σας χρησιμοποιείται και για την πρόσβαση στο ιδιωτικό κανάλι PRO· όταν λήξει η συνδρομή, αφαιρείστε αυτόματα από το κανάλι.',
+      'If you subscribe to PRO, we keep your subscription status (active or not, period end) and your Stripe customer and subscription identifiers, linked to your account. Payment is processed by Stripe Payments Europe Ltd as an independent controller: we never see or store your card number. Billing details (name, address, country) are needed to issue an invoice and are kept as long as tax law requires. If you connect Telegram, your id is also used for access to the private PRO channel; when the subscription ends you are removed from the channel automatically.',
+      'Si te suscribes a PRO, guardamos el estado de tu suscripción (activa o no, fin del periodo) y tus identificadores de cliente y suscripción de Stripe, vinculados a tu cuenta. El pago lo procesa Stripe Payments Europe Ltd como responsable independiente: nunca vemos ni guardamos el número de tu tarjeta. Los datos de facturación (nombre, dirección, país) son necesarios para emitir la factura y se conservan el tiempo que exige la ley fiscal. Si conectas Telegram, tu id también se usa para el acceso al canal privado PRO; cuando termina la suscripción se te retira del canal automáticamente.',
+      'Ako se pretplatiš na PRO, čuvamo status pretplate (aktivna ili ne, kraj perioda) i Stripe identifikatore kupca i pretplate, povezane sa tvojim nalogom. Plaćanje obrađuje Stripe Payments Europe Ltd kao nezavisni rukovalac: nikada ne vidimo niti čuvamo broj tvoje kartice. Podaci za naplatu (ime, adresa, zemlja) potrebni su za izdavanje računa i čuvaju se koliko zahteva poreski zakon. Ako povežeš Telegram, tvoj id se koristi i za pristup privatnom PRO kanalu; kada pretplata istekne, automatski se uklanjaš iz kanala.',
+      'PRO aboneliği alırsanız, abonelik durumunuzu (etkin olup olmadığı, dönem sonu) ve Stripe müşteri ve abonelik kimliklerinizi hesabınıza bağlı olarak saklarız. Ödemeyi bağımsız veri sorumlusu olarak Stripe Payments Europe Ltd işler: kart numaranızı asla görmeyiz ve saklamayız. Fatura bilgileri (ad, adres, ülke) fatura düzenlemek için gereklidir ve vergi mevzuatının öngördüğü süre boyunca saklanır. Telegram bağlarsanız kimliğiniz özel PRO kanalına erişim için de kullanılır; abonelik sona erdiğinde kanaldan otomatik olarak çıkarılırsınız.'))} <a href="${urlFor(LG, 'proterms')}">${esc(T('Όροι συνδρομής', 'Subscription terms', 'Condiciones de suscripción', 'Uslovi pretplate', 'Abonelik koşulları'))}</a></p>`;
     const ACCLEGAL = () => `<h2>${esc(T('Λογαριασμός χρήστη (προαιρετικός)', 'User account (optional)', 'Cuenta de usuario (opcional)', 'Korisnički nalog (opcionalno)', 'Kullanıcı hesabı (isteğe bağlı)'))}</h2><p>${esc(T(
       'Αν συνδεθείτε με Google ή Facebook, κρατάμε μόνο: το αναγνωριστικό του λογαριασμού σας στον πάροχο, το όνομά σας, το email σας (αν το δώσει ο πάροχος), την ομάδα Fantasy που αποθηκεύετε, τις ρυθμίσεις ειδοποιήσεων και, αν τα ενεργοποιήσετε, το αναγνωριστικό συνομιλίας Telegram και τη διεύθυνση ειδοποιήσεων του browser σας. Δεν κρατάμε κωδικούς και δεν έχουμε πρόσβαση στον λογαριασμό σας στο EuroLeague Fantasy. Τα δεδομένα αποθηκεύονται στην Cloudflare και χρησιμοποιούνται μόνο για να σας στέλνουμε τις ειδοποιήσεις που επιλέξατε. Δεν τα πουλάμε και δεν τα δίνουμε σε τρίτους.',
       'If you sign in with Google or Facebook, we keep only: your account identifier at the provider, your name, your email (if the provider shares it), the Fantasy team you save, your alert settings and, if you turn them on, your Telegram chat id and your browser’s push address. We keep no passwords and have no access to your EuroLeague Fantasy account. The data is stored with Cloudflare and used only to send you the alerts you chose. We do not sell or share it.',
@@ -1818,7 +1829,7 @@ ${gaHead(LG, urlFor(LG, 'legal'))}${adHead}${pwaHead(LG)}</head>`;
       // αποτύπωμα του περιεχομένου (χωρίς υποσέλιδο, scripts και cache-busters) για το lastmod του sitemap
       PAGE_HASH.set(SITE_URL + url, createHash('sha1').update(html.replace(/<footer[\s\S]*?<\/footer>/g, '').replace(/<script\b(?![^>]*ld\+json)[\s\S]*?<\/script>/g, '').replace(/\?v=[\w.-]+/g, '')).digest('base64url').slice(0, 16));
       // πολιτική απορρήτου: ενότητα για τους λογαριασμούς (μόνο όταν είναι ενεργοί)
-      if (ACC_API && url === urlFor(LG, 'legal')) { const k = html.indexOf('</p>', html.indexOf('<h2>', html.indexOf('class="legal"'))); if (k > 0) html = html.slice(0, k + 4) + ACCLEGAL() + html.slice(k + 4); }
+      if (ACC_API && url === urlFor(LG, 'legal')) { const k = html.indexOf('</p>', html.indexOf('<h2>', html.indexOf('class="legal"'))); if (k > 0) html = html.slice(0, k + 4) + ACCLEGAL() + PROLEGAL() + html.slice(k + 4); }
       // καρτέλες οικογένειας (π.χ. Προγνωστικά · Tipsters · Παρολί · Αποδόσεις): κάτω από το μενού του Fantasy ή στην αρχή της σελίδας
       const ft = TOOLS.familyTabs(FAMS, url, esc);
       if (ft) { const fn = html.indexOf('<p class="leadnav fxnav">'); let k = fn > -1 ? html.indexOf('</p>', fn) + 4 : -1; if (k < 0) { const m = html.indexOf('<main class="wrap'); k = m > -1 ? html.indexOf('>', m) + 1 : -1; } if (k > 0) html = html.slice(0, k) + ft + html.slice(k); }
@@ -4104,6 +4115,13 @@ ${rgNote}</main>`;
 <p class="sub">Poslednje ažuriranje: ${esc(athensSr)}</p></div>`;
     { const AB = aboutPage({ LG, esc, url: k => urlFor(LG, k), siteName: SITE_NAME, siteUrl: SITE_URL, owner, email, social: SOCIAL, gbl: !!GBLD, nba: !!NBAD });
       await simplePage('about', { view: 'legal', title: AB.title, desc: AB.desc, main: AB.main, ld: [crumbs([[SITE_NAME, B(LG)], [AB.title.split(' | ')[0], urlFor(LG, 'about')]]), ...AB.ld] }); }
+    // Συνδρομή PRO: μόνο όταν είναι ανοιχτή (premium.enabled) και υπάρχουν λογαριασμοί
+    if (PRO_ON && ACC_API) {
+      const PP = proPage({ LG, esc, url: k => urlFor(LG, k), api: ACC_API });
+      await simplePage('pro', { view: 'legal', title: PP.title, desc: PP.desc, main: PP.main + `<script type="module" src="${BASE}assets/account/pro.js?v=${ver}"></script>` });
+      const PT = proTermsPage({ LG, esc, owner, email, siteName: SITE_NAME });
+      await simplePage('proterms', { view: 'legal', title: PT.title, desc: PT.desc, main: PT.main, noindex: true });
+    }
     await simplePage('legal', { view: 'legal', title: T(`Πολιτική απορρήτου | ${SITE_NAME}`, `Privacy policy | ${SITE_NAME}`, `Política de privacidad | ${SITE_NAME}`, `Politika privatnosti | ${SITE_NAME}`, `Gizlilik politikası | ${SITE_NAME}`),
       desc: T(`Πώς το ${SITE_NAME} χρησιμοποιεί cookies και προσωπικά δεδομένα.`, `How ${SITE_NAME} uses cookies and personal data.`, `Cómo usa ${SITE_NAME} las cookies y los datos personales.`, `Kako ${SITE_NAME} koristi kolačiće i lične podatke.`, `${SITE_NAME} çerezleri ve kişisel verileri nasıl kullanıyor?`),
       main: LG === 'tr' ? LEGAL_TR : LG === 'sr' ? LEGAL_SR : LG === 'es' ? LEGAL_ES : LG === 'el' ? `<div class="legal"><h1>Πολιτική απορρήτου</h1>

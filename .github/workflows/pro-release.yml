@@ -1,0 +1,44 @@
+# BasketballStats PRO: κάθε 15 λεπτά ελέγχει αν ξεκίνησε αγώνας με ιδιωτικό pick. Αν ναι, γράφει το pick στο
+# δημόσιο tipsters/*.md, το ανακοινώνει στο δημόσιο κανάλι και ξαναχτίζει το site. Στο ίδιο το site το pick
+# ανοίγει αμέσως στο τζάμπολ (το δίνει ο worker)· αυτό εδώ ενημερώνει ιστορικό και βαθμολόγηση.
+# Όσο το site.config.json → premium.enabled δεν είναι true, δεν κάνει τίποτα. Ταυτότητα προς τον worker: OIDC του GitHub (χωρίς secret).
+name: PRO – άνοιγμα picks στο τζάμπολ
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  id-token: write
+
+concurrency:
+  group: pro-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - id: rel
+        run: node scripts/pro-release.mjs
+        env:
+          PRO_API: "https://bs-account.ntsiblakos.workers.dev"
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: "@eubasketballstats_eu"
+      - if: steps.rel.outputs.released != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898199+github-actions[bot]@users.noreply.github.com"
+          git add tipsters/
+          git diff --cached --quiet || (git commit -m "PRO: άνοιγμα picks στο τζάμπολ" && for i in 1 2 3 4; do git push && break; sleep 10; git pull --rebase -q; done)
+          # ένα push με το GITHUB_TOKEN δεν ξεκινά άλλα workflows· το build το ξεκινάμε ρητά
+          gh workflow run update.yml --ref main
