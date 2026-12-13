@@ -313,6 +313,9 @@
   "gbl:profile-0000000F-r10@2026-12-12:fb",
   "gbl:profile-0000000F-r10@2026-12-12:ig",
   "dp:ratings-r16@2026-12-12:fb",
-  "dp:ratings-r16@2026-12-12:ig"
+  "dp:ratings-r16@2026-12-12:ig",
+  "race:16:fb",
+  "race:16:ig",
+  "race:16:yt"
  ]
 }
