@@ -81,7 +81,7 @@ try {
     const route = (lang === 'el' ? '/' : '/' + lang + '/') + 'quiz/';
     const html = await (await fetch(origin + route)).text();
     const sitemap = await (await fetch(origin + '/sitemap-' + lang + '.xml')).text();
-    assert.ok(html.includes('<html lang="' + lang + '">'));
+    assert.ok(html.includes('<html lang="' + lang + '"'));   // μετά το rebranding η ετικέτα έχει και data-theme
     assert.ok(sitemap.includes(route + '</loc>'));
   }
   await page.goto(origin + '/en/quiz/');
