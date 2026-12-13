@@ -279,7 +279,16 @@
   "2026-12-12|Caboclo|HTA|?-",
   "2026-12-12|Guduric|MIL|?-",
   "2026-12-12|Peters|MIL|?2026-12-18",
-  "2026-12-12|Baugh|BAS|!-"
+  "2026-12-12|Baugh|BAS|!-",
+  "2026-12-11|Malcolm|IST|2027-01",
+  "2026-12-11|Nakic|PAR|-",
+  "2026-12-12|Zizic|BES|-",
+  "2026-12-12|Walker IV|BES|?-",
+  "2026-12-10|Guduric|MIL|+",
+  "2026-12-10|Nebo|BAR|2027-03",
+  "2026-12-10|Lighty|ASV|+",
+  "2026-12-12|Carr|VIR|?2026-12-15",
+  "2026-12-11|Clark III|TEL|+"
  ],
  "last": {
   "Montero|OLY": {
@@ -589,8 +598,8 @@
   },
   "Nebo|BAR": {
    "kind": "out",
-   "ret": "2027-02",
-   "ts": 1796247905982
+   "ret": "2027-03",
+   "ts": 1797160027590
   },
   "Sissoko|BES": {
    "kind": "back",
@@ -723,9 +732,9 @@
    "ts": 1796555305189
   },
   "Lighty|ASV": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796382636225
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797160027590
   },
   "Beauchamp|MUN": {
    "kind": "out",
@@ -738,9 +747,9 @@
    "ts": 1796633939894
   },
   "Carr|VIR": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796988477020
+   "kind": "doubt",
+   "ret": "?2026-12-15",
+   "ts": 1797160027590
   },
   "Forrest|ULK": {
    "kind": "back",
@@ -813,9 +822,9 @@
    "ts": 1796988477020
   },
   "Clark III|TEL": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796901161706
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797160027590
   },
   "Pereira|PRS": {
    "kind": "doubt",
@@ -823,9 +832,9 @@
    "ts": 1796901161706
   },
   "Guduric|MIL": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796988477020
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797160027590
   },
   "Vezenkov|OLY": {
    "kind": "doubt",
@@ -846,6 +855,26 @@
    "kind": "other",
    "ret": "!-",
    "ts": 1797074181591
+  },
+  "Malcolm|IST": {
+   "kind": "out",
+   "ret": "2027-01",
+   "ts": 1797160027590
+  },
+  "Nakic|PAR": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797160027590
+  },
+  "Zizic|BES": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797160027590
+  },
+  "Walker IV|BES": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797160027590
   }
  }
 }
