@@ -1263,3 +1263,28 @@ Superbet, Beşiktaş'ı 3.5 sayı favori gösteriyor; modelimiz ise Milano'yu ya
 Beşiktaş **üst üste 4 yenilgiyle** geliyor ve Dubai'deki son maçta **Zizic** ile **Walker** sakatlandı, henüz teşhis açıklanmadı. **Gabriel** sezonu kapattı.
 
 Risk: Zizic ve Walker normal şekilde oynarsa Beşiktaş daha güçlü. Milano'da **Booker** yok ve **Peters**'ın cumadan önce dönmesi beklenmiyor.
+
+17 | PRS-OLY | Ndiaye ριμπάουντ over 3.5 | 2.00
+Ο **Βεζένκοφ** είναι αμφίβολος με μυϊκό σπασμό στον δικέφαλο και οι πληροφορίες μας λένε ότι δεν θα παίξει στο Παρίσι. Στο τελευταίο ματς χωρίς αυτόν, με τον Παναθηναϊκό, ο **Μπαγιέ Ντιάγε** έπαιξε **29 λεπτά**, τα περισσότερα της σεζόν, και πήρε 4 ριμπάουντ.
+
+Φέτος παίρνει ένα ριμπάουντ περίπου κάθε **5.3 λεπτά**. Με 24–25 λεπτά αυτό βγάζει γύρω στα **4.5** ριμπάουντ, πάνω από τη γραμμή. Η αγορά κινείται προς την ίδια κατεύθυνση: το over άνοιξε στο 2.22 και έπεσε στο 2.00.
+
+EN:
+**Vezenkov** is doubtful with a biceps muscle spasm, and our information is that he will not play in Paris. In the last game without him, against Panathinaikos, **Mbaye Ndiaye** played **29 minutes**, his season high, and grabbed 4 rebounds.
+
+This season he grabs a rebound about every **5.3 minutes**. Over 24–25 minutes that comes to about **4.5** rebounds, above the line. The market is moving the same way: the over opened at 2.22 and has dropped to 2.00.
+
+ES:
+**Vezenkov** es duda por un espasmo muscular en el bíceps y nuestra información es que no jugará en París. En el último partido sin él, ante el Panathinaikos, **Mbaye Ndiaye** jugó **29 minutos**, su máximo de la temporada, y capturó 4 rebotes.
+
+Esta temporada captura un rebote cada **5,3 minutos** aproximadamente. En 24–25 minutos eso da unos **4,5** rebotes, por encima de la línea. El mercado va en la misma dirección: el over abrió a 2,22 y ha bajado a 2,00.
+
+SR:
+**Vezenkov** je pod znakom pitanja zbog grča u bicepsu, a prema našim informacijama neće igrati u Parizu. U poslednjoj utakmici bez njega, protiv Panatinaikosa, **Mbaje Ndijaje** je igrao **29 minuta**, najviše u sezoni, i uhvatio 4 skoka.
+
+Ove sezone hvata skok otprilike na svakih **5,3 minuta**. Za 24–25 minuta to je oko **4,5** skoka, iznad linije. Tržište ide u istom pravcu: over je otvoren na 2,22 i pao je na 2,00.
+
+TR:
+**Vezenkov** pazı kasındaki spazm nedeniyle şüpheli ve aldığımız bilgiye göre Paris'te oynamayacak. Onsuz oynanan son maçta, Panathinaikos karşısında **Mbaye Ndiaye** sezonun en yüksek süresi olan **29 dakika** oynadı ve 4 ribaund aldı.
+
+Bu sezon yaklaşık her **5.3 dakikada** bir ribaund alıyor. 24–25 dakikada bu yaklaşık **4.5** ribaund ediyor, yani çizginin üzerinde. Piyasa da aynı yönde: over 2.22'den açıldı ve 2.00'ye düştü.
