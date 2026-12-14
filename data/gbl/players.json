@@ -853,6 +853,13 @@
   "born": "2004-06-12",
   "height": 1.95
  },
+ "8B05BF1A": {
+  "name": "ANDERSON JUSTIN",
+  "country": "ΗΠΑ",
+  "pos": "PF",
+  "born": "1993-11-19",
+  "height": 1.98
+ },
  "8DFB21EC": {
   "name": "BARTLEY FRANK",
   "country": "ΗΠΑ",
@@ -1336,6 +1343,13 @@
   "born": "2001-03-30",
   "height": 2.04
  },
+ "D95ABC42": {
+  "name": "RADFORD TYRECE",
+  "country": "ΗΠΑ",
+  "pos": "PG",
+  "born": "1999-04-22",
+  "height": 1.87
+ },
  "DA64573D": {
   "name": "COFFEY CHRIS",
   "country": "ΗΠΑ",
@@ -1447,6 +1461,13 @@
   "pos": "C",
   "born": "2002-08-02",
   "height": 2.11
+ },
+ "F23226EA": {
+  "name": "GREEN DAVID",
+  "country": "ΗΠΑ",
+  "pos": "SF",
+  "born": "2002-03-27",
+  "height": 2
  },
  "F42B3D2C": {
   "name": "POULIANITIS STELIOS",
