@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T13:58:59.453Z",
+ "updated": "2026-12-14T16:07:38.197Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -415,6 +415,14 @@
    "game": "PRS-OLY",
    "sel": "Ndiaye ριμπάουντ over 3.5",
    "odds": 2,
+   "kind": "prop",
+   "s": "open"
+  },
+  {
+   "round": 17,
+   "game": "TEL-ZAL",
+   "sel": "Colson ριμπάουντ under 4.5",
+   "odds": 1.63,
    "kind": "prop",
    "s": "open"
   }
