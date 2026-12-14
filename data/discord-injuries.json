@@ -288,7 +288,16 @@
   "2026-12-10|Nebo|BAR|2027-03",
   "2026-12-10|Lighty|ASV|+",
   "2026-12-12|Carr|VIR|?2026-12-15",
-  "2026-12-11|Clark III|TEL|+"
+  "2026-12-11|Clark III|TEL|+",
+  "2026-12-13|Zizic|BES|-",
+  "2026-12-13|Walker IV|BES|?-",
+  "2026-12-13|Brizuela|BAR|?-",
+  "2026-12-13|Micic|HTA|!-",
+  "2026-12-12|Guduric|MIL|2027-01",
+  "2026-12-13|Vezenkov|OLY|?2026-12-15",
+  "2026-12-13|Bertans|DUB|?-",
+  "2026-12-12|Abalde|MAD|?-",
+  "2026-12-13|Birsen|BES|?-"
  ],
  "last": {
   "Montero|OLY": {
@@ -467,9 +476,9 @@
    "ts": 1796247905982
   },
   "Bertans|DUB": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796247905982
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797246502719
   },
   "Thompson|PAR": {
    "kind": "out",
@@ -697,9 +706,9 @@
    "ts": 1796247905982
   },
   "Abalde|MAD": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796247905982
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797246502719
   },
   "Kalaitzakis|PAN": {
    "kind": "back",
@@ -762,9 +771,9 @@
    "ts": 1796468859482
   },
   "Birsen|BES": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796988477020
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797246502719
   },
   "Mills|ASV": {
    "kind": "other",
@@ -832,9 +841,9 @@
    "ts": 1796901161706
   },
   "Guduric|MIL": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1797160593649
+   "kind": "out",
+   "ret": "2027-01",
+   "ts": 1797246502719
   },
   "Vezenkov|OLY": {
    "kind": "doubt",
