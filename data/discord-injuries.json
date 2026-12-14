@@ -297,7 +297,9 @@
   "2026-12-13|Vezenkov|OLY|?2026-12-15",
   "2026-12-13|Bertans|DUB|?-",
   "2026-12-12|Abalde|MAD|?-",
-  "2026-12-13|Birsen|BES|?-"
+  "2026-12-13|Birsen|BES|?-",
+  "2026-12-14|Butkevicius|ZAL|2027-01",
+  "2026-12-14|Akobundu-Ehiogu|ZAL|!-"
  ],
  "last": {
   "Montero|OLY": {
@@ -884,6 +886,16 @@
    "kind": "doubt",
    "ret": "?-",
    "ts": 1797160593649
+  },
+  "Butkevicius|ZAL": {
+   "kind": "out",
+   "ret": "2027-01",
+   "ts": 1797256423825
+  },
+  "Akobundu-Ehiogu|ZAL": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1797256423825
   }
  }
 }
