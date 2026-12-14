@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T13:46:59.362Z",
+ "updated": "2026-12-14T00:08:18.977Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -391,6 +391,22 @@
    "game": "VIR-ASV",
    "sel": "1 -5.5",
    "odds": 1.9,
+   "kind": "hc",
+   "s": "open"
+  },
+  {
+   "round": 17,
+   "game": "IST-PAR",
+   "sel": "2 +4.5",
+   "odds": 1.92,
+   "kind": "hc",
+   "s": "open"
+  },
+  {
+   "round": 17,
+   "game": "BES-MIL",
+   "sel": "2 +3.5",
+   "odds": 1.92,
    "kind": "hc",
    "s": "open"
   }
