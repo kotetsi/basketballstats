@@ -5,7 +5,7 @@
 //
 // Ενότητες (μόνο οι υποσελίδες· οι κεντρικές σελίδες τους μένουν στο Google):
 //   - συγκρίσεις ζευγαριών ομάδων/παικτών (όλες οι γλώσσες)
-//   - EuroCup (όλες οι γλώσσες), εκτός από τις σελίδες ομάδας Άρη και ΠΑΟΚ
+//   - EuroCup (όλες οι γλώσσες), εκτός από τις σελίδες ομάδας Άρη και ΠΑΟΚ (και, στα ελληνικά, τους παίκτες και τις προβλέψεις αγώνων τους)
 //   - πεντάδες (lineups) και matchup (όλες οι γλώσσες)
 //   - σελίδες παικτών και αγώνων στα σερβικά και στα τουρκικά
 // Εξαιρέσεις: data/seo/keep-urls.json (URL που είχαν κλικ ή ≥10 εμφανίσεις στο Search Console).
@@ -25,7 +25,13 @@ export const RULES = [
   /^\/sr\/(?:igrac|utakmica)\/./,
   /^\/tr\/(?:oyuncu|mac)\/./,
 ];
-const ALWAYS_KEEP = [new RegExp(`^${L}/eurocup/(?:aris-thessaloniki|paok-thessaloniki)/$`)];
+const ALWAYS_KEEP = [
+  new RegExp(`^${L}/eurocup/(?:aris-thessaloniki|paok-thessaloniki)/$`),
+  // 15/12/2026: ελληνικές ομάδες στο EuroCup — στα ελληνικά μένουν στο Google και οι σελίδες παικτών τους
+  // και οι σελίδες πρόβλεψης (matchup) των αγώνων τους
+  /^\/eurocup\/(?:aris-thessaloniki|paok-thessaloniki)\/[^/]+\/$/,
+  /^\/matchup\/eurocup-(?:(?:pao|ari)-[a-z]+|[a-z]+-(?:pao|ari))-\d+\/$/,
+];
 
 export function shouldPrune(url, keep) {
   if (keep.has(url) || ALWAYS_KEEP.some(r => r.test(url))) return false;
