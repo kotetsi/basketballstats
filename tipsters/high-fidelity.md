@@ -1288,3 +1288,28 @@ TR:
 **Vezenkov** pazı kasındaki spazm nedeniyle şüpheli ve aldığımız bilgiye göre Paris'te oynamayacak. Onsuz oynanan son maçta, Panathinaikos karşısında **Mbaye Ndiaye** sezonun en yüksek süresi olan **29 dakika** oynadı ve 4 ribaund aldı. Dün Yunanistan liginde PAOK karşısında, yine Vezenkov olmadan, **35 dakika** oynadı ve **14 ribaund** aldı.
 
 Bu sezon yaklaşık her **5.3 dakikada** bir ribaund alıyor. 24–25 dakikada bu yaklaşık **4.5** ribaund ediyor, yani çizginin üzerinde. Piyasa da aynı yönde: over 2.22'den açıldı ve 2.00'ye düştü.
+
+17 | TEL-ZAL | Colson ριμπάουντ under 4.5 | 1.63
+Ο **Μπόνζι Κόλσον** έμεινε κάτω από τα 4.5 ριμπάουντ σε **8 από τα 10** τελευταία του ματς (3, 3, 0, 3, 5, 6, 3, 2, 2, 4). Τα λεπτά του πέφτουν: από 19.6 φέτος σε 18.1 στα πέντε τελευταία, με 15, 14, 19 και 20 στα τέσσερα πιο πρόσφατα.
+
+Με αυτόν τον χρόνο το μοντέλο μας περιμένει περίπου **3** ριμπάουντ και δίνει **75%** για το under, ενώ η απόδοση 1.63 αντιστοιχεί σε περίπου 61%. Η Μακάμπι έχει διαθέσιμους όλους τους ψηλούς της, τον **Μπάκοτ** και τον **Τάις**.
+
+EN:
+**Bonzie Colson** has stayed under 4.5 rebounds in **8 of his last 10** games (3, 3, 0, 3, 5, 6, 3, 2, 2, 4). His minutes are falling: from 19.6 this season to 18.1 over the last five, with 15, 14, 19 and 20 in the four most recent.
+
+With that playing time our model expects about **3** rebounds and gives the under **75%**, while odds of 1.63 imply about 61%. Maccabi have all their bigs available, **Bacot** and **Theis**.
+
+ES:
+**Bonzie Colson** se ha quedado por debajo de 4,5 rebotes en **8 de sus últimos 10** partidos (3, 3, 0, 3, 5, 6, 3, 2, 2, 4). Sus minutos bajan: de 19,6 esta temporada a 18,1 en los últimos cinco, con 15, 14, 19 y 20 en los cuatro más recientes.
+
+Con ese tiempo de juego nuestro modelo espera unos **3** rebotes y da al under un **75%**, mientras que la cuota de 1,63 equivale a un 61% aproximadamente. El Maccabi tiene disponibles a todos sus pívots, **Bacot** y **Theis**.
+
+SR:
+**Bonzi Kolson** je ostao ispod 4,5 skoka u **8 od poslednjih 10** utakmica (3, 3, 0, 3, 5, 6, 3, 2, 2, 4). Minutaža mu opada: sa 19,6 ove sezone na 18,1 u poslednjih pet, sa 15, 14, 19 i 20 u četiri najskorije.
+
+Sa tom minutažom naš model očekuje oko **3** skoka i daje underu **75%**, dok kvota 1,63 odgovara verovatnoći od oko 61%. Makabi ima na raspolaganju sve visoke igrače, **Bakota** i **Tajsa**.
+
+TR:
+**Bonzie Colson** son **10 maçının 8'inde** 4.5 ribaundun altında kaldı (3, 3, 0, 3, 5, 6, 3, 2, 2, 4). Süreleri düşüyor: bu sezon 19.6 dakikadan son beş maçta 18.1 dakikaya, en son dört maçta 15, 14, 19 ve 20 dakika.
+
+Bu süreyle modelimiz yaklaşık **3** ribaund bekliyor ve under'a **%75** veriyor; 1.63 oranı ise yaklaşık %61'e karşılık geliyor. Maccabi'nin tüm uzunları, **Bacot** ve **Theis**, forma giyebilecek durumda.
