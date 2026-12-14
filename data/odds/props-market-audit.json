@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-14T22:06:09.082Z",
+  "generatedAt": "2026-12-14T22:23:21.503Z",
   "provider": "oddspapi",
-  "collectorUpdated": "2026-12-14T22:06:08.190Z",
+  "collectorUpdated": "2026-12-14T22:23:20.255Z",
   "collectorUpdatedAgeHours": 0,
-  "lastIngestAt": "2026-12-14T22:06:08.190Z",
+  "lastIngestAt": "2026-12-14T22:23:20.255Z",
   "lastIngestEvents": 0,
   "lastIngestMatched": 0,
   "latestQuoteUpdated": "2026-12-14T21:22:33.745Z",
-  "latestQuoteAgeHours": 0.73,
+  "latestQuoteAgeHours": 1.01,
   "upcomingGames": 20,
   "gamesWithGreekBooks": 20,
   "greekBookGameQuotes": 34,
@@ -26,7 +26,7 @@
       "oneSided": 1173,
       "newest": "2026-12-14T21:22:33.745Z",
       "oldest": "2026-12-14T21:22:32.439Z",
-      "newestAgeHours": 0.73
+      "newestAgeHours": 1.01
     },
     {
       "feed": "stoiximan",
@@ -37,7 +37,7 @@
       "oneSided": 0,
       "newest": "2026-12-14T20:17:08.613Z",
       "oldest": "2026-12-14T13:24:08.041Z",
-      "newestAgeHours": 1.82
+      "newestAgeHours": 2.1
     },
     {
       "feed": "superbet.gr",
@@ -48,7 +48,7 @@
       "oneSided": 0,
       "newest": "2026-12-14T20:09:15.429Z",
       "oldest": "2026-12-10T15:37:08.369Z",
-      "newestAgeHours": 1.95
+      "newestAgeHours": 2.24
     }
   ],
   "events": [
@@ -67,7 +67,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-14T17:18:03.912Z",
-          "ageHours": 4.8
+          "ageHours": 5.09
         },
         {
           "feed": "bet365.gr",
@@ -77,7 +77,7 @@
           "complete": 0,
           "oneSided": 160,
           "updated": "2026-12-14T21:22:33.128Z",
-          "ageHours": 0.73
+          "ageHours": 1.01
         },
         {
           "feed": "stoiximan",
@@ -87,7 +87,7 @@
           "complete": 68,
           "oneSided": 0,
           "updated": "2026-12-14T20:17:08.613Z",
-          "ageHours": 1.82
+          "ageHours": 2.1
         }
       ]
     },
@@ -106,7 +106,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-14T15:57:31.806Z",
-          "ageHours": 6.14
+          "ageHours": 6.43
         },
         {
           "feed": "bet365.gr",
@@ -116,7 +116,7 @@
           "complete": 0,
           "oneSided": 145,
           "updated": "2026-12-14T21:22:33.623Z",
-          "ageHours": 0.73
+          "ageHours": 1.01
         },
         {
           "feed": "stoiximan",
@@ -126,7 +126,7 @@
           "complete": 59,
           "oneSided": 0,
           "updated": "2026-12-14T13:24:08.041Z",
-          "ageHours": 8.7
+          "ageHours": 8.99
         }
       ]
     },
@@ -145,7 +145,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-14T16:37:47.855Z",
-          "ageHours": 5.47
+          "ageHours": 5.76
         },
         {
           "feed": "bet365.gr",
@@ -155,7 +155,7 @@
           "complete": 0,
           "oneSided": 166,
           "updated": "2026-12-14T21:22:32.439Z",
-          "ageHours": 0.73
+          "ageHours": 1.01
         },
         {
           "feed": "stoiximan",
@@ -165,7 +165,7 @@
           "complete": 67,
           "oneSided": 0,
           "updated": "2026-12-14T20:08:15.192Z",
-          "ageHours": 1.96
+          "ageHours": 2.25
         }
       ]
     },
@@ -184,7 +184,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-14T18:18:28.997Z",
-          "ageHours": 3.79
+          "ageHours": 4.08
         },
         {
           "feed": "bet365.gr",
@@ -194,7 +194,7 @@
           "complete": 0,
           "oneSided": 175,
           "updated": "2026-12-14T21:22:33.416Z",
-          "ageHours": 0.73
+          "ageHours": 1.01
         },
         {
           "feed": "stoiximan",
@@ -204,7 +204,7 @@
           "complete": 98,
           "oneSided": 0,
           "updated": "2026-12-14T20:13:35.955Z",
-          "ageHours": 1.88
+          "ageHours": 2.16
         }
       ]
     },
@@ -223,7 +223,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-14T16:37:47.855Z",
-          "ageHours": 5.47
+          "ageHours": 5.76
         },
         {
           "feed": "bet365.gr",
@@ -233,7 +233,7 @@
           "complete": 0,
           "oneSided": 168,
           "updated": "2026-12-14T21:22:33.370Z",
-          "ageHours": 0.73
+          "ageHours": 1.01
         },
         {
           "feed": "stoiximan",
@@ -243,7 +243,7 @@
           "complete": 59,
           "oneSided": 0,
           "updated": "2026-12-14T20:13:36.376Z",
-          "ageHours": 1.88
+          "ageHours": 2.16
         }
       ]
     },
@@ -262,7 +262,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-14T15:57:31.806Z",
-          "ageHours": 6.14
+          "ageHours": 6.43
         },
         {
           "feed": "bet365.gr",
@@ -272,7 +272,7 @@
           "complete": 0,
           "oneSided": 189,
           "updated": "2026-12-14T21:22:33.745Z",
-          "ageHours": 0.73
+          "ageHours": 1.01
         },
         {
           "feed": "stoiximan",
@@ -282,7 +282,7 @@
           "complete": 72,
           "oneSided": 0,
           "updated": "2026-12-14T15:54:11.376Z",
-          "ageHours": 6.2
+          "ageHours": 6.49
         }
       ]
     },
@@ -301,7 +301,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-14T20:09:15.429Z",
-          "ageHours": 1.95
+          "ageHours": 2.24
         }
       ]
     },
@@ -320,7 +320,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-14T13:58:57.267Z",
-          "ageHours": 8.12
+          "ageHours": 8.41
         }
       ]
     },
@@ -339,7 +339,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-14T19:49:06.966Z",
-          "ageHours": 2.28
+          "ageHours": 2.57
         }
       ]
     },
@@ -358,7 +358,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-14T20:09:15.429Z",
-          "ageHours": 1.95
+          "ageHours": 2.24
         },
         {
           "feed": "bet365.gr",
@@ -368,7 +368,7 @@
           "complete": 0,
           "oneSided": 170,
           "updated": "2026-12-14T21:22:33.719Z",
-          "ageHours": 0.73
+          "ageHours": 1.01
         },
         {
           "feed": "stoiximan",
@@ -378,7 +378,7 @@
           "complete": 69,
           "oneSided": 0,
           "updated": "2026-12-14T18:44:07.441Z",
-          "ageHours": 3.37
+          "ageHours": 3.65
         }
       ]
     },
@@ -397,7 +397,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-10T15:37:08.369Z",
-          "ageHours": 102.48
+          "ageHours": 102.77
         }
       ]
     },
@@ -416,7 +416,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-14T14:57:06.462Z",
-          "ageHours": 7.15
+          "ageHours": 7.44
         }
       ]
     },
@@ -435,7 +435,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-10T17:07:44.963Z",
-          "ageHours": 100.97
+          "ageHours": 101.26
         }
       ]
     },
@@ -454,7 +454,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-14T13:58:57.267Z",
-          "ageHours": 8.12
+          "ageHours": 8.41
         }
       ]
     },
@@ -473,7 +473,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-11T14:46:44.771Z",
-          "ageHours": 79.32
+          "ageHours": 79.61
         }
       ]
     },
@@ -492,7 +492,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-11T10:36:40.924Z",
-          "ageHours": 83.49
+          "ageHours": 83.78
         }
       ]
     },
@@ -511,7 +511,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-11T10:36:40.924Z",
-          "ageHours": 83.49
+          "ageHours": 83.78
         }
       ]
     },
@@ -530,7 +530,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-11T10:36:40.924Z",
-          "ageHours": 83.49
+          "ageHours": 83.78
         }
       ]
     },
@@ -549,7 +549,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-11T10:36:40.924Z",
-          "ageHours": 83.49
+          "ageHours": 83.78
         }
       ]
     },
@@ -568,7 +568,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-13T08:10:44.228Z",
-          "ageHours": 37.92
+          "ageHours": 38.21
         }
       ]
     }
