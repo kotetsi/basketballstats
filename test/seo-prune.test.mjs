@@ -18,3 +18,10 @@ test('κεντρικές σελίδες, εξαιρέσεις και ό,τι ά�
     '/en/game/panathinaikos-barcelona-11/', '/sr/fantasy/', '/tr/sakatlik-raporu/', '/sr/eurocup/'])
     assert.equal(shouldPrune(u, keep), false, u);
 });
+
+test('ελληνικές ομάδες EuroCup: παίκτες και προβλέψεις αγώνων μένουν στα ελληνικά', () => {
+  for (const u of ['/eurocup/paok-thessaloniki/nick-calathes/', '/eurocup/aris-thessaloniki/matthew-morgan/', '/matchup/eurocup-trt-ari-10/', '/matchup/eurocup-pao-lkb-10/'])
+    assert.equal(shouldPrune(u, keep), false, u);
+  for (const u of ['/en/eurocup/paok-thessaloniki/nick-calathes/', '/en/matchup/eurocup-trt-ari-10/', '/matchup/eurocup-rtk-lju-7/', '/eurocup/maxima-roma/someone/'])
+    assert.equal(shouldPrune(u, keep), true, u);
+});
