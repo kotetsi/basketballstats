@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T14:04:41.512Z",
+ "generated": "2026-12-15T15:17:41.223Z",
  "season": "E2026",
  "method": "last quote seen before tip-off; locked pregame archive where it exists (else engine as-of round); void if not played",
  "counts": {
@@ -11,8 +11,8 @@
    16,
    17
   ],
-  "unmatched": 701,
-  "unplayed": 2393,
+  "unmatched": 704,
+  "unplayed": 2565,
   "no_minutes": 0,
   "no_archive": 50,
   "insufficient": 173,
