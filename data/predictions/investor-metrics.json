@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-15T19:32:41.752Z",
+ "generated": "2026-12-15T20:39:46.622Z",
  "note": "μόνο συγκεντρωτικές μετρήσεις, χωρίς γραμμές ή αποδόσεις",
  "leagues": [
   {
    "league": "EuroLeague + EuroCup",
-   "games": 1279,
-   "accuracy": 0.6372,
-   "brier": 0.2194,
-   "margin_mae": 9.9946
+   "games": 1280,
+   "accuracy": 0.6336,
+   "brier": 0.2193,
+   "margin_mae": 9.9895
   },
   {
    "league": "Stoiximan GBL",
@@ -93,50 +93,50 @@
  "props_steps": [
   {
    "step": "Μοντέλο (αρχικό)",
-   "picks": 3181,
-   "clv": -0.0671,
-   "clv_lo": -0.0713,
-   "clv_hi": -0.0628,
+   "picks": 3428,
+   "clv": -0.0666,
+   "clv_lo": -0.0702,
+   "clv_hi": -0.0624,
    "prices": "ένα book"
   },
   {
    "step": "+ διόρθωση κλίσης",
-   "picks": 1961,
-   "clv": -0.06,
-   "clv_lo": -0.0656,
-   "clv_hi": -0.0536,
+   "picks": 2122,
+   "clv": -0.0588,
+   "clv_lo": -0.0646,
+   "clv_hi": -0.0519,
    "prices": "ένα book"
   },
   {
    "step": "+ συμπαίκτες, αντίπαλος, ρυθμός",
-   "picks": 1981,
-   "clv": -0.0616,
-   "clv_lo": -0.0667,
-   "clv_hi": -0.0555,
+   "picks": 2149,
+   "clv": -0.0597,
+   "clv_lo": -0.0655,
+   "clv_hi": -0.0528,
    "prices": "ένα book"
   },
   {
    "step": "+ καλύτερη τιμή",
-   "picks": 824,
-   "clv": -0.0355,
-   "clv_lo": -0.047,
-   "clv_hi": -0.0243,
+   "picks": 867,
+   "clv": -0.0342,
+   "clv_lo": -0.045,
+   "clv_hi": -0.0234,
    "prices": "καλύτερη τιμή"
   },
   {
    "step": "+ καλύτερη τιμή, μόνο ελληνικά books",
-   "picks": 746,
-   "clv": -0.0412,
-   "clv_lo": -0.0521,
-   "clv_hi": -0.0299,
+   "picks": 783,
+   "clv": -0.0397,
+   "clv_lo": -0.0505,
+   "clv_hi": -0.0288,
    "prices": "ελληνικά books"
   }
  ],
  "props_head": {
-  "lines": 7003,
-  "games": 30,
+  "lines": 7605,
+  "games": 32,
   "rounds": "12, 13, 15, 16, 17",
-  "margin": 0.0844
+  "margin": 0.0845
  },
  "oos": [
   {
@@ -150,10 +150,10 @@
   },
   {
    "ev_min": 0.05,
-   "picks": 34,
+   "picks": 33,
    "games": 2,
-   "roi": 0.0768,
-   "hit": 0.5,
+   "roi": 0.1094,
+   "hit": 0.515,
    "ci_lo": null,
    "ci_hi": null
   },
@@ -172,7 +172,7 @@
   "settled": 86,
   "games": 2,
   "ll_market": 0.7001,
-  "ll_model": 0.6897
+  "ll_model": 0.6896
  },
  "nba_market": [
   {
