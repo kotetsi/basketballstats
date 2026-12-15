@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-14T16:07:38.197Z",
+ "updated": "2026-12-15T17:08:23.528Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
-  "n": 10,
-  "better": 6,
+  "n": 11,
+  "better": 7,
   "worse": 4,
   "avgClv": -0.0257
  },
@@ -28,8 +28,8 @@
    "avgClv": -0.0007
   },
   "prop": {
-   "n": 5,
-   "better": 2,
+   "n": 6,
+   "better": 3,
    "worse": 3,
    "avgClv": -0.0425
   }
@@ -424,7 +424,9 @@
    "sel": "Colson ριμπάουντ under 4.5",
    "odds": 1.63,
    "kind": "prop",
-   "s": "open"
+   "s": "better",
+   "moved": 3.5,
+   "by": "line"
   }
  ]
 }
