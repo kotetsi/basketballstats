@@ -1,7 +1,7 @@
 {
  "oddspapi": {
   "month": "2026-12",
-  "calls": 136,
+  "calls": 138,
   "fixtures": [
    {
     "id": "id1100013873263260",
@@ -127,10 +127,12 @@
   "fixturesDay": "2026-12-13",
   "done": {
    "id1100013873263260": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263538": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263258": [
     "mid"
@@ -149,8 +151,8 @@
    ]
   },
   "props": {
-   "id1100013873263260": 5023,
-   "id1100013873263538": 5674,
+   "id1100013873263260": 6668,
+   "id1100013873263538": 7001,
    "id1100013873263258": 5929,
    "id1100013873263262": 5542,
    "id1100013873263264": 5741,
@@ -159,10 +161,12 @@
   },
   "propDone": {
    "id1100013873263260": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263538": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263258": [
     "mid"
@@ -185,12 +189,20 @@
     "mid": {
      "count": 1,
      "lastAttempt": "2026-12-14T21:43:23.058Z"
+    },
+    "close": {
+     "count": 1,
+     "lastAttempt": "2026-12-15T14:05:32.780Z"
     }
    },
    "id1100013873263538": {
     "mid": {
      "count": 1,
      "lastAttempt": "2026-12-14T21:43:23.058Z"
+    },
+    "close": {
+     "count": 1,
+     "lastAttempt": "2026-12-15T14:05:32.780Z"
     }
    },
    "id1100013873263258": {
@@ -228,18 +240,18 @@
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-15T11:28:25.406Z",
- "lastSuccess": "2026-12-15T11:28:25.406Z",
- "events": 0,
- "matched": 0,
- "added": 0,
+ "lastCall": "2026-12-15T14:05:35.732Z",
+ "lastSuccess": "2026-12-15T14:05:35.732Z",
+ "events": 2,
+ "matched": 2,
+ "added": 3300,
  "quota": {
-  "used": 136,
+  "used": 138,
   "cap": 240,
   "month": "2026-12"
  },
- "lastChange": "2026-12-14T21:43:30.946Z",
- "propAdded": 0,
+ "lastChange": "2026-12-15T14:05:35.732Z",
+ "propAdded": 3008,
  "playerNames": {
   "607378": "Papanikolaou, Kostas",
   "607568": "Larkin, Shane",
@@ -295,6 +307,7 @@
   "1070994": "Walkup, Thomas",
   "1124125": "Bacon, Dwayne",
   "1126373": "Dozier, PJ",
+  "1126935": "Nigel Williams-Goss",
   "1142572": "Kurucs, Rodions",
   "1142576": "Peters, Alec",
   "1142578": "Simmons, Kobi",
@@ -489,11 +502,11 @@
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-15T11:28:25.905Z",
+   "lastRun": "2026-12-15T14:05:36.174Z",
    "checked": "2026-12-15T09:00:00.000Z",
    "games": 20,
    "unmatched": 192,
-   "added": 20,
+   "added": 0,
    "error": null
   }
  }
