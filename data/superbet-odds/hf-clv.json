@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-15T19:39:30.463Z",
+ "updated": "2026-12-15T19:49:34.064Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
-  "n": 14,
-  "better": 10,
+  "n": 15,
+  "better": 11,
   "worse": 4,
   "avgClv": 0.0327
  },
@@ -28,8 +28,8 @@
    "avgClv": 0.1307
   },
   "prop": {
-   "n": 6,
-   "better": 3,
+   "n": 7,
+   "better": 4,
    "worse": 3,
    "avgClv": -0.0425
   }
@@ -431,7 +431,9 @@
    "sel": "Ndiaye ριμπάουντ over 3.5",
    "odds": 2,
    "kind": "prop",
-   "s": "open"
+   "s": "better",
+   "moved": 5.5,
+   "by": "line"
   },
   {
    "round": 17,
