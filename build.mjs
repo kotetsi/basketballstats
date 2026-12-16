@@ -3278,7 +3278,9 @@ ${notes}</article>`;
 
     // ---- «Fantasy: ποιους να πάρεις» για κάθε αγωνιστική (με τα δεδομένα πριν από αυτήν) και απολογισμός μετά
     const nextRoundF = (league.games.find(g => !g[6]) || [0])[0];
-    let fRounds = [...new Set(league.games.map(g => g[0]))].filter(r => r >= 3 && r <= nextRoundF).sort((a, b) => b - a);
+    // σε διπλή εβδομάδα η επόμενη αγωνιστική θέλει σελίδα πριν τελειώσει η τρέχουσα (η σελίδα Fantasy δείχνει ήδη στη fxNextR)
+    const lastRoundF = Math.max(nextRoundF, fxNextR);
+    let fRounds = [...new Set(league.games.map(g => g[0]))].filter(r => r >= 3 && r <= lastRoundF).sort((a, b) => b - a);
     const POSF = { Guard: T('Γκαρντ', 'Guards', 'Bases y escoltas', 'Bekovi', 'Guard’lar'), Forward: T('Φόργουορντ', 'Forwards', 'Aleros', 'Krila', 'Forvetler'), Center: T('Σέντερ', 'Centers', 'Pívots', 'Centri', 'Pivotlar') };
     const fantasyFor = r => {
       const tc = p => p.t.split(';').pop();
@@ -3293,7 +3295,7 @@ ${notes}</article>`;
         const g = p.g.filter(x => x[0] < r && x[7] > 0); if (g.length < 3) continue;
         const avg = g.reduce((s, x) => s + x[25], 0) / g.length, min = g.reduce((s, x) => s + x[7], 0) / g.length / 60; if (min < 15) continue;
         const l3 = g.slice(-3).reduce((s, x) => s + x[25], 0) / Math.min(3, g.length);
-        if (r === nextRoundF && INJ[LG][p.c]) continue;
+        if (r >= nextRoundF && INJ[LG][p.c]) continue;
         const ratio = gp[o[0]] && lavg[p.pos] ? (allow[o[0]][p.pos] / gp[o[0]]) / lavg[p.pos] : 1;
         const proj = (0.6 * avg + 0.4 * l3) * Math.sqrt(ratio) * (o[1] ? 1.03 : 0.97);
         const act = p.g.find(x => x[0] === r);
