@@ -326,7 +326,28 @@
   "2026-12-15|Mantzoukas|PAN|?-",
   "2026-12-15|Micic|HTA|!-",
   "2026-12-15|Birsen|BES|?-",
-  "2026-12-15|Pereira|PRS|?-"
+  "2026-12-15|Pereira|PRS|?-",
+  "2026-12-16|Lee|ZAL|?-",
+  "2026-12-16|Vezenkov|OLY|+",
+  "2026-12-16|Sarr|MAD|-",
+  "2026-12-16|Abalde|MAD|+",
+  "2026-12-16|Jantunen|MAD|+",
+  "2026-12-16|Peters|MIL|?2026-12-16",
+  "2026-12-16|Lessort|PAN|+",
+  "2026-12-16|Micic|HTA|!-",
+  "2026-12-16|Birsen|BES|-",
+  "2026-12-16|Pereira|PRS|?-",
+  "2026-12-16|Zizic|BES|-",
+  "2026-12-16|Walker IV|BES|-",
+  "2026-12-16|Dorsey|OLY|!-",
+  "2026-12-16|Brizuela|BAR|+",
+  "2026-12-16|Lo|ZAL|+",
+  "2026-12-16|Sirvydis|ZAL|+",
+  "2026-12-16|Ginat|HTA|+",
+  "2026-12-16|Caboclo|HTA|?-",
+  "2026-12-16|Punter|BAR|?2026-12-18",
+  "2026-12-16|Bertans|DUB|+",
+  "2026-12-16|Ugurlu|BES|-"
  ],
  "last": {
   "Montero|OLY": {
@@ -360,9 +381,9 @@
    "ts": 1796382636225
   },
   "Jantunen|MAD": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797333502330
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797419787207
   },
   "Campazzo|MAD": {
    "kind": "out",
@@ -370,9 +391,9 @@
    "ts": 1796247905981
   },
   "Punter|BAR": {
-   "kind": "out",
-   "ret": "2027-01",
-   "ts": 1796988477020
+   "kind": "doubt",
+   "ret": "?2026-12-18",
+   "ts": 1797419787207
   },
   "Gibson|BAR": {
    "kind": "back",
@@ -505,9 +526,9 @@
    "ts": 1796247905982
   },
   "Bertans|DUB": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797246502719
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797419787207
   },
   "Thompson|PAR": {
    "kind": "out",
@@ -525,9 +546,9 @@
    "ts": 1796247905982
   },
   "Ugurlu|BES": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1796728074769
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797419787207
   },
   "Maledon|MAD": {
    "kind": "back",
@@ -670,9 +691,9 @@
    "ts": 1796382636225
   },
   "Peters|MIL": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797333502330
+   "kind": "doubt",
+   "ret": "?2026-12-16",
+   "ts": 1797419787207
   },
   "Vildoza|PAR": {
    "kind": "out",
@@ -695,14 +716,14 @@
    "ts": 1796814895335
   },
   "Lo|ZAL": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1797074181591
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797419787207
   },
   "Sirvydis|ZAL": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1797074181591
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797419787207
   },
   "Blazevic|ZAL": {
    "kind": "back",
@@ -735,9 +756,9 @@
    "ts": 1796247905982
   },
   "Abalde|MAD": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797246502719
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797419787207
   },
   "Kalaitzakis|PAN": {
    "kind": "back",
@@ -800,9 +821,9 @@
    "ts": 1796468859482
   },
   "Birsen|BES": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797246502719
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797419787207
   },
   "Mills|ASV": {
    "kind": "other",
@@ -850,9 +871,9 @@
    "ts": 1797074181591
   },
   "Brizuela|BAR": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797074181591
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797419787207
   },
   "Balcerowski|BAR": {
    "kind": "back",
@@ -875,9 +896,9 @@
    "ts": 1797246502719
   },
   "Vezenkov|OLY": {
-   "kind": "doubt",
-   "ret": "?2026-12-15",
-   "ts": 1797036975552
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797419787207
   },
   "Micic|HTA": {
    "kind": "other",
@@ -885,9 +906,9 @@
    "ts": 1797074181591
   },
   "Ginat|HTA": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797074181591
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797419787207
   },
   "Baugh|BAS": {
    "kind": "doubt",
@@ -910,9 +931,9 @@
    "ts": 1797160593649
   },
   "Walker IV|BES": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797160593649
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797419787207
   },
   "Butkevicius|ZAL": {
    "kind": "out",
@@ -945,9 +966,14 @@
    "ts": 1797333502330
   },
   "Lessort|PAN": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797419787207
+  },
+  "Lee|ZAL": {
    "kind": "doubt",
-   "ret": "?2026-12-16",
-   "ts": 1797333502330
+   "ret": "?-",
+   "ts": 1797419787207
   }
  }
 }
