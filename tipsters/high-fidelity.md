@@ -1313,3 +1313,28 @@ TR:
 **Bonzie Colson** son **10 maçının 8'inde** 4.5 ribaundun altında kaldı (3, 3, 0, 3, 5, 6, 3, 2, 2, 4). Süreleri düşüyor: bu sezon 19.6 dakikadan son beş maçta 18.1 dakikaya, en son dört maçta 15, 14, 19 ve 20 dakika.
 
 Bu süreyle modelimiz yaklaşık **3** ribaund bekliyor ve under'a **%75** veriyor; 1.63 oranı ise yaklaşık %61'e karşılık geliyor. Maccabi'nin tüm uzunları, **Bacot** ve **Theis**, forma giyebilecek durumda.
+
+18 | BAS-PRS | under 189.5 | 1.87
+Το μοντέλο μας βγάζει περίπου **178** πόντους, 11 κάτω από τη γραμμή. Τα ματς της **Μπασκόνια** έχουν φέτος μέσο όρο 172 πόντους και πέρασαν τους 189.5 μόνο **4 φορές στα 16**. Η **Παρί** είναι από τις πιο γρήγορες ομάδες της λίγκας, αλλά τα τέσσερα τελευταία της ματς έμειναν όλα χαμηλά: 164, 164, 155 και 135.
+
+Η Μπασκόνια παίζει χωρίς τον **Kurucs** και τον **Faried**, ενώ ο Joksimovic και ο Baugh ταλαιπωρούνται από ίωση. Η Παρί είναι πιθανότατα χωρίς τον **Pereira**.
+
+EN:
+Our model projects about **178** points, 11 below the line. **Baskonia** games average 172 points this season and have gone over 189.5 only **4 times in 16**. **Paris** are one of the fastest teams in the league, but their last four games all stayed low: 164, 164, 155 and 135.
+
+Baskonia are without **Kurucs** and **Faried**, while Joksimovic and Baugh are battling a virus. Paris are most likely without **Pereira**.
+
+ES:
+Nuestro modelo proyecta unos **178** puntos, 11 por debajo de la línea. Los partidos del **Baskonia** promedian 172 puntos esta temporada y han superado los 189,5 solo **4 veces de 16**. El **París** es uno de los equipos más rápidos de la liga, pero sus cuatro últimos partidos se quedaron todos bajos: 164, 164, 155 y 135.
+
+El Baskonia no cuenta con **Kurucs** ni **Faried**, mientras que Joksimovic y Baugh arrastran un virus. El París, muy probablemente, no tendrá a **Pereira**.
+
+SR:
+Naš model projektuje oko **178** poena, 11 ispod linije. Utakmice **Baskonije** ove sezone u proseku imaju 172 poena i prešle su 189,5 samo **4 puta od 16**. **Pariz** je jedan od najbržih timova u ligi, ali su sve četiri njegove poslednje utakmice bile niske: 164, 164, 155 i 135.
+
+Baskonija igra bez **Kurucsa** i **Farieda**, a Joksimović i Bo se bore sa virusom. Pariz najverovatnije neće imati **Pereiru**.
+
+TR:
+Modelimiz yaklaşık **178** sayı öngörüyor, çizginin 11 sayı altında. **Baskonia** maçları bu sezon ortalama 172 sayı ve 16 maçın yalnızca **4'ünde** 189.5'i geçti. **Paris** ligin en hızlı takımlarından biri, ancak son dört maçının hepsi düşük skorlu kaldı: 164, 164, 155 ve 135.
+
+Baskonia'da **Kurucs** ve **Faried** yok, Joksimovic ve Baugh ise virüsle mücadele ediyor. Paris büyük olasılıkla **Pereira**'dan yoksun.
