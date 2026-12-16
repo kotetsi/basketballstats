@@ -1338,3 +1338,38 @@ TR:
 Modelimiz yaklaşık **178** sayı öngörüyor, çizginin 11 sayı altında. **Baskonia** maçları bu sezon ortalama 172 sayı ve 16 maçın yalnızca **4'ünde** 189.5'i geçti. **Paris** ligin en hızlı takımlarından biri, ancak son dört maçının hepsi düşük skorlu kaldı: 164, 164, 155 ve 135.
 
 Baskonia'da **Kurucs** ve **Faried** yok, Joksimovic ve Baugh ise virüsle mücadele ediyor. Paris büyük olasılıkla **Pereira**'dan yoksun.
+
+18 | HTA-ZAL | over 172.5 | 1.76
+Η Superbet βάζει το σύνολο στο Χάποελ–Ζαλγκίρις στους 174.5, ενώ το μοντέλο μας περιμένει **91-88**, δηλαδή γύρω στους **179** πόντους. Παίρνουμε τη χαμηλότερη γραμμή, το over **172.5**, για δύο πόντους περιθώριο.
+
+Η Ζαλγκίρις έχει ανεβάσει ρυθμό: τρία από τα τέσσερα τελευταία της ματς έκλεισαν πάνω από 199 πόντους (201 με Ρεάλ, 199 με Ντουμπάι, 200 με Μπασκόνια). Και οι δύο ομάδες κινούνται φέτος γύρω στους 176 πόντους κατά μέσο όρο.
+
+Το ρίσκο: η Χάποελ έπαιξε πολύ χαμηλά στην Πόλη (65 πόντοι με Φενέρ, σύνολο 140) και όταν κολλάει επιθετικά, το ματς μπορεί να μείνει κάτω. Μετράει και η παράταση.
+
+EN:
+Superbet has the Hapoel–Zalgiris total at 174.5, while our model expects **91-88**, about **179** points. We take the lower line, over **172.5**, for two points of margin.
+
+Zalgiris have picked up the pace: three of their last four games finished above 199 points (201 against Real, 199 against Dubai, 200 against Baskonia). Both teams sit around 176 points per game on average this season.
+
+The risk: Hapoel scored very little in Istanbul (65 against Fenerbahce, a 140 total), and when their offence stalls the game can stay under. Overtime counts.
+
+ES:
+Superbet sitúa el total del Hapoel–Zalgiris en 174,5, mientras que nuestro modelo espera un **91-88**, unos **179** puntos. Tomamos la línea más baja, el over **172,5**, para tener dos puntos de margen.
+
+El Zalgiris ha subido el ritmo: tres de sus últimos cuatro partidos superaron los 199 puntos (201 ante el Real, 199 ante el Dubái, 200 ante el Baskonia). Ambos equipos rondan los 176 puntos por partido de media esta temporada.
+
+El riesgo: el Hapoel anotó muy poco en Estambul (65 ante el Fenerbahçe, 140 de total) y, cuando se atasca en ataque, el partido puede quedarse por debajo. La prórroga cuenta.
+
+SR:
+Superbet postavlja ukupan broj poena na meču Hapoel–Žalgiris na 174,5, dok naš model očekuje **91-88**, oko **179** poena. Uzimamo nižu liniju, više od **172,5**, radi dva poena rezerve.
+
+Žalgiris je ubrzao igru: tri od poslednje četiri utakmice završile su se sa više od 199 poena (201 protiv Reala, 199 protiv Dubaija, 200 protiv Baskonije). Oba tima ove sezone u proseku imaju oko 176 poena po utakmici.
+
+Rizik: Hapoel je u Istanbulu postigao vrlo malo (65 protiv Fenerbahčea, ukupno 140), a kada mu napad stane, utakmica može da ostane ispod. Produžetak se računa.
+
+TR:
+Superbet, Hapoel–Zalgiris maçında toplam sayıyı 174.5'e koyuyor; modelimiz ise **91-88**, yani yaklaşık **179** sayı bekliyor. İki sayı pay için daha düşük çizgiyi, **172.5 üst** seçeneğini alıyoruz.
+
+Zalgiris tempoyu yükseltti: son dört maçının üçü 199 sayının üzerinde bitti (Real'e karşı 201, Dubai'ye karşı 199, Baskonia'ya karşı 200). İki takım da bu sezon maç başına ortalama 176 sayı civarında.
+
+Risk: Hapoel İstanbul'da çok az sayı buldu (Fenerbahçe'ye karşı 65, toplam 140) ve hücumu tıkandığında maç altta kalabilir. Uzatma dahildir.
