@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:08:42.110Z",
+ "updated": "2026-12-17T03:30:23.644Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -455,6 +455,14 @@
    "game": "BAS-PRS",
    "sel": "under 189.5",
    "odds": 1.87,
+   "kind": "tot",
+   "s": "open"
+  },
+  {
+   "round": 18,
+   "game": "HTA-ZAL",
+   "sel": "over 172.5",
+   "odds": 1.76,
    "kind": "tot",
    "s": "open"
   }
