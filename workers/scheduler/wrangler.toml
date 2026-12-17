@@ -1,0 +1,11 @@
+name = "bs-scheduler"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+# Ώρες UTC. Η δεύτερη ώρα (+10 λεπτά) είναι εφεδρική: ξεκινά κάτι μόνο αν η πρώτη απέτυχε.
+[triggers]
+crons = ["45,55 14 * * MON-FRI", "45,55 13 * * SAT,SUN"]
+
+[vars]
+REPO = "kotetsi/basketballstats"
+WORKFLOW = "superbet-matchday.yml"

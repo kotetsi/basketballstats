@@ -1,0 +1,36 @@
+# Deploy του workers/scheduler στο Cloudflare: ξεκινά το superbet-matchday.yml στην ώρα του.
+# Χρειάζεται τα υπάρχοντα CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID και το GH_DISPATCH_TOKEN. Χωρίς αυτά δεν κάνει τίποτα.
+name: Χρονοδιακόπτης (deploy)
+on:
+  push:
+    branches: [main]
+    paths: ['workers/scheduler/**', '.github/workflows/scheduler.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: scheduler-deploy, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Secrets και deploy
+        working-directory: workers/scheduler
+        run: |
+          set -e
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$GH_DISPATCH_TOKEN" ]; then
+            echo "::notice::Λείπει κάποιο secret· ο χρονοδιακόπτης μένει ανενεργός."; exit 0
+          fi
+          # ίδιος καθαρισμός κλειδιού με το account.yml
+          export CLOUDFLARE_API_TOKEN=$(node -e 'const s=process.env.CLOUDFLARE_API_TOKEN||"";const b=/Bearer\s+([A-Za-z0-9_-]+)/.exec(s);const m=b?b[1]:(s.match(/[A-Za-z0-9_-]+/g)||[]).sort((a,c)=>c.length-a.length)[0]||"";process.stdout.write(m)')
+          echo "::add-mask::$CLOUDFLARE_API_TOKEN"
+          export CLOUDFLARE_ACCOUNT_ID=$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | tr -d "[:space:]\"'")
+          W="npx --yes wrangler@3.114.0"
+          $W deploy
+          printf '%s' "$GH_DISPATCH_TOKEN" | tr -d '[:space:]' | $W secret put GH_DISPATCH_TOKEN
