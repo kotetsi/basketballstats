@@ -354,7 +354,15 @@
   "2026-12-17|Rhoden|PRS|?-",
   "2026-12-17|Baugh|BAS|?-",
   "2026-12-17|Faried|BAS|?-",
-  "2026-12-17|Lucic|MUN|?-"
+  "2026-12-17|Lucic|MUN|?-",
+  "2026-12-17|Ojeleye|RED|?-",
+  "2026-12-17|Jones|RED|+",
+  "2026-12-17|Joksimovic|BAS|+",
+  "2026-12-17|Peters|MIL|+",
+  "2026-12-17|Micic|HTA|!-",
+  "2026-12-17|Zizic|BES|?-",
+  "2026-12-17|Walker IV|BES|?-",
+  "2026-12-17|Punter|BAR|?2026-12-18"
  ],
  "last": {
   "Montero|OLY": {
@@ -638,9 +646,9 @@
    "ts": 1797333502330
   },
   "Jones|RED": {
-   "kind": "doubt",
-   "ret": "?2026-12-16",
-   "ts": 1797333502330
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797506407618
   },
   "Kramer|RED": {
    "kind": "back",
@@ -698,9 +706,9 @@
    "ts": 1796382636225
   },
   "Peters|MIL": {
-   "kind": "doubt",
-   "ret": "?2026-12-16",
-   "ts": 1797419787207
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797506407618
   },
   "Vildoza|PAR": {
    "kind": "out",
@@ -933,14 +941,14 @@
    "ts": 1797333502330
   },
   "Zizic|BES": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797160593649
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797506407618
   },
   "Walker IV|BES": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797419787207
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797506407618
   },
   "Butkevicius|ZAL": {
    "kind": "out",
@@ -953,9 +961,9 @@
    "ts": 1797256423825
   },
   "Ojeleye|RED": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797333502330
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797506407618
   },
   "Minaya|BAR": {
    "kind": "out",
@@ -963,9 +971,9 @@
    "ts": 1797333502330
   },
   "Joksimovic|BAS": {
-   "kind": "doubt",
-   "ret": "?2026-12-16",
-   "ts": 1797333502330
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797506407618
   },
   "Sarr|MAD": {
    "kind": "out",
