@@ -216,8 +216,8 @@
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-16T23:39:29.897Z",
- "lastSuccess": "2026-12-16T23:39:29.897Z",
+ "lastCall": "2026-12-17T05:50:04.319Z",
+ "lastSuccess": "2026-12-17T05:50:04.319Z",
  "events": 0,
  "matched": 0,
  "added": 0,
@@ -482,11 +482,11 @@
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-16T23:39:31.436Z",
-   "checked": "2026-12-16T21:00:00.000Z",
+   "lastRun": "2026-12-17T05:50:04.955Z",
+   "checked": "2026-12-17T03:00:00.000Z",
    "games": 16,
    "unmatched": 309,
-   "added": 0,
+   "added": 4,
    "error": null
   }
  }
