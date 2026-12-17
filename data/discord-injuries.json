@@ -347,7 +347,14 @@
   "2026-12-16|Caboclo|HTA|?-",
   "2026-12-16|Punter|BAR|?2026-12-18",
   "2026-12-16|Bertans|DUB|+",
-  "2026-12-16|Ugurlu|BES|-"
+  "2026-12-16|Ugurlu|BES|-",
+  "2026-12-17|Perrin|BAS|-",
+  "2026-12-17|Wright IV|DUB|-",
+  "2026-12-17|Mintz|DUB|-",
+  "2026-12-17|Rhoden|PRS|?-",
+  "2026-12-17|Baugh|BAS|?-",
+  "2026-12-17|Faried|BAS|?-",
+  "2026-12-17|Lucic|MUN|?-"
  ],
  "last": {
   "Montero|OLY": {
@@ -516,9 +523,9 @@
    "ts": 1796901161706
   },
   "Faried|BAS": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796633939894
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797500020656
   },
   "Mirotic|PAM": {
    "kind": "back",
@@ -601,9 +608,9 @@
    "ts": 1796814895335
   },
   "Lucic|MUN": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796814895335
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797500020656
   },
   "Hollatz|MUN": {
    "kind": "back",
@@ -912,7 +919,7 @@
   },
   "Baugh|BAS": {
    "kind": "doubt",
-   "ret": "?2026-12-16",
+   "ret": "?-",
    "ts": 1797333502330
   },
   "Malcolm|IST": {
@@ -974,6 +981,26 @@
    "kind": "doubt",
    "ret": "?-",
    "ts": 1797419787207
+  },
+  "Perrin|BAS": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797500020656
+  },
+  "Wright IV|DUB": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797500020656
+  },
+  "Mintz|DUB": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797500020656
+  },
+  "Rhoden|PRS": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797500020656
   }
  }
 }
