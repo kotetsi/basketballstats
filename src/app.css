@@ -904,6 +904,7 @@ table.cmpfx td.cmpbest{background:rgba(34,160,90,.14);font-weight:700}
 .accbtn{font:inherit;font-size:12px;font-weight:600;color:#fff;background:transparent;border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;white-space:nowrap}.accbtn:hover{border-color:var(--accent)}
 .accdlg{max-width:440px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--surface,#fff);color:var(--ink)}.accdlg::backdrop{background:rgba(10,14,22,.55)}
 .acchead{display:flex;justify-content:space-between;align-items:center;gap:10px}.acchead h2{margin:0;font-size:20px}.accx{font-size:24px;line-height:1;background:none;border:0;color:var(--muted);cursor:pointer}
+.accmsg:empty{display:none}.accdlg select[data-k]{font:16px var(--body);min-height:44px;max-width:100%;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--screen);color:var(--ink-screen)}
 .accdlg h3{font-size:15px;margin:16px 0 6px}.accben{padding-left:0;list-style:none;margin:8px 0 14px}.accben li{margin:6px 0}
 .acclog{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:8px 0 14px}
 .accfb{font:inherit;font-weight:600;background:#1466D8;color:#fff;border:0;border-radius:4px;padding:10px 16px;min-width:260px;cursor:pointer}
