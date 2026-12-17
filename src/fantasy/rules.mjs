@@ -2,7 +2,10 @@
 export const FORMATIONS = { '2-2-1': [2, 2, 1], '1-2-2': [1, 2, 2], '2-1-2': [2, 1, 2], '1-3-1': [1, 3, 1], '3-1-1': [3, 1, 1] };
 export const POS = ['Guard', 'Forward', 'Center'];
 export const ROSTER = { Guard: 4, Forward: 4, Center: 2 };
-export const DEFAULTS = { budget: 100, maxPerTeam: 6, risk: 'balanced', formation: 'auto' };
+// BUDGET: με πόσα credits υπολογίζονται οι προτάσεις του site (optimizer, άρθρα, social) — επιλογή του Νίκου, 17/12/2026.
+// Το CLASSIC_RULES.budget (100) είναι ο επίσημος κανόνας για την αρχική ομάδα και ΔΕΝ αλλάζει.
+export const BUDGET = 110;
+export const DEFAULTS = { budget: BUDGET, maxPerTeam: 6, risk: 'balanced', formation: 'auto' };
 export const OUT = s => s === 'injured' || s === 'rest' || s === 'out';
 // πόντοι προπονητή από την τελική διαφορά (θετικό = νίκη)· η παράταση μετράει ως 1-10
 export function coachPoints(margin, ot = false) {

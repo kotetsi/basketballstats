@@ -37,7 +37,7 @@ test('captain advisor: 3 προτάσεις, έλεγχος «έχει παίξ�
 test('what-if: επανυπολογισμός μετά από αλλαγές', () => {
   const base = simulate(lineup, R, coaches);
   assert.ok(base.floor < base.expected && base.expected < base.ceiling);
-  assert.equal(base.cost, 93); assert.equal(base.budget, 7); assert.equal(base.warnings.length, 0);
+  assert.equal(base.cost, 93); assert.equal(base.budget, 17); assert.equal(base.warnings.length, 0);
   const capG4 = simulate({ ...lineup, captain: 'c1' }, R, coaches);
   assert.ok(capG4.expected < base.expected);
   const inj = simulate({ ...lineup, overrides: { f1: { status: 'injured' } } }, R, coaches);
@@ -45,7 +45,7 @@ test('what-if: επανυπολογισμός μετά από αλλαγές', (
   const mins = applyOverride(R[0], { min: 50 });
   assert.equal(mins.pp, 24);
   const trade = simulate({ ...lineup, trades: [{ out: 'g4', in: 'gx' }] }, [...R, mk('gx', 'Guard', 'FFF', 9, 15, 1)], coaches);
-  assert.equal(trade.budget, 4); assert.ok(trade.expected > base.expected);
+  assert.equal(trade.budget, 14); assert.ok(trade.expected > base.expected);
   assert.ok(simulate({ ...lineup, formation: '1-2-2' }, R, coaches).warnings.some(w => w.k === 'formation'));
   assert.ok(simulate({ ...lineup, captain: 'g4' }, R, coaches).warnings.some(w => w.k === 'captain_not_starter'));
   const d = delta(base, inj); assert.ok(d.expected < 0);

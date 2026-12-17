@@ -3,7 +3,7 @@
 import { solve } from './solver.mjs';
 import { simulate } from './whatif.mjs';
 import { riskScore } from './captain.mjs';
-import { OUT } from './rules.mjs';
+import { OUT, BUDGET } from './rules.mjs';
 import { planTurns } from './turns.mjs';
 
 const Z = 1.2816;
@@ -91,7 +91,7 @@ export function sentence(decision, reasons, L, fmt = x => (typeof x === 'number'
 }
 
 /** key factors με score 0–100 και παραμέτρους για την εξήγηση */
-export function keyFactors(lu, players, coaches, { budget = 100, maxPerTeam = 6 } = {}) {
+export function keyFactors(lu, players, coaches, { budget = BUDGET, maxPerTeam = 6 } = {}) {
   const P = new Map(players.map(p => [p.c, p])), all = [...lu.start, lu.sixth, ...lu.bench].map(c => P.get(c));
   const coach = coaches.find(c => c.t === lu.coach);
   const cost = all.reduce((s, p) => s + p.price, 0) + (coach?.price || 0);
@@ -138,18 +138,18 @@ export function alternatives(players, coaches, base = {}, main = null) {
     let lu = { formation: sol.formation, start: sol.start, sixth: sol.sixth, bench: sol.bench, captain: sol.captain, coach: sol.coach };
     // ίδια τοποθέτηση με την κύρια σύνθεση: ο multi-turn planner (αν δοθούν μέρες), ώστε οι διαφορές να είναι μόνο στρατηγικής
     if (base.days && base.days.length > 1) { const pt = planTurns(sol.roster, sol.coach, players, coaches, base.days, { mode: s.opts.mode, nSim: base.nSim ?? 200, topK: base.topK ?? 40 }); if (pt) lu = pt.lineup; }
-    out.push({ k: s.k, available: true, status: sol.status, lineup: lu, ...metricsOf(lu, players, coaches, base.budget ?? 100), diff: main ? compare(main, lu, players, coaches, base.budget ?? 100) : null });
+    out.push({ k: s.k, available: true, status: sol.status, lineup: lu, ...metricsOf(lu, players, coaches, base.budget ?? BUDGET), diff: main ? compare(main, lu, players, coaches, base.budget ?? BUDGET) : null });
   }
   return out;
 }
 
-export function metricsOf(lu, players, coaches, budget = 100) {
+export function metricsOf(lu, players, coaches, budget = BUDGET) {
   const r = simulate({ ...lu, formation: 'auto' }, players, coaches, { cap: budget });
   return { expected: r.expected, floor: r.floor, median: r.median, ceiling: r.ceiling, risk: r.risk, exposure: r.exposure, cost: r.cost, budgetLeft: r.budget };
 }
 
 /** σύγκριση δύο lineups: ποιοι μπαίνουν/βγαίνουν/αλλάζουν slot και διαφορές μεγεθών */
-export function compare(a, b, players, coaches, budget = 100) {
+export function compare(a, b, players, coaches, budget = BUDGET) {
   const slotOf = (lu, c) => (c === lu.captain ? 'captain' : lu.start.includes(c) ? 'start' : lu.sixth === c ? 'sixth' : lu.bench.includes(c) ? 'bench' : null);
   const ra = [...a.start, a.sixth, ...a.bench], rb = [...b.start, b.sixth, ...b.bench];
   const players_ = [...new Set([...ra, ...rb])].map(c => ({ c, a: slotOf(a, c), b: slotOf(b, c) })).map(x => ({ ...x, change: !x.a ? 'in' : !x.b ? 'out' : x.a !== x.b ? 'slot' : 'same' }));

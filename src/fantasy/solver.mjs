@@ -9,7 +9,7 @@
 // συνδυασμός θέσεων + προπονητή για κάθε σχηματισμό (max-plus), και branch-and-bound για το όριο ανά ομάδα:
 // αν η λύση έχει > maxPerTeam από μία ομάδα, κάθε έγκυρη λύση αποκλείει κάποιον από αυτούς → διακλάδωση «χωρίς τον i».
 // Αποτέλεσμα: πραγματικό βέλτιστο (status 'optimal'), ή η καλύτερη έγκυρη λύση αν τελειώσει ο χρόνος ('feasible_timeout').
-import { FORMATIONS, POS, ROSTER, OUT } from './rules.mjs';
+import { FORMATIONS, POS, ROSTER, OUT, BUDGET } from './rules.mjs';
 
 export const SOLVER = 'dp-bnb-v1';
 const Z = 2.5631;   // P90 − P10 = 2·1,2816·σ
@@ -170,7 +170,7 @@ function teamViolation(picks, P, cap) {
  */
 export function solve(players, coaches, opts = {}) {
   const t0 = Date.now();
-  const o = { budget: 100, maxPerTeam: 6, mode: 'balanced', formation: 'auto', timeLimitMs: 3000, ...opts };
+  const o = { budget: BUDGET, maxPerTeam: 6, mode: 'balanced', formation: 'auto', timeLimitMs: 3000, ...opts };
   const P = new Map(players.map(p => [p.c, p]));
   o.posOf = Object.fromEntries(players.map(p => [p.c, p.pos]));
   o.lock = new Set(o.lock || []);
@@ -229,7 +229,7 @@ export function solve(players, coaches, opts = {}) {
 
 /** ανεξάρτητος έλεγχος μιας λύσης (χρησιμοποιείται και για το roster του χρήστη) */
 export function validate(sol, players, coaches, opts = {}) {
-  const o = { budget: 100, maxPerTeam: 6, ...opts };
+  const o = { budget: BUDGET, maxPerTeam: 6, ...opts };
   const P = new Map(players.map(p => [p.c, p])), err = [];
   const roster = [...(sol.start || []), sol.sixth, ...(sol.bench || [])].filter(Boolean);
   if (roster.length !== 10) err.push({ k: 'roster_size', n: roster.length });

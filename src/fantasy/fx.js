@@ -42,7 +42,7 @@ if (of) {
   const run = async () => {
     await load();
     of.querySelector('button[type=submit]').disabled = true;
-    const o = { budget: parseFloat(of.elements.budget.value) || 100, risk: of.elements.risk.value, formation: of.elements.formation.value, maxPerTeam: parseInt(of.elements.maxPerTeam.value, 10) || 6 };
+    const o = { budget: parseFloat(of.elements.budget.value) || 110, risk: of.elements.risk.value, formation: of.elements.formation.value, maxPerTeam: parseInt(of.elements.maxPerTeam.value, 10) || 6 };
     setTimeout(() => {
       last = optimize(DATA.players, DATA.coaches, o);
       out.innerHTML = renderLineup(last, ctx());

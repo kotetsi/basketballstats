@@ -7,7 +7,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { tradesAllowed } from '../src/fantasy/rules.mjs';
+import { tradesAllowed, BUDGET } from '../src/fantasy/rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOKEN = String(process.env.TELEGRAM_TOKEN || '').replace(/\s+/g, ''), CHAT = String(process.env.TELEGRAM_CHAT || '').trim();
@@ -96,7 +96,7 @@ if (FANTASY) {
     const lines = [
       `🧮 <b>EuroLeague Fantasy · ${r}η αγωνιστική</b>`,
       unl ? '\n🔓 <b>Ελεύθερες αλλαγές</b> αυτή την αγωνιστική: αλλάζεις και τους 10 παίκτες και τον προπονητή.' : '',
-      `\n<b>Η βέλτιστη σύνθεση</b> (${Number(opt.cost).toFixed(1)}/100 credits${exp ? `, ~${Math.round(exp)} αναμενόμενοι πόντοι` : ''}):`,
+      `\n<b>Η βέλτιστη σύνθεση</b> (${Number(opt.cost).toFixed(1)}/${BUDGET} credits${exp ? `, ~${Math.round(exp)} αναμενόμενοι πόντοι` : ''}):`,
       `© Αρχηγός: ${pl(opt.captain)}`,
       `🏀 Πεντάδα: ${opt.start.filter(c => c !== opt.captain).map(pl).join(', ')}`,
       `6️⃣ 6ος: ${pl(opt.sixth)}`,

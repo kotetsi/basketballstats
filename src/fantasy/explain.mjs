@@ -1,11 +1,11 @@
 // Εξηγήσεις του optimizer: γιατί μπήκε κάθε παίκτης στη θέση του και γιατί δεν μπήκαν οι καλύτεροι που λείπουν.
-import { OUT } from './rules.mjs';
+import { OUT, BUDGET } from './rules.mjs';
 import { playerValue, penalties } from './solver.mjs';
 
 const pct = (arr, v) => (arr.length ? arr.filter(x => x < v).length / arr.length : 0.5);
 
 export function explain(sol, players, coaches, o = {}) {
-  const mode = o.mode || 'balanced', maxPerTeam = o.maxPerTeam ?? 6, budget = o.budget ?? 100;
+  const mode = o.mode || 'balanced', maxPerTeam = o.maxPerTeam ?? 6, budget = o.budget ?? BUDGET;
   const P = new Map(players.map(p => [p.c, p]));
   const exclude = new Set(o.exclude || []), sold = new Set(o.sold || []);
   const pool = players.filter(p => p.opp && !OUT(p.status));

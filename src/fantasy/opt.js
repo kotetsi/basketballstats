@@ -4,7 +4,7 @@ import { planTurns } from './turns.mjs';
 import { explain } from './explain.mjs';
 import { simulate } from './whatif.mjs';
 import { riskScore } from './captain.mjs';
-import { FORMATIONS } from './rules.mjs';
+import { FORMATIONS, BUDGET } from './rules.mjs';
 import { contributions, reasonsFor, sentence, keyFactors, alternatives, compare, sensitivity, lineupCSV } from './insight.mjs';
 import { saveScenario, MAX_SCEN } from './whatif.mjs';
 
@@ -26,7 +26,7 @@ async function init() {
   Object.assign(state, store.get('opt-v2') || {});
   renderControls();
   const pre = X.pre?.[form().mode];
-  if (pre && !state.lock.length && !state.exclude.length && !state.sold.length && +form().budget === 100 && +form().maxPerTeam === 6 && form().formation === 'auto' && !form().coach) { last = pre; show(); } else run();
+  if (pre && !state.lock.length && !state.exclude.length && !state.sold.length && +form().budget === BUDGET && +form().maxPerTeam === 6 && form().formation === 'auto' && !form().coach) { last = pre; show(); } else run();
 }
 const form = () => Object.fromEntries(new FormData(app.querySelector('#optForm')));
 
@@ -52,7 +52,7 @@ function run() {
     if (+fv.maxPerTeam !== mpt) { const el = app.querySelector('#optForm').elements.maxPerTeam; if (el) el.value = mpt; fv.maxPerTeam = String(mpt); state.f = fv; store.set('opt-v2', state); }
     // «pwin»: ο προπονητής της ομάδας με τη μεγαλύτερη πιθανότητα νίκης (σε ισοπαλία ο φθηνότερος)
     const coachPick = fv.coach === 'pwin' ? (D.coaches.filter(c => c.opp).sort((a, b) => (b.pwin ?? 0) - (a.pwin ?? 0) || a.price - b.price)[0]?.t || null) : (fv.coach || null);
-    const o = { budget: +fv.budget || 100, maxPerTeam: mpt, mode: fv.mode, formation: fv.formation, lock: state.lock, exclude: state.exclude, sold: state.sold, coach: coachPick, timeLimitMs: 3000 };
+    const o = { budget: +fv.budget || BUDGET, maxPerTeam: mpt, mode: fv.mode, formation: fv.formation, lock: state.lock, exclude: state.exclude, sold: state.sold, coach: coachPick, timeLimitMs: 3000 };
     const pool = D.players.filter(p => p.opp || o.lock.includes(p.c));
     const sol = solve(pool, D.coaches.filter(c => c.opp), o);
     let plan = null, ex = null;
@@ -65,7 +65,7 @@ function run() {
 
 function metrics(lu, coach) {
   if (!lu) return null;
-  return simulate({ start: lu.start, sixth: lu.sixth, bench: lu.bench, captain: lu.captain, coach, formation: 'auto' }, D.players, D.coaches, { cap: last?.opts?.budget || 100 });
+  return simulate({ start: lu.start, sixth: lu.sixth, bench: lu.bench, captain: lu.captain, coach, formation: 'auto' }, D.players, D.coaches, { cap: last?.opts?.budget || BUDGET });
 }
 
 function show() {

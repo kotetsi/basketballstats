@@ -1,9 +1,10 @@
 // Fantasy Manager Tools: καθαρές συναρτήσεις για σύνθεση, trades, multi-trade optimizer, round planner και alerts.
 // Χρησιμοποιούνται από τον browser (σελίδες) και από τα tests. Κανένα προσωπικό δεδομένο δεν φεύγει από τον browser.
+import { BUDGET } from './rules.mjs';
 import { bestLineup, playerValue, FORMATIONS, POS, ROSTER } from './optimizer.mjs';
 
 export const MAX_PER_TEAM = 6;
-export const CAP = 100;
+export const CAP = BUDGET;
 
 // ---------- metrics
 export const pirPerCredit = (pir, price) => (price > 0 && pir != null ? pir / price : 0);

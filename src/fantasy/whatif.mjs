@@ -1,9 +1,10 @@
 // What-If Simulator: εφαρμόζει αλλαγές σε μια σύνθεση και ξαναϋπολογίζει όλα τα μεγέθη.
 // Floor/median/ceiling του συνόλου: άθροισμα κανονικών κατανομών (σ από P10–P90 κάθε παίκτη), όχι απλό άθροισμα P10 (που θα ήταν υπερβολικά απαισιόδοξο).
+import { BUDGET } from './rules.mjs';
 import { FORMATIONS, ROSTER } from './optimizer.mjs';
 import { riskScore, wb } from './captain.mjs';
 
-export const CAP = 100, MAX_SCEN = 5;
+export const CAP = BUDGET, MAX_SCEN = 5;
 const Z = 1.2816;
 
 const SM = { playing: 1, doubtful: 0.4, injured: 0, rest: 0 };
