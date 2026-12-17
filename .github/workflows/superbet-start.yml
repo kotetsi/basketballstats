@@ -1,0 +1,38 @@
+# Ξεκινά το superbet-matchday.yml στην ώρα του (16:45 Ελλάδα τις καθημερινές, 15:45 το Σαββατοκύριακο· χειμερινή ώρα).
+# Το cron του GitHub αργεί ώρες, γι' αυτό «ξυπνά» όταν τελειώνει κάποια από τις δουλειές παρακάτω και περιμένει την ώρα.
+# Λεπτομέρειες: scripts/superbet-start.mjs
+name: Superbet (εκκίνηση στην ώρα)
+
+on:
+  workflow_run:
+    workflows:
+      - "Ενημέρωση site"
+      - "Ειδοποιήσεις λογαριασμών"
+      - "Social καθημερινά"
+      - "Social: data posts"
+      - "Social: data posts GBL"
+      - "Social (αναρτήσεις τώρα)"
+      - "Superbet αποδόσεις (νικητής)"
+      - "GBL δεδομένα"
+      - "NBA δεδομένα"
+      - "NBA πεντάδες, προβλέψεις, αποδόσεις"
+      - "TikTok: βίντεο ημέρας"
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, sparse-checkout: scripts/superbet-start.mjs, sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/superbet-start.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
