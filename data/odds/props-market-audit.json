@@ -1,96 +1,35 @@
 {
-  "generatedAt": "2026-12-18T19:37:55.659Z",
+  "generatedAt": "2026-12-18T19:46:38.627Z",
   "provider": "oddspapi",
-  "collectorUpdated": "2026-12-18T19:37:54.433Z",
+  "collectorUpdated": "2026-12-18T19:46:37.256Z",
   "collectorUpdatedAgeHours": 0,
-  "lastIngestAt": "2026-12-18T19:37:54.433Z",
+  "lastIngestAt": "2026-12-18T19:46:37.256Z",
   "lastIngestEvents": 0,
   "lastIngestMatched": 0,
-  "latestQuoteUpdated": "2026-12-18T13:18:56.187Z",
-  "latestQuoteAgeHours": 6.32,
-  "upcomingGames": 10,
-  "gamesWithGreekBooks": 10,
-  "greekBookGameQuotes": 12,
-  "gamesWithPlayerProps": 1,
-  "independentGreekPropBookmakers": 2,
-  "totalDistinctPlayerProps": 234,
-  "completeOverUnderPairs": 63,
-  "oneSidedProps": 171,
+  "latestQuoteUpdated": "2026-12-17T10:29:35.801Z",
+  "latestQuoteAgeHours": 33.28,
+  "upcomingGames": 9,
+  "gamesWithGreekBooks": 9,
+  "greekBookGameQuotes": 9,
+  "gamesWithPlayerProps": 0,
+  "independentGreekPropBookmakers": 0,
+  "totalDistinctPlayerProps": 0,
+  "completeOverUnderPairs": 0,
+  "oneSidedProps": 0,
   "bookmakers": [
-    {
-      "feed": "bet365.gr",
-      "brand": "bet365",
-      "games": 1,
-      "props": 171,
-      "complete": 0,
-      "oneSided": 171,
-      "newest": "2026-12-17T18:06:30.593Z",
-      "oldest": "2026-12-17T18:06:30.593Z",
-      "newestAgeHours": 25.52
-    },
-    {
-      "feed": "stoiximan",
-      "brand": "Stoiximan",
-      "games": 1,
-      "props": 63,
-      "complete": 63,
-      "oneSided": 0,
-      "newest": "2026-12-18T08:54:29.481Z",
-      "oldest": "2026-12-18T08:54:29.481Z",
-      "newestAgeHours": 10.72
-    },
     {
       "feed": "superbet.gr",
       "brand": "Superbet",
-      "games": 10,
+      "games": 9,
       "props": 0,
       "complete": 0,
       "oneSided": 0,
-      "newest": "2026-12-18T13:18:56.187Z",
+      "newest": "2026-12-17T10:29:35.801Z",
       "oldest": "2026-12-15T14:47:08.396Z",
-      "newestAgeHours": 6.32
+      "newestAgeHours": 33.28
     }
   ],
   "events": [
-    {
-      "event": "E-18-BAR-VIR",
-      "commence": "2026-12-18T19:45:00Z",
-      "greekBooks": 3,
-      "booksWithProps": 2,
-      "props": 234,
-      "books": [
-        {
-          "feed": "superbet.gr",
-          "brand": "Superbet",
-          "games": 1,
-          "props": 0,
-          "complete": 0,
-          "oneSided": 0,
-          "updated": "2026-12-18T13:18:56.187Z",
-          "ageHours": 6.32
-        },
-        {
-          "feed": "bet365.gr",
-          "brand": "bet365",
-          "games": 1,
-          "props": 171,
-          "complete": 0,
-          "oneSided": 171,
-          "updated": "2026-12-17T18:06:30.593Z",
-          "ageHours": 25.52
-        },
-        {
-          "feed": "stoiximan",
-          "brand": "Stoiximan",
-          "games": 1,
-          "props": 63,
-          "complete": 63,
-          "oneSided": 0,
-          "updated": "2026-12-18T08:54:29.481Z",
-          "ageHours": 10.72
-        }
-      ]
-    },
     {
       "event": "E-19-VIR-MAD",
       "commence": "2026-12-22T19:30:00.000Z",
@@ -106,7 +45,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-17T10:29:35.801Z",
-          "ageHours": 33.14
+          "ageHours": 33.28
         }
       ]
     },
@@ -125,7 +64,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-15T14:47:08.396Z",
-          "ageHours": 76.85
+          "ageHours": 76.99
         }
       ]
     },
@@ -144,7 +83,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-15T18:18:51.631Z",
-          "ageHours": 73.32
+          "ageHours": 73.46
         }
       ]
     },
@@ -163,7 +102,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-17T10:29:35.801Z",
-          "ageHours": 33.14
+          "ageHours": 33.28
         }
       ]
     },
@@ -182,7 +121,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-16T17:38:52.864Z",
-          "ageHours": 49.98
+          "ageHours": 50.13
         }
       ]
     },
@@ -201,7 +140,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-17T10:29:35.801Z",
-          "ageHours": 33.14
+          "ageHours": 33.28
         }
       ]
     },
@@ -220,7 +159,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-17T10:29:35.801Z",
-          "ageHours": 33.14
+          "ageHours": 33.28
         }
       ]
     },
@@ -239,7 +178,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-17T10:29:35.801Z",
-          "ageHours": 33.14
+          "ageHours": 33.28
         }
       ]
     },
@@ -258,7 +197,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-17T10:29:35.801Z",
-          "ageHours": 33.14
+          "ageHours": 33.28
         }
       ]
     }
@@ -283,6 +222,8 @@
     "lastSeen": "2026-12-18T17:35:08.447Z"
   },
   "warnings": [
+    "Δεν βρέθηκαν ελληνικά feeds με Player Props στους προσεχείς αγώνες.",
+    "Η πιο πρόσφατη πραγματική τιμή bookmaker είναι παλιά ή δεν έχει έγκυρη χρονική σήμανση (>12 ώρες).",
     "Η τελευταία εκτέλεση ολοκληρώθηκε χωρίς να φέρει/αντιστοιχίσει νέους αγώνες· το timestamp του collector δεν σημαίνει νέα δεδομένα αγοράς."
   ]
 }
