@@ -122,3 +122,17 @@ test('δημόσιες ειδοποιήσεις push: ομάδα Fantasy (10 κ�
   assert.deepEqual((await (await call('/push/public?ep=' + encodeURIComponent(ep))).json()).topics.f.r, r10);
   assert.equal((await call('/push/public', { method: 'DELETE', body: { endpoint: ep } })).status, 200);
 });
+
+test('χρονομέτρηση Cloudflare: ξεκινά τα σωστά workflows, τίποτα χωρίς token ή για άγνωστο cron', async () => {
+  const { cronDispatch, CRON } = await import('../workers/account/worker.js');
+  const calls = [], f = async (u, o) => { calls.push([u, o]); return new Response(null, { status: 204 }); };
+  assert.deepEqual(await cronDispatch('*/30 * * * *', {}, f), [], 'χωρίς token');
+  assert.deepEqual(await cronDispatch('1 2 3 4 5', { GH_DISPATCH_TOKEN: 't' }, f), [], 'άγνωστο cron');
+  assert.equal(calls.length, 0);
+  assert.deepEqual(await cronDispatch('*/30 * * * *', { GH_DISPATCH_TOKEN: ' tok\n' }, f), [['account-alerts.yml', 204]]);
+  assert.equal(calls[0][0], 'https://api.github.com/repos/kotetsi/basketballstats/actions/workflows/account-alerts.yml/dispatches');
+  assert.equal(calls[0][1].headers.authorization, 'Bearer tok'); assert.deepEqual(JSON.parse(calls[0][1].body), { ref: 'main' });
+  assert.deepEqual(await cronDispatch('45 21 * * 2-5', { GH_DISPATCH_TOKEN: 'tok' }, f), [['update.yml', 204]]);
+  const toml = (await import('node:fs')).readFileSync(new URL('../workers/account/wrangler.toml', import.meta.url), 'utf8');
+  assert.deepEqual(JSON.parse(/crons = (\[.*\])/.exec(toml)[1]).sort(), Object.keys(CRON).sort(), 'ίδια cron στο wrangler.toml και στον κώδικα');
+});
