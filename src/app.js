@@ -766,37 +766,57 @@ function renderCompare(){
 }
 
 // ---- 9. Live scores: straight from the official EuroLeague feed, only while games are on
+// Μία κλήση ανά αγωνιστική (?roundNumber=) δίνει σκορ, δεκάλεπτο, χρόνο και σκορ ανά δεκάλεπτο για όλους τους αγώνες της.
+// Στη σελίδα αγώνα, μία ακόμα κλήση (/{code}) δίνει τους παίκτες: όσο παίζεται ο αγώνας το /stats είναι κενό.
 const LFEED='https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/'+(D.season||'E2026')+'/games';
-const LIVE={};let liveCodes=null,liveT=null;
+const LIVE={};let liveT=null;
 const liveCands=()=>GAMES.filter(g=>{const t=gDate(g[1]).getTime(),n=Date.now();return !g[6]&&n>t-20*60e3&&n<t+5*3600e3;});
-async function liveCodeMap(){if(liveCodes)return liveCodes;try{const c=sessionStorage.getItem('bsLiveCodes');if(c){liveCodes=JSON.parse(c);return liveCodes;}}catch(e){}
-  const j=await fetch(LFEED+'?limit=500',{cache:'no-store'}).then(r=>r.json());liveCodes={};(j.data||[]).forEach(x=>{liveCodes[x.round.round+'|'+x.home.code+'|'+x.away.code]=x.code;});
-  try{sessionStorage.setItem('bsLiveCodes',JSON.stringify(liveCodes));}catch(e){}return liveCodes;}
 async function pollLive(){
   clearTimeout(liveT);const cands=liveCands();
   if(!cands.length||!U.live||!document.querySelector('[data-g]')){liveT=setTimeout(pollLive,5*60e3);return;}
-  try{const map=await liveCodeMap();
-    await Promise.all(cands.map(async g=>{const k=g[0]+'|'+g[2]+'|'+g[3],code=map[k];if(code==null)return;
-      const x=(await fetch(LFEED+'/'+code,{cache:'no-store'}).then(r=>r.json())).data;if(!x)return;
-      LIVE[k]={st:x.status,min:x.minute,rem:x.remainingTime,q:x.quarter,hs:x.home.score,as:x.away.score,hq:x.home.quarters,aq:x.away.quarters,code,t:gDate(g[1]).getTime()};
-      if(document.getElementById('gLive')&&document.getElementById('gTop')?.dataset.g===k)await liveLeaders(k);}));
+  try{const want=new Map(cands.map(g=>[g[0]+'|'+g[2]+'|'+g[3],g]));
+    await Promise.all([...new Set(cands.map(g=>g[0]))].map(async r=>{
+      const j=await fetch(LFEED+'?roundNumber='+r,{cache:'no-store'}).then(x=>x.json());
+      for(const x of j.data||[]){const k=x.round.round+'|'+x.home.code+'|'+x.away.code,g=want.get(k);if(!g)continue;
+        LIVE[k]={...(LIVE[k]||{}),st:x.status,min:x.minute,rem:x.remainingTime,q:x.quarter,hs:x.home.score,as:x.away.score,hq:x.home.quarters,aq:x.away.quarters,code:x.code,t:gDate(g[1]).getTime()};}}));
+    const gt=document.getElementById('gTop'),k=gt&&gt.dataset.g;
+    if(k&&document.getElementById('gLive')&&LIVE[k]&&liveState(LIVE[k])!=='soon'){
+      const x=(await fetch(LFEED+'/'+LIVE[k].code,{cache:'no-store'}).then(r=>r.json())).data;
+      if(x)LIVE[k].pl=[x.home.players||[],x.away.players||[]];}
     applyLive();}catch(e){}
-  liveT=setTimeout(pollLive,Object.values(LIVE).some(v=>v.st!=='result')?30e3:5*60e3);
+  if(document.hidden){addEventListener('visibilitychange',()=>{if(!document.hidden)pollLive();},{once:true});return;}   // σε κρυφή καρτέλα σταματά, συνεχίζει μόλις ξαναφανεί
+  liveT=setTimeout(pollLive,Object.values(LIVE).some(v=>liveState(v)==='live')?20e3:Object.values(LIVE).some(v=>v.st!=='result')?60e3:5*60e3);
 }
 function liveState(v){if(!v)return null;if(v.st==='result')return 'final';if(Date.now()>=v.t&&((v.hs||0)+(v.as||0)>0||!/confirm|schedul/i.test(v.st||'')))return 'live';return 'soon';}
 function liveLabel(v){const s=liveState(v);if(s==='final')return U.live.final;if(s==='soon')return U.live.soon;
-  const q=+v.q;return U.live.live+(q?' · '+(q>4?U.live.ot:fm(U.live.q,{n:q})):'')+(v.rem&&v.rem!=='00:00'?' '+v.rem:'');}
-function applyLive(){document.querySelectorAll('[data-g]').forEach(el=>{const v=LIVE[el.dataset.g];let b=el.querySelector(':scope > .lv');if(!v){if(b)b.remove();return;}
+  const q=+v.q;if(q===2&&v.rem==='00:00')return U.live.ht;
+  return U.live.live+(q?' · '+(q>4?U.live.ot:fm(U.live.q,{n:q})):'')+(v.rem&&v.rem!=='00:00'?' '+v.rem:'');}
+function liveShort(v){const q=+v.q;if(q===2&&v.rem==='00:00')return U.live.ht;return (q?(q>4?U.live.ot:fm(U.live.q,{n:q})):U.live.live)+(v.rem&&v.rem!=='00:00'?' · '+v.rem:'');}
+function applyLive(){document.querySelectorAll('[data-g]').forEach(el=>{const v=LIVE[el.dataset.g];
+  // «Οι αγώνες σήμερα» / πρόγραμμα: το σκορ μπαίνει στη θέση της εκτίμησης, με κόκκινη τελεία όσο παίζεται
+  if(el.classList.contains('tdg')){const r=el.querySelector('.tdr');if(!v||!r)return;const s=liveState(v);if(s==='soon')return;
+    el.classList.toggle('tdislive',s==='live');el.querySelectorAll('.tvch,.tdan').forEach(x=>{x.style.display=s==='final'?'none':'';});
+    r.innerHTML=s==='live'?'<b class="tdlive">'+(v.hs||0)+'-'+(v.as||0)+'</b><small class="tdls"><i class="ldot"></i> '+hx(liveShort(v))+'</small>':'<b class="tdfin">'+(v.hs||0)+'-'+(v.as||0)+'</b><small>'+hx(U.live.final)+'</small>';return;}
+  // σελίδα αγώνα: το μεγάλο νούμερο στη μέση γίνεται το live σκορ (αντί για την εκτίμηση), με δεκάλεπτο και χρόνο από κάτω
+  if(el.id==='gTop'){const ps=el.querySelector('.gmid .pscore');if(!v||!ps)return;const s=liveState(v);if(s==='soon')return;
+    el.classList.toggle('gislive',s==='live');el.classList.add('ghaslive');
+    if(s==='live'&&!el.dataset.up){const h1=el.closest('article')?.querySelector('h1');if(h1){h1.after(el);document.getElementById('gLive')&&el.after(document.getElementById('gLive'));el.dataset.up=1;}}   // όσο παίζεται, το σκορ ανεβαίνει αμέσως κάτω από τον τίτλο
+    ps.innerHTML='<b>'+(v.hs||0)+' – '+(v.as||0)+'</b><span class="rk">'+(s==='live'?'<i class="ldot"></i> ':'')+hx(liveLabel(v))+'</span>';return;}
+  let b=el.querySelector(':scope > .lv');if(!v){if(b)b.remove();return;}
   if(!b){b=document.createElement('div');b.className='lv';el.appendChild(b);}const s=liveState(v);b.className='lv '+s;
   b.innerHTML=(s==='live'?'<i></i>':'')+'<span>'+hx(liveLabel(v))+'</span>'+(s!=='soon'?'<b>'+(v.hs||0)+' – '+(v.as||0)+'</b>':'');});
   const gl=document.getElementById('gLive'),gt=document.getElementById('gTop');if(gl&&gt){const v=LIVE[gt.dataset.g];if(v&&liveState(v)!=='soon'){gl.hidden=false;
-    const qn=['q1','q2','q3','q4','ot1','ot2','ot3'].filter(k=>v.hq&&(v.hq[k]!=null||v.aq[k]!=null));const [,h,a]=gt.dataset.g.split('|');
-    gl.querySelector('.lq').innerHTML=qn.length?'<table><thead><tr><th></th>'+qn.map(k=>'<th>'+k.toUpperCase()+'</th>').join('')+'<th></th></tr></thead><tbody><tr><td class="l">'+crest(h)+'</td>'+qn.map(k=>'<td>'+(v.hq[k]??'')+'</td>').join('')+'<td><b>'+(v.hs||0)+'</b></td></tr><tr><td class="l">'+crest(a)+'</td>'+qn.map(k=>'<td>'+(v.aq[k]??'')+'</td>').join('')+'<td><b>'+(v.as||0)+'</b></td></tr></tbody></table>':'';}}}
-async function liveLeaders(k){const v=LIVE[k],gl=document.getElementById('gLive');if(!v||!gl)return;
-  try{const j=await fetch(LFEED+'/'+v.code+'/stats',{cache:'no-store'}).then(r=>r.json());
-    const side=t=>(t&&t.players||[]).map(p=>({c:p.player.person.code,n:nice(p.player.person.name),s:p.stats})).filter(o=>o.s&&o.s.timePlayed>0).sort((a,b)=>b.s.valuation-a.s.valuation).slice(0,3);
-    const [,h,a]=k.split('|');const li=(c,arr)=>'<div><h3>'+crest(c)+' '+hx(tName(c))+'</h3>'+arr.map(o=>'<div class="lr"><a href="'+pUrl(o.c)+'">'+hx(o.n)+'</a><span>'+o.s.points+' '+U.live.pts+' · '+o.s.totalRebounds+' '+U.live.reb+' · '+o.s.assistances+' '+U.live.ast+' · <b>'+o.s.valuation+'</b> PIR</span></div>').join('')+'</div>';
-    gl.querySelector('.ll').innerHTML='<h3 class="llh">'+U.live.leaders+'</h3><div class="gcols">'+li(h,side(j.local))+li(a,side(j.road))+'</div>';}catch(e){}}
+    const qn=['q1','q2','q3','q4','ot1','ot2','ot3'].filter((k,i)=>v.hq&&(i<4||v.hq[k]!=null||v.aq[k]!=null));const [,h,a]=gt.dataset.g.split('|'),cur=+v.q||0;
+    const qc=(k,i)=>liveState(v)==='live'&&i===cur-1?' class="lqnow"':'',qv=(o,k,i)=>(cur&&i>=cur&&liveState(v)==='live')?'':(o[k]??'');
+    gl.querySelector('.lq').innerHTML=qn.length?'<table><thead><tr><th></th>'+qn.map((k,i)=>'<th'+qc(k,i)+'>'+(i<4?k.toUpperCase():'OT'+(i-3))+'</th>').join('')+'<th></th></tr></thead><tbody><tr><td class="l">'+crest(h)+'</td>'+qn.map((k,i)=>'<td'+qc(k,i)+'>'+qv(v.hq,k,i)+'</td>').join('')+'<td><b>'+(v.hs||0)+'</b></td></tr><tr><td class="l">'+crest(a)+'</td>'+qn.map((k,i)=>'<td'+qc(k,i)+'>'+qv(v.aq,k,i)+'</td>').join('')+'<td><b>'+(v.as||0)+'</b></td></tr></tbody></table>':'';
+    if(v.pl)liveBox(gl,v,h,a);}}}
+// box score όλων των παικτών που έχουν αγωνιστεί (με έντονα όσοι είναι στο παρκέ), ταξινομημένοι κατά PIR
+function liveBox(gl,v,h,a){const mm=t=>{t=+t||0;return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
+  const rows=arr=>arr.filter(p=>p.stats&&p.stats.timePlayed>0).sort((x,y)=>(y.stats.valuation||0)-(x.stats.valuation||0)).map(p=>{const s=p.stats;
+    return '<tr'+(p.isPlaying&&liveState(v)==='live'?' class="lbon"':'')+'><td class="l"><a href="'+pUrl(p.code)+'">'+hx(nice(p.name||''))+'</a></td><td>'+mm(s.timePlayed)+'</td><td>'+(s.points||0)+'</td><td>'+(s.totalRebounds||0)+'</td><td>'+(s.assists??s.assistances??0)+'</td><td><b>'+(s.valuation||0)+'</b></td></tr>';}).join('');
+  const L=U.live,tb=(c,arr)=>{const r=rows(arr);return r?'<div class="lbx"><h3>'+crest(c)+' '+hx(tName(c))+'</h3><div class="tbl"><table><thead><tr><th class="l">'+hx(L.pl||'')+'</th><th>'+hx(L.mn||'')+'</th><th>'+hx(L.pts)+'</th><th>'+hx(L.reb)+'</th><th>'+hx(L.ast)+'</th><th>PIR</th></tr></thead><tbody>'+r+'</tbody></table></div></div>':'';};
+  const html=tb(h,v.pl[0])+tb(a,v.pl[1]);
+  gl.querySelector('.ll').innerHTML=html?'<h3 class="llh">'+hx(L.box||L.leaders)+'</h3><div class="gcols">'+html+'</div>':'';}
 // ---- router (each page says which view it is)
 const VIEW=document.body.dataset.view, VID=document.body.dataset.id;
 function show(v){

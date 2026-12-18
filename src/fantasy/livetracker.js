@@ -64,10 +64,13 @@ async function poll() {
         const frac = st === 'final' ? 1 : st === 'live' ? Math.min(1, ((Math.min(q, 4) - 1) * 600 + (600 - left)) / 2400) : 0;
         setGame(g.h, g.a, st, x.home?.score, x.away?.score, frac, g.id, g.day, { q, rem: x.remainingTime, ot: q > 4 });
         if (st !== 'scheduled') {
-          const s = await fetch(FEED + '/' + code + '/stats', { cache: 'no-store' }).then(r => r.json());
-          for (const side of [s.local, s.road]) for (const pl of side?.players || []) {
-            const c = pl.player?.person?.code, v = pl.stats; if (!c || !v) continue;
-            LIVE.box[c] = { min: (v.timePlayed || 0) / 60, pir: v.valuation || 0, pts: v.points || 0, reb: v.totalRebounds || 0, ast: v.assistances || 0, stl: v.steals || 0, blk: v.blocksFavour || 0, tov: v.turnovers || 0, fgm2: v.fieldGoalsMade2 || 0, fga2: v.fieldGoalsAttempted2 || 0, fgm3: v.fieldGoalsMade3 || 0, fga3: v.fieldGoalsAttempted3 || 0, ftm: v.freeThrowsMade || 0, fta: v.freeThrowsAttempted || 0, pf: v.foulsCommited || 0 };
+          // όσο παίζεται ο αγώνας το /stats έρχεται κενό· οι παίκτες με τα live στατιστικά είναι στο ίδιο το /{code} (x.home/away.players)
+          const s = st === 'final' ? await fetch(FEED + '/' + code + '/stats', { cache: 'no-store' }).then(r => r.json()).catch(() => ({})) : {};
+          const fromStats = [s.local, s.road].flatMap(side => (side?.players || []).map(pl => [pl.player?.person?.code, pl.stats]));
+          const rows = fromStats.length ? fromStats : [x.home, x.away].flatMap(side => (side?.players || []).map(pl => [pl.code, pl.stats]));
+          for (const [c, v] of rows) {
+            if (!c || !v) continue;
+            LIVE.box[c] = { min: (v.timePlayed || 0) / 60, pir: v.valuation || 0, pts: v.points || 0, reb: v.totalRebounds || 0, ast: v.assistances ?? v.assists ?? 0, stl: v.steals || 0, blk: v.blocksFavour || 0, tov: v.turnovers || 0, fgm2: v.fieldGoalsMade2 || 0, fga2: v.fieldGoalsAttempted2 || 0, fgm3: v.fieldGoalsMade3 || 0, fga3: v.fieldGoalsAttempted3 || 0, ftm: v.freeThrowsMade || 0, fta: v.freeThrowsAttempted || 0, pf: v.foulsCommited || 0 };
           }
         }
       }));
