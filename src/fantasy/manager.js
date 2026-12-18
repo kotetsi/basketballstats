@@ -25,7 +25,7 @@ const team = () => S.teams[S.active];
 const UNL = () => !Number.isFinite(tradesAllowed(D.round));
 const trLeft = t => (UNL() ? 11 : (t.transfers ?? 4));
 const rosterOf = t => t.roster.map(c => P.get(c)).filter(Boolean);
-const save = () => store.set(S);
+const save = () => { store.set(S); dispatchEvent(new Event('fmt:save')); };   // το 🔔 (notify.js) ενημερώνει τη συνδρομή της ομάδας
 const todayTurn = () => { const d = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Athens' }); const i = D.days.indexOf(d); return i >= 0 ? i : D.days[0] > d ? 0 : D.days.length - 1; };
 const pName = c => esc(P.get(c)?.dn || c);
 const pLink = c => { const p = P.get(c); return p ? `<a href="${X.base}${p.s}/">${esc(p.dn)}</a>` : esc(c); };

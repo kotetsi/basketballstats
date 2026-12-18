@@ -30,3 +30,39 @@ test('επιλογές: picks για όλους όσοι τα θέλουν, τρ
   assert.deepEqual(k({ p: 1, t: 'OLY', i: 1, s: 0 }), ['inj', 'pick']);
   assert.deepEqual(k({ p: 0, t: 'OLY', i: 0, s: 0 }), []);
 });
+
+// ---- ομάδα Fantasy δημόσιας συνδρομής (πραγματικά δεδομένα του build, αν υπάρχουν)
+import fs from 'node:fs';
+import { fantasyAlerts, FX_LOCK_H } from '../scripts/public-alerts.mjs';
+import { optimize } from '../src/fantasy/optimizer.mjs';
+import { lineupFor } from '../src/account/alerts.mjs';
+const PF = new URL('../dist/api/fantasy/projections/latest.json', import.meta.url), HASP = fs.existsSync(PF);
+const NOW = Date.parse('2026-11-16T12:00:00Z');
+function fxOf(PD) {
+  const o = optimize(PD.players, PD.coaches, { risk: 'ceiling' });
+  return { r: o.roster.map(x => x.c ?? x), c: o.captain?.c ?? o.captain, k: o.coach?.t ?? null, b: null, x: 'ceiling', m: 'auto' };
+}
+
+test('ομάδα Fantasy: εκτός βασικός → ειδοποίηση με αντικαταστάτη, κλειδί fx: και χωρίς προτάσεις αλλαγών', { skip: !HASP }, () => {
+  const PD = JSON.parse(fs.readFileSync(PF)), f = fxOf(PD), P = new Map(PD.players.map(p => [p.c, p]));
+  const lu = lineupFor({ roster: f.r, captain: f.c }, P), victim = lu.start.find(c => c !== lu.captain);
+  P.get(victim).status = 'injured';
+  const A = fantasyAlerts(f, { ...PD, deadline: new Date(NOW + 40 * 36e5).toISOString() }, [], { lang: 'el', now: NOW, base: 'https://x' });
+  const inj = A.filter(a => a.kind === 'fx-injury');
+  assert.equal(inj.length, 1); assert.equal(inj[0].key, `fx:${PD.round}|ruled_out|${victim}`);
+  assert.match(inj[0].text, /Πρόταση αντικατάστασης/); assert.equal(inj[0].url, 'https://x/fantasy/manager/');
+  assert.ok(!A.some(a => a.kind === 'fx-swap' || a.kind === 'fx-lock'), 'όχι αλλαγές, όχι υπενθύμιση 40 ώρες πριν');
+});
+
+test(`ομάδα Fantasy: υπενθύμιση έως ${FX_LOCK_H} ώρες πριν κλειδώσει, με πόσους εκτός/αμφίβολους`, { skip: !HASP }, () => {
+  const PD = JSON.parse(fs.readFileSync(PF)), f = fxOf(PD), P = new Map(PD.players.map(p => [p.c, p]));
+  const lu = lineupFor({ roster: f.r, captain: f.c }, P), victim = lu.start.find(c => c !== lu.captain);
+  P.get(victim).status = 'injured';
+  const at = h => fantasyAlerts(f, { ...PD, deadline: new Date(NOW + h * 36e5).toISOString() }, [], { lang: 'el', now: NOW });
+  const lock = at(5).find(a => a.kind === 'fx-lock');
+  assert.ok(lock); assert.equal(lock.key, `fx:${PD.round}|lock`);
+  assert.match(lock.text, /κλείνει σε 5 ώρες/); assert.match(lock.text, /Εκτός ή αμφίβολοι στην ομάδα σου: 1\./);
+  assert.ok(!at(7).some(a => a.kind === 'fx-lock'));
+  assert.deepEqual(at(-1), [], 'ο γύρος έκλεισε');
+  assert.deepEqual(fantasyAlerts(null, PD), []); assert.deepEqual(fantasyAlerts({ r: ['x'] }, PD), []);
+});

@@ -108,3 +108,17 @@ test('δημόσιες ειδοποιήσεις push: εγγραφή χωρίς 
   assert.equal(env.DB.raw.prepare('SELECT COUNT(*) n FROM push_subs WHERE endpoint = ?').get(ep).n, 0);
   assert.equal((await (await call('/push/public?ep=' + encodeURIComponent(ep))).json()).topics, null);
 });
+
+test('δημόσιες ειδοποιήσεις push: ομάδα Fantasy (10 κωδικοί) χωρίς λογαριασμό, με έλεγχο τιμών', async () => {
+  const ep = 'https://fcm.googleapis.com/fcm/send/pub-fx', r10 = Array.from({ length: 10 }, (_, i) => String(10000 + i));
+  const post = async topics => call('/push/public', { method: 'POST', body: { endpoint: ep, lang: 'el', topics } });
+  assert.equal((await post({ f: { r: r10.slice(0, 9) } })).status, 400, '9 παίκτες: όχι ομάδα, άρα τίποτα επιλεγμένο');
+  assert.equal((await post({ f: { r: [...r10.slice(0, 9), r10[0]] } })).status, 400, 'διπλός παίκτης');
+  assert.equal((await post({ f: { r: [...r10.slice(0, 9), '<x>'] } })).status, 400, 'άκυρος κωδικός');
+  let r = await (await post({ f: { r: r10, c: '10003', k: 'OLY', b: '2.345', x: 'safe', m: '3-2', evil: 1 } })).json();
+  assert.deepEqual(r.topics, { p: 0, t: null, i: 0, s: 0, f: { r: r10, c: '10003', k: 'OLY', b: 2.3, x: 'safe', m: '3-2' } }, 'μόνο ομάδα Fantasy αρκεί');
+  r = await (await post({ p: 1, f: { r: r10, c: '99999', k: 'oly', b: 'x', x: 'y', m: '<b>' } })).json();
+  assert.deepEqual(r.topics.f, { r: r10, c: null, k: null, b: null, x: 'ceiling', m: 'auto' }, 'αρχηγός εκτός ομάδας και άκυρες ρυθμίσεις → προεπιλογές');
+  assert.deepEqual((await (await call('/push/public?ep=' + encodeURIComponent(ep))).json()).topics.f.r, r10);
+  assert.equal((await call('/push/public', { method: 'DELETE', body: { endpoint: ep } })).status, 200);
+});
