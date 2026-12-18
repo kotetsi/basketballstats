@@ -1,96 +1,57 @@
 {
-  "generatedAt": "2026-12-18T19:29:31.305Z",
+  "generatedAt": "2026-12-18T19:37:55.659Z",
   "provider": "oddspapi",
-  "collectorUpdated": "2026-12-18T19:29:30.141Z",
+  "collectorUpdated": "2026-12-18T19:37:54.433Z",
   "collectorUpdatedAgeHours": 0,
-  "lastIngestAt": "2026-12-18T19:29:30.141Z",
+  "lastIngestAt": "2026-12-18T19:37:54.433Z",
   "lastIngestEvents": 0,
   "lastIngestMatched": 0,
-  "latestQuoteUpdated": "2026-12-18T18:48:59.443Z",
-  "latestQuoteAgeHours": 0.68,
-  "upcomingGames": 12,
-  "gamesWithGreekBooks": 12,
-  "greekBookGameQuotes": 18,
-  "gamesWithPlayerProps": 3,
+  "latestQuoteUpdated": "2026-12-18T13:18:56.187Z",
+  "latestQuoteAgeHours": 6.32,
+  "upcomingGames": 10,
+  "gamesWithGreekBooks": 10,
+  "greekBookGameQuotes": 12,
+  "gamesWithPlayerProps": 1,
   "independentGreekPropBookmakers": 2,
-  "totalDistinctPlayerProps": 685,
-  "completeOverUnderPairs": 195,
-  "oneSidedProps": 490,
+  "totalDistinctPlayerProps": 234,
+  "completeOverUnderPairs": 63,
+  "oneSidedProps": 171,
   "bookmakers": [
     {
       "feed": "bet365.gr",
       "brand": "bet365",
-      "games": 3,
-      "props": 490,
+      "games": 1,
+      "props": 171,
       "complete": 0,
-      "oneSided": 490,
-      "newest": "2026-12-18T16:00:54.583Z",
+      "oneSided": 171,
+      "newest": "2026-12-17T18:06:30.593Z",
       "oldest": "2026-12-17T18:06:30.593Z",
-      "newestAgeHours": 3.48
+      "newestAgeHours": 25.52
     },
     {
       "feed": "stoiximan",
       "brand": "Stoiximan",
-      "games": 3,
-      "props": 195,
-      "complete": 195,
+      "games": 1,
+      "props": 63,
+      "complete": 63,
       "oneSided": 0,
-      "newest": "2026-12-18T17:31:59.197Z",
+      "newest": "2026-12-18T08:54:29.481Z",
       "oldest": "2026-12-18T08:54:29.481Z",
-      "newestAgeHours": 1.96
+      "newestAgeHours": 10.72
     },
     {
       "feed": "superbet.gr",
       "brand": "Superbet",
-      "games": 12,
+      "games": 10,
       "props": 0,
       "complete": 0,
       "oneSided": 0,
-      "newest": "2026-12-18T18:48:59.443Z",
+      "newest": "2026-12-18T13:18:56.187Z",
       "oldest": "2026-12-15T14:47:08.396Z",
-      "newestAgeHours": 0.68
+      "newestAgeHours": 6.32
     }
   ],
   "events": [
-    {
-      "event": "E-18-BAS-PRS",
-      "commence": "2026-12-18T19:30:00Z",
-      "greekBooks": 3,
-      "booksWithProps": 2,
-      "props": 213,
-      "books": [
-        {
-          "feed": "superbet.gr",
-          "brand": "Superbet",
-          "games": 1,
-          "props": 0,
-          "complete": 0,
-          "oneSided": 0,
-          "updated": "2026-12-18T18:38:54.704Z",
-          "ageHours": 0.84
-        },
-        {
-          "feed": "bet365.gr",
-          "brand": "bet365",
-          "games": 1,
-          "props": 149,
-          "complete": 0,
-          "oneSided": 149,
-          "updated": "2026-12-18T16:00:54.583Z",
-          "ageHours": 3.48
-        },
-        {
-          "feed": "stoiximan",
-          "brand": "Stoiximan",
-          "games": 1,
-          "props": 64,
-          "complete": 64,
-          "oneSided": 0,
-          "updated": "2026-12-18T16:13:50.385Z",
-          "ageHours": 3.26
-        }
-      ]
-    },
     {
       "event": "E-18-BAR-VIR",
       "commence": "2026-12-18T19:45:00Z",
@@ -106,7 +67,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-18T13:18:56.187Z",
-          "ageHours": 6.18
+          "ageHours": 6.32
         },
         {
           "feed": "bet365.gr",
@@ -116,7 +77,7 @@
           "complete": 0,
           "oneSided": 171,
           "updated": "2026-12-17T18:06:30.593Z",
-          "ageHours": 25.38
+          "ageHours": 25.52
         },
         {
           "feed": "stoiximan",
@@ -126,46 +87,7 @@
           "complete": 63,
           "oneSided": 0,
           "updated": "2026-12-18T08:54:29.481Z",
-          "ageHours": 10.58
-        }
-      ]
-    },
-    {
-      "event": "E-18-RED-BES",
-      "commence": "2026-12-18T19:30:00Z",
-      "greekBooks": 3,
-      "booksWithProps": 2,
-      "props": 238,
-      "books": [
-        {
-          "feed": "superbet.gr",
-          "brand": "Superbet",
-          "games": 1,
-          "props": 0,
-          "complete": 0,
-          "oneSided": 0,
-          "updated": "2026-12-18T18:48:59.443Z",
-          "ageHours": 0.68
-        },
-        {
-          "feed": "bet365.gr",
-          "brand": "bet365",
-          "games": 1,
-          "props": 170,
-          "complete": 0,
-          "oneSided": 170,
-          "updated": "2026-12-18T16:00:54.532Z",
-          "ageHours": 3.48
-        },
-        {
-          "feed": "stoiximan",
-          "brand": "Stoiximan",
-          "games": 1,
-          "props": 68,
-          "complete": 68,
-          "oneSided": 0,
-          "updated": "2026-12-18T17:31:59.197Z",
-          "ageHours": 1.96
+          "ageHours": 10.72
         }
       ]
     },
@@ -184,7 +106,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-17T10:29:35.801Z",
-          "ageHours": 33
+          "ageHours": 33.14
         }
       ]
     },
@@ -203,7 +125,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-15T14:47:08.396Z",
-          "ageHours": 76.71
+          "ageHours": 76.85
         }
       ]
     },
@@ -222,7 +144,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-15T18:18:51.631Z",
-          "ageHours": 73.18
+          "ageHours": 73.32
         }
       ]
     },
@@ -241,7 +163,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-17T10:29:35.801Z",
-          "ageHours": 33
+          "ageHours": 33.14
         }
       ]
     },
@@ -260,7 +182,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-16T17:38:52.864Z",
-          "ageHours": 49.84
+          "ageHours": 49.98
         }
       ]
     },
@@ -279,7 +201,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-17T10:29:35.801Z",
-          "ageHours": 33
+          "ageHours": 33.14
         }
       ]
     },
@@ -298,7 +220,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-17T10:29:35.801Z",
-          "ageHours": 33
+          "ageHours": 33.14
         }
       ]
     },
@@ -317,7 +239,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-17T10:29:35.801Z",
-          "ageHours": 33
+          "ageHours": 33.14
         }
       ]
     },
@@ -336,7 +258,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-17T10:29:35.801Z",
-          "ageHours": 33
+          "ageHours": 33.14
         }
       ]
     }
