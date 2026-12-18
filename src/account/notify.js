@@ -32,7 +32,9 @@ const dlg = document.createElement('dialog'); dlg.className = 'accdlg'; document
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
 let teams = null, cur = null;
-async function sub() { if (!ok) return null; const reg = await navigator.serviceWorker.ready; return reg.pushManager.getSubscription(); }
+// το service worker μπορεί να μην εγγραφεί ποτέ (ιδιωτική περιήγηση, browsers εφαρμογών): χωρίς όριο το 🔔 θα «κολλούσε» σιωπηλά
+const ready = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('sw')), 6000))]);
+async function sub() { if (!ok) return null; const reg = await ready(); return reg.pushManager.getSubscription(); }
 async function open() {
   if (!teams) teams = await fetch(BASE + 'assets/data.json').then(r => r.json()).then(d => Object.entries(d.teams || {}).map(([c, t]) => [c, t[IDX] || t[0]]).sort((a, b) => a[1].localeCompare(b[1]))).catch(() => []);
   const s = await sub().catch(() => null);
@@ -59,7 +61,7 @@ dlg.addEventListener('click', async e => {
     if (ios) return msg(L.ios);
     if ((await Notification.requestPermission()) !== 'granted') return msg(L.denied);
     const cfg = await j('/config'), key = Uint8Array.from(atob(cfg.vapid.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((cfg.vapid.length + 3) % 4)), c => c.charCodeAt(0));
-    const reg = await navigator.serviceWorker.ready;
+    const reg = await ready();
     const s = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
     const saved = await j('/push/public', 'POST', { endpoint: s.endpoint, lang: LG, topics });
     if (topics.t) try { localStorage.setItem('bsMyTeam', topics.t); } catch { }
