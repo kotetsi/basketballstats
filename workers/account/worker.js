@@ -116,7 +116,26 @@ async function tgEnsureWebhook(env, origin) {
   if (r.ok) await env.DB.prepare("INSERT OR REPLACE INTO config (k, v) VALUES ('tg_hook', ?)").bind(want).run();
 }
 
+// ---------- χρονομέτρηση από το Cloudflare (cron του worker): το GitHub καθυστερεί/παραλείπει τα δικά του προγραμματισμένα,
+// οπότε ο worker «ξεκινά» τα workflows στην ώρα τους μέσω workflow_dispatch. Χωρίς GH_DISPATCH_TOKEN δεν κάνει τίποτα.
+//   κάθε 30': ειδοποιήσεις (υπενθύμιση πριν κλειδώσει η αγωνιστική, τραυματίες ομάδας Fantasy κ.λπ.)
+//   Τρίτη–Παρασκευή 21:45 και 22:45 UTC (23:45 / 00:45 ώρα Ελλάδας τον χειμώνα): ενημέρωση site μετά τους αγώνες → τελικά σκορ
+//   το ίδιο βράδυ (μετά την ενημέρωση τρέχουν αυτόματα οι ειδοποιήσεις, workflow_run)
+export const CRON = { '*/30 * * * *': ['account-alerts.yml'], '45 21 * * 2-5': ['update.yml'], '45 22 * * 2-5': ['update.yml'] };
+export async function cronDispatch(cron, env, f = fetch) {
+  const tok = String(env.GH_DISPATCH_TOKEN || '').trim(), files = CRON[cron] || [], out = [];
+  if (!tok || !files.length) return out;
+  const repo = env.GH_REPO || 'kotetsi/basketballstats';
+  for (const wf of files) {
+    const r = await f(`https://api.github.com/repos/${repo}/actions/workflows/${wf}/dispatches`, { method: 'POST', headers: { authorization: `Bearer ${tok}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'bs-account-cron', 'content-type': 'application/json' }, body: JSON.stringify({ ref: 'main' }) });
+    out.push([wf, r.status]);
+    if (r.status !== 204) console.log('cron dispatch', wf, r.status, (await r.text().catch(() => '')).slice(0, 200));
+  }
+  return out;
+}
+
 export default {
+  async scheduled(ev, env, ctx) { ctx.waitUntil(cronDispatch(ev.cron, env).catch(e => console.log('cron', e.message))); },
   async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname, h = cors(req, env);
     if (p === '/billing/webhook' && req.method === 'POST') return paddleWebhook(req, env);

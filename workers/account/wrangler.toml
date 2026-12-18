@@ -10,6 +10,10 @@ FB_APP_ID = "1450163443756295"
 TELEGRAM_BOT = "eubasketball_bot"
 GOOGLE_CLIENT_ID = ""                 # το συμπληρώνει το workflow από το site.config.json (account.googleClientId)
 
+# χρονομέτρηση (δωρεάν): δες CRON στο worker.js. Ώρες σε UTC.
+[triggers]
+crons = ["*/30 * * * *", "45 21 * * 2-5", "45 22 * * 2-5"]
+
 [[d1_databases]]
 binding = "DB"
 database_name = "bs-account"

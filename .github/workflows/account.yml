@@ -36,6 +36,7 @@ jobs:
         env:
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           FB_SECRET: ${{ secrets.META_APP_SECRET }}
+          GH_DISPATCH: ${{ secrets.GH_DISPATCH_TOKEN }}
         run: |
           set -e
           # το κλειδί μπορεί να επικολλήθηκε με κενά, αλλαγή γραμμής ή εισαγωγικά
@@ -63,6 +64,8 @@ jobs:
           $W deploy | tee deploy.log
           if [ -n "$TG_TOKEN" ]; then printf '%s' "$TG_TOKEN" | tr -d '[:space:]' | $W secret put TELEGRAM_BOT_TOKEN; fi
           if [ -n "$FB_SECRET" ]; then printf '%s' "$FB_SECRET" | tr -d '[:space:]' | $W secret put FB_APP_SECRET; fi
+          # χρονομέτρηση από το Cloudflare: token του GitHub μόνο με δικαίωμα Actions (read & write) σε αυτό το repo
+          if [ -n "$GH_DISPATCH" ]; then printf '%s' "$GH_DISPATCH" | tr -d '[:space:]' | $W secret put GH_DISPATCH_TOKEN; echo "Χρονομέτρηση: ενεργή"; else echo "Χρονομέτρηση: λείπει το secret GH_DISPATCH_TOKEN, ο cron δεν κάνει τίποτα"; fi
           URL=$(grep -oE 'https://bs-account\.[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
           echo "URL=$URL" >> "$GITHUB_ENV"
       - name: Διεύθυνση στο site.config.json
