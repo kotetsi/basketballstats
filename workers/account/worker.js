@@ -79,6 +79,15 @@ function cleanPrefs(p, old = {}) {
   return { lang: LANGS.includes(p?.lang) ? p.lang : old.lang || 'el', kinds: Object.fromEntries(['injury', 'captain', 'swap', 'lock', 'fav'].map(x => [x, k[x] !== false])), email: !!p?.email };
 }
 
+// ---------- ομάδα Fantasy μιας δημόσιας συνδρομής: μόνο κωδικοί παικτών/ομάδας και ρυθμίσεις του Manager, τίποτα προσωπικό
+export function pubFantasy(f) {
+  if (!f || typeof f !== 'object' || !Array.isArray(f.r) || f.r.length !== 10) return null;
+  const r = f.r.map(String);
+  if (!r.every(c => /^[A-Za-z0-9]{3,12}$/.test(c)) || new Set(r).size !== 10) return null;
+  const b = f.b == null || f.b === '' || !Number.isFinite(+f.b) ? null : Math.round(Math.min(100, Math.max(-100, +f.b)) * 10) / 10;
+  return { r, c: r.includes(String(f.c)) ? String(f.c) : null, k: /^[A-Z]{2,4}$/.test(f.k || '') ? f.k : null, b, x: f.x === 'safe' ? 'safe' : 'ceiling', m: /^[\w-]{1,12}$/.test(f.m || '') ? f.m : 'auto' };
+}
+
 // ---------- Web Push χωρίς περιεχόμενο: στέλνουμε μόνο «ξύπνα» (VAPID)· το service worker φέρνει το κείμενο από /push/pending
 export async function vapidKeys(db) {
   const r = await db.prepare("SELECT v FROM config WHERE k = 'vapid'").first();
@@ -163,7 +172,9 @@ export default {
         }
         const lang = ['el', 'en', 'es', 'sr', 'tr'].includes(b.lang) ? b.lang : 'el', t = b.topics || {};
         const topics = { p: t.p ? 1 : 0, t: /^[A-Z]{2,4}$/.test(t.t || '') ? t.t : null, i: t.i ? 1 : 0, s: t.s ? 1 : 0 };
-        if (!topics.p && !(topics.t && (topics.i || topics.s))) return R({ error: 'no_topics' }, 400);
+        const fx = pubFantasy(t.f);                                       // η ομάδα του στο Fantasy (10 παίκτες): τραυματίες, αρχηγός, υπενθύμιση πριν κλειδώσει
+        if (fx) topics.f = fx;
+        if (!topics.p && !fx && !(topics.t && (topics.i || topics.s))) return R({ error: 'no_topics' }, 400);
         await env.DB.prepare("INSERT INTO push_subs (user_id, endpoint, created) VALUES ('pub', ?, ?) ON CONFLICT(endpoint) DO NOTHING").bind(endpoint, now()).run();
         const s = await env.DB.prepare('SELECT id FROM push_subs WHERE endpoint = ?').bind(endpoint).first();
         await env.DB.prepare('INSERT INTO pub_prefs (sub_id, lang, topics, created) VALUES (?, ?, ?, ?) ON CONFLICT(sub_id) DO UPDATE SET lang = excluded.lang, topics = excluded.topics').bind(s.id, lang, JSON.stringify(topics), now()).run();

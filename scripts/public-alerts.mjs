@@ -5,6 +5,7 @@
 //   απλώς καταγράφονται όσα υπάρχουν ήδη, χωρίς αποστολή. Το πολύ 3 ειδοποιήσεις ανά συνδρομή ανά εκτέλεση.
 //   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID · ALERTS_DRY=1 μόνο εμφάνιση
 import crypto from 'node:crypto';
+import { userAlerts } from '../src/account/alerts.mjs';
 
 const SITE = process.env.SITE || 'https://basketballstats.eu';
 const clean = v => String(v || '').replace(/[\s"']/g, '');
@@ -60,6 +61,19 @@ export function publicEvents(D, site = SITE) {
 /** ταιριάζει ένα γεγονός με τις επιλογές μιας συνδρομής; topics = { p, t, i, s } */
 export const wants = (e, tp) => e.kind === 'pick' ? !!tp.p : !!tp.t && (e.team || []).includes(tp.t) && (e.kind === 'inj' ? !!tp.i : !!tp.s);
 
+/**
+ * Ειδοποιήσεις για την ομάδα Fantasy μιας δημόσιας συνδρομής (topics.f = { r: 10 κωδικοί, c: αρχηγός, k: προπονητής, b: credits, x, m }).
+ * Ίδια λογική με τις ειδοποιήσεις λογαριασμών (src/account/alerts.mjs): εκτός/αμφίβολος στην πεντάδα ή στον 6ο με πρόταση αντικατάστασης,
+ * αρχηγός που δεν θα παίξει, και υπενθύμιση έως 6 ώρες πριν κλειδώσει η αγωνιστική. Χωρίς προτάσεις αλλαγών (λίγες, στοχευμένες ειδοποιήσεις).
+ */
+export const FX_LOCK_H = 6;
+export function fantasyAlerts(f, PD, news = [], { lang = 'el', now = Date.now(), base = SITE } = {}) {
+  if (!f?.r?.length || !PD?.players?.length) return [];
+  const state = { teams: [{ roster: f.r, captain: f.c || null, coach: f.k || null, bank: f.b ?? null, risk: f.x, formation: f.m || 'auto' }], active: 0 };
+  return userAlerts(state, PD, news, { prefs: { lang, kinds: { injury: true, captain: true, lock: true, swap: false, fav: false } }, now, base, lockH: FX_LOCK_H })
+    .map(a => ({ key: 'fx:' + a.key, kind: 'fx-' + a.kind, text: a.text, url: a.url }));
+}
+
 // ------------------------------------------------------------------ εκτέλεση (μόνο όταν τρέχει ως script)
 if (import.meta.url === `file://${process.argv[1]}`) {
   if (!CF || !ACC) { console.log('Δημόσιες ειδοποιήσεις: δεν έχει οριστεί λογαριασμός Cloudflare, παράλειψη.'); process.exit(0); }
@@ -80,6 +94,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const [k, t] of Object.entries(seen)) if (!now.has(k) && t < sec - 30 * 86400) delete seen[k];
   if (first) console.log(`Δημόσιες ειδοποιήσεις: πρώτη εκτέλεση, καταγράφηκαν ${E.length} υπάρχοντα γεγονότα χωρίς αποστολή.`);
   const subs = first ? [] : await q('SELECT ps.id, ps.endpoint, pp.lang, pp.topics, pp.created FROM push_subs ps JOIN pub_prefs pp ON pp.sub_id = ps.id');
+  // ομάδες Fantasy: προβλέψεις και νέα μόνο αν κάποιος έχει δηλώσει ομάδα
+  const anyFx = subs.some(s => s.topics.includes('"f":{'));
+  const PD = anyFx ? await fetch(`${SITE}/api/fantasy/projections/latest.json?t=${Date.now()}`).then(r => r.json()).catch(() => null) : null;
+  const NEWS = anyFx ? await fetch(`${SITE}/api/fantasy/news.json?t=${Date.now()}`).then(r => r.json()).then(j => j.items || []).catch(() => []) : [];
+  let nFx = 0;
   const sent = new Set((await q("SELECT user_id, key FROM sent WHERE user_id LIKE 'pub:%' AND ts > ?", [sec - 60 * 86400])).map(r => r.user_id + ' ' + r.key));
   const vrow = (await q("SELECT v FROM config WHERE k = 'vapid'"))[0], VP = vrow ? JSON.parse(vrow.v) : null, vkey = VP ? crypto.createPrivateKey({ key: VP.jwk, format: 'jwk' }) : null;
   const b64u = b => Buffer.from(b).toString('base64url');
@@ -88,7 +107,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const s of subs) {
     let tp = {}; try { tp = JSON.parse(s.topics); } catch { continue; }
     const uid = 'pub:' + s.id, lg = LANGS.includes(s.lang) ? s.lang : 'el';
-    const todo = E.filter(e => seen[e.key] >= s.created && wants(e, tp) && !sent.has(uid + ' ' + e.key)).slice(0, 3);
+    const fx = tp.f && PD ? fantasyAlerts(tp.f, PD, NEWS, { lang: lg }).filter(a => !sent.has(uid + ' ' + a.key)) : [];
+    nFx += fx.length ? 1 : 0;
+    // πρώτα η ομάδα Fantasy (είναι επείγοντα, πριν κλειδώσει ο γύρος), μετά τα υπόλοιπα· το πολύ 3 ανά εκτέλεση
+    const todo = [...fx.map(a => ({ key: a.key, kind: a.kind, txt: { [lg]: { text: a.text, url: a.url } } })), ...E.filter(e => seen[e.key] >= s.created && wants(e, tp) && !sent.has(uid + ' ' + e.key))].slice(0, 3);
     for (const e of todo) {
       const m = e.txt[lg] || e.txt.el;
       if (DRY || !VP) { console.log(`[δοκιμή] ${uid} ${e.key}: ${m.text}`); continue; }
@@ -102,6 +124,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
   }
   if (!DRY) await q("INSERT OR REPLACE INTO config (k, v) VALUES ('pub_seen', ?)", [JSON.stringify(seen)]);
-  console.log(`Δημόσιες ειδοποιήσεις: ${subs.length} συνδρομές, ${E.length} γεγονότα, ${n} αποστολές${failed ? `, ${failed} αποτυχίες` : ''}.`);
+  console.log(`Δημόσιες ειδοποιήσεις: ${subs.length} συνδρομές, ${E.length} γεγονότα, ${n} αποστολές${anyFx ? `, ${subs.filter(s => s.topics.includes('"f":{')).length} με ομάδα Fantasy (${nFx} με κάτι νέο, αγωνιστική ${PD?.round ?? '–'})` : ''}${failed ? `, ${failed} αποτυχίες` : ''}.`);
   if (failed) process.exitCode = 1;
 }
