@@ -467,6 +467,26 @@
   "app:2026-12-18:telegram",
   "app:2026-12-18:viber",
   "app:2026-12-18:discord",
-  "app:2026-12-18:yt"
+  "app:2026-12-18:yt",
+  "stat:2026-12-17:fb",
+  "stat:2026-12-17:ig",
+  "stat:2026-12-17:telegram",
+  "stat:2026-12-17:viber",
+  "stat:2026-12-17:discord",
+  "stat:2026-12-17:yt",
+  "shots:2026-12-17:fb",
+  "shots:2026-12-17:ig",
+  "shots:2026-12-17:yt",
+  "race:17:fb",
+  "race:17:ig",
+  "race:17:yt",
+  "result:/tipsters/high-fidelity/18-hta-zal-46/:fb",
+  "result:/tipsters/high-fidelity/18-hta-zal-46/:ig",
+  "result:/tipsters/high-fidelity/18-hta-zal-46/:telegram",
+  "result:/tipsters/high-fidelity/18-hta-zal-46/:viber",
+  "result:/tipsters/high-fidelity/18-hta-zal-46/:discord",
+  "pick:2026-12-18:fb",
+  "pick:2026-12-18:ig",
+  "pick:2026-12-18:viber"
  ]
 }
