@@ -797,6 +797,14 @@ function applyLive(){document.querySelectorAll('[data-g]').forEach(el=>{const v=
   if(el.classList.contains('tdg')){const r=el.querySelector('.tdr');if(!v||!r)return;const s=liveState(v);if(s==='soon')return;
     el.classList.toggle('tdislive',s==='live');el.querySelectorAll('.tvch,.tdan').forEach(x=>{x.style.display=s==='final'?'none':'';});
     r.innerHTML=s==='live'?'<b class="tdlive">'+(v.hs||0)+'-'+(v.as||0)+'</b><small class="tdls"><i class="ldot"></i> '+hx(liveShort(v))+'</small>':'<b class="tdfin">'+(v.hs||0)+'-'+(v.as||0)+'</b><small>'+hx(U.live.final)+'</small>';return;}
+  // νέα αρχική «Σήμερα στην EuroLeague»: στην κάρτα του αγώνα τα ποσοστά γίνονται σκορ, και πάνω η κατάσταση (δεκάλεπτο/χρόνος ή «Τελικό»)
+  if(el.classList.contains('hmgame')&&!el.classList.contains('grteam')){const t=el.querySelector('.hmteams'),m=el.querySelector('.btmeta');if(!v||!t||!m)return;const s=liveState(v);if(s==='soon')return;
+    if(!el.dataset.nm){const r=t.querySelectorAll('.btrow');el.dataset.nm=JSON.stringify([r[0]?.querySelector('b')?.textContent||'',r[1]?.querySelector('span')?.textContent||'']);}
+    const [nh,na]=JSON.parse(el.dataset.nm),hs=v.hs||0,as=v.as||0,w=(x,y)=>s==='final'&&x>y?' hmwin':'';
+    el.classList.toggle('hmislive',s==='live');
+    t.innerHTML='<span class="btrow"><b>'+hx(nh)+'</b><b class="hmsc'+w(hs,as)+'">'+hs+'</b></span><span class="btrow hmaway"><span>'+hx(na)+'</span><b class="hmsc'+w(as,hs)+'">'+as+'</b></span>';
+    let st=m.querySelector('.hmst');if(!st){st=document.createElement('span');st.className='hmst';m.appendChild(st);}
+    st.className='hmst '+s;st.innerHTML=' · '+(s==='live'?'<i class="ldot"></i> '+hx(liveShort(v)):hx(U.live.final));return;}
   // σελίδα αγώνα: το μεγάλο νούμερο στη μέση γίνεται το live σκορ (αντί για την εκτίμηση), με δεκάλεπτο και χρόνο από κάτω
   if(el.id==='gTop'){const ps=el.querySelector('.gmid .pscore');if(!v||!ps)return;const s=liveState(v);if(s==='soon')return;
     el.classList.toggle('gislive',s==='live');el.classList.add('ghaslive');
