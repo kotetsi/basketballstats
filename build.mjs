@@ -1767,10 +1767,12 @@ ${pwaStyle}`;
     const PRIV = T('Πολιτική απορρήτου</a>', 'Privacy policy</a>', 'Política de privacidad</a>', 'Politika privatnosti</a>', 'Gizlilik politikası</a>');
     const ANN = CONF.announce;
     const annBar = () => {
-      if (!ANN?.url || !/^https:\/\//.test(ANN.url) || (ANN.until && Date.now() > Date.parse(ANN.until))) return '';
+      // announce.page (π.χ. "app"): σελίδα του ίδιου του site, στη γλώσσα της σελίδας και στην ίδια καρτέλα· αλλιώς announce.url (εξωτερικό link)
+      let own = null; if (ANN?.page) try { own = urlFor(LG, ANN.page); } catch { }
+      if (!ANN || (!own && (!ANN.url || !/^https:\/\//.test(ANN.url))) || (ANN.until && Date.now() > Date.parse(ANN.until))) return '';
       const id = String(ANN.id || 'a').replace(/[^\w-]/g, ''), tx = ANN.text?.[LG] || ANN.text?.el, cta = ANN.cta?.[LG] || ANN.cta?.el || '→';
       if (!tx) return '';
-      return `<div class="annbar" id="ann-${id}" role="region" aria-label="${esc(T('Ανακοίνωση', 'Announcement', 'Aviso', 'Obaveštenje', 'Duyuru'))}"><a href="${esc(ANN.url === CONF.social?.telegram ? tgLink('site') : ANN.url)}" target="_blank" rel="noopener"><span>${esc(tx)}</span> <b>${esc(cta)}</b></a><button type="button" aria-label="${esc(T('Κλείσιμο', 'Close', 'Cerrar', 'Zatvori', 'Kapat'))}" onclick="this.parentNode.remove();try{localStorage.setItem('ann','${id}')}catch(e){}">×</button></div><script>try{if(localStorage.getItem('ann')==='${id}')document.getElementById('ann-${id}').remove()}catch(e){}</script>`;
+      return `<div class="annbar" id="ann-${id}" role="region" aria-label="${esc(T('Ανακοίνωση', 'Announcement', 'Aviso', 'Obaveštenje', 'Duyuru'))}"><a href="${esc(own || (ANN.url === CONF.social?.telegram ? tgLink('site') : ANN.url))}"${own ? '' : ' target="_blank" rel="noopener"'}><span>${esc(tx)}</span> <b>${esc(cta)}</b></a><button type="button" aria-label="${esc(T('Κλείσιμο', 'Close', 'Cerrar', 'Zatvori', 'Kapat'))}" onclick="this.parentNode.remove();try{localStorage.setItem('ann','${id}')}catch(e){}">×</button></div><script>try{if(localStorage.getItem('ann')==='${id}')document.getElementById('ann-${id}').remove()}catch(e){}</script>`;
     };
     // κουτί «Telegram» στις σελίδες όπου ο επισκέπτης θέλει ήδη αυτό που δίνει το κανάλι (picks, Fantasy, απουσίες)
     const TGX = {

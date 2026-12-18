@@ -15,25 +15,28 @@
     "tiktok": "https://www.tiktok.com/@basketballstats.eu",
     "youtube": "https://www.youtube.com/@basketballstatseu",
     "telegram": "https://t.me/eubasketballstats_eu",
-    "viber": { "url": "https://invite.viber.com/?g2=AQBY8sVTLv4%2BwVd%2BI81pSYoSO2DRWK9P4EWWccMrrGXgsVwPYzr5dCcf2e6c%2F8O8", "sameAs": false }
+    "viber": {
+      "url": "https://invite.viber.com/?g2=AQBY8sVTLv4%2BwVd%2BI81pSYoSO2DRWK9P4EWWccMrrGXgsVwPYzr5dCcf2e6c%2F8O8",
+      "sameAs": false
+    }
   },
   "announce": {
-    "id": "telegram-1",
-    "url": "https://t.me/eubasketballstats_eu",
+    "id": "app-1",
+    "page": "app",
     "until": "2027-06-01",
     "text": {
-      "el": "📣 Νέο: τα προγνωστικά μας τώρα και στο Telegram",
-      "en": "📣 New: our predictions are now on Telegram",
-      "es": "📣 Nuevo: nuestros pronósticos, ahora en Telegram",
-      "sr": "📣 Novo: naše prognoze sada i na Telegramu",
-      "tr": "📣 Yeni: tahminlerimiz artık Telegram’da"
+      "el": "📲 Νέο: το BasketballStats στο κινητό σου, με ειδοποιήσεις για την ομάδα σου",
+      "en": "📲 New: BasketballStats on your phone, with alerts for your team",
+      "es": "📲 Nuevo: BasketballStats en tu móvil, con avisos de tu equipo",
+      "sr": "📲 Novo: BasketballStats na tvom telefonu, sa obaveštenjima o tvom timu",
+      "tr": "📲 Yeni: BasketballStats telefonunda, takımın için bildirimlerle"
     },
     "cta": {
-      "el": "Μπες στο κανάλι →",
-      "en": "Join the channel →",
-      "es": "Únete al canal →",
-      "sr": "Pridruži se kanalu →",
-      "tr": "Kanala katıl →"
+      "el": "Βάλ' το στο κινητό →",
+      "en": "Get it on your phone →",
+      "es": "Llévalo al móvil →",
+      "sr": "Dodaj na telefon →",
+      "tr": "Telefonuna ekle →"
     }
   },
   "account": {
