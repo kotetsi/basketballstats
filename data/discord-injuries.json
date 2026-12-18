@@ -362,7 +362,33 @@
   "2026-12-17|Micic|HTA|!-",
   "2026-12-17|Zizic|BES|?-",
   "2026-12-17|Walker IV|BES|?-",
-  "2026-12-17|Punter|BAR|?2026-12-18"
+  "2026-12-17|Punter|BAR|?2026-12-18",
+  "2026-12-18|Francisco|PAN|+",
+  "2026-12-18|Kalaitzakis|PAN|-",
+  "2026-12-18|Mitoglou|PAN|-",
+  "2026-12-18|Mantzoukas|PAN|-",
+  "2026-12-18|Reeves|PAR|?-",
+  "2026-12-18|Franks|PAR|?-",
+  "2026-12-18|Lakic|PAR|?-",
+  "2026-12-18|Butler|RED|?-",
+  "2026-12-18|Perrin|BAS|-",
+  "2026-12-18|Bacon|DUB|?-",
+  "2026-12-18|Wright IV|DUB|?-",
+  "2026-12-18|Mintz|DUB|?-",
+  "2026-12-18|Micic|HTA|?2026-12-22",
+  "2026-12-18|Zizic|BES|-",
+  "2026-12-18|Walker IV|BES|-",
+  "2026-12-17|Papanikolaou|OLY|-",
+  "2026-12-17|Hayes-Davis|PAN|-",
+  "2026-12-17|Baldwin|RED|?-",
+  "2026-12-17|Luwawu-Cabarrot|MAD|-",
+  "2026-12-17|Baldwin IV|ULK|!-",
+  "2026-12-17|Baldwin|TEL|?-",
+  "2026-12-17|Dossou-Yovo|ASV|2027-01",
+  "2026-12-17|Crowder|ASV|?-",
+  "2026-12-17|Mills|ASV|?-",
+  "2026-12-16|Dotson|BES|-",
+  "2026-12-16|Rhoden|PRS|?-"
  ],
  "last": {
   "Montero|OLY": {
@@ -476,9 +502,9 @@
    "ts": 1796247905982
   },
   "Dossou-Yovo|ASV": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796988477020
+   "kind": "out",
+   "ret": "2027-01",
+   "ts": 1797592253888
   },
   "Makoundou|BAR": {
    "kind": "out",
@@ -551,9 +577,9 @@
    "ts": 1796247905982
   },
   "Mantzoukas|PAN": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797333502330
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797592253888
   },
   "Hackett|VIR": {
    "kind": "back",
@@ -641,9 +667,9 @@
    "ts": 1796382636225
   },
   "Butler|RED": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1797333502330
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797592253888
   },
   "Jones|RED": {
    "kind": "back",
@@ -751,9 +777,9 @@
    "ts": 1796296319289
   },
   "Mitoglou|PAN": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797333502330
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797592253888
   },
   "Omoruyi|BES": {
    "kind": "back",
@@ -776,9 +802,9 @@
    "ts": 1797419787207
   },
   "Kalaitzakis|PAN": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796633939894
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797592253888
   },
   "Pons|ASV": {
    "kind": "out",
@@ -841,9 +867,9 @@
    "ts": 1797419787207
   },
   "Mills|ASV": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1796814895335
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797592253888
   },
   "Jekiri|PAR": {
    "kind": "back",
@@ -916,9 +942,9 @@
    "ts": 1797419787207
   },
   "Micic|HTA": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1797074181591
+   "kind": "doubt",
+   "ret": "?2026-12-22",
+   "ts": 1797592253888
   },
   "Ginat|HTA": {
    "kind": "back",
@@ -941,14 +967,14 @@
    "ts": 1797333502330
   },
   "Zizic|BES": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797506407618
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797592253888
   },
   "Walker IV|BES": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797506407618
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797592253888
   },
   "Butkevicius|ZAL": {
    "kind": "out",
@@ -996,19 +1022,79 @@
    "ts": 1797500020656
   },
   "Wright IV|DUB": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797500020656
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797592253888
   },
   "Mintz|DUB": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797500020656
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797592253888
   },
   "Rhoden|PRS": {
    "kind": "doubt",
    "ret": "?-",
    "ts": 1797500020656
+  },
+  "Francisco|PAN": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797592253888
+  },
+  "Reeves|PAR": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797592253888
+  },
+  "Franks|PAR": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797592253888
+  },
+  "Lakic|PAR": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797592253888
+  },
+  "Bacon|DUB": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797592253888
+  },
+  "Papanikolaou|OLY": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797592253888
+  },
+  "Hayes-Davis|PAN": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797592253888
+  },
+  "Baldwin|RED": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797592253888
+  },
+  "Luwawu-Cabarrot|MAD": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797592253888
+  },
+  "Baldwin IV|ULK": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1797592253888
+  },
+  "Baldwin|TEL": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797592253888
+  },
+  "Dotson|BES": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797592253888
   }
  }
 }
