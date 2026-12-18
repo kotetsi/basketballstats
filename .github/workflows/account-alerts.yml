@@ -5,6 +5,12 @@ name: Ειδοποιήσεις λογαριασμών
 on:
   schedule:
     - cron: "7,37 * * * *"
+  # Το GitHub καθυστερεί πολύ τα προγραμματισμένα (στην πράξη 2–4 εκτελέσεις τη μέρα αντί για κάθε 30').
+  # Γι' αυτό τρέχει ΚΑΙ αμέσως μετά από κάθε επιτυχημένη ενημέρωση του site: νέο pick, τραυματίας ή τελικό σκορ
+  # φτάνουν στο κινητό λίγα λεπτά αφού ανέβουν στο site. Τα διπλά δεν πειράζουν: κάθε γεγονός στέλνεται μία φορά (pub_seen).
+  workflow_run:
+    workflows: ["Ενημέρωση site"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry: { description: 'Μόνο εμφάνιση (χωρίς αποστολή)', type: boolean, default: false }
@@ -13,6 +19,7 @@ permissions:
 concurrency: { group: account-alerts, cancel-in-progress: false }
 jobs:
   alerts:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
