@@ -1,4 +1,37 @@
 {
  "date": "2026-12-18",
- "items": []
+ "items": [
+  {
+   "key": "stat:2026-12-18",
+   "ytTitle": "7 σερί νίκες για την Αρμάνι Μιλάνο στην EuroLeague",
+   "image": "social/daily/2026-12-18/stat.png",
+   "video": "social/daily/2026-12-18/stat.mp4",
+   "text": "📊 Στατιστικό της ημέρας\n\n7 σερί νίκες για την Αρμάνι Μιλάνο στην EuroLeague.\n\nΌλα τα στατιστικά: basketballstats.eu\n\n#EuroLeague #μπάσκετ #basketball",
+   "short": "📊 7 σερί νίκες για την Αρμάνι Μιλάνο στην EuroLeague. basketballstats.eu",
+   "textIg": "📊 Στατιστικό της ημέρας\n\n7 σερί νίκες για την Αρμάνι Μιλάνο στην EuroLeague.\n\nΌλα τα στατιστικά: basketballstats.eu\n\n#EuroLeague #μπάσκετ #basketball",
+   "kinds": [
+    "post",
+    "reel",
+    "story"
+   ],
+   "alt": "7 σερί νίκες για την Αρμάνι Μιλάνο στην EuroLeague."
+  },
+  {
+   "key": "shots:2026-12-18",
+   "image": "social/daily/2026-12-18/shots.png",
+   "video": "social/daily/2026-12-18/shots.mp4",
+   "text": "🎯 Όλα τα σουτ του Λεάντρο Μπολμάρο απόψε\n\n12 πόντοι με 5/15 εντός παιδιάς και 2/5 τρίποντα (Νίκη 77-72 κόντρα στην Αναντολού Εφές).\n\nΤα shot charts όλων των παικτών: basketballstats.eu\n\n#EuroLeague #μπάσκετ #basketball #shotchart",
+   "short": "🎯 Όλα τα σουτ του Λεάντρο Μπολμάρο: 12 πόντοι, 5/15 · basketballstats.eu",
+   "kinds": [
+    "reel"
+   ],
+   "nets": [
+    "fb",
+    "ig",
+    "yt"
+   ],
+   "ytTitle": "Όλα τα σουτ του Λεάντρο Μπολμάρο: 12 πόντοι, 5/15 εντός παιδιάς",
+   "alt": "Shot chart: Λεάντρο Μπολμάρο, 5/15"
+  }
+ ]
 }
