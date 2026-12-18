@@ -1140,7 +1140,7 @@ async function main() {
   const TRF = await loadTransfers(players);
   // όποιος έφυγε επίσημα από την ομάδα του (metagrafes.md «-», χωρίς νεότερο «+») δεν είναι τραυματίας/απών: βγαίνει από τη λίστα
   for (const t of TRF) {
-    if (t.k !== '-' || !t.ok || !t.pl || TRF.some(x => x.k === '+' && x.pl === t.pl && x.d > t.d)) continue;
+    if (t.k !== '-' || !t.ok || !t.pl || TRF.some(x => x.k === '+' && x.pl === t.pl && x.d >= t.d)) continue;
     if (INJ.el[t.pl.c]) console.log('Τραυματίες: ο', t.name, 'έφυγε από', t.team, '(μεταγραφές), αφαιρείται');
     for (const lg of Object.keys(INJ)) delete INJ[lg][t.pl.c];
   }
