@@ -461,6 +461,12 @@
   "gbl:profile-00000011-r11@2026-12-18:fb",
   "gbl:profile-00000011-r11@2026-12-18:ig",
   "dp:matchup-18-OLY-PAR@2026-12-18:fb",
-  "dp:matchup-18-OLY-PAR@2026-12-18:ig"
+  "dp:matchup-18-OLY-PAR@2026-12-18:ig",
+  "app:2026-12-18:fb",
+  "app:2026-12-18:ig",
+  "app:2026-12-18:telegram",
+  "app:2026-12-18:viber",
+  "app:2026-12-18:discord",
+  "app:2026-12-18:yt"
  ]
 }
