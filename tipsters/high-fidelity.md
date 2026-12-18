@@ -1373,3 +1373,28 @@ Superbet, Hapoel–Zalgiris maçında toplam sayıyı 174.5'e koyuyor; modelimiz
 Zalgiris tempoyu yükseltti: son dört maçının üçü 199 sayının üzerinde bitti (Real'e karşı 201, Dubai'ye karşı 199, Baskonia'ya karşı 200). İki takım da bu sezon maç başına ortalama 176 sayı civarında.
 
 Risk: Hapoel İstanbul'da çok az sayı buldu (Fenerbahçe'ye karşı 65, toplam 140) ve hücumu tıkandığında maç altta kalabilir. Uzatma dahildir.
+
+18 | BAR-VIR | under 179.5 | 1.90
+Το μοντέλο μας βγάζει περίπου **177** πόντους. Τα ματς της **Μπαρτσελόνα** έχουν φέτος μέσο όρο 174 και πέρασαν τους 179.5 μόνο **5 φορές στα 17**. Τα τέσσερα τελευταία της έμειναν όλα χαμηλά: **160, 166, 159 και 150**.
+
+Τα ματς της **Βίρτους** είναι λίγο πιο υψηλού σκορ (μέσος όρος 177.5), αλλά κι αυτά πέρασαν το 179.5 λιγότερες από τις μισές φορές (**7 στα 17**). Η Μπαρτσελόνα παίζει χωρίς τον σέντερ **Nebo**, που λείπει ως τον Μάρτιο.
+
+EN:
+Our model projects about **177** points. **Barcelona** games average 174 this season and have gone over 179.5 only **5 times in 17**. Their last four all stayed low: **160, 166, 159 and 150**.
+
+**Virtus** games score a little more (177.5 on average), but they too have gone over 179.5 less than half the time (**7 in 17**). Barcelona are without centre **Nebo**, out until March.
+
+ES:
+Nuestro modelo proyecta unos **177** puntos. Los partidos del **Barcelona** promedian 174 esta temporada y han superado los 179,5 solo **5 veces de 17**. Sus cuatro últimos se quedaron todos bajos: **160, 166, 159 y 150**.
+
+Los partidos de la **Virtus** tienen algo más de anotación (177,5 de media), pero también han superado los 179,5 menos de la mitad de las veces (**7 de 17**). El Barcelona no cuenta con el pívot **Nebo**, baja hasta marzo.
+
+SR:
+Naš model projektuje oko **177** poena. Utakmice **Barselone** ove sezone u proseku imaju 174 poena i prešle su 179,5 samo **5 puta od 17**. Njene poslednje četiri bile su sve niske: **160, 166, 159 i 150**.
+
+Utakmice **Virtusa** imaju nešto više poena (u proseku 177,5), ali su i one prešle 179,5 u manje od pola slučajeva (**7 od 17**). Barselona igra bez centra **Neboa**, koji je van terena do marta.
+
+TR:
+Modelimiz yaklaşık **177** sayı öngörüyor. **Barcelona** maçları bu sezon ortalama 174 sayı ve 17 maçın yalnızca **5'inde** 179.5'i geçti. Son dört maçının hepsi düşük skorlu kaldı: **160, 166, 159 ve 150**.
+
+**Virtus** maçlarında biraz daha fazla sayı çıkıyor (ortalama 177.5), ancak onlar da 179.5'i yarıdan az geçti (**17 maçta 7**). Barcelona, mart ayına kadar sahalardan uzak kalacak pivot **Nebo**'dan yoksun.
