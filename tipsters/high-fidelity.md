@@ -1448,3 +1448,28 @@ TR:
 Modelimiz **Fenerbahçe'nin yaklaşık 7–8 sayı farkla kazanmasını** bekliyor, oysa çizgi saha avantajı nedeniyle Beşiktaş'ı hafif favori gösteriyor. **Fenerbahçe**, Kızılyıldız, Efes, Hapoel ve Maccabi'yi de içeren **5 maçlık galibiyet serisiyle** geliyor.
 
 **Beşiktaş** üst üste **6 maç kaybetti** ve sonuncusu Kızılyıldız'a karşı 40 sayı farkla geldi. Fenerbahçe'de ocak ayında dönecek **Melli** ve **Key** yok, Beşiktaş'ta ise **Gabriel** ve **Ugurlu** eksik.
+
+19 | MUN-OLY | 2 -4.5 | 1.77
+Η **Μπάγερν** είναι φέτος η χειρότερη γηπεδούχος της λίγκας: έχει **7 ήττες σε 8 ματς στο Μόναχο** και η μόνη της νίκη ήταν με την Μπασκόνια. Στα τρία τελευταία της εντός έδρας έχασε με 8, 10 και 15 πόντους. Παίζει χωρίς τον **Beauchamp**, ενώ ο **Lucic** είναι αμφίβολος.
+
+Ο **Ολυμπιακός** έχει **7 νίκες σε 9 εκτός έδρας** και μόλις κέρδισε στο Παρίσι χωρίς τον Βεζένκοφ, που τώρα επέστρεψε. Το μοντέλο μας βγάζει **νίκη του Ολυμπιακού με περίπου 10 πόντους**, πολύ πάνω από το 4.5.
+
+EN:
+**Bayern** are the league's worst home side this season: **7 losses in 8 games in Munich**, with their only win coming against Baskonia. They lost their last three home games by 8, 10 and 15 points. They are without **Beauchamp**, and **Lucic** is doubtful.
+
+**Olympiacos** have **7 wins in 9 away games** and just won in Paris without Vezenkov, who is now back. Our model projects **Olympiacos winning by about 10 points**, well above 4.5.
+
+ES:
+El **Bayern** es el peor local de la liga esta temporada: **7 derrotas en 8 partidos en Múnich**, y su única victoria fue ante el Baskonia. Perdió sus tres últimos partidos en casa por 8, 10 y 15 puntos. No cuenta con **Beauchamp**, y **Lucic** es duda.
+
+El **Olympiacos** suma **7 victorias en 9 partidos fuera** y acaba de ganar en París sin Vezenkov, que ya ha vuelto. Nuestro modelo proyecta **victoria del Olympiacos por unos 10 puntos**, muy por encima de 4,5.
+
+SR:
+**Bajern** je ove sezone najlošiji domaćin u ligi: **7 poraza u 8 utakmica u Minhenu**, a jedinu pobedu ostvario je protiv Baskonije. Poslednje tri domaće utakmice izgubio je sa 8, 10 i 15 poena. Igra bez **Bošana**, a **Lučić** je pod znakom pitanja.
+
+**Olimpijakos** ima **7 pobeda u 9 gostovanja** i upravo je pobedio u Parizu bez Vezenkova, koji se sada vratio. Naš model projektuje **pobedu Olimpijakosa sa oko 10 poena**, daleko iznad 4,5.
+
+TR:
+**Bayern** bu sezon ligin en kötü ev sahibi: **Münih'te 8 maçta 7 yenilgi** aldı ve tek galibiyeti Baskonia'ya karşı geldi. Evindeki son üç maçını 8, 10 ve 15 sayı farkla kaybetti. **Beauchamp** yok, **Lucic** ise şüpheli.
+
+**Olympiakos** deplasmanda **9 maçta 7 galibiyet** aldı ve şimdi dönen Vezenkov olmadan Paris'te kazandı. Modelimiz **Olympiakos'un yaklaşık 10 sayı farkla kazanmasını** bekliyor, yani 4.5'in çok üzerinde.
