@@ -1402,27 +1402,27 @@ Modelimiz yaklaşık **177** sayı öngörüyor. **Barcelona** maçları bu sezo
 19 | TEL-IST | 2 +5.5 | 1.92
 Το μοντέλο μας δίνει **νίκη της Εφές με περίπου 3 πόντους** στο Τελ Αβίβ, ενώ η γραμμή δίνει τη Μακάμπι φαβορί με 5.5. Η **Μακάμπι** έρχεται από **5 σερί ήττες**, όλες με διαφορά: 6, 25, 13, 16 και 13 πόντους.
 
-Η **Εφές** δεν χάνει με μεγάλες διαφορές: στα τέσσερα τελευταία της έχει δύο νίκες και τρεις στενές ήττες, με 1, 7 και 5 πόντους. Παίζει χωρίς τον **Mike James**, που λείπει ως το καλοκαίρι, και τον **Cordinier**, αλλά και αυτές οι απουσίες είναι ήδη μέσα στα νούμερα των τελευταίων αγώνων.
+Η **Εφές** δεν χάνει με μεγάλες διαφορές: στα έξι τελευταία της έχει δύο νίκες και τέσσερις στενές ήττες, με 5, 1, 7 και 5 πόντους. Παίζει χωρίς τον **Mike James**, που λείπει ως το καλοκαίρι, και τον **Cordinier**, αλλά και αυτές οι απουσίες είναι ήδη μέσα στα νούμερα των τελευταίων αγώνων.
 
 EN:
 Our model has **Efes winning by about 3 points** in Tel Aviv, while the line makes Maccabi a 5.5-point favourite. **Maccabi** come in on a **5-game losing streak**, every loss by a clear margin: 6, 25, 13, 16 and 13 points.
 
-**Efes** don't lose by much: over their last four they have two wins and three narrow defeats, by 1, 7 and 5 points. They are without **Mike James**, out until the summer, and **Cordinier**, but those absences are already reflected in their recent results.
+**Efes** don't lose by much: over their last six they have two wins and four narrow defeats, by 5, 1, 7 and 5 points. They are without **Mike James**, out until the summer, and **Cordinier**, but those absences are already reflected in their recent results.
 
 ES:
 Nuestro modelo da **victoria del Efes por unos 3 puntos** en Tel Aviv, mientras que la línea hace favorito al Maccabi por 5,5. El **Maccabi** llega con una **racha de 5 derrotas**, todas por margen claro: 6, 25, 13, 16 y 13 puntos.
 
-El **Efes** no pierde por mucho: en sus cuatro últimos partidos suma dos victorias y tres derrotas ajustadas, por 1, 7 y 5 puntos. No cuenta con **Mike James**, baja hasta el verano, ni con **Cordinier**, pero esas ausencias ya se reflejan en sus últimos resultados.
+El **Efes** no pierde por mucho: en sus seis últimos partidos suma dos victorias y cuatro derrotas ajustadas, por 5, 1, 7 y 5 puntos. No cuenta con **Mike James**, baja hasta el verano, ni con **Cordinier**, pero esas ausencias ya se reflejan en sus últimos resultados.
 
 SR:
 Naš model daje **pobedu Efesa sa oko 3 poena** u Tel Avivu, dok linija Makabi vidi kao favorita sa 5,5. **Makabi** dolazi sa **5 uzastopnih poraza**, svi ubedljivi: 6, 25, 13, 16 i 13 poena.
 
-**Efes** ne gubi visoko: u poslednje četiri utakmice ima dve pobede i tri tesna poraza, sa 1, 7 i 5 poena. Igra bez **Majka Džejmsa**, koji je van terena do leta, i **Kordinjea**, ali su ta odsustva već uračunata u njegove poslednje rezultate.
+**Efes** ne gubi visoko: u poslednjih šest utakmica ima dve pobede i četiri tesna poraza, sa 5, 1, 7 i 5 poena. Igra bez **Majka Džejmsa**, koji je van terena do leta, i **Kordinjea**, ali su ta odsustva već uračunata u njegove poslednje rezultate.
 
 TR:
 Modelimiz Tel Aviv'de **Efes'in yaklaşık 3 sayı farkla kazanmasını** bekliyor, oysa çizgi Maccabi'yi 5.5 sayı favori gösteriyor. **Maccabi** üst üste **5 yenilgiyle** geliyor ve hepsi net farklı: 6, 25, 13, 16 ve 13 sayı.
 
-**Efes** büyük farkla kaybetmiyor: son dört maçında iki galibiyet ve 1, 7 ve 5 sayılık üç kıl payı yenilgi var. Yaz aylarına kadar sahalardan uzak olan **Mike James** ve **Cordinier** yok, ancak bu eksikler son maçların sonuçlarına zaten yansımış durumda.
+**Efes** büyük farkla kaybetmiyor: son altı maçında iki galibiyet ve 5, 1, 7 ve 5 sayılık dört kıl payı yenilgi var. Yaz aylarına kadar sahalardan uzak olan **Mike James** ve **Cordinier** yok, ancak bu eksikler son maçların sonuçlarına zaten yansımış durumda.
 
 19 | BES-ULK | 2 +1.5 | 1.90
 Το μοντέλο μας βγάζει **νίκη της Φενέρ με περίπου 7–8 πόντους**, ενώ η γραμμή δίνει την Μπεσίκτας ελαφρύ φαβορί λόγω έδρας. Η **Φενέρ** έρχεται από **5 σερί νίκες**, με Ερυθρό Αστέρα, Εφές, Χάποελ και Μακάμπι.
