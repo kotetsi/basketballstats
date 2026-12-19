@@ -1398,3 +1398,53 @@ TR:
 Modelimiz yaklaşık **177** sayı öngörüyor. **Barcelona** maçları bu sezon ortalama 174 sayı ve 17 maçın yalnızca **5'inde** 179.5'i geçti. Son dört maçının hepsi düşük skorlu kaldı: **160, 166, 159 ve 150**.
 
 **Virtus** maçlarında biraz daha fazla sayı çıkıyor (ortalama 177.5), ancak onlar da 179.5'i yarıdan az geçti (**17 maçta 7**). Barcelona, mart ayına kadar sahalardan uzak kalacak pivot **Nebo**'dan yoksun.
+
+19 | TEL-IST | 2 +5.5 | 1.92
+Το μοντέλο μας δίνει **νίκη της Εφές με περίπου 3 πόντους** στο Τελ Αβίβ, ενώ η γραμμή δίνει τη Μακάμπι φαβορί με 5.5. Η **Μακάμπι** έρχεται από **5 σερί ήττες**, όλες με διαφορά: 6, 25, 13, 16 και 13 πόντους.
+
+Η **Εφές** δεν χάνει με μεγάλες διαφορές: στα τέσσερα τελευταία της έχει δύο νίκες και τρεις στενές ήττες, με 1, 7 και 5 πόντους. Παίζει χωρίς τον **Mike James**, που λείπει ως το καλοκαίρι, και τον **Cordinier**, αλλά και αυτές οι απουσίες είναι ήδη μέσα στα νούμερα των τελευταίων αγώνων.
+
+EN:
+Our model has **Efes winning by about 3 points** in Tel Aviv, while the line makes Maccabi a 5.5-point favourite. **Maccabi** come in on a **5-game losing streak**, every loss by a clear margin: 6, 25, 13, 16 and 13 points.
+
+**Efes** don't lose by much: over their last four they have two wins and three narrow defeats, by 1, 7 and 5 points. They are without **Mike James**, out until the summer, and **Cordinier**, but those absences are already reflected in their recent results.
+
+ES:
+Nuestro modelo da **victoria del Efes por unos 3 puntos** en Tel Aviv, mientras que la línea hace favorito al Maccabi por 5,5. El **Maccabi** llega con una **racha de 5 derrotas**, todas por margen claro: 6, 25, 13, 16 y 13 puntos.
+
+El **Efes** no pierde por mucho: en sus cuatro últimos partidos suma dos victorias y tres derrotas ajustadas, por 1, 7 y 5 puntos. No cuenta con **Mike James**, baja hasta el verano, ni con **Cordinier**, pero esas ausencias ya se reflejan en sus últimos resultados.
+
+SR:
+Naš model daje **pobedu Efesa sa oko 3 poena** u Tel Avivu, dok linija Makabi vidi kao favorita sa 5,5. **Makabi** dolazi sa **5 uzastopnih poraza**, svi ubedljivi: 6, 25, 13, 16 i 13 poena.
+
+**Efes** ne gubi visoko: u poslednje četiri utakmice ima dve pobede i tri tesna poraza, sa 1, 7 i 5 poena. Igra bez **Majka Džejmsa**, koji je van terena do leta, i **Kordinjea**, ali su ta odsustva već uračunata u njegove poslednje rezultate.
+
+TR:
+Modelimiz Tel Aviv'de **Efes'in yaklaşık 3 sayı farkla kazanmasını** bekliyor, oysa çizgi Maccabi'yi 5.5 sayı favori gösteriyor. **Maccabi** üst üste **5 yenilgiyle** geliyor ve hepsi net farklı: 6, 25, 13, 16 ve 13 sayı.
+
+**Efes** büyük farkla kaybetmiyor: son dört maçında iki galibiyet ve 1, 7 ve 5 sayılık üç kıl payı yenilgi var. Yaz aylarına kadar sahalardan uzak olan **Mike James** ve **Cordinier** yok, ancak bu eksikler son maçların sonuçlarına zaten yansımış durumda.
+
+19 | BES-ULK | 2 +1.5 | 1.90
+Το μοντέλο μας βγάζει **νίκη της Φενέρ με περίπου 7–8 πόντους**, ενώ η γραμμή δίνει την Μπεσίκτας ελαφρύ φαβορί λόγω έδρας. Η **Φενέρ** έρχεται από **5 σερί νίκες**, με Ερυθρό Αστέρα, Εφές, Χάποελ και Μακάμπι.
+
+Η **Μπεσίκτας** έχει **6 σερί ήττες**, και η τελευταία ήταν με 40 πόντους διαφορά από τον Ερυθρό Αστέρα. Η Φενέρ παίζει χωρίς τον **Melli** και τον **Key**, που επιστρέφουν τον Ιανουάριο, ενώ η Μπεσίκτας είναι χωρίς τον **Gabriel** και τον **Ugurlu**.
+
+EN:
+Our model projects **Fenerbahce winning by about 7–8 points**, while the line makes Besiktas a slight favourite because of home court. **Fenerbahce** come in on a **5-game winning streak**, including Crvena Zvezda, Efes, Hapoel and Maccabi.
+
+**Besiktas** have lost **6 in a row**, the latest by 40 points to Crvena Zvezda. Fenerbahce are without **Melli** and **Key**, who return in January, while Besiktas are missing **Gabriel** and **Ugurlu**.
+
+ES:
+Nuestro modelo proyecta **victoria del Fenerbahçe por unos 7–8 puntos**, mientras que la línea hace ligero favorito al Besiktas por jugar en casa. El **Fenerbahçe** llega con una **racha de 5 victorias**, ante Estrella Roja, Efes, Hapoel y Maccabi.
+
+El **Besiktas** acumula **6 derrotas seguidas**, la última por 40 puntos ante el Estrella Roja. El Fenerbahçe no cuenta con **Melli** ni **Key**, que vuelven en enero, y el Besiktas no tiene a **Gabriel** ni a **Ugurlu**.
+
+SR:
+Naš model projektuje **pobedu Fenerbahčea sa oko 7–8 poena**, dok linija Bešiktaš vidi kao blagog favorita zbog domaćeg terena. **Fenerbahče** dolazi sa **5 uzastopnih pobeda**, uključujući Crvenu zvezdu, Efes, Hapoel i Makabi.
+
+**Bešiktaš** ima **6 uzastopnih poraza**, poslednji sa 40 poena razlike od Crvene zvezde. Fenerbahče igra bez **Melija** i **Kija**, koji se vraćaju u januaru, a Bešiktaš bez **Gabrijela** i **Ugurlua**.
+
+TR:
+Modelimiz **Fenerbahçe'nin yaklaşık 7–8 sayı farkla kazanmasını** bekliyor, oysa çizgi saha avantajı nedeniyle Beşiktaş'ı hafif favori gösteriyor. **Fenerbahçe**, Kızılyıldız, Efes, Hapoel ve Maccabi'yi de içeren **5 maçlık galibiyet serisiyle** geliyor.
+
+**Beşiktaş** üst üste **6 maç kaybetti** ve sonuncusu Kızılyıldız'a karşı 40 sayı farkla geldi. Fenerbahçe'de ocak ayında dönecek **Melli** ve **Key** yok, Beşiktaş'ta ise **Gabriel** ve **Ugurlu** eksik.
