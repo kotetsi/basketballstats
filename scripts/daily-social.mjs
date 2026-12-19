@@ -54,7 +54,10 @@ const withT = c => MASC.has(c) ? `τον ${accN(c)}` : `τη ${tn(c)}`;
 const played = p => (p.g || []).filter(x => x[7] > 0).sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1]));
 // η τελευταία βραδιά με αγώνες: χθες ή σήμερα (ώρα Ελλάδας)
 const days = [...new Set(data.players.flatMap(p => played(p).map(x => x[1])))].sort();
-const D = [today, yesterday].find(d => days.includes(d));
+// μόνο βραδιά που έχει τελειώσει: αν κάποιος αγώνας της μέρας δεν έχει παιχτεί ακόμα (π.χ. εκτέλεση των 18:10 που καθυστέρησε ως το βράδυ),
+// δεν βγαίνει στατιστικό/Reel σουτ από μισή βραδιά (18/12: «7 σερί νίκες» και Μπολμάρο από τον πρώτο αγώνα μόνο)
+const pendingOn = d => (data.league?.games || []).some(g => !g[6] && athensDay(gDate(g[1])) === d);
+const D = [today, yesterday].find(d => days.includes(d) && !pendingOn(d));
 const plan = { date: today, items: [] };
 const outDir = path.join(ROOT, 'social', 'daily', today);
 
