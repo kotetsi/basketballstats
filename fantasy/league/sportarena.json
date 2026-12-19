@@ -1,9 +1,9 @@
 {
   "name": "Sportarena.gr",
   "public": true,
-  "teams": 168,
+  "teams": 167,
   "game": "https://euroleaguefantasy.euroleaguebasketball.net/",
-  "updated": "2026-12-17",
+  "updated": "2026-12-19",
   "note": "Μόνο ονόματα ομάδων, όχι ονόματα μάνατζερ. Round = πόντοι της αγωνιστικής, total = σύνολο μετά από αυτή.",
   "rounds": {
     "10": {
@@ -371,6 +371,52 @@
         [
           "ZK BC",
           2843.5
+        ]
+      ]
+    },
+    "18": {
+      "round": [
+        [
+          "Red Drops",
+          211.35
+        ],
+        [
+          "χασιωω",
+          207.95
+        ],
+        [
+          "Red Drops!",
+          206.45
+        ],
+        [
+          "JSM",
+          206.25
+        ],
+        [
+          "ZK BC",
+          203
+        ]
+      ],
+      "total": [
+        [
+          "Red Drops",
+          3167.9
+        ],
+        [
+          "χασιωω",
+          3110.9
+        ],
+        [
+          "Red Drops!",
+          3062.8
+        ],
+        [
+          "ZK BC",
+          3046.5
+        ],
+        [
+          "SuperDzaros",
+          3037.2
         ]
       ]
     }
