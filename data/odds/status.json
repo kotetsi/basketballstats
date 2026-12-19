@@ -73,8 +73,8 @@
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-19T09:21:23.367Z",
- "lastSuccess": "2026-12-19T09:21:23.367Z",
+ "lastCall": "2026-12-19T09:30:16.614Z",
+ "lastSuccess": "2026-12-19T09:30:16.614Z",
  "events": 0,
  "matched": 0,
  "added": 0,
@@ -328,22 +328,22 @@
  "providers": {
   "theoddsapi": {
    "provider": "theoddsapi",
-   "lastCall": "2026-12-19T09:21:24.116Z",
-   "lastSuccess": "2026-12-19T09:21:24.116Z",
+   "lastCall": "2026-12-19T09:30:17.531Z",
+   "lastSuccess": "2026-12-19T09:30:17.531Z",
    "events": 10,
    "matched": 10,
    "added": 201,
    "propAdded": 0,
    "quota": {
-    "remaining": "293",
-    "used": "207"
+    "remaining": "287",
+    "used": "213"
    },
    "error": null,
-   "lastChange": "2026-12-19T09:21:24.116Z"
+   "lastChange": "2026-12-19T09:30:17.531Z"
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-19T09:21:24.706Z",
+   "lastRun": "2026-12-19T09:30:18.220Z",
    "checked": "2026-12-19T06:00:00.000Z",
    "games": 10,
    "unmatched": 434,
