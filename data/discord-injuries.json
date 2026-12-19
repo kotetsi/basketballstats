@@ -388,7 +388,21 @@
   "2026-12-17|Crowder|ASV|?-",
   "2026-12-17|Mills|ASV|?-",
   "2026-12-16|Dotson|BES|-",
-  "2026-12-16|Rhoden|PRS|?-"
+  "2026-12-16|Rhoden|PRS|?-",
+  "2026-12-19|Yabusele|PAN|?-",
+  "2026-12-19|Nwora|RED|?-",
+  "2026-12-19|Tanaskovic|PAR|!-",
+  "2026-12-19|Reeves|PAR|!-",
+  "2026-12-19|Butler|RED|!-",
+  "2026-12-19|Perrin|BAS|-",
+  "2026-12-19|Bacon|DUB|?-",
+  "2026-12-19|Ojeleye|RED|?-",
+  "2026-12-19|Rhoden|PRS|?-",
+  "2026-12-19|Lundberg|TEL|2027-02",
+  "2026-12-19|Dorsey|OLY|!-",
+  "2026-12-19|Ennis|HTA|-",
+  "2026-12-19|Giedraitis|ZAL|2027-05",
+  "2026-12-19|Warren|PRS|?-"
  ],
  "last": {
   "Montero|OLY": {
@@ -403,8 +417,8 @@
   },
   "Lundberg|TEL": {
    "kind": "out",
-   "ret": "2027-03",
-   "ts": 1797333502330
+   "ret": "2027-02",
+   "ts": 1797678628699
   },
   "Dozier|IST": {
    "kind": "back",
@@ -667,9 +681,9 @@
    "ts": 1796382636225
   },
   "Butler|RED": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797592253888
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1797678628699
   },
   "Jones|RED": {
    "kind": "back",
@@ -707,9 +721,9 @@
    "ts": 1796247905982
   },
   "Ennis|HTA": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796247905982
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797678628699
   },
   "Gabriel|BES": {
    "kind": "out",
@@ -773,8 +787,8 @@
   },
   "Giedraitis|ZAL": {
    "kind": "out",
-   "ret": "-",
-   "ts": 1796296319289
+   "ret": "2027-05",
+   "ts": 1797678628699
   },
   "Mitoglou|PAN": {
    "kind": "out",
@@ -787,9 +801,9 @@
    "ts": 1796901161706
   },
   "Warren|PRS": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796901161706
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797678628699
   },
   "Djurisic|RED": {
    "kind": "doubt",
@@ -877,9 +891,9 @@
    "ts": 1796633939894
   },
   "Tanaskovic|PAR": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796633939894
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1797678628699
   },
   "Weiler-Babb|RED": {
    "kind": "back",
@@ -1042,9 +1056,9 @@
    "ts": 1797592253888
   },
   "Reeves|PAR": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797592253888
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1797678628699
   },
   "Franks|PAR": {
    "kind": "doubt",
@@ -1095,6 +1109,16 @@
    "kind": "out",
    "ret": "-",
    "ts": 1797592253888
+  },
+  "Yabusele|PAN": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797678628699
+  },
+  "Nwora|RED": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797678628699
   }
  }
 }
