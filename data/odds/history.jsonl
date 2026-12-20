@@ -28435,3 +28435,5 @@
 {"provider":"superbetgr","event":"E-19-HTA-PAR","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":3.15,"t":"2026-12-19T14:16:39.983Z","seen":"2026-12-19T14:16:39.983Z"}
 {"provider":"superbetgr","event":"E-19-DUB-PAN","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.82,"t":"2026-12-19T18:57:48.248Z","seen":"2026-12-19T18:57:48.248Z"}
 {"provider":"superbetgr","event":"E-19-DUB-PAN","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2,"t":"2026-12-19T18:57:48.248Z","seen":"2026-12-19T18:57:48.248Z"}
+{"provider":"superbetgr","event":"E-19-DUB-PAN","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.87,"t":"2026-12-20T06:11:15.553Z","seen":"2026-12-20T06:11:15.553Z"}
+{"provider":"superbetgr","event":"E-19-DUB-PAN","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.95,"t":"2026-12-20T06:11:15.553Z","seen":"2026-12-20T06:11:15.553Z"}

@@ -402,7 +402,17 @@
   "2026-12-19|Dorsey|OLY|!-",
   "2026-12-19|Ennis|HTA|-",
   "2026-12-19|Giedraitis|ZAL|2027-05",
-  "2026-12-19|Warren|PRS|?-"
+  "2026-12-19|Warren|PRS|?-",
+  "2026-12-19|Yabusele|PAN|-",
+  "2026-12-19|Mitoglou|PAN|+",
+  "2026-12-17|Bacon|DUB|?-",
+  "2026-12-19|Micic|HTA|?2026-12-22",
+  "2026-12-20|Crowder|ASV|+",
+  "2026-12-20|Mills|ASV|+",
+  "2026-12-18|Dorsey|OLY|!-",
+  "2026-12-17|Lo|ZAL|?-",
+  "2026-12-20|Smith Jr|MAD|?-",
+  "2026-12-19|Warren|PRS|!-"
  ],
  "last": {
   "Montero|OLY": {
@@ -426,9 +436,9 @@
    "ts": 1796247905981
   },
   "Smith Jr|MAD": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796814895335
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797764933041
   },
   "Reuvers|PAM": {
    "kind": "out",
@@ -771,9 +781,9 @@
    "ts": 1796814895335
   },
   "Lo|ZAL": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1797419787207
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797764933041
   },
   "Sirvydis|ZAL": {
    "kind": "back",
@@ -791,9 +801,9 @@
    "ts": 1797678628699
   },
   "Mitoglou|PAN": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797592253888
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797764933041
   },
   "Omoruyi|BES": {
    "kind": "back",
@@ -801,9 +811,9 @@
    "ts": 1796901161706
   },
   "Warren|PRS": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797678628699
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1797764933041
   },
   "Djurisic|RED": {
    "kind": "doubt",
@@ -881,9 +891,9 @@
    "ts": 1797419787207
   },
   "Mills|ASV": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797592253888
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797764933041
   },
   "Jekiri|PAR": {
    "kind": "back",
@@ -911,9 +921,9 @@
    "ts": 1796901161706
   },
   "Crowder|ASV": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796633939894
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797764933041
   },
   "Diarra|VIR": {
    "kind": "back",
@@ -1111,9 +1121,9 @@
    "ts": 1797592253888
   },
   "Yabusele|PAN": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797678628699
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797764933041
   },
   "Nwora|RED": {
    "kind": "doubt",
