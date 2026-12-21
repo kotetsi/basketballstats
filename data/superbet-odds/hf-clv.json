@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T13:46:31.230Z",
+ "updated": "2026-12-21T14:46:37.663Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -511,6 +511,22 @@
    "sel": "2 -4.5",
    "odds": 1.77,
    "kind": "hc",
+   "s": "open"
+  },
+  {
+   "round": 19,
+   "game": "DUB-PAN",
+   "sel": "Kabengele πόντοι under 13.5",
+   "odds": 1.92,
+   "kind": "prop",
+   "s": "open"
+  },
+  {
+   "round": 19,
+   "game": "TEL-IST",
+   "sel": "Brissett ριμπάουντ under 5.5",
+   "odds": 1.8,
+   "kind": "prop",
    "s": "open"
   }
  ]
