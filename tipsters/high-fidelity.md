@@ -1473,3 +1473,28 @@ TR:
 **Bayern** bu sezon ligin en kötü ev sahibi: **Münih'te 8 maçta 7 yenilgi** aldı ve tek galibiyeti Baskonia'ya karşı geldi. Evindeki son üç maçını 8, 10 ve 15 sayı farkla kaybetti. **Beauchamp** yok, **Lucic** ise şüpheli.
 
 **Olympiakos** deplasmanda **9 maçta 7 galibiyet** aldı ve şimdi dönen Vezenkov olmadan Paris'te kazandı. Modelimiz **Olympiakos'un yaklaşık 10 sayı farkla kazanmasını** bekliyor, yani 4.5'in çok üzerinde.
+
+19 | DUB-PAN | Kabengele πόντοι under 13.5 | 1.92
+Ο **Μφιόντου Καμπενγκέλε** έμεινε κάτω από τους 13.5 πόντους σε **8 από τα 10** τελευταία του ματς και στα πέντε πιο πρόσφατα δεν πέρασε ούτε μία φορά τους 12: **11, 12, 12, 8 και 6**. Ο χρόνος του πέφτει, από 23 λεπτά στις αρχές του μήνα σε 16, 22 και 14 στα τρία τελευταία.
+
+Με αυτόν τον ρόλο το μοντέλο μας περιμένει **περίπου 10 πόντους**. Απέναντι έχει τον Παναθηναϊκό, με τον Λεσόρ και τον Μήτογλου στη ρακέτα.
+
+EN:
+**Mfiondu Kabengele** has stayed under 13.5 points in **8 of his last 10** games, and in his five most recent he hasn't gone past 12 once: **11, 12, 12, 8 and 6**. His minutes are falling, from 23 earlier this month to 16, 22 and 14 in the last three.
+
+In that role our model expects **about 10 points**. He faces Panathinaikos, with Lessort and Mitoglou in the paint.
+
+ES:
+**Mfiondu Kabengele** se ha quedado por debajo de 13,5 puntos en **8 de sus últimos 10** partidos, y en los cinco más recientes no ha pasado de 12 ni una vez: **11, 12, 12, 8 y 6**. Sus minutos bajan, de 23 a principios de mes a 16, 22 y 14 en los tres últimos.
+
+Con ese papel nuestro modelo espera **unos 10 puntos**. Enfrente tiene al Panathinaikos, con Lessort y Mitoglou en la pintura.
+
+SR:
+**Mfiondu Kabengele** je ostao ispod 13,5 poena u **8 od poslednjih 10** utakmica, a u pet najskorijih nijednom nije prešao 12: **11, 12, 12, 8 i 6**. Minutaža mu opada, sa 23 početkom meseca na 16, 22 i 14 u poslednje tri.
+
+U toj ulozi naš model očekuje **oko 10 poena**. Protivnik je Panatinaikos, sa Lesorom i Mitoglouom u reketu.
+
+TR:
+**Mfiondu Kabengele** son **10 maçının 8'inde** 13.5 sayının altında kaldı ve en son beş maçında bir kez bile 12'yi geçmedi: **11, 12, 12, 8 ve 6**. Süresi düşüyor: ay başında 23 dakikadan son üç maçta 16, 22 ve 14 dakikaya.
+
+Bu rolde modelimiz **yaklaşık 10 sayı** bekliyor. Karşısında boyalı alanda Lessort ve Mitoglou'nun olduğu Panathinaikos var.
