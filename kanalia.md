@@ -88,14 +88,23 @@ Novasports (Ελλάδα), Movistar Plus+ (Ισπανία), Arena Sport (Σερ�
 18 | RED | BES | Novasports Start | Baloncesto por M+ 4 | Arena Sport Premium 2 | S Sport / S Sport Plus
 18 | BAS | PRS | Novasports 5 | Baloncesto por M+ 2 | Arena Sport 4 | S Sport Plus
 18 | BAR | VIR | Novasports 2 | Movistar Plus+ | Arena Sport Premium 5 | S Sport Plus
-19 | BES | ULK | - | M+ Vamos 3 | Arena Sport Premium 2 | -
-19 | HTA | PAR | - | Baloncesto por M+ 5 | Arena Sport Premium 1 | -
-19 | MUN | OLY | - | Baloncesto por M+ 4 | Arena Sport Premium 3 | -
-19 | ASV | BAR | - | Baloncesto por M+ 2 | Arena Sport Premium 4 | -
-19 | VIR | MAD | - | Baloncesto por M+ / Movistar Plus+ | Arena Sport Premium 5 | -
-19 | RED | BAS | - | Baloncesto por M+ / M+ Vamos | Arena Sport Premium 1 | -
-19 | DUB | PAN | - | Baloncesto por M+ 3 | Arena Sport Premium 1 | -
-19 | ZAL | PAM | - | Baloncesto por M+ 2 | Arena Sport Premium 3 | -
-19 | TEL | IST | - | - | Arena Sport Premium 2 | -
-19 | MIL | PRS | - | Baloncesto por M+ 4 | Arena Sport Premium 4 | -
-20 | BAS | PAM | - | M+ Vamos | - | -
+19 | BES | ULK | Novasports 5 | M+ Vamos 3 | Arena Sport Premium 2 | S Sport / S Sport Plus
+19 | HTA | PAR | Novasports Start | Baloncesto por M+ 5 | Arena Sport Premium 1 | S Sport Plus
+19 | MUN | OLY | Novasports Prime | Baloncesto por M+ 4 | Arena Sport Premium 3 | S Sport Plus / S Sport 2
+19 | ASV | BAR | Novasports 3 | Baloncesto por M+ 2 | Arena Sport Premium 4 | S Sport Plus
+19 | VIR | MAD | Novasports 5 | Baloncesto por M+ / Movistar Plus+ | Arena Sport Premium 5 | S Sport Plus
+19 | RED | BAS | Novasports 5 | Baloncesto por M+ / M+ Vamos | Arena Sport Premium 1 | S Sport Plus
+19 | DUB | PAN | Novasports Prime | Baloncesto por M+ 3 | Arena Sport Premium 1 | S Sport / S Sport Plus
+19 | ZAL | PAM | Novasports Start | Baloncesto por M+ 2 | Arena Sport Premium 3 | S Sport 2 / S Sport Plus
+19 | TEL | IST | Novasports 3 | - | Arena Sport Premium 2 | S Sport / S Sport Plus
+19 | MIL | PRS | Novasports Prime | Baloncesto por M+ 4 | Arena Sport Premium 4 | S Sport Plus
+20 | BAS | PAM | Novasports 3 | M+ Vamos | - | -
+20 | ULK | PAN | Novasports Prime | - | - | -
+20 | HTA | TEL | Novasports 2 | - | - | -
+20 | PAR | ZAL | Novasports Start | - | - | -
+20 | MAD | DUB | Novasports 5 | - | - | -
+20 | IST | BAR | Novasports 2 | - | - | -
+20 | MUN | BES | Novasports Start | - | - | -
+20 | ASV | OLY | Novasports Prime | - | - | -
+20 | VIR | MIL | Novasports 3 | - | - | -
+20 | PRS | RED | Novasports 2 | - | - | -
