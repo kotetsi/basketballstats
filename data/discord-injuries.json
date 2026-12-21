@@ -412,7 +412,18 @@
   "2026-12-18|Dorsey|OLY|!-",
   "2026-12-17|Lo|ZAL|?-",
   "2026-12-20|Smith Jr|MAD|?-",
-  "2026-12-19|Warren|PRS|!-"
+  "2026-12-19|Warren|PRS|!-",
+  "2026-12-21|Marinkovic|PAR|-",
+  "2026-12-20|Shorts|PAM|?-",
+  "2026-12-20|Yabusele|PAN|-",
+  "2026-12-20|Nwora|RED|?-",
+  "2026-12-20|Hayes-Davis|PAN|-",
+  "2026-12-20|Ojeleye|RED|?-",
+  "2026-12-20|Baldwin|RED|+",
+  "2026-12-20|Baldwin|TEL|?-",
+  "2026-12-18|Faried|BAS|+",
+  "2026-12-18|Punter|BAR|+",
+  "2026-12-21|Vildoza|PAR|2027-02"
  ],
  "last": {
   "Montero|OLY": {
@@ -456,9 +467,9 @@
    "ts": 1796247905981
   },
   "Punter|BAR": {
-   "kind": "doubt",
-   "ret": "?2026-12-18",
-   "ts": 1797419787207
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797851084115
   },
   "Gibson|BAR": {
    "kind": "back",
@@ -581,9 +592,9 @@
    "ts": 1796901161706
   },
   "Faried|BAS": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797500020656
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797851084115
   },
   "Mirotic|PAM": {
    "kind": "back",
@@ -1096,9 +1107,9 @@
    "ts": 1797592253888
   },
   "Baldwin|RED": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797592253888
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797851084115
   },
   "Luwawu-Cabarrot|MAD": {
    "kind": "out",
@@ -1129,6 +1140,16 @@
    "kind": "doubt",
    "ret": "?-",
    "ts": 1797678628699
+  },
+  "Marinkovic|PAR": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797851084115
+  },
+  "Shorts|PAM": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797851084115
   }
  }
 }
