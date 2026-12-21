@@ -556,6 +556,15 @@
   "dp:profile-BES-r19@2026-12-21:fb",
   "dp:profile-BES-r19@2026-12-21:ig",
   "dp:matchup-19-MUN-OLY@2026-12-22:fb",
-  "dp:matchup-19-MUN-OLY@2026-12-22:ig"
+  "dp:matchup-19-MUN-OLY@2026-12-22:ig",
+  "preview:19:fb",
+  "preview:19:ig",
+  "preview:19:yt",
+  "team:19:fb",
+  "team:19:ig",
+  "team:19:yt",
+  "pick:2026-12-22:fb",
+  "pick:2026-12-22:ig",
+  "pick:2026-12-22:viber"
  ]
 }
