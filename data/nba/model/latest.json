@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T13:46:48+00:00",
+ "generated_at": "2026-12-21T01:16:33+00:00",
  "model": "mp-1.4",
- "lineups_at": "2026-12-20T00:56:40.258Z",
+ "lineups_at": "2026-12-21T01:16:12.894Z",
  "games_with_box": 1721,
  "games_played": 1741,
  "elo": {
@@ -10,272 +10,6 @@
   "log_loss": 0.6633259229282644,
   "brier": 0.23146435729377773,
   "home_accuracy": 0.5084337349397591
- },
- "backtest": {
-  "n": 1148,
-  "log_loss": 0.6032469364993206,
-  "brier": 0.2073521016033162,
-  "accuracy": 0.686411149825784,
-  "ece": 0.0429033101045296,
-  "margin_mae": 11.80795538210093,
-  "margin_rmse": 15.026326510467225,
-  "total_mae": 15.028466302520242,
-  "total_rmse": 20.226403487365744,
-  "pace_mae": 3.0894330694054313,
-  "calibration": [
-   {
-    "lo": 0.0,
-    "hi": 0.1,
-    "n": 8,
-    "pred": 0.088,
-    "obs": 0.375
-   },
-   {
-    "lo": 0.1,
-    "hi": 0.2,
-    "n": 54,
-    "pred": 0.161,
-    "obs": 0.074
-   },
-   {
-    "lo": 0.2,
-    "hi": 0.3,
-    "n": 101,
-    "pred": 0.256,
-    "obs": 0.238
-   },
-   {
-    "lo": 0.3,
-    "hi": 0.4,
-    "n": 126,
-    "pred": 0.352,
-    "obs": 0.317
-   },
-   {
-    "lo": 0.4,
-    "hi": 0.5,
-    "n": 140,
-    "pred": 0.448,
-    "obs": 0.429
-   },
-   {
-    "lo": 0.5,
-    "hi": 0.6,
-    "n": 163,
-    "pred": 0.556,
-    "obs": 0.564
-   },
-   {
-    "lo": 0.6,
-    "hi": 0.7,
-    "n": 174,
-    "pred": 0.649,
-    "obs": 0.661
-   },
-   {
-    "lo": 0.7,
-    "hi": 0.8,
-    "n": 164,
-    "pred": 0.751,
-    "obs": 0.646
-   },
-   {
-    "lo": 0.8,
-    "hi": 0.9,
-    "n": 155,
-    "pred": 0.849,
-    "obs": 0.774
-   },
-   {
-    "lo": 0.9,
-    "hi": 1.0,
-    "n": 63,
-    "pred": 0.923,
-    "obs": 0.905
-   }
-  ],
-  "home_accuracy": 0.5409407665505227,
-  "elo_log_loss": 0.6082399748676,
-  "elo_brier": 0.20872990954779275,
-  "elo_accuracy": 0.6803135888501742,
-  "by_season": {
-   "N2025": {
-    "n": 733,
-    "log_loss": 0.5765042760274626,
-    "brier": 0.19574988213049346,
-    "accuracy": 0.7066848567530696,
-    "ece": 0.03323055934515688,
-    "margin_mae": 11.941219009769279,
-    "margin_rmse": 15.162839993613867,
-    "total_mae": 15.26506668095293,
-    "total_rmse": 21.19722639612821,
-    "pace_mae": 3.141708625597675,
-    "calibration": [
-     {
-      "lo": 0.0,
-      "hi": 0.1,
-      "n": 2,
-      "pred": 0.099,
-      "obs": 0.0
-     },
-     {
-      "lo": 0.1,
-      "hi": 0.2,
-      "n": 26,
-      "pred": 0.163,
-      "obs": 0.038
-     },
-     {
-      "lo": 0.2,
-      "hi": 0.3,
-      "n": 55,
-      "pred": 0.255,
-      "obs": 0.182
-     },
-     {
-      "lo": 0.3,
-      "hi": 0.4,
-      "n": 82,
-      "pred": 0.355,
-      "obs": 0.28
-     },
-     {
-      "lo": 0.4,
-      "hi": 0.5,
-      "n": 101,
-      "pred": 0.449,
-      "obs": 0.446
-     },
-     {
-      "lo": 0.5,
-      "hi": 0.6,
-      "n": 118,
-      "pred": 0.557,
-      "obs": 0.576
-     },
-     {
-      "lo": 0.6,
-      "hi": 0.7,
-      "n": 114,
-      "pred": 0.649,
-      "obs": 0.675
-     },
-     {
-      "lo": 0.7,
-      "hi": 0.8,
-      "n": 107,
-      "pred": 0.752,
-      "obs": 0.738
-     },
-     {
-      "lo": 0.8,
-      "hi": 0.9,
-      "n": 98,
-      "pred": 0.848,
-      "obs": 0.827
-     },
-     {
-      "lo": 0.9,
-      "hi": 1.0,
-      "n": 30,
-      "pred": 0.923,
-      "obs": 0.867
-     }
-    ],
-    "home_accuracy": 0.5593451568894953,
-    "elo_log_loss": 0.577996826629703,
-    "elo_brier": 0.19613053180842493,
-    "elo_accuracy": 0.7012278308321964
-   },
-   "N2026": {
-    "n": 415,
-    "log_loss": 0.6504815633086504,
-    "brier": 0.2278446964794104,
-    "accuracy": 0.6506024096385542,
-    "ece": 0.09092048192771084,
-    "margin_mae": 11.572576492749361,
-    "margin_rmse": 14.782127955599162,
-    "total_mae": 14.610567320854795,
-    "total_rmse": 18.386871212793793,
-    "pace_mae": 2.9971005809984064,
-    "calibration": [
-     {
-      "lo": 0.0,
-      "hi": 0.1,
-      "n": 6,
-      "pred": 0.084,
-      "obs": 0.5
-     },
-     {
-      "lo": 0.1,
-      "hi": 0.2,
-      "n": 28,
-      "pred": 0.159,
-      "obs": 0.107
-     },
-     {
-      "lo": 0.2,
-      "hi": 0.3,
-      "n": 46,
-      "pred": 0.257,
-      "obs": 0.304
-     },
-     {
-      "lo": 0.3,
-      "hi": 0.4,
-      "n": 44,
-      "pred": 0.348,
-      "obs": 0.386
-     },
-     {
-      "lo": 0.4,
-      "hi": 0.5,
-      "n": 39,
-      "pred": 0.446,
-      "obs": 0.385
-     },
-     {
-      "lo": 0.5,
-      "hi": 0.6,
-      "n": 45,
-      "pred": 0.554,
-      "obs": 0.533
-     },
-     {
-      "lo": 0.6,
-      "hi": 0.7,
-      "n": 60,
-      "pred": 0.648,
-      "obs": 0.633
-     },
-     {
-      "lo": 0.7,
-      "hi": 0.8,
-      "n": 57,
-      "pred": 0.749,
-      "obs": 0.474
-     },
-     {
-      "lo": 0.8,
-      "hi": 0.9,
-      "n": 57,
-      "pred": 0.851,
-      "obs": 0.684
-     },
-     {
-      "lo": 0.9,
-      "hi": 1.0,
-      "n": 33,
-      "pred": 0.923,
-      "obs": 0.939
-     }
-    ],
-    "home_accuracy": 0.5084337349397591,
-    "elo_log_loss": 0.6616573909118854,
-    "elo_brier": 0.23098375022961593,
-    "elo_accuracy": 0.6433734939759036
-   }
-  }
  },
  "predictions": [
   {
@@ -294,13 +28,19 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.6255,
+   "p_home": 0.6286,
    "margin": 5.1,
    "total": 222.9,
    "elo_p": 0.6252,
-   "out": [],
+   "out": [
+    "Justin Champagnie",
+    "Tre Johnson",
+    "Tristan Vukcevic",
+    "Jamir Watkins",
+    "Nolan Traore"
+   ],
    "h_absent": 0.0,
-   "a_absent": 0.0
+   "a_absent": 0.062
   },
   {
    "id": "401910150",
@@ -318,13 +58,19 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.2766,
-   "margin": -6.0,
-   "total": 223.8,
+   "p_home": 0.2481,
+   "margin": -8.5,
+   "total": 223.7,
    "elo_p": 0.265,
-   "out": [],
-   "h_absent": 0.0,
-   "a_absent": 0.0
+   "out": [
+    "Steven Adams",
+    "Scottie Barnes",
+    "Trayce Jackson-Davis",
+    "Kawhi Leonard",
+    "Jakob Poeltl"
+   ],
+   "h_absent": 0.191,
+   "a_absent": 0.037
   },
   {
    "id": "401910151",
@@ -342,13 +88,23 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.639,
-   "margin": 3.9,
-   "total": 220.3,
+   "p_home": 0.6638,
+   "margin": 6.2,
+   "total": 220.5,
    "elo_p": 0.6487,
-   "out": [],
+   "out": [
+    "Dillon Brooks",
+    "Collin Gillespie",
+    "Koa Peat",
+    "Mark Williams",
+    "Cameron Boozer",
+    "GG Jackson",
+    "Ty Jerome",
+    "Karim Lopez",
+    "Quinten Post"
+   ],
    "h_absent": 0.0,
-   "a_absent": 0.0
+   "a_absent": 0.144
   },
   {
    "id": "401910152",
@@ -366,13 +122,17 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.7085,
+   "p_home": 0.7084,
    "margin": 5.6,
    "total": 235.3,
    "elo_p": 0.7676,
-   "out": [],
+   "out": [
+    "Josh Green",
+    "Darryn Peterson",
+    "Nae'Qwan Tomlin"
+   ],
    "h_absent": 0.0,
-   "a_absent": 0.0
+   "a_absent": 0.014
   },
   {
    "id": "401910153",
@@ -390,13 +150,17 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.9059,
-   "margin": 15.3,
-   "total": 231.1,
+   "p_home": 0.8968,
+   "margin": 13.4,
+   "total": 230.9,
    "elo_p": 0.9338,
-   "out": [],
-   "h_absent": 0.0,
-   "a_absent": 0.0
+   "out": [
+    "Ben Simmons",
+    "Keegan Murray",
+    "Andrew Wiggins"
+   ],
+   "h_absent": 0.047,
+   "a_absent": 0.017
   },
   {
    "id": "401910154",
@@ -414,13 +178,27 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.6279,
-   "margin": 1.1,
-   "total": 225.5,
+   "p_home": 0.6636,
+   "margin": 3.9,
+   "total": 225.3,
    "elo_p": 0.7013,
-   "out": [],
-   "h_absent": 0.0,
-   "a_absent": 0.0
+   "out": [
+    "Ajay Mitchell",
+    "Alex Caruso",
+    "Chet Holmgren",
+    "Thomas Sorber",
+    "Cason Wallace",
+    "Jalen Williams",
+    "Jaylin Williams",
+    "Henri Veesaar",
+    "Mouhamed Gueye",
+    "Jalen Johnson",
+    "CJ McCollum",
+    "Asa Newell",
+    "Aaron Wiggins"
+   ],
+   "h_absent": 0.054,
+   "a_absent": 0.231
   },
   {
    "id": "401910155",
@@ -438,13 +216,21 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.1622,
-   "margin": -8.6,
-   "total": 227.7,
+   "p_home": 0.1593,
+   "margin": -8.9,
+   "total": 227.5,
    "elo_p": 0.0928,
-   "out": [],
-   "h_absent": 0.0,
-   "a_absent": 0.0
+   "out": [
+    "De'Aaron Fox",
+    "Tobias Harris",
+    "Keldon Johnson",
+    "Jayden Quaintance",
+    "Bennedict Mathurin",
+    "Karlo Matkovic",
+    "Trendon Watford"
+   ],
+   "h_absent": 0.061,
+   "a_absent": 0.063
   },
   {
    "id": "401910156",
@@ -462,13 +248,18 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.7363,
-   "margin": 6.1,
+   "p_home": 0.711,
+   "margin": 3.8,
    "total": 210.8,
    "elo_p": 0.8082,
-   "out": [],
-   "h_absent": 0.0,
-   "a_absent": 0.0
+   "out": [
+    "Cade Cunningham",
+    "Jalen Duren",
+    "Taurean Prince",
+    "Neemias Queta"
+   ],
+   "h_absent": 0.093,
+   "a_absent": 0.024
   },
   {
    "id": "401910157",
@@ -486,13 +277,24 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.3485,
-   "margin": -4.3,
-   "total": 229.6,
+   "p_home": 0.3144,
+   "margin": -6.6,
+   "total": 229.9,
    "elo_p": 0.3419,
-   "out": [],
-   "h_absent": 0.0,
-   "a_absent": 0.0
+   "out": [
+    "Jimmy Butler",
+    "Draymond Green",
+    "De'Anthony Melton",
+    "Moses Moody",
+    "Kristaps Porzingis",
+    "Nate Ament",
+    "Tyler Herro",
+    "Jaime Jaquez",
+    "Caris LeVert",
+    "Myles Turner"
+   ],
+   "h_absent": 0.185,
+   "a_absent": 0.113
   },
   {
    "id": "401910158",
@@ -510,13 +312,21 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.4264,
-   "margin": -0.4,
-   "total": 226.7,
+   "p_home": 0.4161,
+   "margin": -0.9,
+   "total": 226.8,
    "elo_p": 0.3724,
-   "out": [],
-   "h_absent": 0.0,
-   "a_absent": 0.0
+   "out": [
+    "Tyrese Haliburton",
+    "Quenton Jackson",
+    "Ben Sheppard",
+    "Bradley Beal",
+    "Aaron Gordon",
+    "Jordan Miller",
+    "Yanic Konan Niederhauser"
+   ],
+   "h_absent": 0.027,
+   "a_absent": 0.026
   },
   {
    "id": "401910159",
