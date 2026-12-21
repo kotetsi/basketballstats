@@ -1498,3 +1498,28 @@ TR:
 **Mfiondu Kabengele** son **10 maçının 8'inde** 13.5 sayının altında kaldı ve en son beş maçında bir kez bile 12'yi geçmedi: **11, 12, 12, 8 ve 6**. Süresi düşüyor: ay başında 23 dakikadan son üç maçta 16, 22 ve 14 dakikaya.
 
 Bu rolde modelimiz **yaklaşık 10 sayı** bekliyor. Karşısında boyalı alanda Lessort ve Mitoglou'nun olduğu Panathinaikos var.
+
+19 | TEL-IST | Brissett ριμπάουντ under 5.5 | 1.80
+Ο **Οσέι Μπρίσετ** παίρνει φέτος **4.6 ριμπάουντ** ανά ματς και πέρασε τα 5.5 μόνο **4 φορές στα 18**. Στα πέντε τελευταία του έμεινε κάθε φορά κάτω: **3, 4, 2, 5 και 5**.
+
+Ακόμα και όταν παίζει πολύ δεν ανεβαίνει στα ριμπάουντ: με 25, 27 και 31 λεπτά στα τρία τελευταία πήρε 2, 5 και 5. Το μοντέλο μας περιμένει **περίπου 4.5** απέναντι στην Εφές.
+
+EN:
+**O'Shae Brissett** averages **4.6 rebounds** this season and has gone over 5.5 only **4 times in 18**. In his last five games he stayed under every time: **3, 4, 2, 5 and 5**.
+
+Even with big minutes his rebounds don't climb: with 25, 27 and 31 minutes in the last three he grabbed 2, 5 and 5. Our model expects **about 4.5** against Efes.
+
+ES:
+**O'Shae Brissett** promedia **4,6 rebotes** esta temporada y ha superado los 5,5 solo **4 veces de 18**. En sus cinco últimos partidos se quedó por debajo cada vez: **3, 4, 2, 5 y 5**.
+
+Ni siquiera con muchos minutos suben sus rebotes: con 25, 27 y 31 minutos en los tres últimos capturó 2, 5 y 5. Nuestro modelo espera **unos 4,5** ante el Efes.
+
+SR:
+**O'Šej Briset** ove sezone hvata **4,6 skokova** po utakmici i prešao je 5,5 samo **4 puta od 18**. U poslednjih pet utakmica svaki put je ostao ispod: **3, 4, 2, 5 i 5**.
+
+Ni sa velikom minutažom mu ne rastu skokovi: sa 25, 27 i 31 minutom u poslednje tri uhvatio je 2, 5 i 5. Naš model očekuje **oko 4,5** protiv Efesa.
+
+TR:
+**O'Shae Brissett** bu sezon maç başına **4.6 ribaund** alıyor ve 18 maçın yalnızca **4'ünde** 5.5'i geçti. Son beş maçının hepsinde altında kaldı: **3, 4, 2, 5 ve 5**.
+
+Uzun süre aldığında bile ribaundları artmıyor: son üç maçta 25, 27 ve 31 dakikada 2, 5 ve 5 ribaund aldı. Modelimiz Efes karşısında **yaklaşık 4.5** bekliyor.
