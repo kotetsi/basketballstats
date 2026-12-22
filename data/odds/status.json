@@ -1,7 +1,7 @@
 {
  "oddspapi": {
   "month": "2026-12",
-  "calls": 177,
+  "calls": 182,
   "fixtures": [
    {
     "id": "id1100013873263298",
@@ -67,43 +67,53 @@
   "fixturesDay": "2026-12-22",
   "done": {
    "id1100013873263298": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263300": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263302": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263304": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263306": [
-    "mid"
+    "mid",
+    "close"
    ]
   },
   "props": {
-   "id1100013873263298": 7075,
-   "id1100013873263300": 6264,
-   "id1100013873263302": 6460,
-   "id1100013873263304": 8477,
-   "id1100013873263306": 6356
+   "id1100013873263298": 7154,
+   "id1100013873263300": 6807,
+   "id1100013873263302": 7007,
+   "id1100013873263304": 9279,
+   "id1100013873263306": 6678
   },
   "propDone": {
    "id1100013873263298": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263300": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263302": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263304": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263306": [
-    "mid"
+    "mid",
+    "close"
    ]
   },
   "propAttempts": {
@@ -111,30 +121,50 @@
     "mid": {
      "count": 1,
      "lastAttempt": "2026-12-22T06:43:29.178Z"
+    },
+    "close": {
+     "count": 1,
+     "lastAttempt": "2026-12-22T15:33:07.544Z"
     }
    },
    "id1100013873263300": {
     "mid": {
      "count": 1,
      "lastAttempt": "2026-12-22T06:43:29.178Z"
+    },
+    "close": {
+     "count": 1,
+     "lastAttempt": "2026-12-22T15:33:07.544Z"
     }
    },
    "id1100013873263302": {
     "mid": {
      "count": 1,
      "lastAttempt": "2026-12-22T06:43:29.178Z"
+    },
+    "close": {
+     "count": 1,
+     "lastAttempt": "2026-12-22T15:33:07.544Z"
     }
    },
    "id1100013873263304": {
     "mid": {
      "count": 1,
      "lastAttempt": "2026-12-22T06:43:29.178Z"
+    },
+    "close": {
+     "count": 1,
+     "lastAttempt": "2026-12-22T15:33:07.544Z"
     }
    },
    "id1100013873263306": {
     "mid": {
      "count": 1,
      "lastAttempt": "2026-12-22T06:43:29.178Z"
+    },
+    "close": {
+     "count": 1,
+     "lastAttempt": "2026-12-22T15:33:07.544Z"
     }
    }
   }
@@ -142,18 +172,18 @@
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-22T11:31:16.590Z",
- "lastSuccess": "2026-12-22T11:31:16.590Z",
- "events": 0,
- "matched": 0,
- "added": 0,
+ "lastCall": "2026-12-22T15:33:17.329Z",
+ "lastSuccess": "2026-12-22T15:33:17.329Z",
+ "events": 5,
+ "matched": 5,
+ "added": 9991,
  "quota": {
-  "used": 177,
+  "used": 182,
   "cap": 240,
   "month": "2026-12"
  },
- "lastChange": "2026-12-22T06:43:35.450Z",
- "propAdded": 0,
+ "lastChange": "2026-12-22T15:33:17.329Z",
+ "propAdded": 9378,
  "playerNames": {
   "607378": "Papanikolaou, Kostas",
   "607568": "Larkin, Shane",
@@ -413,11 +443,11 @@
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-22T11:31:17.513Z",
-   "checked": "2026-12-22T09:00:00.000Z",
+   "lastRun": "2026-12-22T15:33:18.061Z",
+   "checked": "2026-12-22T15:00:00.000Z",
    "games": 15,
    "unmatched": 434,
-   "added": 0,
+   "added": 27,
    "error": null
   }
  }
