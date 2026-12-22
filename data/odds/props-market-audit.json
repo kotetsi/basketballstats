@@ -1,308 +1,74 @@
 {
-  "generatedAt": "2026-12-22T15:33:18.920Z",
+  "generatedAt": "2026-12-22T20:42:20.882Z",
   "provider": "oddspapi",
-  "collectorUpdated": "2026-12-22T15:33:17.329Z",
+  "collectorUpdated": "2026-12-22T20:42:19.351Z",
   "collectorUpdatedAgeHours": 0,
-  "lastIngestAt": "2026-12-22T15:33:17.329Z",
+  "lastIngestAt": "2026-12-22T20:42:18.465Z",
   "lastIngestEvents": 5,
   "lastIngestMatched": 5,
-  "latestQuoteUpdated": "2026-12-22T15:24:21.108Z",
-  "latestQuoteAgeHours": 0.15,
-  "upcomingGames": 15,
-  "gamesWithGreekBooks": 15,
-  "greekBookGameQuotes": 35,
-  "gamesWithPlayerProps": 10,
+  "latestQuoteUpdated": "2026-12-22T20:18:45.176Z",
+  "latestQuoteAgeHours": 0.39,
+  "upcomingGames": 10,
+  "gamesWithGreekBooks": 10,
+  "greekBookGameQuotes": 25,
+  "gamesWithPlayerProps": 5,
   "independentGreekPropBookmakers": 3,
-  "totalDistinctPlayerProps": 1682,
-  "completeOverUnderPairs": 830,
-  "oneSidedProps": 852,
+  "totalDistinctPlayerProps": 1299,
+  "completeOverUnderPairs": 465,
+  "oneSidedProps": 834,
   "bookmakers": [
     {
       "feed": "bet365.gr",
       "brand": "bet365",
       "games": 5,
-      "props": 852,
+      "props": 834,
       "complete": 0,
-      "oneSided": 852,
-      "newest": "2026-12-22T15:13:16.866Z",
-      "oldest": "2026-12-21T21:58:48.416Z",
-      "newestAgeHours": 0.33
+      "oneSided": 834,
+      "newest": "2026-12-22T19:03:20.574Z",
+      "oldest": "2026-12-22T00:06:54.077Z",
+      "newestAgeHours": 1.65
     },
     {
       "feed": "stoiximan",
       "brand": "Stoiximan",
-      "games": 10,
-      "props": 703,
-      "complete": 703,
+      "games": 5,
+      "props": 349,
+      "complete": 349,
       "oneSided": 0,
-      "newest": "2026-12-22T15:24:21.108Z",
-      "oldest": "2026-12-22T11:23:43.573Z",
-      "newestAgeHours": 0.15
+      "newest": "2026-12-22T20:18:45.176Z",
+      "oldest": "2026-12-22T13:26:54.637Z",
+      "newestAgeHours": 0.39
     },
     {
       "feed": "pamestoixima.gr",
       "brand": "Pamestoixima",
       "games": 5,
-      "props": 127,
-      "complete": 127,
+      "props": 116,
+      "complete": 116,
       "oneSided": 0,
-      "newest": "2026-12-22T15:14:02.364Z",
-      "oldest": "2026-12-22T11:24:26.382Z",
-      "newestAgeHours": 0.32
+      "newest": "2026-12-22T19:32:10.414Z",
+      "oldest": "2026-12-22T11:18:07.583Z",
+      "newestAgeHours": 1.17
     },
     {
       "feed": "superbet.gr",
       "brand": "Superbet",
-      "games": 15,
+      "games": 10,
       "props": 0,
       "complete": 0,
       "oneSided": 0,
-      "newest": "2026-12-22T15:16:51.659Z",
+      "newest": "2026-12-22T19:19:37.832Z",
       "oldest": "2026-12-22T09:10:29.488Z",
-      "newestAgeHours": 0.27
+      "newestAgeHours": 1.38
     }
   ],
   "events": [
     {
-      "event": "E-19-VIR-MAD",
-      "commence": "2026-12-22T19:30:00.000Z",
-      "greekBooks": 4,
-      "booksWithProps": 3,
-      "props": 256,
-      "books": [
-        {
-          "feed": "superbet.gr",
-          "brand": "Superbet",
-          "games": 1,
-          "props": 0,
-          "complete": 0,
-          "oneSided": 0,
-          "updated": "2026-12-22T14:38:01.863Z",
-          "ageHours": 0.92
-        },
-        {
-          "feed": "bet365.gr",
-          "brand": "bet365",
-          "games": 1,
-          "props": 174,
-          "complete": 0,
-          "oneSided": 174,
-          "updated": "2026-12-22T10:58:22.499Z",
-          "ageHours": 4.58
-        },
-        {
-          "feed": "pamestoixima.gr",
-          "brand": "Pamestoixima",
-          "games": 1,
-          "props": 22,
-          "complete": 22,
-          "oneSided": 0,
-          "updated": "2026-12-22T11:24:26.382Z",
-          "ageHours": 4.15
-        },
-        {
-          "feed": "stoiximan",
-          "brand": "Stoiximan",
-          "games": 1,
-          "props": 60,
-          "complete": 60,
-          "oneSided": 0,
-          "updated": "2026-12-22T12:27:02.084Z",
-          "ageHours": 3.1
-        }
-      ]
-    },
-    {
-      "event": "E-19-MUN-OLY",
-      "commence": "2026-12-22T19:00:00.000Z",
-      "greekBooks": 4,
-      "booksWithProps": 3,
-      "props": 286,
-      "books": [
-        {
-          "feed": "superbet.gr",
-          "brand": "Superbet",
-          "games": 1,
-          "props": 0,
-          "complete": 0,
-          "oneSided": 0,
-          "updated": "2026-12-22T15:06:44.945Z",
-          "ageHours": 0.44
-        },
-        {
-          "feed": "bet365.gr",
-          "brand": "bet365",
-          "games": 1,
-          "props": 166,
-          "complete": 0,
-          "oneSided": 166,
-          "updated": "2026-12-22T15:13:16.866Z",
-          "ageHours": 0.33
-        },
-        {
-          "feed": "pamestoixima.gr",
-          "brand": "Pamestoixima",
-          "games": 1,
-          "props": 34,
-          "complete": 34,
-          "oneSided": 0,
-          "updated": "2026-12-22T13:07:41.189Z",
-          "ageHours": 2.43
-        },
-        {
-          "feed": "stoiximan",
-          "brand": "Stoiximan",
-          "games": 1,
-          "props": 86,
-          "complete": 86,
-          "oneSided": 0,
-          "updated": "2026-12-22T15:06:03.701Z",
-          "ageHours": 0.45
-        }
-      ]
-    },
-    {
-      "event": "E-19-BES-ULK",
-      "commence": "2026-12-22T17:00:00.000Z",
-      "greekBooks": 4,
-      "booksWithProps": 3,
-      "props": 253,
-      "books": [
-        {
-          "feed": "superbet.gr",
-          "brand": "Superbet",
-          "games": 1,
-          "props": 0,
-          "complete": 0,
-          "oneSided": 0,
-          "updated": "2026-12-22T09:10:29.488Z",
-          "ageHours": 6.38
-        },
-        {
-          "feed": "bet365.gr",
-          "brand": "bet365",
-          "games": 1,
-          "props": 168,
-          "complete": 0,
-          "oneSided": 168,
-          "updated": "2026-12-21T23:54:17.042Z",
-          "ageHours": 15.65
-        },
-        {
-          "feed": "pamestoixima.gr",
-          "brand": "Pamestoixima",
-          "games": 1,
-          "props": 22,
-          "complete": 22,
-          "oneSided": 0,
-          "updated": "2026-12-22T13:53:29.920Z",
-          "ageHours": 1.66
-        },
-        {
-          "feed": "stoiximan",
-          "brand": "Stoiximan",
-          "games": 1,
-          "props": 63,
-          "complete": 63,
-          "oneSided": 0,
-          "updated": "2026-12-22T11:23:43.573Z",
-          "ageHours": 4.16
-        }
-      ]
-    },
-    {
       "event": "E-19-MIL-PRS",
       "commence": "2026-12-23T19:30:00Z",
-      "greekBooks": 2,
-      "booksWithProps": 1,
-      "props": 70,
-      "books": [
-        {
-          "feed": "superbet.gr",
-          "brand": "Superbet",
-          "games": 1,
-          "props": 0,
-          "complete": 0,
-          "oneSided": 0,
-          "updated": "2026-12-22T14:38:01.863Z",
-          "ageHours": 0.92
-        },
-        {
-          "feed": "stoiximan",
-          "brand": "Stoiximan",
-          "games": 1,
-          "props": 70,
-          "complete": 70,
-          "oneSided": 0,
-          "updated": "2026-12-22T15:24:21.108Z",
-          "ageHours": 0.15
-        }
-      ]
-    },
-    {
-      "event": "E-19-ZAL-PAM",
-      "commence": "2026-12-23T18:00:00Z",
-      "greekBooks": 2,
-      "booksWithProps": 1,
-      "props": 65,
-      "books": [
-        {
-          "feed": "superbet.gr",
-          "brand": "Superbet",
-          "games": 1,
-          "props": 0,
-          "complete": 0,
-          "oneSided": 0,
-          "updated": "2026-12-22T15:16:51.659Z",
-          "ageHours": 0.27
-        },
-        {
-          "feed": "stoiximan",
-          "brand": "Stoiximan",
-          "games": 1,
-          "props": 65,
-          "complete": 65,
-          "oneSided": 0,
-          "updated": "2026-12-22T15:24:21.108Z",
-          "ageHours": 0.15
-        }
-      ]
-    },
-    {
-      "event": "E-19-RED-BAS",
-      "commence": "2026-12-23T19:00:00Z",
-      "greekBooks": 2,
-      "booksWithProps": 1,
-      "props": 72,
-      "books": [
-        {
-          "feed": "superbet.gr",
-          "brand": "Superbet",
-          "games": 1,
-          "props": 0,
-          "complete": 0,
-          "oneSided": 0,
-          "updated": "2026-12-22T14:38:01.863Z",
-          "ageHours": 0.92
-        },
-        {
-          "feed": "stoiximan",
-          "brand": "Stoiximan",
-          "games": 1,
-          "props": 72,
-          "complete": 72,
-          "oneSided": 0,
-          "updated": "2026-12-22T15:24:21.108Z",
-          "ageHours": 0.15
-        }
-      ]
-    },
-    {
-      "event": "E-19-ASV-BAR",
-      "commence": "2026-12-22T19:00:00.000Z",
       "greekBooks": 4,
       "booksWithProps": 3,
-      "props": 263,
+      "props": 260,
       "books": [
         {
           "feed": "superbet.gr",
@@ -311,77 +77,28 @@
           "props": 0,
           "complete": 0,
           "oneSided": 0,
-          "updated": "2026-12-22T14:38:01.863Z",
-          "ageHours": 0.92
+          "updated": "2026-12-22T19:19:37.832Z",
+          "ageHours": 1.38
         },
         {
           "feed": "bet365.gr",
           "brand": "bet365",
           "games": 1,
-          "props": 175,
+          "props": 165,
           "complete": 0,
-          "oneSided": 175,
-          "updated": "2026-12-22T12:21:13.936Z",
-          "ageHours": 3.2
+          "oneSided": 165,
+          "updated": "2026-12-22T19:03:20.574Z",
+          "ageHours": 1.65
         },
         {
           "feed": "pamestoixima.gr",
           "brand": "Pamestoixima",
           "games": 1,
-          "props": 21,
-          "complete": 21,
+          "props": 26,
+          "complete": 26,
           "oneSided": 0,
-          "updated": "2026-12-22T14:12:36.494Z",
-          "ageHours": 1.35
-        },
-        {
-          "feed": "stoiximan",
-          "brand": "Stoiximan",
-          "games": 1,
-          "props": 67,
-          "complete": 67,
-          "oneSided": 0,
-          "updated": "2026-12-22T14:16:27.540Z",
-          "ageHours": 1.28
-        }
-      ]
-    },
-    {
-      "event": "E-19-HTA-PAR",
-      "commence": "2026-12-22T18:45:00.000Z",
-      "greekBooks": 4,
-      "booksWithProps": 3,
-      "props": 266,
-      "books": [
-        {
-          "feed": "superbet.gr",
-          "brand": "Superbet",
-          "games": 1,
-          "props": 0,
-          "complete": 0,
-          "oneSided": 0,
-          "updated": "2026-12-22T15:16:51.659Z",
-          "ageHours": 0.27
-        },
-        {
-          "feed": "bet365.gr",
-          "brand": "bet365",
-          "games": 1,
-          "props": 169,
-          "complete": 0,
-          "oneSided": 169,
-          "updated": "2026-12-21T21:58:48.416Z",
-          "ageHours": 17.58
-        },
-        {
-          "feed": "pamestoixima.gr",
-          "brand": "Pamestoixima",
-          "games": 1,
-          "props": 28,
-          "complete": 28,
-          "oneSided": 0,
-          "updated": "2026-12-22T15:14:02.364Z",
-          "ageHours": 0.32
+          "updated": "2026-12-22T19:32:10.414Z",
+          "ageHours": 1.17
         },
         {
           "feed": "stoiximan",
@@ -390,17 +107,115 @@
           "props": 69,
           "complete": 69,
           "oneSided": 0,
-          "updated": "2026-12-22T15:12:53.067Z",
-          "ageHours": 0.34
+          "updated": "2026-12-22T19:10:31.644Z",
+          "ageHours": 1.53
+        }
+      ]
+    },
+    {
+      "event": "E-19-ZAL-PAM",
+      "commence": "2026-12-23T18:00:00Z",
+      "greekBooks": 4,
+      "booksWithProps": 3,
+      "props": 278,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-12-22T15:16:51.659Z",
+          "ageHours": 5.42
+        },
+        {
+          "feed": "bet365.gr",
+          "brand": "bet365",
+          "games": 1,
+          "props": 192,
+          "complete": 0,
+          "oneSided": 192,
+          "updated": "2026-12-22T15:01:04.253Z",
+          "ageHours": 5.69
+        },
+        {
+          "feed": "pamestoixima.gr",
+          "brand": "Pamestoixima",
+          "games": 1,
+          "props": 22,
+          "complete": 22,
+          "oneSided": 0,
+          "updated": "2026-12-22T11:18:07.583Z",
+          "ageHours": 9.4
+        },
+        {
+          "feed": "stoiximan",
+          "brand": "Stoiximan",
+          "games": 1,
+          "props": 64,
+          "complete": 64,
+          "oneSided": 0,
+          "updated": "2026-12-22T20:18:44.174Z",
+          "ageHours": 0.39
+        }
+      ]
+    },
+    {
+      "event": "E-19-RED-BAS",
+      "commence": "2026-12-23T19:00:00Z",
+      "greekBooks": 4,
+      "booksWithProps": 3,
+      "props": 252,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2026-12-22T14:38:01.863Z",
+          "ageHours": 6.07
+        },
+        {
+          "feed": "bet365.gr",
+          "brand": "bet365",
+          "games": 1,
+          "props": 156,
+          "complete": 0,
+          "oneSided": 156,
+          "updated": "2026-12-22T00:09:55.077Z",
+          "ageHours": 20.54
+        },
+        {
+          "feed": "pamestoixima.gr",
+          "brand": "Pamestoixima",
+          "games": 1,
+          "props": 24,
+          "complete": 24,
+          "oneSided": 0,
+          "updated": "2026-12-22T12:25:16.226Z",
+          "ageHours": 8.28
+        },
+        {
+          "feed": "stoiximan",
+          "brand": "Stoiximan",
+          "games": 1,
+          "props": 72,
+          "complete": 72,
+          "oneSided": 0,
+          "updated": "2026-12-22T13:26:54.637Z",
+          "ageHours": 7.26
         }
       ]
     },
     {
       "event": "E-19-DUB-PAN",
       "commence": "2026-12-23T16:00:00Z",
-      "greekBooks": 2,
-      "booksWithProps": 1,
-      "props": 81,
+      "greekBooks": 4,
+      "booksWithProps": 3,
+      "props": 275,
       "books": [
         {
           "feed": "superbet.gr",
@@ -409,27 +224,47 @@
           "props": 0,
           "complete": 0,
           "oneSided": 0,
-          "updated": "2026-12-22T14:38:01.863Z",
-          "ageHours": 0.92
+          "updated": "2026-12-22T15:57:21.791Z",
+          "ageHours": 4.75
+        },
+        {
+          "feed": "bet365.gr",
+          "brand": "bet365",
+          "games": 1,
+          "props": 172,
+          "complete": 0,
+          "oneSided": 172,
+          "updated": "2026-12-22T00:06:54.077Z",
+          "ageHours": 20.59
+        },
+        {
+          "feed": "pamestoixima.gr",
+          "brand": "Pamestoixima",
+          "games": 1,
+          "props": 25,
+          "complete": 25,
+          "oneSided": 0,
+          "updated": "2026-12-22T13:40:08.518Z",
+          "ageHours": 7.04
         },
         {
           "feed": "stoiximan",
           "brand": "Stoiximan",
           "games": 1,
-          "props": 81,
-          "complete": 81,
+          "props": 78,
+          "complete": 78,
           "oneSided": 0,
-          "updated": "2026-12-22T15:24:21.108Z",
-          "ageHours": 0.15
+          "updated": "2026-12-22T15:53:58.066Z",
+          "ageHours": 4.81
         }
       ]
     },
     {
       "event": "E-19-TEL-IST",
       "commence": "2026-12-23T19:05:00Z",
-      "greekBooks": 2,
-      "booksWithProps": 1,
-      "props": 70,
+      "greekBooks": 4,
+      "booksWithProps": 3,
+      "props": 234,
       "books": [
         {
           "feed": "superbet.gr",
@@ -438,18 +273,38 @@
           "props": 0,
           "complete": 0,
           "oneSided": 0,
-          "updated": "2026-12-22T14:38:01.863Z",
-          "ageHours": 0.92
+          "updated": "2026-12-22T16:27:44.278Z",
+          "ageHours": 4.24
+        },
+        {
+          "feed": "bet365.gr",
+          "brand": "bet365",
+          "games": 1,
+          "props": 149,
+          "complete": 0,
+          "oneSided": 149,
+          "updated": "2026-12-22T18:57:24.281Z",
+          "ageHours": 1.75
+        },
+        {
+          "feed": "pamestoixima.gr",
+          "brand": "Pamestoixima",
+          "games": 1,
+          "props": 19,
+          "complete": 19,
+          "oneSided": 0,
+          "updated": "2026-12-22T19:23:05.478Z",
+          "ageHours": 1.32
         },
         {
           "feed": "stoiximan",
           "brand": "Stoiximan",
           "games": 1,
-          "props": 70,
-          "complete": 70,
+          "props": 66,
+          "complete": 66,
           "oneSided": 0,
-          "updated": "2026-12-22T15:24:21.108Z",
-          "ageHours": 0.15
+          "updated": "2026-12-22T20:18:45.176Z",
+          "ageHours": 0.39
         }
       ]
     },
@@ -468,7 +323,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-22T14:46:31.322Z",
-          "ageHours": 0.78
+          "ageHours": 5.93
         }
       ]
     },
@@ -487,7 +342,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-22T09:10:29.488Z",
-          "ageHours": 6.38
+          "ageHours": 11.53
         }
       ]
     },
@@ -506,7 +361,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-22T09:10:29.488Z",
-          "ageHours": 6.38
+          "ageHours": 11.53
         }
       ]
     },
@@ -525,7 +380,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-22T14:46:31.322Z",
-          "ageHours": 0.78
+          "ageHours": 5.93
         }
       ]
     },
@@ -544,31 +399,29 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-22T09:10:29.488Z",
-          "ageHours": 6.38
+          "ageHours": 11.53
         }
       ]
     }
   ],
   "history": {
     "available": true,
-    "snapshots": 36623,
-    "uniqueSnapshots": 36623,
+    "snapshots": 38387,
+    "uniqueSnapshots": 38387,
     "windows": {
       "open": 652,
-      "mid": 21873,
+      "mid": 23637,
       "close": 14098,
       "unknown": 0
     },
-    "eventBookPairs": 157,
+    "eventBookPairs": 172,
     "capturesPerEventBook": {
       "min": 1,
       "median": 1,
       "max": 3
     },
     "firstSeen": "2026-11-16T12:16:32.881Z",
-    "lastSeen": "2026-12-22T15:33:17.329Z"
+    "lastSeen": "2026-12-22T20:42:18.465Z"
   },
-  "warnings": [
-    "Υπάρχουν αγώνες με props από μία μόνο ελληνική εταιρεία· δεν υπάρχει ανεξάρτητο market consensus."
-  ]
+  "warnings": []
 }
