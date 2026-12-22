@@ -1200,7 +1200,7 @@ async function main() {
         const [, r, h, a] = gid.split('-');
         if (new Date(G.t) - now < -3 * 3600e3 || !Object.values(G.books || {}).some(b => b.props?.length)) continue;
         const R = PROPM.gameProps({ h, a, books: G.books }, { players: solo, fx: FXD?.players || [], inj: INJ.el, teamGames, jur, priors, ctx: PCTX, adj: XADJ, engine: engFor(+r), cal: PCAL, ctxf: PCTXF(+r) });
-        if (PRIVATE_PICKS_OUT && jur === 'gr' && new Date(G.t) > now) for (const b of R.value) PRIVATE_PICKS.props.push({ gid, t: G.t, player: b.n, team: b.t, stat: b.stat, line: b.line, side: b.side, price: b.price, book: b.book, p_model: b.pm, p_market: b.mkt == null ? null : (b.side === 'over' ? b.mkt : 1 - b.mkt), ev: b.ev, fair_odds: BET.fairOdds(b.pb), projection: b.mu, minutes: b.min, model: b.src, market_timestamp: b.upd || null, flags: b.flags });
+        if (PRIVATE_PICKS_OUT && jur === 'gr' && new Date(G.t) > now) { (PRIVATE_PICKS.rows ||= []).push(...(R.best || []).map(x => ({ gid, start: G.t, ...x }))); } for (const b of R.value) PRIVATE_PICKS.props.push({ gid, t: G.t, player: b.n, team: b.t, stat: b.stat, line: b.line, side: b.side, price: b.price, book: b.book, p_model: b.pm, p_market: b.mkt == null ? null : (b.side === 'over' ? b.mkt : 1 - b.mkt), ev: b.ev, fair_odds: BET.fairOdds(b.pb), projection: b.mu, minutes: b.min, model: b.src, market_timestamp: b.upd || null, flags: b.flags });
         if (!PGATE.open) { R.hiddenValue = R.value.length; R.value = []; }   // χωρίς αποδεδειγμένο πλεονέκτημα: καμία πρόταση με θετικό EV
         if (R.best.length) games[gid] = { r: +r, h, a, t: G.t, ...R, rows: undefined };
       }

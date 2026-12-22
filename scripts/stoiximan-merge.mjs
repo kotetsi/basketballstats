@@ -13,21 +13,23 @@ export const BOOK = 'stoiximan';
 const readJSON = async (f, d) => { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { return d; } };
 
 /** Καθαρή συνάρτηση: stx = data/stoiximan-odds/latest.json, fixtures = data/matchups/fixtures.json */
-export function mergeStoiximan({ stx, fixtures, latest, now = Date.now() }) {
+export function mergeStoiximan({ stx, fixtures, latest, now = Date.now(), book = BOOK, title = 'Stoiximan', src = 'stoiximan.gr', sep = ' - ' }) {
   latest.games ||= {};
   let games = 0, unmatched = 0, kept = 0;
   for (const e of Object.values(stx?.events || {})) {
     if (!e.props?.length || Date.parse(e.start) <= now) continue;
-    const h = codeOf(e.home), a = codeOf(e.away);
+    let home = e.home, away = e.away;
+    if ((!home || !away) && e.name) [home, away] = e.name.split(sep);
+    const h = codeOf(home), a = codeOf(away);
     const f = h && a && fixtures.find(x => x.comp === 'E' && x.h === h && x.a === a && Math.abs(new Date(x.t) - new Date(e.start)) < 3 * 864e5);
     if (!f) { unmatched++; continue; }
     const gid = `E-${f.r}-${h}-${a}`;
-    const G = (latest.games[gid] ||= { t: f.t, commence: e.start, provider: 'stoiximan', books: {}, updated: e.seen });
+    const G = (latest.games[gid] ||= { t: f.t, commence: e.start, provider: src, books: {}, updated: e.seen });
     G.books ||= {};
-    const B = G.books[BOOK];
+    const B = G.books[book];
     const theirs = B ? Math.max(Date.parse(B.seen || 0) || 0, Date.parse(B.upd || 0) || 0) : 0;
     if (B?.props?.length && theirs > Date.parse(e.seen)) { kept++; continue; }
-    G.books[BOOK] = { ...(B || {}), title: 'Stoiximan', lic: ['gr'], upd: e.seen, seen: e.seen, propsSrc: 'stoiximan.gr',
+    G.books[book] = { ...(B || {}), title: B?.title || title, lic: ['gr'], upd: e.seen, seen: e.seen, propsSrc: src,
       props: e.props.map(p => ({ name: p.name, stat: p.stat, line: p.line, over: p.over, under: p.under, upd: e.seen })) };
     games++;
   }

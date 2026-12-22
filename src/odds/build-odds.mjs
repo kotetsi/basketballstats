@@ -26,6 +26,12 @@ export async function loadOdds(ROOT) {
     const fx = await readJSON(path.join(ROOT, 'data', 'matchups', 'fixtures.json'), { fixtures: [] });
     try { const r = mergeStoiximan({ stx, fixtures: fx.fixtures || [], latest }); if (r.games) console.log(`Stoiximan props: ${r.games} αγώνες από απευθείας λήψη`); } catch (e) { console.log(`Stoiximan props: ${e.message}`); }
   }
+  // props Superbet.gr από τον browser (data/superbet-odds/props-latest.json, scripts/browser/superbet-props.js)
+  const sbp = await readJSON(path.join(ROOT, 'data', 'superbet-odds', 'props-latest.json'), null);
+  if (sbp && latest) {
+    const fx = await readJSON(path.join(ROOT, 'data', 'matchups', 'fixtures.json'), { fixtures: [] });
+    try { const r = mergeStoiximan({ stx: sbp, fixtures: fx.fixtures || [], latest, book: 'superbet.gr', title: 'Superbet.gr', src: 'superbet.gr' }); if (r.games) console.log(`Superbet props: ${r.games} αγώνες από απευθείας λήψη`); } catch (e) { console.log(`Superbet props: ${e.message}`); }
+  }
   dropStaleBooks(latest);
   return { latest, status, affiliates, plog, hist, licensed };
 }
