@@ -98,12 +98,12 @@ Novasports (Ελλάδα), Movistar Plus+ (Ισπανία), Arena Sport (Σερ�
 19 | ZAL | PAM | Novasports Start | Baloncesto por M+ 2 | Arena Sport Premium 3 | S Sport 2 / S Sport Plus
 19 | TEL | IST | Novasports 3 | - | Arena Sport Premium 2 | S Sport / S Sport Plus
 19 | MIL | PRS | Novasports Prime | Baloncesto por M+ 4 | Arena Sport Premium 4 | S Sport Plus
-20 | BAS | PAM | Novasports 3 | M+ Vamos | - | -
+20 | BAS | PAM | Novasports 3 | Movistar Plus+ | - | -
 20 | ULK | PAN | Novasports Prime | - | - | -
 20 | HTA | TEL | Novasports 2 | - | - | -
 20 | PAR | ZAL | Novasports Start | - | - | -
 20 | MAD | DUB | Novasports 5 | - | - | -
-20 | IST | BAR | Novasports 2 | - | - | -
+20 | IST | BAR | Novasports 2 | M+ Vamos | - | -
 20 | MUN | BES | Novasports Start | - | - | -
 20 | ASV | OLY | Novasports Prime | - | - | -
 20 | VIR | MIL | Novasports 3 | - | - | -
