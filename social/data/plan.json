@@ -2,10 +2,10 @@
  "date": "2026-12-22",
  "items": [
   {
-   "key": "dp:matchup-19-MUN-OLY@2026-12-22",
-   "image": "social/data/2026-12-22/matchup-19-MUN-OLY.png",
-   "text": "Η μάχη της ημέρας: Μπάγερν – Ολυμπιακός (21:00)\n\nΕπίθεση της Μπάγερν: 113,4 πόντοι ανά 100 κατοχές (12η στη EuroLeague).\nΆμυνα του Ολυμπιακού: 106,5 πόντοι ανά 100 κατοχές (3η).\n\nΡυθμός: 76,5 – 74,9 κατοχές ανά αγώνα. Ρεκόρ: 5-13 – 14-4.\n\nΠοιο θα επικρατήσει, η επίθεση ή η άμυνα; \n\nΌλα τα στατιστικά και οι προβλέψεις: basketballstats.eu\n\n#EuroLeague #μπάσκετ #basketball",
-   "short": "Η μάχη της ημέρας: Μπάγερν – Ολυμπιακός (21:00) · basketballstats.eu",
+   "key": "gbl:leaders-r11@2026-12-22",
+   "image": "social/data/2026-12-22/gbl-leaders-r11.png",
+   "text": "Οι κορυφαίοι της Stoiximan GBL μετά από 11 αγωνιστικές\n\nPIR ανά αγώνα:\n1. De’Vion Harmon (Δόξα Λευκάδας) 19,6\n2. Nelly Joseph (ΑΕΚ) 18,4\n3. Ja’Vier Francis (Καρδίτσα) 18,1\n4. Nikola Milutinov (Ολυμπιακός) 17,7\n5. Sasha Vezenkov (Ολυμπιακός) 17,4\n\nΠόντοι ανά αγώνα:\n1. De’Vion Harmon (Δόξα Λευκάδας) 19,9\n2. Jordan Floyd (Vikos Falcons) 18,6\n3. Jordan Walker (Μαρούσι) 17,8\n4. Sasha Vezenkov (Ολυμπιακός) 17,6\n5. Ty Nichols (Περιστέρι) 17,5\n\nΚαι στις δύο λίστες: De’Vion Harmon, Sasha Vezenkov.\nΠοιος είναι ο MVP μέχρι τώρα; \n\n(τουλάχιστον 7 αγώνες) · basketballstats.eu\n\n#GBL #μπάσκετ #basketleague",
+   "short": "Οι κορυφαίοι της Stoiximan GBL μετά από 11 αγωνιστικές · basketballstats.eu",
    "kinds": [
     "post"
    ],
@@ -14,7 +14,7 @@
     "ig",
     "threads"
    ],
-   "alt": "Μπάγερν – Ολυμπιακός: επίθεση και άμυνα"
+   "alt": "Κορυφαίοι της GBL σε PIR και πόντους ανά αγώνα"
   }
  ]
 }
