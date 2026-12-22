@@ -4,6 +4,7 @@ import path from 'node:path';
 import { devig, edgePP, classify, tier, bestAndAverage, movement, clv, clvSummary, ncdf } from './core.mjs';
 import { jurisdictions } from '../../scripts/odds.mjs';
 import { dropStaleBooks } from './value.mjs';
+import { mergeStoiximan } from '../../scripts/stoiximan-merge.mjs';
 
 const readJSON = async (f, d) => { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { return d; } };
 
@@ -19,6 +20,12 @@ export async function loadOdds(ROOT) {
   // παλαιότερη αντιστοίχιση (π.χ. το σερβικό feed «superbet» ή το «bet365» σημειωμένα ως ελληνικά)
   const grReg = await readJSON(path.join(dir, 'bookmakers-gr.json'), null);
   if (Object.keys(licensed).length) for (const G of Object.values(latest?.games || {})) for (const [k, b] of Object.entries(G.books || {})) b.lic = jurisdictions(k, b.title || k, licensed, grReg);
+  // props Stoiximan από απευθείας λήψη (data/stoiximan-odds, από το laptop του Νίκου, 22/12/2026): μπαίνουν όταν είναι νεότερα από του OddsPapi
+  const stx = await readJSON(path.join(ROOT, 'data', 'stoiximan-odds', 'latest.json'), null);
+  if (stx && latest) {
+    const fx = await readJSON(path.join(ROOT, 'data', 'matchups', 'fixtures.json'), { fixtures: [] });
+    try { const r = mergeStoiximan({ stx, fixtures: fx.fixtures || [], latest }); if (r.games) console.log(`Stoiximan props: ${r.games} αγώνες από απευθείας λήψη`); } catch (e) { console.log(`Stoiximan props: ${e.message}`); }
+  }
   dropStaleBooks(latest);
   return { latest, status, affiliates, plog, hist, licensed };
 }
