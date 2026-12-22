@@ -423,7 +423,30 @@
   "2026-12-20|Baldwin|TEL|?-",
   "2026-12-18|Faried|BAS|+",
   "2026-12-18|Punter|BAR|+",
-  "2026-12-21|Vildoza|PAR|2027-02"
+  "2026-12-21|Vildoza|PAR|2027-02",
+  "2026-12-22|Ntilikina|PRS|?-",
+  "2026-12-21|Waters|ASV|?-",
+  "2026-12-20|Alston Jr.|VIR|-",
+  "2026-12-21|Washington|MUN|?-",
+  "2026-12-22|Ward|OLY|?-",
+  "2026-12-21|Tanaskovic|PAR|+",
+  "2026-12-21|Kalaitzakis|PAN|-",
+  "2026-12-21|Mantzoukas|PAN|-",
+  "2026-12-21|Reeves|PAR|+",
+  "2026-12-21|Franks|PAR|+",
+  "2026-12-21|Lakic|PAR|+",
+  "2026-12-21|Perrin|BAS|2027-01",
+  "2026-12-21|Zizic|BES|+",
+  "2026-12-21|Hayes-Davis|PAN|-",
+  "2026-12-22|Baldwin IV|ULK|+",
+  "2026-12-21|Dotson|BES|+",
+  "2026-12-21|Nakic|PAR|+",
+  "2026-12-22|Lo|ZAL|+",
+  "2026-12-20|Williams-Goss|ZAL|?-",
+  "2026-12-20|Santos|BAS|?-",
+  "2026-12-21|Hollatz|MUN|?-",
+  "2026-12-22|Madar|TEL|?-",
+  "2026-12-22|Akobundu-Ehiogu|ZAL|+"
  ],
  "last": {
   "Montero|OLY": {
@@ -507,9 +530,9 @@
    "ts": 1796901161706
   },
   "Williams-Goss|ZAL": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796988477020
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797937648052
   },
   "Miljenovic|RED": {
    "kind": "out",
@@ -552,9 +575,9 @@
    "ts": 1796633939894
   },
   "Santos|BAS": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1796247905982
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797937648052
   },
   "Dorsey|OLY": {
    "kind": "other",
@@ -682,9 +705,9 @@
    "ts": 1797500020656
   },
   "Hollatz|MUN": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796633939894
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797937648052
   },
   "Wiley|MUN": {
    "kind": "back",
@@ -792,9 +815,9 @@
    "ts": 1796814895335
   },
   "Lo|ZAL": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797765586486
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797937648052
   },
   "Sirvydis|ZAL": {
    "kind": "back",
@@ -912,9 +935,9 @@
    "ts": 1796633939894
   },
   "Tanaskovic|PAR": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1797678628699
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797937648052
   },
   "Weiler-Babb|RED": {
    "kind": "back",
@@ -922,9 +945,9 @@
    "ts": 1796988477020
   },
   "Madar|TEL": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796728074769
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797937648052
   },
   "Blakeney|HTA": {
    "kind": "back",
@@ -997,14 +1020,14 @@
    "ts": 1797160593649
   },
   "Nakic|PAR": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1797333502330
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797937648052
   },
   "Zizic|BES": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797592253888
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797937648052
   },
   "Walker IV|BES": {
    "kind": "out",
@@ -1017,9 +1040,9 @@
    "ts": 1797256423825
   },
   "Akobundu-Ehiogu|ZAL": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1797256423825
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797937648052
   },
   "Ojeleye|RED": {
    "kind": "doubt",
@@ -1053,8 +1076,8 @@
   },
   "Perrin|BAS": {
    "kind": "out",
-   "ret": "-",
-   "ts": 1797500020656
+   "ret": "2027-01",
+   "ts": 1797937648052
   },
   "Wright IV|DUB": {
    "kind": "doubt",
@@ -1077,19 +1100,19 @@
    "ts": 1797592253888
   },
   "Reeves|PAR": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1797678628699
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797937648052
   },
   "Franks|PAR": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797592253888
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797937648052
   },
   "Lakic|PAR": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797592253888
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797937648052
   },
   "Bacon|DUB": {
    "kind": "doubt",
@@ -1117,9 +1140,9 @@
    "ts": 1797592253888
   },
   "Baldwin IV|ULK": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1797592253888
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797937648052
   },
   "Baldwin|TEL": {
    "kind": "doubt",
@@ -1127,9 +1150,9 @@
    "ts": 1797592253888
   },
   "Dotson|BES": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797592253888
+   "kind": "back",
+   "ret": "+",
+   "ts": 1797937648052
   },
   "Yabusele|PAN": {
    "kind": "out",
@@ -1150,6 +1173,31 @@
    "kind": "doubt",
    "ret": "?-",
    "ts": 1797851699173
+  },
+  "Ntilikina|PRS": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797937648052
+  },
+  "Waters|ASV": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797937648052
+  },
+  "Alston Jr.|VIR": {
+   "kind": "out",
+   "ret": "-",
+   "ts": 1797937648052
+  },
+  "Washington|MUN": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797937648052
+  },
+  "Ward|OLY": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1797937648052
   }
  }
 }
