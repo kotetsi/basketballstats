@@ -1,5 +1,6 @@
 // Τρέχει στον browser, σε καρτέλα του https://www.stoiximan.gr (το GitHub παίρνει 403).
-// Επιστρέφει κείμενο: «E|id|Γηπεδούχος - Φιλοξενούμενη|ISO» και από κάτω «Όνομα Παίκτη|stat|γραμμή|over|under».
+// Επιστρέφει κείμενο: «E|id|Γηπεδούχος - Φιλοξενούμενη|ISO», μετά «G|ml|1|2», «G|spread|γραμμή γηπεδούχου|1|2», «G|total|γραμμή|over|under»
+// (κύριες γραμμές) και «Όνομα Παίκτη|stat|γραμμή|over|under».
 // Μετά: node scripts/props-ingest.mjs --stx <αρχείο>
 (async () => {
   const HOURS = 60;
@@ -10,6 +11,18 @@
   const s = JSON.stringify(j), re = /"id":"(\d+)","name":"([^"]+)","startTime":(\d+),"url":"(\/apodoseis\/[^"]+)"/g;
   const evs = new Map(); let m;
   while ((m = re.exec(s))) evs.set(m[1], { id: m[1], name: m[2], start: +m[3], url: m[4] });
+  // κύριες αγορές αγώνα από τη λίστα της λίγκας
+  const G = {};
+  (function walk(o) { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) return o.forEach(walk);
+    if (o.id && o.startTime && Array.isArray(o.markets)) {
+      const L = [];
+      for (const mk of o.markets) { const sl = mk.selections || [];
+        if (sl.length !== 2 || !(sl[0].price > 1 && sl[1].price > 1)) continue;
+        if (mk.name === 'Νικητής') L.push(['G', 'ml', sl[0].price, sl[1].price].join('|'));
+        else if (mk.name === 'Χάντικαπ') L.push(['G', 'spread', sl[0].handicap, sl[0].price, sl[1].price].join('|'));
+        else if (mk.name === 'Πόντοι') { const o2 = sl.find(x => /^Over/i.test(x.name)), u = sl.find(x => /^Under/i.test(x.name)); if (o2 && u) L.push(['G', 'total', mk.handicap, o2.price, u.price].join('|')); } }
+      G[o.id] = L; }
+    for (const v of Object.values(o)) walk(v); })(j);
   const now = Date.now(), L = ['T|' + new Date().toISOString()];
   for (const e of evs.values()) {
     const h = (e.start - now) / 3600e3; if (h <= 0 || h > HOURS) continue;
@@ -25,7 +38,7 @@
         seen.add(k); out.push([row.title, stat, line, ov.price, un.price].join('|'));
       }
     }
-    L.push(['E', e.id, e.name, new Date(e.start).toISOString()].join('|'), ...out);
+    L.push(['E', e.id, e.name, new Date(e.start).toISOString()].join('|'), ...(G[e.id] || []), ...out);
   }
   return L.join('\n');
 })()

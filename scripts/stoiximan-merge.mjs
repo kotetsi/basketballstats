@@ -17,7 +17,7 @@ export function mergeStoiximan({ stx, fixtures, latest, now = Date.now(), book =
   latest.games ||= {};
   let games = 0, unmatched = 0, kept = 0;
   for (const e of Object.values(stx?.events || {})) {
-    if (!e.props?.length || Date.parse(e.start) <= now) continue;
+    if ((!e.props?.length && !e.lines) || Date.parse(e.start) <= now) continue;
     let home = e.home, away = e.away;
     if ((!home || !away) && e.name) [home, away] = e.name.split(sep);
     const h = codeOf(home), a = codeOf(away);
@@ -27,10 +27,20 @@ export function mergeStoiximan({ stx, fixtures, latest, now = Date.now(), book =
     const G = (latest.games[gid] ||= { t: f.t, commence: e.start, provider: src, books: {}, updated: e.seen });
     G.books ||= {};
     const B = G.books[book];
-    const theirs = B ? Math.max(Date.parse(B.seen || 0) || 0, Date.parse(B.upd || 0) || 0) : 0;
-    if (B?.props?.length && theirs > Date.parse(e.seen)) { kept++; continue; }
-    G.books[book] = { ...(B || {}), title: B?.title || title, lic: ['gr'], upd: e.seen, seen: e.seen, propsSrc: src,
-      props: e.props.map(p => ({ name: p.name, stat: p.stat, line: p.line, over: p.over, under: p.under, upd: e.seen })) };
+    const seen = Date.parse(e.seen), bt = B ? Math.max(Date.parse(B.seen || 0) || 0, Date.parse(B.upd || 0) || 0) : 0;
+    const propsTs = B?.props?.length ? (B.propsSrc === src ? Date.parse(B.seen || 0) || 0 : bt) : 0;
+    const useProps = e.props?.length && propsTs <= seen, useLines = e.lines && bt <= seen;
+    if (!useProps && !useLines) { kept++; continue; }
+    const nb = { ...(B || {}), title: B?.title || title, lic: ['gr'] };
+    if (useProps) Object.assign(nb, { propsSrc: src, seen: e.seen, props: e.props.map(p => ({ name: p.name, stat: p.stat, line: p.line, over: p.over, under: p.under, upd: e.seen })) });
+    // κύριες γραμμές αγώνα (νίκη, χάντικαπ γηπεδούχου, σύνολο) μόνο αν η δική μας λήψη είναι νεότερη
+    if (useLines) {
+      if (e.lines.ml) nb.ml = e.lines.ml;
+      if (e.lines.spread) nb.spread = e.lines.spread;
+      if (e.lines.total) nb.total = e.lines.total;
+      Object.assign(nb, { linesSrc: src, upd: e.seen, seen: e.seen });
+    } else if (!(Date.parse(nb.upd || 0) >= seen)) nb.upd = e.seen;
+    G.books[book] = nb;
     games++;
   }
   return { games, unmatched, kept };

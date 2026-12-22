@@ -56,3 +56,16 @@ test('κείμενο από τον browser (Stoiximan / Superbet) → αρχεί
   const e = Object.values(b.events)[0];
   assert.equal(e.home, 'Μπάγερν Μονάχου'); assert.equal(e.props[0].name, 'Vezenkov, Sasha'); assert.equal(e.seen, '2026-12-22T10:00:00Z');
 });
+
+test('γραμμές αγώνα από τον browser: νίκη/χάντικαπ/σύνολο περνούν στο βιβλίο αν είναι νεότερες', async () => {
+  const { parseDump } = await import('../scripts/props-ingest.mjs');
+  const stx = parseDump('T|2026-12-22T10:00:00Z\nE|9|Μπάγερν - Ολυμπιακός|2026-12-22T19:00:00.000Z\nG|ml|3.68|1.37\nG|spread|6.5|1.88|1.88\nG|total|167.5|1.85|1.93', 'stx');
+  assert.deepEqual(stx.events['9'].lines, { ml: [3.68, 1.37], spread: { line: 6.5, h: 1.88, a: 1.88 }, total: { line: 167.5, over: 1.85, under: 1.93 } });
+  const fixtures = [{ comp: 'E', r: 19, h: 'MUN', a: 'OLY', t: '2026-12-22T19:00:00Z' }];
+  const latest = { games: { 'E-19-MUN-OLY': { books: { stoiximan: { ml: [3.5, 1.3], upd: '2026-12-22T04:00:00Z' } } } } };
+  mergeStoiximan({ stx, fixtures, latest, now: Date.parse('2026-12-22T11:00:00Z') });
+  assert.deepEqual(latest.games['E-19-MUN-OLY'].books.stoiximan.ml, [3.68, 1.37]);
+  const old = { games: { 'E-19-MUN-OLY': { books: { stoiximan: { ml: [3.5, 1.3], upd: '2026-12-22T12:00:00Z' } } } } };
+  mergeStoiximan({ stx, fixtures, latest: old, now: Date.parse('2026-12-22T11:00:00Z') });
+  assert.deepEqual(old.games['E-19-MUN-OLY'].books.stoiximan.ml, [3.5, 1.3]);
+});
