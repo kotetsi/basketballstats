@@ -33,11 +33,13 @@ jobs:
         run: node scripts/superbet-odds.mjs
         env:
           SB_FULL_H: ${{ github.event.inputs.hours || '36' }}
+      - name: Props Stoiximan (EuroLeague, επόμενες 36 ώρες)
+        run: node scripts/stoiximan-odds.mjs || echo "Stoiximan - σφάλμα"
       - name: CLV των tips High Fidelity
         run: node scripts/hf-clv.mjs
       - name: Αποθήκευση
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add data/superbet-odds
-          git diff --cached --quiet || (git commit -q -m "Superbet: αποδόσεις $(date -u +%F-%H%M)" && for i in 1 2 3 4; do git push -q && break; sleep 10; git pull --rebase -q; done)
+          git add data/superbet-odds data/stoiximan-odds
+          git diff --cached --quiet || (git commit -q -m "Superbet/Stoiximan: αποδόσεις $(date -u +%F-%H%M)" && for i in 1 2 3 4; do git push -q && break; sleep 10; git pull --rebase -q; done)

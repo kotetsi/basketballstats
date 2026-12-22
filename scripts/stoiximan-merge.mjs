@@ -1,0 +1,48 @@
+// Περνά τα player props της Stoiximan.gr (data/stoiximan-odds/latest.json, από το scripts/stoiximan-odds.mjs)
+// στα κοινά δεδομένα αποδόσεων: data/odds/latest.json, bookmaker «stoiximan» (ίδιο κλειδί με τον OddsPapi,
+// ώστε να μετράει ως ελληνική αδειοδοτημένη στοιχηματική). Αντικαθιστά τα props μόνο αν η δική μας λήψη είναι νεότερη.
+// Καμία κλήση στο internet.   node scripts/stoiximan-merge.mjs
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { codeOf } from './odds.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIR = path.join(ROOT, 'data', 'odds');
+export const BOOK = 'stoiximan';
+const readJSON = async (f, d) => { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { return d; } };
+
+/** Καθαρή συνάρτηση: stx = data/stoiximan-odds/latest.json, fixtures = data/matchups/fixtures.json */
+export function mergeStoiximan({ stx, fixtures, latest, now = Date.now() }) {
+  latest.games ||= {};
+  let games = 0, unmatched = 0, kept = 0;
+  for (const e of Object.values(stx?.events || {})) {
+    if (!e.props?.length || Date.parse(e.start) <= now) continue;
+    const h = codeOf(e.home), a = codeOf(e.away);
+    const f = h && a && fixtures.find(x => x.comp === 'E' && x.h === h && x.a === a && Math.abs(new Date(x.t) - new Date(e.start)) < 3 * 864e5);
+    if (!f) { unmatched++; continue; }
+    const gid = `E-${f.r}-${h}-${a}`;
+    const G = (latest.games[gid] ||= { t: f.t, commence: e.start, provider: 'stoiximan', books: {}, updated: e.seen });
+    G.books ||= {};
+    const B = G.books[BOOK];
+    const theirs = B ? Math.max(Date.parse(B.seen || 0) || 0, Date.parse(B.upd || 0) || 0) : 0;
+    if (B?.props?.length && theirs > Date.parse(e.seen)) { kept++; continue; }
+    G.books[BOOK] = { ...(B || {}), title: 'Stoiximan', lic: ['gr'], upd: e.seen, seen: e.seen, propsSrc: 'stoiximan.gr',
+      props: e.props.map(p => ({ name: p.name, stat: p.stat, line: p.line, over: p.over, under: p.under, upd: e.seen })) };
+    games++;
+  }
+  return { games, unmatched, kept };
+}
+
+async function main() {
+  const stx = await readJSON(path.join(ROOT, 'data', 'stoiximan-odds', 'latest.json'), null);
+  if (!stx) { console.log('Stoiximan merge: δεν υπάρχουν δεδομένα'); return 0; }
+  const fx = await readJSON(path.join(ROOT, 'data', 'matchups', 'fixtures.json'), { fixtures: [] });
+  const latest = await readJSON(path.join(DIR, 'latest.json'), { games: {} });
+  const res = mergeStoiximan({ stx, fixtures: fx.fixtures || [], latest });
+  await fs.writeFile(path.join(DIR, 'latest.json'), JSON.stringify(latest));
+  console.log(`Stoiximan merge: props σε ${res.games} αγώνες, ${res.kept} με νεότερα δεδομένα από τον OddsPapi, ${res.unmatched} χωρίς αντιστοίχιση`);
+  return 0;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) process.exitCode = await main();
