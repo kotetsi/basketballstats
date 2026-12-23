@@ -277,6 +277,9 @@ tbody tr.click:hover td{background:var(--accent-soft)}
 .honest{margin:18px 0;padding:14px 16px;border:1px solid var(--line,#ddd);border-left:4px solid #e0a800;border-radius:10px;background:var(--card,#fff)}
 .honest h2{margin:0 0 8px;font-size:1.1rem}
 .honest p{margin:6px 0}
+.bridge{margin:16px 0;padding:12px 14px;border:1px solid var(--line,#ddd);border-left:4px solid var(--accent,#2a7);border-radius:10px;background:var(--panel,#fff)}
+.bridge p{margin:6px 0}
+.bridge .pread{margin-right:14px}
 .lede2{color:var(--muted);margin:0 0 8px}
 .ptips{margin-top:8px;font-size:13px;color:var(--muted)}
 .ptips a{color:var(--accent);font-weight:600;text-decoration:none}

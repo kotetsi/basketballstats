@@ -66,7 +66,7 @@ dlg.addEventListener('click', async e => {
     const saved = await j('/push/public', 'POST', { endpoint: s.endpoint, lang: LG, topics });
     if (topics.t) try { localStorage.setItem('bsMyTeam', topics.t); } catch { }
     lsSet(FXK, saved.topics?.f ? JSON.stringify(saved.topics.f) : null);
-    cur = saved.topics || topics; msg(L.ok); document.getElementById('fxbell')?.remove();
+    cur = saved.topics || topics; msg(L.ok); window.bsEv && window.bsEv('push_enabled', { topics: Object.keys(cur || {}).filter(k => cur[k]).join(',') }); document.getElementById('fxbell')?.remove();
   } catch (err) { msg(L.err); }
 });
 btn.addEventListener('click', () => open().catch(() => { }));

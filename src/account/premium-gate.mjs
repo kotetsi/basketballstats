@@ -88,7 +88,7 @@ export async function requirePremium(root, related = []) {
   const action = !token
     ? `<button type="button" data-premium-action="signin">${esc(L.signIn)}</button>`
     : status.status === 'free' && billing
-      ? `<button type="button" data-premium-action="checkout">${esc(L.checkout)}</button>`
+      ? `<button type="button" data-premium-action="checkout" data-ev="pro_checkout_click">${esc(L.checkout)}</button>`
       : status.status !== 'free' && billing
         ? `<button type="button" data-premium-action="portal">${esc(L.manage)}</button>`
         : `<p role="status">${esc(L.unavailable)}</p>`;

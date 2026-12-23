@@ -48,6 +48,7 @@ import * as EXPL from './src/fantasy/explain.mjs';
 import * as INS from './src/fantasy/insight.mjs';
 import { pickSplits } from './src/tipsters/splits.mjs';
 import { recordStats, clvStats } from './src/tipsters/honesty.mjs';
+import { funnelScript, internalScript } from './src/funnel.mjs';
 const pcSigned = (x, lg) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(Math.round(x * 1000) / 10).toFixed(1).replace('.', lg === 'en' ? '.' : ',') + '%';
 import * as TCOMP from './src/tipsters/comps.mjs';
 import { describe as shDescribe } from './src/shots/zones.mjs';
@@ -1683,10 +1684,12 @@ async function main() {
     es: ['Usamos cookies de Google Analytics para medir las visitas, solo si las aceptas.', 'Aceptar', 'No, gracias', 'Más información', 'Cookies'],
     sr: ['Koristimo Google Analytics kolačiće za merenje poseta, samo ako ih prihvatite.', 'Prihvatam', 'Ne, hvala', 'Više', 'Kolačići'], tr: ['Trafiği ölçmek için, yalnızca kabul edersen Google Analytics çerezleri kullanıyoruz.', 'Kabul et', 'Hayır, teşekkürler', 'Daha fazla bilgi', 'Çerezler'],
   };
+  // διευθύνσεις της διαδρομής Fantasy → picks για τη μέτρηση στο GA4 (src/funnel.mjs)
+  const funnelPaths = lg => ({ fx: B(lg) + PATHS[lg].fantasy + '/', picks: [urlFor(lg, 'bet'), B(lg) + 'tipsters/', urlFor(lg, 'daytip'), B(lg) + PATHS[lg].preds + '/', B(lg) + PATHS[lg].odds + '/', urlFor(lg, 'paroli')], pickWords: ['prognostika', 'prediction', 'pronostico', 'prognoz', 'tahmin'] });
   const gaHead = (lg, legalUrl) => GA_ID ? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 (function(){var c=null;try{c=localStorage.getItem('bsConsent');}catch(e){}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:c==='y'?'granted':'denied',wait_for_update:500});
-gtag('js',new Date());gtag('config','${GA_ID}');
+gtag('js',new Date());${internalScript}gtag('config','${GA_ID}',bsCfg);
 var T=${JSON.stringify(CC[lg])};
 function set(v){try{localStorage.setItem('bsConsent',v);}catch(e){}gtag('consent','update',{analytics_storage:v==='y'?'granted':'denied'});var b=document.getElementById('ccb');if(b)b.remove();}
 function show(){if(document.getElementById('ccb'))return;var d=document.createElement('div');d.id='ccb';d.setAttribute('role','dialog');d.setAttribute('aria-label',T[4]);
@@ -1697,6 +1700,7 @@ window.bsCookies=show;
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cc]');if(a){e.preventDefault();show();}});
 if(c!=='y'&&c!=='n')document.addEventListener('DOMContentLoaded',show);})();
 </script>
+<script>${funnelScript(funnelPaths(lg))}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
 ` : '';
 
@@ -3136,6 +3140,9 @@ ${!Number.isFinite(RULES_TA(FXD.round)) ? `<p class="fmswap">🔓 ${esc(T('Αυ�
 <button type="submit" class="fxrun" data-act="run">${esc(OL.run)}</button>
 <div id="optLists" class="optlists"></div></form>
 <div id="optOut">${s0.start ? `<div class="tbl"><table class="antbl">${staticHead}<tbody>${staticRows}</tbody>${staticFoot}</table></div>` : ''}</div></div>
+<aside class="bridge"><p>🎯 ${T('Έφτιαξες τη 10άδα σου; Οι ίδιοι παίκτες παίζουν στους αγώνες της αγωνιστικής: δες τι λέει το μοντέλο μας για τον καθένα.', 'Got your 10 sorted? The same players are in this round’s games: see what our model says about each one.', '¿Ya tienes tus 10? Los mismos jugadores están en los partidos de la jornada: mira qué dice nuestro modelo de cada uno.', 'Sredio si svojih 10? Isti igrači igraju utakmice ovog kola: pogledaj šta naš model kaže o svakoj.', '10’unu kurdun mu? Aynı oyuncular bu haftanın maçlarında: modelimizin her maç için ne dediğine bak.')}</p>
+<p><a class="pread" data-ev="bridge_click" data-evp="optimizer-bet" href="${urlFor(LG, 'bet')}">${T('Προγνωστικά της αγωνιστικής →', 'This round’s predictions →', 'Pronósticos de la jornada →', 'Prognoze kola →', 'Haftanın tahminleri →')}</a> <a class="pread" data-ev="bridge_click" data-evp="optimizer-hf" href="${urlFor(LG, 'tipster:high-fidelity')}">${T('Δωρεάν picks του High Fidelity →', 'Free High Fidelity picks →', 'Picks gratis de High Fidelity →', 'Besplatni High Fidelity tipovi →', 'Ücretsiz High Fidelity tahminleri →')}</a></p>
+<p class="sub">21+ | ${T('Παίζουμε υπεύθυνα.', 'Gamble responsibly.', 'Juega con responsabilidad.', 'Igrajte odgovorno.', 'Sorumlu oyna.')}</p></aside>
 <details class="fmdata"><summary>${esc(T('Πώς δουλεύει', 'How it works', 'Cómo funciona', 'Kako radi', ''))}</summary>
 <p>${esc(T('Πόντοι παίκτη = (PIR + 10% αν κερδίσει η ομάδα του, σταθμισμένο με την πιθανότητα νίκης) × slot (πεντάδα και 6ος 1, πάγκος 0,5)· ο αρχηγός (μόνο από την πεντάδα) παίρνει μία επιπλέον πλήρη φορά τους πόντους του. Προπονητής: νίκη 1-10 ή παράταση +10, 11-20 +20, 21+ +25· ήττα 1-10 ή παράταση −5, 11-20 −10, 21+ −20.', 'Player points = (PIR + 10% if his team wins, weighted by win probability) × slot (starters and sixth 1, bench 0.5); the captain (starters only) gets one extra full copy of his points. Coach: win by 1-10 or OT +10, 11-20 +20, 21+ +25; loss by 1-10 or OT −5, 11-20 −10, 21+ −20.', '', '', ''))}</p>
 <p>${esc(T('Περιορισμοί: ≤ budget, 4 γκαρντ / 4 φόργουορντ / 2 σέντερ, πεντάδα σε σχηματισμό 2-2-1, 1-2-2, 2-1-2, 1-3-1 ή 3-1-1, ένας 6ος, 4 στον πάγκο, ένας αρχηγός από την πεντάδα, ένας προπονητής, έως 6 από κάθε ομάδα, κλειδωμένοι μέσα, αποκλεισμένοι και όσοι πούλησες έξω, τραυματίες όχι σε ενεργή θέση, αμφίβολοι με penalty.', 'Constraints: ≤ budget, 4 guards / 4 forwards / 2 centers, starting five in 2-2-1, 1-2-2, 2-1-2, 1-3-1 or 3-1-1, one sixth man, 4 on the bench, one captain from the starters, one coach, max 6 per team, locked in, excluded and sold out, injured players never in active slots, doubtful players with a penalty.', '', '', ''))}</p>
@@ -3398,6 +3405,14 @@ ${avoid.length ? `<h2>${T('Προσοχή: δύσκολο ματς', 'Careful: t
         crumbs([[SITE_NAME, B(LG)], ['Fantasy', urlFor(LG, 'fantasy')], [T('Αγωνιστικές', 'Rounds', 'Jornadas', 'Kola', 'Haftalar'), urlFor(LG, 'fxrounds')], [h, urlFor(LG, key)]])];
       const H = { pl: T('Παίκτης', 'Player', 'Jugador', 'Igrač', 'Oyuncu'), g: T('Αγώνας', 'Game', 'Partido', 'Utakmica', 'Maç'), pp: T('Εκτ. PIR', 'Proj. PIR', 'PIR est.', 'Proc. PIR', 'Tahmini PIR'), cap: T('Ως αρχηγός', 'As captain', 'Como capitán', 'Kao kapiten', 'Kaptan olarak'), fl: T('Κάτω όριο', 'Floor', 'Suelo', 'Donja granica', 'Taban'), ce: T('Ταβάνι', 'Ceiling', 'Techo', 'Plafon', 'Tavan'), act: T('Έφερε (PIR)', 'Scored (PIR)', 'Hizo (PIR)', 'Ostvario (PIR)', 'Gerçekleşen (PIR)') };
 
+      // γέφυρα Fantasy → δωρεάν picks (23/12/2026): ο νο1 αρχηγός, ο αγώνας του και το προγνωστικό του, μετριέται ως bridge_click
+      const capBridge = (best, r) => {
+        const g = gameOf(tmOf(best.q), r); if (!g) return '';
+        const pa = progArt(LG, r, g[2], g[3]), gu = pa ? pa[LG].url : urlFor(LG, `game:${g[0]}|${g[2]}|${g[3]}`), gl = `${esc(tName(g[2]))} – ${esc(tName(g[3]))}`;
+        return `<aside class="bridge"><p>🎯 ${T(`Ο νο1 αρχηγός μας, <b>${esc(pn(best.q))}</b>, παίζει στο <b>${gl}</b>.`, `Our No. 1 captain, <b>${esc(pn(best.q))}</b>, plays in <b>${gl}</b>.`, `Nuestro capitán n.º 1, <b>${esc(pn(best.q))}</b>, juega el <b>${gl}</b>.`, `Naš kapiten br. 1, <b>${esc(pn(best.q))}</b>, igra na utakmici <b>${gl}</b>.`, `1 numaralı kaptanımız <b>${esc(pn(best.q))}</b>, <b>${gl}</b> maçında oynuyor.`)}</p>
+<p><a class="pread" data-ev="bridge_click" data-evp="captains-game" href="${gu}">${pa ? T('Διάβασε το προγνωστικό του αγώνα →', 'Read the game prediction →', 'Lee el pronóstico del partido →', 'Pročitaj prognozu utakmice →', 'Maç tahminini oku →') : T('Τι λέει το μοντέλο για τον αγώνα →', 'What the model says about the game →', 'Qué dice el modelo del partido →', 'Šta model kaže o utakmici →', 'Model maç için ne diyor →')}</a> <a class="pread" data-ev="bridge_click" data-evp="captains-hf" href="${urlFor(LG, 'tipster:high-fidelity')}">${T('Δωρεάν picks του High Fidelity →', 'Free High Fidelity picks →', 'Picks gratis de High Fidelity →', 'Besplatni High Fidelity tipovi →', 'Ücretsiz High Fidelity tahminleri →')}</a></p>
+<p class="sub">21+ | ${T('Παίζουμε υπεύθυνα.', 'Gamble responsibly.', 'Juega con responsabilidad.', 'Igrajte odgovorno.', 'Sorumlu oyna.')}</p></aside>`;
+      };
       // -- αρχηγοί
       for (const r of capRounds) {
         const C = CAP[r], cur = FXD && r === FXD.round;
@@ -3434,7 +3449,7 @@ ${avoid.length ? `<h2>${T('Προσοχή: δύσκολο ματς', 'Careful: t
 <p class="kicker">Fantasy · ${esc(rdTxt0(r))}</p>
 <h1>${esc(capT(r))}</h1>
 <p class="lede2">${esc(intro)}</p>
-${navR(r)}${cur ? askBox() : ''}${review}${trio}${body}
+${navR(r)}${cur ? askBox() : ''}${cur ? capBridge(best, r) : ''}${review}${trio}${body}
 <p class="note">${T(`Εκτιμήσεις του μοντέλου μας (${C.model}) στις ${genD}. Κάτω όριο και ταβάνι = 10ο και 90ό εκατοστημόριο. Οι τραυματίες και όσοι ξεκουράζονται δεν προτείνονται. Στατιστικές εκτιμήσεις, όχι εγγύηση απόδοσης.`, `Projections from our model (${C.model}) on ${genD}. Floor and ceiling = 10th and 90th percentile. Injured and rested players are excluded. Statistical estimates, not a guarantee of performance.`, `Estimaciones de nuestro modelo (${C.model}) del ${genD}. Suelo y techo = percentiles 10 y 90. Se excluyen lesionados y jugadores en descanso. Estimaciones estadísticas, no garantía de rendimiento.`, `Procene našeg modela (${C.model}) od ${genD}. Donja granica i plafon = 10. i 90. percentil. Povređeni i odmorni igrači nisu uključeni. Statističke procene, ne garancija učinka.`, `Modelimizin (${C.model}) ${genD} tarihli tahminleri. Taban ve tavan = 10. ve 90. yüzdelik. Sakatlar ve dinlendirilenler dahil değildir. İstatistiksel tahminlerdir, performans garantisi değildir.`)} <a href="${urlFor(LG, 'fx:captain-advisor')}">Captain Advisor →</a></p>
 </article>`;
         await simplePage('fxcap:' + r, { view: 'articles', title: `${capT(r)} | ${SITE_NAME}`, desc: intro.slice(0, 300), main, ld: artLd(capT(r), 'fxcap:' + r, genD) });
