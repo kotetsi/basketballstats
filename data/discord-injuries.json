@@ -446,7 +446,15 @@
   "2026-12-20|Santos|BAS|?-",
   "2026-12-21|Hollatz|MUN|?-",
   "2026-12-22|Madar|TEL|?-",
-  "2026-12-22|Akobundu-Ehiogu|ZAL|+"
+  "2026-12-22|Akobundu-Ehiogu|ZAL|+",
+  "2026-12-23|Waters|ASV|+",
+  "2026-12-23|Ward|OLY|+",
+  "2026-12-23|Shorts|PAM|?-",
+  "2026-12-23|Nwora|RED|?-",
+  "2026-12-23|Micic|HTA|+",
+  "2026-12-23|Osmani|IST|-",
+  "2026-12-23|Madar|TEL|-",
+  "2026-12-23|Sorkin|TEL|!-"
  ],
  "last": {
   "Montero|OLY": {
@@ -945,9 +953,9 @@
    "ts": 1796988477020
   },
   "Madar|TEL": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797938248426
+   "kind": "out",
+   "ret": "-",
+   "ts": 1798024065479
   },
   "Blakeney|HTA": {
    "kind": "back",
@@ -1000,9 +1008,9 @@
    "ts": 1797419787207
   },
   "Micic|HTA": {
-   "kind": "doubt",
-   "ret": "?2026-12-22",
-   "ts": 1797592253888
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798024065479
   },
   "Ginat|HTA": {
    "kind": "back",
@@ -1180,9 +1188,9 @@
    "ts": 1797938248426
   },
   "Waters|ASV": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797938248426
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798024065479
   },
   "Alston Jr.|VIR": {
    "kind": "out",
@@ -1195,9 +1203,14 @@
    "ts": 1797938248426
   },
   "Ward|OLY": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797938248426
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798024065479
+  },
+  "Sorkin|TEL": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1798024065479
   }
  }
 }
