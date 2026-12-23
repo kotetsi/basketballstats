@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:46:32.220Z",
+ "updated": "2026-12-23T16:07:17.533Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -529,7 +529,7 @@
    "sel": "Kabengele πόντοι under 13.5",
    "odds": 1.92,
    "kind": "prop",
-   "s": "open"
+   "s": "nodata"
   },
   {
    "round": 19,
