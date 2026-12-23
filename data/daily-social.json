@@ -1,7 +1,5 @@
 {
  "posted": [
-  "stat:2026-11-19-test-pari:telegram",
-  "stat:2026-11-20:fb",
   "stat:2026-11-20:ig",
   "stat:2026-11-20:telegram",
   "preview:14:yt",
@@ -599,6 +597,8 @@
   "result:/tipsters/high-fidelity/19-mun-oly-50/:discord",
   "pick:2026-12-23:fb",
   "pick:2026-12-23:ig",
-  "pick:2026-12-23:viber"
+  "pick:2026-12-23:viber",
+  "gbl:profile-00000001-r12@2026-12-23:fb",
+  "gbl:profile-00000001-r12@2026-12-23:ig"
  ]
 }
