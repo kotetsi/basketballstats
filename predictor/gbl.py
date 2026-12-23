@@ -81,6 +81,36 @@ def elo_walkforward(sched: list, warmup: str) -> dict:
     return {**s(y, p), 'by_season': {k: s(*v) for k, v in sorted(by.items())}}, E
 
 
+def gbl_roster(season: str) -> list:
+    """[(pid, ΕΠΩΝΥΜΟ, ΟΜΑΔΑ)] από τα box scores της σεζόν: ΟΜΑΔΑ = πρώτη λέξη του ονόματος στο esake χωρίς τόνους (ΠΑΟΚ, ΑΡΗΣ, ΠΑΝΑΘΗΝΑΙΚΟΣ…)"""
+    from run import _norm
+    sd = ROOT / 'data' / 'gbl' / season
+    try:
+        G = json.loads((sd / 'games.json').read_text())['games']
+    except Exception:
+        return []
+    last = {}
+    for g in sorted((g for g in G if g.get('played') and g.get('box')), key=lambda g: g.get('date') or ''):
+        try:
+            b = json.loads((sd / 'box' / f"{g['id']}.json").read_text())
+        except Exception:
+            continue
+        for k, t in enumerate(b['teams'][:2]):
+            team = _norm((g['home'] if k == 0 else g['away'])['name']).split()[0]
+            for p in t['players']:
+                last[p['pid']] = (_norm(str(p.get('name') or '').split()[0]) if p.get('name') else '', team)
+    return [(pid, ln, t) for pid, (ln, t) in last.items() if ln]
+
+
+def gbl_unavailable(season: str) -> set:
+    """σίγουρες απουσίες από το traumaties-gbl.md (ίδια μορφή με το traumaties.md, ομάδα = ΠΑΟΚ, ΑΡΗΣ, ΠΑΝΑΘΗΝΑΙΚΟΣ…)"""
+    try:
+        from run import injury_ids
+        return injury_ids(ROOT / 'traumaties-gbl.md', gbl_roster(season))
+    except Exception:
+        return set()
+
+
 def main():
     games, sched = load()
     seasons = sorted({g['season'] for g in sched})
@@ -102,8 +132,9 @@ def main():
     if rows:
         P = Predictor().fit(rows)
         up = [g for g in sched if not g.get('played') and g['season'] == seasons[-1]][:14]
+        unav = gbl_unavailable(seasons[-1])
         if up:
-            fr = [B.features_for(g['season'], g['home']['logo'], g['away']['logo'], g['date'] or '') for g in up]
+            fr = [B.features_for(g['season'], g['home']['logo'], g['away']['logo'], g['date'] or '', unavailable=unav) for g in up]
             o = P.predict(fr)
             for j, g in enumerate(up):
                 preds.append({'id': g['id'], 'date': g['date'], 'round': g.get('round'), 'home': g['home']['name'], 'away': g['away']['name'],

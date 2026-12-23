@@ -65,7 +65,59 @@ def unavailable_set():
                 s.add(ids[0])
     except Exception:
         pass
+    # EuroCup: traumaties-eurocup.md (ίδια μορφή), ρόστερ από τα box scores της τρέχουσας σεζόν (data/pbp/U…)
+    try:
+        s |= injury_ids(ROOT / 'traumaties-eurocup.md', eurocup_roster())
+    except Exception:
+        pass
     return s
+
+
+def _norm(x: str) -> str:
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFD', x) if unicodedata.category(c) != 'Mn').upper().strip()
+
+
+def eurocup_roster(season: str | None = None) -> list:
+    """[(κωδικός, ΕΠΩΝΥΜΟ, ομάδα)] από τα box scores EuroCup της τελευταίας σεζόν (τελευταία ομάδα του παίκτη)"""
+    base = ROOT / 'data' / 'pbp'
+    if season is None:
+        ss = sorted(p.name for p in base.iterdir() if p.is_dir() and p.name.startswith('U'))
+        if not ss:
+            return []
+        season = ss[-1]
+    last = {}
+    for f in (base / season).glob('*.json'):
+        try:
+            g = json.loads(f.read_text())
+        except Exception:
+            continue
+        for pid, v in (g.get('pl') or {}).items():
+            code = pid.strip().lstrip('P')
+            d = g.get('d') or ''
+            if code not in last or d >= last[code][0]:
+                last[code] = (d, _norm(str(v[0]).split(',')[0]), v[1])
+    return [(c, ln, t) for c, (d, ln, t) in last.items()]
+
+
+def injury_ids(path: Path, roster: list, today: str | None = None) -> set:
+    """Σίγουρες απουσίες από αρχείο τύπου traumaties.md (όχι αμφίβολοι «?», όχι επιστροφή «+», όχι παλιές ημερομηνίες επιστροφής).
+    roster: [(κωδικός, ΕΠΩΝΥΜΟ, ομάδα)]. Επώνυμο + ομάδα πρέπει να ταιριάζουν σε ακριβώς έναν παίκτη."""
+    out = set()
+    if not path.exists():
+        return out
+    today = today or datetime.now(timezone.utc).date().isoformat()
+    for line in path.read_text().splitlines():
+        parts = [x.strip() for x in line.split('|')]
+        if len(parts) < 4 or not parts[0][:4].isdigit():
+            continue
+        ret = parts[3].lstrip('!')
+        if ret.startswith('?') or ret.startswith('+') or (ret not in ('-', '') and ret < today[:len(ret)]):
+            continue
+        ids = [c for c, ln, t in roster if ln == _norm(parts[1]) and _norm(t) == _norm(parts[2])]
+        if len(ids) == 1:
+            out.add(ids[0])
+    return out
 
 
 def main():
