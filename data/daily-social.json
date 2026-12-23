@@ -1,7 +1,5 @@
 {
  "posted": [
-  "stat:2026-11-24:yt",
-  "shots:2026-11-24:fb",
   "shots:2026-11-24:ig",
   "shots:2026-11-24:yt",
   "stat:2026-11-25:fb",
@@ -599,6 +597,8 @@
   "result:/tipsters/high-fidelity/19-dub-pan-51/:ig",
   "result:/tipsters/high-fidelity/19-dub-pan-51/:telegram",
   "result:/tipsters/high-fidelity/19-dub-pan-51/:viber",
-  "result:/tipsters/high-fidelity/19-dub-pan-51/:discord"
+  "result:/tipsters/high-fidelity/19-dub-pan-51/:discord",
+  "gbl:profile-00000005-r12@2026-12-24:fb",
+  "gbl:profile-00000005-r12@2026-12-24:ig"
  ]
 }
