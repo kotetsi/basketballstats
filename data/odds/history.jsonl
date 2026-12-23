@@ -32589,3 +32589,9 @@
 {"provider":"superbetgr","event":"E-19-ZAL-PAM","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.02,"t":"2026-12-23T17:38:06.138Z","seen":"2026-12-23T17:38:06.138Z"}
 {"provider":"superbetgr","event":"E-19-ZAL-PAM","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.75,"t":"2026-12-23T17:58:16.137Z","seen":"2026-12-23T17:58:16.137Z"}
 {"provider":"superbetgr","event":"E-19-ZAL-PAM","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.07,"t":"2026-12-23T17:58:16.137Z","seen":"2026-12-23T17:58:16.137Z"}
+{"provider":"superbetgr","event":"E-19-MIL-PRS","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.47,"t":"2026-12-23T18:58:49.326Z","seen":"2026-12-23T18:58:49.326Z"}
+{"provider":"superbetgr","event":"E-19-MIL-PRS","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.67,"t":"2026-12-23T18:58:49.326Z","seen":"2026-12-23T18:58:49.326Z"}
+{"provider":"superbetgr","event":"E-19-TEL-IST","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":2.25,"t":"2026-12-23T18:38:36.670Z","seen":"2026-12-23T18:38:36.670Z"}
+{"provider":"superbetgr","event":"E-19-TEL-IST","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.65,"t":"2026-12-23T18:38:36.670Z","seen":"2026-12-23T18:38:36.670Z"}
+{"provider":"superbetgr","event":"E-19-TEL-IST","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":2.17,"t":"2026-12-23T18:48:43.088Z","seen":"2026-12-23T18:48:43.088Z"}
+{"provider":"superbetgr","event":"E-19-TEL-IST","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.69,"t":"2026-12-23T18:48:43.088Z","seen":"2026-12-23T18:48:43.088Z"}
