@@ -1,0 +1,91 @@
+{
+ "generated_at": "2026-12-23T09:38:54.563Z",
+ "note": "Superbet, τελευταία τιμή πριν το τζάμπολ· μοντέλο gbl-proj-1 χωρίς διαρροή· μίξη 30% μοντέλο / 70% αγορά, όριο αξίας 8%",
+ "all": {
+  "n": 719,
+  "games": 21,
+  "brier": {
+   "model": 0.2552,
+   "market": 0.2461,
+   "blend": 0.2465
+  },
+  "overRate": 0.502,
+  "mktOver": 0.493,
+  "modelOver": 0.466,
+  "bets": 8,
+  "roi": 0.068,
+  "units": 0.54,
+  "overs": 2,
+  "allUnderRoi": -0.103
+ },
+ "byStat": {
+  "pts": {
+   "n": 203,
+   "games": 21,
+   "brier": {
+    "model": 0.26,
+    "market": 0.2484,
+    "blend": 0.2492
+   },
+   "overRate": 0.507,
+   "mktOver": 0.499,
+   "modelOver": 0.445,
+   "bets": 2,
+   "roi": -1,
+   "units": -2,
+   "overs": 0,
+   "allUnderRoi": -0.103
+  },
+  "reb": {
+   "n": 203,
+   "games": 21,
+   "brier": {
+    "model": 0.2448,
+    "market": 0.2421,
+    "blend": 0.241
+   },
+   "overRate": 0.512,
+   "mktOver": 0.496,
+   "modelOver": 0.497,
+   "bets": 2,
+   "roi": -0.11,
+   "units": -0.22,
+   "overs": 0,
+   "allUnderRoi": -0.127
+  },
+  "ast": {
+   "n": 202,
+   "games": 21,
+   "brier": {
+    "model": 0.2663,
+    "market": 0.2508,
+    "blend": 0.2525
+   },
+   "overRate": 0.51,
+   "mktOver": 0.49,
+   "modelOver": 0.476,
+   "bets": 4,
+   "roi": 0.69,
+   "units": 2.76,
+   "overs": 2,
+   "allUnderRoi": -0.112
+  },
+  "fg3": {
+   "n": 111,
+   "games": 18,
+   "brier": {
+    "model": 0.2451,
+    "market": 0.241,
+    "blend": 0.2408
+   },
+   "overRate": 0.459,
+   "mktOver": 0.485,
+   "modelOver": 0.432,
+   "bets": 0,
+   "roi": null,
+   "units": 0,
+   "overs": 0,
+   "allUnderRoi": -0.041
+  }
+ }
+}
