@@ -69,3 +69,14 @@ test('γραμμές αγώνα από τον browser: νίκη/χάντικαπ
   mergeStoiximan({ stx, fixtures, latest: old, now: Date.parse('2026-12-22T11:00:00Z') });
   assert.deepEqual(old.games['E-19-MUN-OLY'].books.stoiximan.ml, [3.5, 1.3]);
 });
+
+test('ημερολόγιο picks μοντέλου: μόνο νέα ή με καλύτερη απόδοση', async () => {
+  const { fromReport, newOnes } = await import('../scripts/model-picks.mjs');
+  const rep = { picks: [{ game: 'E-19-TEL-IST', start: '2026-12-23T19:05:00Z', player: 'SARIC, DARIO', team: 'IST', stat: 'fg3', side: 'over', line: 1.5, price: 2.55, book: 'Stoiximan', ev: 9 }],
+    games: [{ game: 'E-19-TEL-IST', start: '2026-12-23T19:05:00Z', market: 'spread', side: 'IST', line: 1.5, price: 1.92, book: 'Superbet', ev: 3.7 }] };
+  const L = fromReport(rep, 't0');
+  assert.equal(L[0].stat, '3pm'); assert.equal(L[1].kind, 'hc'); assert.equal(L[1].side, 2); assert.equal(L[1].line, 1.5);
+  assert.equal(newOnes(L, L).length, 0);
+  assert.equal(newOnes(L, [{ ...L[0], odds: 2.6 }]).length, 1);
+  assert.equal(newOnes(L, [{ ...L[0], odds: 2.5 }]).length, 0);
+});

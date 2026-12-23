@@ -50,7 +50,8 @@ jobs:
             node scripts/superbet-odds.mjs || echo "αποτυχία λήψης στον γύρο $n"
             node scripts/stoiximan-odds.mjs || echo "Stoiximan: αποτυχία στον γύρο $n"
             node scripts/hf-clv.mjs || true
-            git add data/superbet-odds data/stoiximan-odds
+            node scripts/model-picks.mjs clv || true
+            git add data/superbet-odds data/stoiximan-odds data/picks
             git diff --cached --quiet || (git commit -q -m "Superbet: αποδόσεις $(date -u +%F-%H%M)" && for i in 1 2 3 4; do git push -q && break; sleep 10; git pull --rebase -q; done)
             [ $(( $(date -u +%s) + 600 )) -gt "$END" ] && break
             sleep 600
