@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T19:09:35.153Z",
+ "updated": "2026-12-23T14:46:32.220Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -536,6 +536,14 @@
    "game": "TEL-IST",
    "sel": "Brissett ριμπάουντ under 5.5",
    "odds": 1.8,
+   "kind": "prop",
+   "s": "open"
+  },
+  {
+   "round": 19,
+   "game": "ZAL-PAM",
+   "sel": "Valanciunas ριμπάουντ under 8.5",
+   "odds": 1.76,
    "kind": "prop",
    "s": "open"
   }
