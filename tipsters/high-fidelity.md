@@ -1523,3 +1523,28 @@ TR:
 **O'Shae Brissett** bu sezon maç başına **4.6 ribaund** alıyor ve 18 maçın yalnızca **4'ünde** 5.5'i geçti. Son beş maçının hepsinde altında kaldı: **3, 4, 2, 5 ve 5**.
 
 Uzun süre aldığında bile ribaundları artmıyor: son üç maçta 25, 27 ve 31 dakikada 2, 5 ve 5 ribaund aldı. Modelimiz Efes karşısında **yaklaşık 4.5** bekliyor.
+
+19 | ZAL-PAM | Valanciunas ριμπάουντ under 8.5 | 1.76
+Ο **Γιόνας Βαλαντσιούνας** έμεινε κάτω από τα 8.5 ριμπάουντ σε **7 από τα 10** τελευταία του ματς (8, 11, 20, 5, 6, 8, 6, 6, 8, 10) και φέτος τα πέρασε μόνο **6 φορές στα 18**. Ο χρόνος του πέφτει: από 20 λεπτά μέσο όρο σε 17 στα πέντε τελευταία.
+
+Η **Ζάλγκιρις** έχει πάλι διαθέσιμο τον **Ακομπούντου-Εχιόγκου**, άρα ο Βαλαντσιούνας θα μοιράζεται περισσότερο τα ριμπάουντ και τον χρόνο στη ρακέτα. Το μοντέλο μας περιμένει **περίπου 6.5–7** ριμπάουντ.
+
+EN:
+**Jonas Valanciunas** has stayed under 8.5 rebounds in **7 of his last 10** games (8, 11, 20, 5, 6, 8, 6, 6, 8, 10) and has gone over it only **6 times in 18** this season. His minutes are falling: from 20 on average to 17 over the last five.
+
+**Zalgiris** have **Akobundu-Ehiogu** available again, so Valanciunas will share more of the rebounds and the minutes in the paint. Our model expects **about 6.5–7** rebounds.
+
+ES:
+**Jonas Valanciunas** se ha quedado por debajo de 8,5 rebotes en **7 de sus últimos 10** partidos (8, 11, 20, 5, 6, 8, 6, 6, 8, 10) y solo los ha superado **6 veces de 18** esta temporada. Sus minutos bajan: de 20 de media a 17 en los cinco últimos.
+
+El **Zalgiris** vuelve a tener disponible a **Akobundu-Ehiogu**, así que Valanciunas compartirá más los rebotes y los minutos en la pintura. Nuestro modelo espera **unos 6,5–7** rebotes.
+
+SR:
+**Jonas Valančiunas** je ostao ispod 8,5 skokova u **7 od poslednjih 10** utakmica (8, 11, 20, 5, 6, 8, 6, 6, 8, 10), a ove sezone ih je prešao samo **6 puta od 18**. Minutaža mu opada: sa 20 u proseku na 17 u poslednjih pet.
+
+**Žalgiris** ponovo ima na raspolaganju **Akobundu-Ehiogua**, pa će Valančiunas više deliti skokove i minute u reketu. Naš model očekuje **oko 6,5–7** skokova.
+
+TR:
+**Jonas Valanciunas** son **10 maçının 7'sinde** 8.5 ribaundun altında kaldı (8, 11, 20, 5, 6, 8, 6, 6, 8, 10) ve bu sezon 18 maçın yalnızca **6'sında** bu çizgiyi geçti. Süresi düşüyor: ortalama 20 dakikadan son beş maçta 17 dakikaya.
+
+**Zalgiris**'te **Akobundu-Ehiogu** yeniden forma giyebilecek, bu yüzden Valanciunas ribaundları ve boyalı alandaki süreyi daha çok paylaşacak. Modelimiz **yaklaşık 6.5–7** ribaund bekliyor.
