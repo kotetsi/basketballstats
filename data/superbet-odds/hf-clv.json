@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:07:17.533Z",
+ "updated": "2026-12-23T18:08:23.716Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -545,7 +545,7 @@
    "sel": "Valanciunas ριμπάουντ under 8.5",
    "odds": 1.76,
    "kind": "prop",
-   "s": "open"
+   "s": "nodata"
   }
  ]
 }
