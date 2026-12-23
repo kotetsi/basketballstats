@@ -1,15 +1,5 @@
 {
  "posted": [
-  "race:13:yt",
-  "team:14:telegram",
-  "team:14:yt",
-  "team:14:fb",
-  "team:14:ig",
-  "pick:2026-11-24:fb",
-  "pick:2026-11-24:ig",
-  "stat:2026-11-24:fb",
-  "stat:2026-11-24:ig",
-  "stat:2026-11-24:telegram",
   "stat:2026-11-24:yt",
   "shots:2026-11-24:fb",
   "shots:2026-11-24:ig",
@@ -599,6 +589,16 @@
   "dp:recap-183@2026-12-23:fb",
   "dp:recap-183@2026-12-23:ig",
   "dp:mvp-r19@2026-12-23:fb",
-  "dp:mvp-r19@2026-12-23:ig"
+  "dp:mvp-r19@2026-12-23:ig",
+  "result:/tipsters/high-fidelity/19-zal-pam-53/:fb",
+  "result:/tipsters/high-fidelity/19-zal-pam-53/:ig",
+  "result:/tipsters/high-fidelity/19-zal-pam-53/:telegram",
+  "result:/tipsters/high-fidelity/19-zal-pam-53/:viber",
+  "result:/tipsters/high-fidelity/19-zal-pam-53/:discord",
+  "result:/tipsters/high-fidelity/19-dub-pan-51/:fb",
+  "result:/tipsters/high-fidelity/19-dub-pan-51/:ig",
+  "result:/tipsters/high-fidelity/19-dub-pan-51/:telegram",
+  "result:/tipsters/high-fidelity/19-dub-pan-51/:viber",
+  "result:/tipsters/high-fidelity/19-dub-pan-51/:discord"
  ]
 }
