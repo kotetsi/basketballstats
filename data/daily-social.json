@@ -1,9 +1,5 @@
 {
  "posted": [
-  "stat:2026-11-19:manual-vezenkov",
-  "pick:2026-11-20:already-posted",
-  "stat:2026-11-19-test-pari:fb",
-  "stat:2026-11-19-test-pari:ig",
   "stat:2026-11-19-test-pari:telegram",
   "stat:2026-11-20:fb",
   "stat:2026-11-20:ig",
@@ -586,6 +582,23 @@
   "gbl:profile-00000002-r12@2026-12-23:fb",
   "gbl:profile-00000002-r12@2026-12-23:ig",
   "dp:recap-181@2026-12-23:fb",
-  "dp:recap-181@2026-12-23:ig"
+  "dp:recap-181@2026-12-23:ig",
+  "stat:2026-12-22:fb",
+  "stat:2026-12-22:ig",
+  "stat:2026-12-22:telegram",
+  "stat:2026-12-22:viber",
+  "stat:2026-12-22:discord",
+  "stat:2026-12-22:yt",
+  "shots:2026-12-22:fb",
+  "shots:2026-12-22:ig",
+  "shots:2026-12-22:yt",
+  "result:/tipsters/high-fidelity/19-mun-oly-50/:fb",
+  "result:/tipsters/high-fidelity/19-mun-oly-50/:ig",
+  "result:/tipsters/high-fidelity/19-mun-oly-50/:telegram",
+  "result:/tipsters/high-fidelity/19-mun-oly-50/:viber",
+  "result:/tipsters/high-fidelity/19-mun-oly-50/:discord",
+  "pick:2026-12-23:fb",
+  "pick:2026-12-23:ig",
+  "pick:2026-12-23:viber"
  ]
 }
