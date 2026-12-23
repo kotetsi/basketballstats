@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-23T18:08:23.716Z",
+ "updated": "2026-12-23T19:08:55.505Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
-  "n": 21,
-  "better": 17,
+  "n": 23,
+  "better": 19,
   "worse": 4,
-  "avgClv": 0.0666
+  "avgClv": 0.0804
  },
  "byKind": {
   "ml": {
@@ -16,10 +16,10 @@
    "avgClv": null
   },
   "hc": {
-   "n": 9,
-   "better": 8,
+   "n": 10,
+   "better": 9,
    "worse": 1,
-   "avgClv": 0.1007
+   "avgClv": 0.1236
   },
   "tot": {
    "n": 5,
@@ -28,8 +28,8 @@
    "avgClv": 0.0923
   },
   "prop": {
-   "n": 7,
-   "better": 4,
+   "n": 8,
+   "better": 5,
    "worse": 3,
    "avgClv": -0.0425
   }
@@ -495,7 +495,12 @@
    "sel": "2 +5.5",
    "odds": 1.92,
    "kind": "hc",
-   "s": "open"
+   "s": "better",
+   "close": 1.33,
+   "pc": 0.6928,
+   "clv": 0.3303,
+   "move": 0.4436,
+   "at": "2026-12-23T18:48:43.088Z"
   },
   {
    "round": 19,
@@ -537,7 +542,9 @@
    "sel": "Brissett ριμπάουντ under 5.5",
    "odds": 1.8,
    "kind": "prop",
-   "s": "open"
+   "s": "better",
+   "moved": 4.5,
+   "by": "line"
   },
   {
    "round": 19,
