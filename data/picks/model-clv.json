@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-23T19:08:55.688Z",
+ "updated": "2026-12-23T19:39:09.699Z",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ. Κάθε pick μετράει μία φορά, με την απόδοση της πρώτης φοράς που προτάθηκε.",
  "all": {
-  "n": 6,
-  "withClose": 6,
-  "avgClv": 0.0199,
-  "beatClose": 0.5,
-  "lineBetter": 4,
+  "n": 7,
+  "withClose": 7,
+  "avgClv": 0.0253,
+  "beatClose": 0.571,
+  "lineBetter": 5,
   "lineWorse": 1,
   "settled": 2,
   "wins": 1,
@@ -27,11 +27,11 @@
    "roi": 0.15
   },
   "ml": {
-   "n": 0,
-   "withClose": 0,
-   "avgClv": null,
-   "beatClose": null,
-   "lineBetter": 0,
+   "n": 1,
+   "withClose": 1,
+   "avgClv": 0.0581,
+   "beatClose": 1,
+   "lineBetter": 1,
    "lineWorse": 0,
    "settled": 0,
    "wins": 0,
@@ -127,11 +127,11 @@
    "roi": null
   },
   "Stoiximan": {
-   "n": 1,
-   "withClose": 1,
-   "avgClv": 0.0227,
+   "n": 2,
+   "withClose": 2,
+   "avgClv": 0.0404,
    "beatClose": 1,
-   "lineBetter": 1,
+   "lineBetter": 2,
    "lineWorse": 0,
    "settled": 0,
    "wins": 0,
@@ -299,7 +299,14 @@
    "ev": 7,
    "p_model": 0.3672,
    "p_blend": 0.359,
-   "s": "open"
+   "s": "better",
+   "close": 2.67,
+   "pc": 0.3551,
+   "clv": 0.0581,
+   "move": 0.1161,
+   "at": "2026-12-23T18:58:49.326Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-23T18:28:31.695Z",
