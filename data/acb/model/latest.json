@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-24T10:59:11+00:00",
- "model": "acb-pts-1",
+ "generated_at": "2026-12-24T11:01:19+00:00",
+ "model": "acb-pts-2",
  "games": 1095,
  "seasons": [
   "2023-24",
@@ -22,76 +22,76 @@
   }
  },
  "margin": {
-  "mu": 87.6,
-  "home": 3.299
+  "mu": 90.626,
+  "home": 3.292
  },
  "total": {
-  "mu": 89.233,
-  "home": 3.122
+  "mu": 90.787,
+  "home": 3.14
  },
  "sigma_margin": 12.43,
- "sigma_total": 17.57,
+ "sigma_total": 17.48,
  "backtest": {
   "all": {
    "n": 769,
-   "margin_mae": 9.775857001782159,
-   "margin_rmse": 12.432142336093985,
-   "margin_bias": -0.24053073634451203,
-   "total_mae": 13.675951488323715,
-   "total_rmse": 17.56728675808345,
-   "total_bias": 2.800030454573391,
+   "margin_mae": 9.773759213734536,
+   "margin_rmse": 12.43440357118283,
+   "margin_bias": -0.16216697121223472,
+   "total_mae": 13.719186820227506,
+   "total_rmse": 17.477937934805883,
+   "total_bias": 1.1882802716160663,
    "accuracy": 0.6918075422626788,
-   "log_loss": 0.5876016871960023,
+   "log_loss": 0.5875258256753859,
    "home_win_rate": 0.5916775032509753
   },
   "by_season": {
    "2024-25": {
     "n": 325,
-    "margin_mae": 9.223172996313485,
-    "margin_rmse": 12.0117131447746,
-    "margin_bias": -0.5549741637301423,
-    "total_mae": 13.499745916346896,
-    "total_rmse": 17.211781584445674,
-    "total_bias": 2.4734350282209228,
+    "margin_mae": 9.22516220611023,
+    "margin_rmse": 12.015708679605373,
+    "margin_bias": -0.537299793182133,
+    "total_mae": 13.48250515990224,
+    "total_rmse": 17.173901340714313,
+    "total_bias": 1.9162645142175028,
     "accuracy": 0.7015384615384616,
-    "log_loss": 0.5750411860878755,
+    "log_loss": 0.5752748575221718,
     "home_win_rate": 0.6030769230769231
    },
    "2025-26": {
     "n": 327,
-    "margin_mae": 10.123183727479088,
-    "margin_rmse": 12.795334061778386,
-    "margin_bias": 0.0056488841914142645,
-    "total_mae": 13.386031769649948,
-    "total_rmse": 17.414147507163758,
-    "total_bias": 2.51295191605407,
+    "margin_mae": 10.11521700351111,
+    "margin_rmse": 12.79554885551412,
+    "margin_bias": 0.17441066684380285,
+    "total_mae": 13.530641254953588,
+    "total_rmse": 17.449488818546797,
+    "total_bias": 1.0623331899122717,
     "accuracy": 0.6850152905198776,
-    "log_loss": 0.5957761547452209,
+    "log_loss": 0.5953306547941631,
     "home_win_rate": 0.5749235474006116
    },
    "2026-27": {
     "n": 117,
-    "margin_mae": 10.340356681050732,
-    "margin_rmse": 12.54979574231058,
-    "margin_bias": -0.05511724929252935,
-    "total_mae": 14.975699854980034,
-    "total_rmse": 18.91894837682643,
-    "total_bias": 4.509587682439802,
+    "margin_mae": 10.343309044682904,
+    "margin_rmse": 12.55328288956353,
+    "margin_bias": -0.06082270201657117,
+    "total_mae": 14.903596559118823,
+    "total_rmse": 18.37173172870827,
+    "total_bias": -0.48189223375424056,
     "accuracy": 0.6837606837606838,
-    "log_loss": 0.5970545855236808,
+    "log_loss": 0.5973190473013382,
     "home_win_rate": 0.6068376068376068
    }
   },
   "current_season_untuned": {
    "n": 117,
-   "margin_mae": 10.340356681050732,
-   "margin_rmse": 12.54979574231058,
-   "margin_bias": -0.05511724929252935,
-   "total_mae": 14.975699854980034,
-   "total_rmse": 18.91894837682643,
-   "total_bias": 4.509587682439802,
+   "margin_mae": 10.343309044682904,
+   "margin_rmse": 12.55328288956353,
+   "margin_bias": -0.06082270201657117,
+   "total_mae": 14.903596559118823,
+   "total_rmse": 18.37173172870827,
+   "total_bias": -0.48189223375424056,
    "accuracy": 0.6837606837606838,
-   "log_loss": 0.5970545855236808,
+   "log_loss": 0.5973190473013382,
    "home_win_rate": 0.6068376068376068
   },
   "baseline": {
@@ -112,163 +112,163 @@
    "name": "Barça",
    "games": 13,
    "net": 6.31,
-   "m_off": 3.552,
-   "m_def": 2.755,
-   "t_off": 2.495,
-   "t_def": 2.24
+   "m_off": 3.582,
+   "m_def": 2.724,
+   "t_off": 2.674,
+   "t_def": 2.062
   },
   "3": {
    "name": "Kosner Baskonia",
    "games": 13,
    "net": 4.79,
-   "m_off": 2.62,
-   "m_def": 2.167,
-   "t_off": 0.981,
-   "t_def": 2.925
+   "m_off": 2.543,
+   "m_def": 2.244,
+   "t_off": 1.014,
+   "t_def": 2.891
   },
   "4": {
    "name": "Surne Bilbao",
    "games": 13,
    "net": -0.39,
-   "m_off": -2.638,
-   "m_def": 2.252,
-   "t_off": -1.558,
-   "t_def": 1.639
+   "m_off": -2.769,
+   "m_def": 2.383,
+   "t_off": -1.581,
+   "t_def": 1.663
   },
   "8": {
    "name": "Asisa Joventut",
    "games": 13,
    "net": 2.05,
-   "m_off": -2.275,
-   "m_def": 4.329,
-   "t_off": -2.095,
-   "t_def": 3.073
+   "m_off": -2.352,
+   "m_def": 4.406,
+   "t_off": -2.022,
+   "t_def": 3.001
   },
   "9": {
    "name": "Real Madrid",
    "games": 13,
    "net": 10.33,
-   "m_off": 6.467,
-   "m_def": 3.859,
-   "t_off": 6.121,
-   "t_def": 2.715
+   "m_off": 6.581,
+   "m_def": 3.746,
+   "t_off": 6.215,
+   "t_def": 2.621
   },
   "10": {
    "name": "Kids&Us Manresa",
    "games": 13,
-   "net": -3.7,
-   "m_off": -1.635,
-   "m_def": -2.06,
-   "t_off": -1.761,
-   "t_def": -2.133
+   "net": -3.69,
+   "m_off": -1.745,
+   "m_def": -1.949,
+   "t_off": -1.814,
+   "t_def": -2.082
   },
   "12": {
    "name": "UCAM Murcia",
    "games": 13,
    "net": 3.76,
-   "m_off": 0.132,
-   "m_def": 3.624,
-   "t_off": 0.207,
-   "t_def": 2.559
+   "m_off": 0.093,
+   "m_def": 3.663,
+   "t_off": 0.2,
+   "t_def": 2.566
   },
   "13": {
    "name": "Valencia Basket",
    "games": 13,
    "net": 10.17,
-   "m_off": 7.285,
-   "m_def": 2.885,
-   "t_off": 5.585,
-   "t_def": 2.195
+   "m_off": 7.315,
+   "m_def": 2.855,
+   "t_off": 5.75,
+   "t_def": 2.031
   },
   "14": {
    "name": "Unicaja",
    "games": 13,
    "net": 3.02,
-   "m_off": -0.475,
-   "m_def": 3.496,
-   "t_off": -1.302,
-   "t_def": 2.954
+   "m_off": -0.486,
+   "m_def": 3.507,
+   "t_off": -1.352,
+   "t_def": 3.005
   },
   "16": {
    "name": "Casademont Zaragoza",
    "games": 13,
    "net": -1.82,
-   "m_off": 0.021,
-   "m_def": -1.838,
-   "t_off": -0.429,
-   "t_def": -0.249
+   "m_off": -0.19,
+   "m_def": -1.627,
+   "t_off": -0.529,
+   "t_def": -0.149
   },
   "22": {
    "name": "MoraBanc Andorra",
    "games": 13,
    "net": -5.85,
-   "m_off": -0.817,
-   "m_def": -5.031,
-   "t_off": -1.54,
-   "t_def": -4.491
+   "m_off": -0.989,
+   "m_def": -4.859,
+   "t_off": -1.613,
+   "t_def": -4.418
   },
   "25": {
    "name": "Río Breogán",
    "games": 13,
    "net": -1.76,
-   "m_off": 3.821,
-   "m_def": -5.579,
-   "t_off": 4.918,
-   "t_def": -5.866
+   "m_off": 3.665,
+   "m_def": -5.423,
+   "t_off": 4.844,
+   "t_def": -5.792
   },
   "28": {
    "name": "La Laguna Tenerife",
    "games": 13,
    "net": 2.75,
-   "m_off": -0.572,
-   "m_def": 3.322,
-   "t_off": -1.352,
-   "t_def": 3.099
+   "m_off": -0.601,
+   "m_def": 3.35,
+   "t_off": -1.268,
+   "t_def": 3.014
   },
   "57": {
    "name": "Monbus Obradoiro",
    "games": 13,
    "net": -4.52,
-   "m_off": -1.946,
-   "m_def": -2.576,
-   "t_off": -2.297,
-   "t_def": -1.983
+   "m_off": -3.437,
+   "m_def": -1.086,
+   "t_off": -3.098,
+   "t_def": -1.181
   },
   "549": {
    "name": "Recoletas Salud San Pablo Burgos",
    "games": 13,
    "net": -3.0,
-   "m_off": 0.67,
-   "m_def": -3.671,
-   "t_off": -0.862,
-   "t_def": -2.141
+   "m_off": -0.338,
+   "m_def": -2.664,
+   "t_off": -1.107,
+   "t_def": -1.896
   },
   "591": {
    "name": "FIATC Girona",
    "games": 13,
    "net": -2.58,
-   "m_off": -2.365,
-   "m_def": -0.214,
-   "t_off": -1.792,
-   "t_def": 0.174
+   "m_off": -2.505,
+   "m_def": -0.075,
+   "t_off": -1.851,
+   "t_def": 0.233
   },
   "657": {
    "name": "Leyma Coruña",
    "games": 13,
    "net": -7.67,
-   "m_off": 0.661,
-   "m_def": -8.328,
-   "t_off": -0.523,
-   "t_def": -5.91
+   "m_off": -0.353,
+   "m_def": -7.315,
+   "t_off": -1.179,
+   "t_def": -5.254
   },
   "658": {
    "name": "iLERNA Lleida",
    "games": 13,
    "net": -7.01,
-   "m_off": -2.31,
-   "m_def": -4.696,
-   "t_off": -1.765,
-   "t_def": -4.433
+   "m_off": -2.724,
+   "m_def": -4.282,
+   "t_off": -1.854,
+   "t_def": -4.345
   }
  }
 }
