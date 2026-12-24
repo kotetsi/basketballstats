@@ -32601,3 +32601,9 @@
 {"provider":"superbetgr","event":"E-20-PAR-ZAL","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.12,"t":"2026-12-24T08:44:56.883Z","seen":"2026-12-24T08:44:56.883Z"}
 {"provider":"superbetgr","event":"E-20-ASV-OLY","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":5.4,"t":"2026-12-24T08:44:56.883Z","seen":"2026-12-24T08:44:56.883Z"}
 {"provider":"superbetgr","event":"E-20-ASV-OLY","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.14,"t":"2026-12-24T08:44:56.883Z","seen":"2026-12-24T08:44:56.883Z"}
+{"provider":"superbetgr","event":"E-20-ULK-PAN","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.8,"t":"2026-12-24T14:46:35.014Z","seen":"2026-12-24T14:46:35.014Z"}
+{"provider":"superbetgr","event":"E-20-ULK-PAN","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.02,"t":"2026-12-24T14:46:35.014Z","seen":"2026-12-24T14:46:35.014Z"}
+{"provider":"superbetgr","event":"E-20-VIR-MIL","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.78,"t":"2026-12-24T14:46:35.014Z","seen":"2026-12-24T14:46:35.014Z"}
+{"provider":"superbetgr","event":"E-20-VIR-MIL","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.05,"t":"2026-12-24T14:46:35.014Z","seen":"2026-12-24T14:46:35.014Z"}
+{"provider":"superbetgr","event":"E-20-ASV-OLY","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":5.1,"t":"2026-12-24T19:17:56.174Z","seen":"2026-12-24T19:17:56.174Z"}
+{"provider":"superbetgr","event":"E-20-ASV-OLY","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.16,"t":"2026-12-24T19:17:56.174Z","seen":"2026-12-24T19:17:56.174Z"}
