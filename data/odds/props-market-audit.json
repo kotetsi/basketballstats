@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-24T00:22:32.821Z",
+  "generatedAt": "2026-12-24T00:40:25.363Z",
   "provider": "oddspapi",
   "collectorUpdated": "2026-12-23T20:26:02.270Z",
-  "collectorUpdatedAgeHours": 3.94,
+  "collectorUpdatedAgeHours": 4.24,
   "lastIngestAt": "2026-12-23T20:26:02.270Z",
   "lastIngestEvents": 0,
   "lastIngestMatched": 0,
   "latestQuoteUpdated": "2026-12-23T07:48:51.338Z",
-  "latestQuoteAgeHours": 16.56,
+  "latestQuoteAgeHours": 16.86,
   "upcomingGames": 10,
   "gamesWithGreekBooks": 10,
   "greekBookGameQuotes": 10,
@@ -26,7 +26,7 @@
       "oneSided": 0,
       "newest": "2026-12-23T07:48:51.338Z",
       "oldest": "2026-12-22T09:10:29.488Z",
-      "newestAgeHours": 16.56
+      "newestAgeHours": 16.86
     }
   ],
   "events": [
@@ -45,7 +45,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-22T14:46:31.322Z",
-          "ageHours": 33.6
+          "ageHours": 33.9
         }
       ]
     },
@@ -64,7 +64,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-22T09:10:29.488Z",
-          "ageHours": 39.2
+          "ageHours": 39.5
         }
       ]
     },
@@ -83,7 +83,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-22T09:10:29.488Z",
-          "ageHours": 39.2
+          "ageHours": 39.5
         }
       ]
     },
@@ -102,7 +102,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-22T14:46:31.322Z",
-          "ageHours": 33.6
+          "ageHours": 33.9
         }
       ]
     },
@@ -121,7 +121,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-22T09:10:29.488Z",
-          "ageHours": 39.2
+          "ageHours": 39.5
         }
       ]
     },
@@ -140,7 +140,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-23T01:17:18.050Z",
-          "ageHours": 23.09
+          "ageHours": 23.39
         }
       ]
     },
@@ -159,7 +159,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-23T01:17:18.050Z",
-          "ageHours": 23.09
+          "ageHours": 23.39
         }
       ]
     },
@@ -178,7 +178,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-23T01:17:18.050Z",
-          "ageHours": 23.09
+          "ageHours": 23.39
         }
       ]
     },
@@ -197,7 +197,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-23T01:17:18.050Z",
-          "ageHours": 23.09
+          "ageHours": 23.39
         }
       ]
     },
@@ -216,7 +216,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-23T07:48:51.338Z",
-          "ageHours": 16.56
+          "ageHours": 16.86
         }
       ]
     }
