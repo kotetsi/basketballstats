@@ -1548,3 +1548,38 @@ TR:
 **Jonas Valanciunas** son **10 maçının 7'sinde** 8.5 ribaundun altında kaldı (8, 11, 20, 5, 6, 8, 6, 6, 8, 10) ve bu sezon 18 maçın yalnızca **6'sında** bu çizgiyi geçti. Süresi düşüyor: ortalama 20 dakikadan son beş maçta 17 dakikaya.
 
 **Zalgiris**'te **Akobundu-Ehiogu** yeniden forma giyebilecek, bu yüzden Valanciunas ribaundları ve boyalı alandaki süreyi daha çok paylaşacak. Modelimiz **yaklaşık 6.5–7** ribaund bekliyor.
+
+20 | BAS-PAM | under 185.5 | 1.87
+Η γραμμή των **185.5** πόντων είναι ψηλή για αγώνα στη Βιτόρια. Στα **10** εντός έδρας παιχνίδια της η **Μπασκόνια** έχει μέσο όρο **171.5** συνολικούς πόντους και μόνο **2** φορές πέρασαν τους 185.5. Δέχεται 88.3 πόντους ανά αγώνα, αλλά βάζει μόλις 83.4.
+
+Η **Βαλένθια** είναι η ομάδα που ανεβάζει το σκορ: 93.9 πόντους ανά αγώνα. Εκτός έδρας όμως οι αγώνες της βγάζουν κατά μέσο όρο **180.3** πόντους. Το μοντέλο μας περιμένει **περίπου 178** συνολικά.
+
+Το ρίσκο: η Βαλένθια έχει περάσει τους 185.5 σε **9 από τους 19** αγώνες της, άρα αν επιβάλει τον ρυθμό της το over είναι ανοιχτό.
+
+EN:
+A total of **185.5** points is a high line for a game in Vitoria. In their **10** home games, **Baskonia** average **171.5** total points, and only **2** of those went over 185.5. They allow 88.3 points per game but score just 83.4.
+
+**Valencia** are the side that pushes the score up, with 93.9 points per game. Away from home, though, their games average **180.3** total points. Our model expects **about 178** in total.
+
+The risk: Valencia have gone over 185.5 in **9 of their 19** games, so if they impose their pace the over is very much alive.
+
+ES:
+Una línea de **185.5** puntos es alta para un partido en Vitoria. En sus **10** partidos como local, el **Baskonia** promedia **171.5** puntos totales y solo **2** superaron los 185.5. Recibe 88.3 puntos por partido, pero anota apenas 83.4.
+
+El **Valencia** es el equipo que dispara el marcador, con 93.9 puntos por partido. Fuera de casa, sin embargo, sus partidos promedian **180.3** puntos totales. Nuestro modelo espera **unos 178** en total.
+
+El riesgo: el Valencia ha superado los 185.5 en **9 de sus 19** partidos, así que si impone su ritmo el over sigue muy vivo.
+
+SR:
+Linija od **185.5** poena je visoka za utakmicu u Vitoriji. U **10** domaćih utakmica **Baskonija** ima prosek od **171.5** ukupnih poena, a samo **2** su prešle 185.5. Prima 88.3 poena po utakmici, ali daje samo 83.4.
+
+**Valensija** je ekipa koja podiže rezultat, sa 93.9 poena po utakmici. U gostima, međutim, njene utakmice imaju prosek od **180.3** ukupnih poena. Naš model očekuje **oko 178** ukupno.
+
+Rizik: Valensija je prešla 185.5 u **9 od svojih 19** utakmica, pa ako nametne svoj ritam, over je i dalje sasvim moguć.
+
+TR:
+**185.5** sayı, Vitoria'daki bir maç için yüksek bir çizgi. **Baskonia**'nın **10** iç saha maçında toplam sayı ortalaması **171.5** ve bunların yalnızca **2**'si 185.5'i geçti. Maç başına 88.3 sayı yiyor ama sadece 83.4 sayı atıyor.
+
+Skoru yükselten taraf **Valencia**: maç başına 93.9 sayı. Ancak deplasmanda maçlarının toplam ortalaması **180.3** sayı. Modelimiz toplamda **yaklaşık 178** bekliyor.
+
+Risk: Valencia **19 maçının 9'unda** 185.5'i geçti; temposunu dayatırsa over hâlâ çok açık.
