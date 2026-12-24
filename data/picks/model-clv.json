@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:39:09.699Z",
+ "updated": "2026-12-24T01:51:15.219Z",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ. Κάθε pick μετράει μία φορά, με την απόδοση της πρώτης φοράς που προτάθηκε.",
  "all": {
   "n": 7,
@@ -8,10 +8,10 @@
   "beatClose": 0.571,
   "lineBetter": 5,
   "lineWorse": 1,
-  "settled": 2,
-  "wins": 1,
-  "units": 0.3,
-  "roi": 0.15
+  "settled": 7,
+  "wins": 3,
+  "units": -0.05,
+  "roi": -0.007
  },
  "byKind": {
   "prop": {
@@ -21,10 +21,10 @@
    "beatClose": 0.4,
    "lineBetter": 3,
    "lineWorse": 1,
-   "settled": 2,
-   "wins": 1,
-   "units": 0.3,
-   "roi": 0.15
+   "settled": 5,
+   "wins": 3,
+   "units": 1.95,
+   "roi": 0.39
   },
   "ml": {
    "n": 1,
@@ -33,10 +33,10 @@
    "beatClose": 1,
    "lineBetter": 1,
    "lineWorse": 0,
-   "settled": 0,
+   "settled": 1,
    "wins": 0,
-   "units": 0,
-   "roi": null
+   "units": -1,
+   "roi": -1
   },
   "hc": {
    "n": 1,
@@ -45,10 +45,10 @@
    "beatClose": 1,
    "lineBetter": 1,
    "lineWorse": 0,
-   "settled": 0,
+   "settled": 1,
    "wins": 0,
-   "units": 0,
-   "roi": null
+   "units": -1,
+   "roi": -1
   }
  },
  "byStat": {
@@ -71,10 +71,10 @@
    "beatClose": 0,
    "lineBetter": 1,
    "lineWorse": 0,
-   "settled": 0,
-   "wins": 0,
-   "units": 0,
-   "roi": null
+   "settled": 1,
+   "wins": 1,
+   "units": 1.1,
+   "roi": 1.1
   },
   "ast": {
    "n": 1,
@@ -95,10 +95,10 @@
    "beatClose": 0.667,
    "lineBetter": 2,
    "lineWorse": 1,
-   "settled": 1,
-   "wins": 1,
-   "units": 1.3,
-   "roi": 1.3
+   "settled": 3,
+   "wins": 2,
+   "units": 1.85,
+   "roi": 0.617
   }
  },
  "byBook": {
@@ -109,10 +109,10 @@
    "beatClose": 0,
    "lineBetter": 1,
    "lineWorse": 1,
-   "settled": 2,
-   "wins": 1,
-   "units": 0.3,
-   "roi": 0.15
+   "settled": 3,
+   "wins": 2,
+   "units": 1.4,
+   "roi": 0.467
   },
   "Superbet": {
    "n": 1,
@@ -121,10 +121,10 @@
    "beatClose": 1,
    "lineBetter": 1,
    "lineWorse": 0,
-   "settled": 0,
+   "settled": 1,
    "wins": 0,
-   "units": 0,
-   "roi": null
+   "units": -1,
+   "roi": -1
   },
   "Stoiximan": {
    "n": 2,
@@ -133,10 +133,10 @@
    "beatClose": 1,
    "lineBetter": 2,
    "lineWorse": 0,
-   "settled": 0,
-   "wins": 0,
-   "units": 0,
-   "roi": null
+   "settled": 2,
+   "wins": 1,
+   "units": 0.55,
+   "roi": 0.275
   },
   "bet365 GR": {
    "n": 1,
@@ -145,10 +145,10 @@
    "beatClose": 1,
    "lineBetter": 1,
    "lineWorse": 0,
-   "settled": 0,
+   "settled": 1,
    "wins": 0,
-   "units": 0,
-   "roi": null
+   "units": -1,
+   "roi": -1
   }
  },
  "picks": [
@@ -227,8 +227,8 @@
    "clv": 0.1411,
    "move": 0.2229,
    "at": "2026-12-23T18:58:49.326Z",
-   "res": null,
-   "pnl": null
+   "res": "loss",
+   "pnl": -1
   },
   {
    "t": "2026-12-23T09:18:45Z",
@@ -254,8 +254,8 @@
    "clv": -0.0592,
    "move": 0.0145,
    "at": "2026-12-23T18:58:49.326Z",
-   "res": null,
-   "pnl": null
+   "res": "win",
+   "pnl": 1.1
   },
   {
    "t": "2026-12-23T09:18:45Z",
@@ -281,8 +281,8 @@
    "clv": 0.0227,
    "move": 0.1087,
    "at": "2026-12-23T18:58:49.326Z",
-   "res": null,
-   "pnl": null
+   "res": "win",
+   "pnl": 1.55
   },
   {
    "t": "2026-12-23T16:28:38.782Z",
@@ -305,8 +305,8 @@
    "clv": 0.0581,
    "move": 0.1161,
    "at": "2026-12-23T18:58:49.326Z",
-   "res": null,
-   "pnl": null
+   "res": "loss",
+   "pnl": -1
   },
   {
    "t": "2026-12-23T18:28:31.695Z",
@@ -332,8 +332,8 @@
    "clv": 0.1723,
    "move": 0.2716,
    "at": "2026-12-23T18:58:49.326Z",
-   "res": null,
-   "pnl": null
+   "res": "loss",
+   "pnl": -1
   }
  ]
 }

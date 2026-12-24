@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:08:55.505Z",
+ "updated": "2026-12-24T01:51:15.036Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -553,6 +553,14 @@
    "odds": 1.76,
    "kind": "prop",
    "s": "nodata"
+  },
+  {
+   "round": 20,
+   "game": "BAS-PAM",
+   "sel": "under 185.5",
+   "odds": 1.87,
+   "kind": "tot",
+   "s": "open"
   }
  ]
 }
