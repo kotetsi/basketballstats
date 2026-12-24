@@ -25,8 +25,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data' / 'acb'
 OUT = DATA / 'model'
-MODEL_VERSION = 'acb-pts-1'
+MODEL_VERSION = 'acb-pts-2'
 PROMOTED_PRIOR = 1.5          # πόντοι: επίθεση −1.5, άμυνα −1.5 για ομάδα που ανέβηκε
+LAM_LEVEL = 30.0              # πόσο κρατά το επίπεδο πόντων της τρέχουσας σεζόν κοντά στο «πέρσι + τάση» (≈15 αγώνες)
 GRID = {'tau': [30, 60, 120, 240], 'lam': [3.0, 8.0, 20.0], 'w_season': [0.25, 0.5, 1.0]}
 
 
@@ -61,45 +62,67 @@ class Ratings:
         self.tau, self.lam, self.w_season = tau, lam, w_season
 
     def fit(self, hist, today: date, season: str, promoted: set):
+        """παράμετροι: έδρα, επίπεδο πόντων ανά σεζόν, Επ[n], Άμ[n].
+        Το επίπεδο της τρέχουσας σεζόν τραβιέται (ridge LAM_LEVEL) προς «πέρσι + μέση ετήσια τάση»,
+        γιατί η ACB ανεβαίνει σε πόντους κάθε χρόνο και στην αρχή της σεζόν υπάρχουν λίγοι αγώνες."""
         n = len(self.teams)
-        P = 2 + 2 * n                                             # μ, έδρα, Επ[n], Άμ[n]
+        past = sorted({g['season'] for g in hist if g['season'] != season})
+        S = past + [season]
+        si = {s: i for i, s in enumerate(S)}
+        P = 1 + len(S) + 2 * n
+        o0, d0 = 1 + len(S), 1 + len(S) + n
+        self.o0, self.d0, self.cur = o0, d0, si[season]
+        # μέσοι πόντοι ανά ομάδα-αγώνα κάθε παλιάς σεζόν → prior για την τρέχουσα
+        lvl = {}
+        for g in hist:
+            lvl.setdefault(g['season'], []).append((g['hs'] + g['as']) / 2)
+        lv = [float(np.mean(lvl[s])) for s in past if s in lvl]
+        trend = float(np.mean(np.diff(lv))) if len(lv) >= 2 else 0.0
+        cur_prior = (lv[-1] + trend) if lv else 82.0
+        prior = np.zeros(P)
+        prior[0] = 3.0
+        for s in past:
+            prior[1 + si[s]] = float(np.mean(lvl[s])) if s in lvl else cur_prior
+        prior[1 + si[season]] = cur_prior
+        for t in promoted:
+            if t in self.ix:
+                prior[o0 + self.ix[t]] = -PROMOTED_PRIOR; prior[d0 + self.ix[t]] = -PROMOTED_PRIOR
+        L = np.full(P, self.lam); L[0] = 1e-6
+        for s in past:
+            L[1 + si[s]] = 1e-6
+        L[1 + si[season]] = LAM_LEVEL
         if not hist:
-            self.beta = np.zeros(P); self.beta[0] = 80.0; self.beta[1] = 3.0
-            for t in promoted:
-                if t in self.ix:
-                    self.beta[2 + self.ix[t]] = -PROMOTED_PRIOR; self.beta[2 + n + self.ix[t]] = -PROMOTED_PRIOR
-            return self
+            self.beta = prior.copy(); return self
         m = len(hist)
         X = np.zeros((2 * m, P)); y = np.zeros(2 * m); w = np.zeros(2 * m)
         for k, g in enumerate(hist):
             age = (today - g['d']).days
             wt = 0.5 ** (age / self.tau) * (1.0 if g['season'] == season else self.w_season)
-            h, a = self.ix[g['home']], self.ix[g['away']]
+            h, a, c = self.ix[g['home']], self.ix[g['away']], 1 + si[g['season']]
             r = 2 * k
-            X[r, 0] = 1; X[r, 1] = 1; X[r, 2 + h] = 1; X[r, 2 + n + a] = -1; y[r] = g['hs']; w[r] = wt
-            X[r + 1, 0] = 1; X[r + 1, 2 + a] = 1; X[r + 1, 2 + n + h] = -1; y[r + 1] = g['as']; w[r + 1] = wt
-        prior = np.zeros(P)
-        for t in promoted:
-            if t in self.ix:
-                prior[2 + self.ix[t]] = -PROMOTED_PRIOR; prior[2 + n + self.ix[t]] = -PROMOTED_PRIOR
-        L = np.full(P, self.lam); L[0] = L[1] = 1e-6
+            X[r, 0] = 1; X[r, c] = 1; X[r, o0 + h] = 1; X[r, d0 + a] = -1; y[r] = g['hs']; w[r] = wt
+            X[r + 1, c] = 1; X[r + 1, o0 + a] = 1; X[r + 1, d0 + h] = -1; y[r + 1] = g['as']; w[r + 1] = wt
         XtW = X.T * w
         self.beta = np.linalg.solve(XtW @ X + np.diag(L), XtW @ y + L * prior)
         return self
 
     def predict(self, h, a):
-        n = len(self.teams); b = self.beta
-        oh = b[2 + self.ix[h]] if h in self.ix else 0.0
-        oa = b[2 + self.ix[a]] if a in self.ix else 0.0
-        dh = b[2 + n + self.ix[h]] if h in self.ix else 0.0
-        da = b[2 + n + self.ix[a]] if a in self.ix else 0.0
-        ph = b[0] + b[1] + oh - da
-        pa = b[0] + oa - dh
+        b = self.beta
+        oh = b[self.o0 + self.ix[h]] if h in self.ix else 0.0
+        oa = b[self.o0 + self.ix[a]] if a in self.ix else 0.0
+        dh = b[self.d0 + self.ix[h]] if h in self.ix else 0.0
+        da = b[self.d0 + self.ix[a]] if a in self.ix else 0.0
+        mu = b[1 + self.cur]
+        ph = mu + b[0] + oh - da
+        pa = mu + oa - dh
         return ph - pa, ph + pa
 
+    def level(self):
+        return float(self.beta[1 + self.cur]), float(self.beta[0])
+
     def table(self):
-        n = len(self.teams); b = self.beta
-        return {t: {'off': float(b[2 + i]), 'def': float(b[2 + n + i])} for t, i in self.ix.items()}
+        b = self.beta
+        return {t: {'off': float(b[self.o0 + i]), 'def': float(b[self.d0 + i])} for t, i in self.ix.items()}
 
 
 def walk_forward(games, seasons, prm, keep=False):
@@ -218,8 +241,8 @@ def main():
         'model': MODEL_VERSION,
         'games': len(games), 'seasons': seasons, 'current_season': cur,
         'params': {'margin': pm, 'total': pt},
-        'margin': {'mu': round(float(Rm.beta[0]), 3), 'home': round(float(Rm.beta[1]), 3)},
-        'total': {'mu': round(float(Rt.beta[0]), 3), 'home': round(float(Rt.beta[1]), 3)},
+        'margin': {'mu': round(Rm.level()[0], 3), 'home': round(Rm.level()[1], 3)},
+        'total': {'mu': round(Rt.level()[0], 3), 'home': round(Rt.level()[1], 3)},
         # σ για πιθανότητες γραμμών: RMSE όλου του walk-forward (εκτός πρώτης σεζόν)
         'sigma_margin': round(allm['margin_rmse'], 2), 'sigma_total': round(allm['total_rmse'], 2),
         'backtest': {'all': allm, 'by_season': {s: metrics(v) for s, v in by.items()},
