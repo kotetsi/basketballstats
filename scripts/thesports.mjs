@@ -11,7 +11,7 @@ const OUT = path.join(ROOT, 'data', 'ts');
 // seed: οποιαδήποτε σελίδα σεζόν της λίγκας (από εκεί βρίσκονται οι υπόλοιπες σεζόν)· slug: το κομμάτι του URL μετά τα έτη
 export const LEAGUES = {
   bbl: { name: 'Γερμανία BBL', seed: 'basketball-2026-2027-germany-bbl-epr138778.html', slug: 'germany-bbl' },
-  lnb: { name: 'Γαλλία Betclic Elite', seed: 'basketball-pro-a-2025-2026-results-eprd137050.html', slug: null },
+  lnb: { name: 'Γαλλία Betclic Elite', seed: 'basketball-pro-a-2025-2026-results-eprd137050.html', slug: 'pro-a' },
   aba: { name: 'Αδριατική ABA', seed: 'basketball-2026-2027-adriatic-league-nlb-epr138791.html', slug: 'adriatic-league-nlb' },
   vtb: { name: 'VTB', seed: 'basketball-2026-2027-vtb-united-league-epr138777.html', slug: 'vtb-united-league' },
 };
@@ -50,8 +50,9 @@ for (const [key, L] of Object.entries(LEAGUES)) {
     const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
     if (old && season < curSeason && !FULL) continue;            // κλειστή σεζόν που ήδη υπάρχει
     const sp = await get(url); if (!sp) continue;
+    if (!resultLinks(sp, slug).length) console.log(`${key} ${season}: κανένα link αποτελεσμάτων για «${slug}»`);
     const games = [], teams = {};
-    for (const rl of resultLinks(sp)) {
+    for (const rl of resultLinks(sp, slug)) {
       const phase = /playoff|play-off|final/i.test(rl) ? 'PO' : 'RS';
       const rp = await get(rl); if (!rp) continue;
       for (const id of roundIds(rp)) {

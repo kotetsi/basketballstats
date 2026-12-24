@@ -18,14 +18,21 @@ export function seasonLinks(html, slug) {
   return [...out].map(([season, url]) => ({ season, url })).sort((a, b) => a.season.localeCompare(b.season));
 }
 
-/** σελίδα σεζόν → links αποτελεσμάτων (eprd) */
-export const resultLinks = html => [...new Set([...html.matchAll(/href="([^"]*-results-eprd\d+\.html)"/g)].map(m => m[1]))];
+/** σελίδα σεζόν → links αποτελεσμάτων (eprd) της ίδιας λίγκας· η σελίδα έχει και site-wide links (π.χ. NBA) που αγνοούνται */
+export function resultLinks(html, slug) {
+  const words = String(slug || '').split('-').filter(w => w.length > 1);
+  return [...new Set([...html.matchAll(/href="([^"]*-results-eprd\d+\.html)"/g)].map(m => m[1]))]
+    .filter(u => !words.length || words.every(w => u.includes(w)));
+}
 
 /** σελίδα αποτελεσμάτων → ids αγωνιστικών */
 export const roundIds = html => [...new Set([...html.matchAll(/value="mancheid=(\d+)"/g)].map(m => +m[1]))];
 
 /** HTML αγωνιστικής → [{date, home, homeName, away, awayName, hs, as}] */
 export function parseRound(html) {
+  // μόνο το κομμάτι «Results - …»: η απάντηση έχει πριν και βαθμολογία με links ομάδων
+  const a = html.search(/widget-title">\s*Results/);
+  if (a >= 0) { const b = html.indexOf('widget-title', a + 20); html = html.slice(a, b > a ? b : undefined); }
   const re = /<h6[^>]*>(\d{1,2}) ([A-Za-z]+) (\d{4})<\/h6>|href="basketball-[^"]*-equ(\d+)\.html" title="([^"]+)"|td-center">\s*(?:<b>)?\s*(\d{1,3})\s*-\s*(\d{1,3})/g;
   const out = []; let date = null, t = [], s = null, m;
   while ((m = re.exec(html))) {
