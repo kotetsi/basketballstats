@@ -11,11 +11,11 @@ import { extractMarkets, diffRows } from '../src/odds/superbet-markets.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'data', 'superbet-odds');
 const API = 'https://production-superbet-offer-gr.freetls.fastly.net/v3/el-GR/events';
-// Superbet tournament ids: EuroLeague, Basket League (A1), NBA, EuroCup (4 όμιλοι κανονικής περιόδου· 22/12/2026), Liga Endesa ACB (24/12/2026)
-const COMPS = { E: 19114, G: 319, N: 164, U: '2388,2389,2390,2391', A: 183 };
+// Superbet tournament ids: EuroLeague, Basket League (A1), NBA, EuroCup (4 όμιλοι κανονικής περιόδου· 22/12/2026), Liga Endesa ACB και Lega Basket Serie A (24/12/2026)
+const COMPS = { E: 19114, G: 319, N: 164, U: '2388,2389,2390,2391', A: 183, I: 10 };
 const ML = 759;                                // «Νικητής Αγώνα (Συμπ. Παράταση)»
 const EVENT = 'https://production-superbet-offer-gr.freetls.fastly.net/v2/el-GR/events';
-const FULL = new Set(['E', 'G', 'U', 'A']), FULL_H = Number(process.env.SB_FULL_H) || 36;   // όλες οι αγορές (χάντικαπ, σύνολα, props) για EuroLeague/GBL/EuroCup, μόνο για αγώνες των επόμενων 36 ωρών
+const FULL = new Set(['E', 'G', 'U', 'A', 'I']), FULL_H = Number(process.env.SB_FULL_H) || 36;   // όλες οι αγορές (χάντικαπ, σύνολα, props) για EuroLeague/GBL/EuroCup, μόνο για αγώνες των επόμενων 36 ωρών
 const HDR = { 'user-agent': 'Mozilla/5.0 (basketballstats.eu odds check)', accept: 'application/json' };
 
 const now = new Date();
