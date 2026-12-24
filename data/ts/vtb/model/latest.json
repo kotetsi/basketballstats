@@ -1,0 +1,482 @@
+{
+ "generated_at": "2026-12-24T13:06:07+00:00",
+ "model": "intl-vtb-pts-2",
+ "games": 5032,
+ "seasons": [
+  "2023-24",
+  "2024-25",
+  "2025-26",
+  "2026-27"
+ ],
+ "current_season": "2026-27",
+ "params": {
+  "margin": {
+   "tau": 120,
+   "lam": 3.0,
+   "w_season": 1.0
+  },
+  "total": {
+   "tau": 240,
+   "lam": 3.0,
+   "w_season": 1.0
+  }
+ },
+ "margin": {
+  "mu": 103.749,
+  "home": 0.714
+ },
+ "total": {
+  "mu": 106.035,
+  "home": 1.837
+ },
+ "sigma_margin": 14.11,
+ "sigma_total": 16.91,
+ "backtest": {
+  "all": {
+   "n": 483,
+   "margin_mae": 10.878008325271201,
+   "margin_rmse": 14.105086465072262,
+   "margin_bias": 1.1134935086165618,
+   "total_mae": 13.566668822454767,
+   "total_rmse": 16.914213106760645,
+   "total_bias": -2.337297278821302,
+   "accuracy": 0.8074534161490683,
+   "log_loss": 0.40525032016740853,
+   "home_win_rate": 0.5279503105590062
+  },
+  "by_season": {
+   "2024-25": {
+    "n": 236,
+    "margin_mae": 11.053773386241666,
+    "margin_rmse": 14.172917138457205,
+    "margin_bias": 0.39400117531900114,
+    "total_mae": 14.331949793304572,
+    "total_rmse": 17.84999102765996,
+    "total_bias": -2.3306420047974252,
+    "accuracy": 0.809322033898305,
+    "log_loss": 0.4025223482740843,
+    "home_win_rate": 0.5254237288135594
+   },
+   "2025-26": {
+    "n": 188,
+    "margin_mae": 10.791074300208312,
+    "margin_rmse": 14.048683921962343,
+    "margin_bias": 1.183289381436291,
+    "total_mae": 12.412043311959359,
+    "total_rmse": 15.603761768844835,
+    "total_bias": -2.576604231802956,
+    "accuracy": 0.7925531914893617,
+    "log_loss": 0.41205857331750034,
+    "home_win_rate": 0.5106382978723404
+   },
+   "2026-27": {
+    "n": 59,
+    "margin_mae": 10.451958195149045,
+    "margin_rmse": 14.012169361935868,
+    "margin_bias": 3.7690624334998706,
+    "total_mae": 14.184690633515507,
+    "total_rmse": 17.080656185116403,
+    "total_bias": -1.6013809654159468,
+    "accuracy": 0.847457627118644,
+    "log_loss": 0.39476412949327017,
+    "home_win_rate": 0.5932203389830508
+   }
+  },
+  "current_season_untuned": {
+   "n": 59,
+   "margin_mae": 10.451958195149045,
+   "margin_rmse": 14.012169361935868,
+   "margin_bias": 3.7690624334998706,
+   "total_mae": 14.184690633515507,
+   "total_rmse": 17.080656185116403,
+   "total_bias": -1.6013809654159468,
+   "accuracy": 0.847457627118644,
+   "log_loss": 0.39476412949327017,
+   "home_win_rate": 0.5932203389830508
+  },
+  "baseline": {
+   "n": 3771,
+   "margin_mae": 13.186815480111749,
+   "margin_rmse": 16.675322406562998,
+   "margin_bias": -0.38268350431648734,
+   "total_mae": 16.793059098474703,
+   "total_rmse": 21.617921204077255,
+   "total_bias": 3.856146492819759,
+   "accuracy": 0.5385839299920445,
+   "log_loss": 0.691225424827192,
+   "home_win_rate": 0.5385839299920445
+  }
+ },
+ "teams": {
+  "734": {
+   "name": "Indiana Pacers",
+   "games": 72,
+   "net": 0.66,
+   "m_off": 3.025,
+   "m_def": -2.366,
+   "t_off": 10.705,
+   "t_def": -8.257
+  },
+  "735": {
+   "name": "New Orleans Pelicans",
+   "games": 72,
+   "net": 0.9,
+   "m_off": 1.638,
+   "m_def": -0.737,
+   "t_off": 4.358,
+   "t_def": -0.147
+  },
+  "736": {
+   "name": "Detroit Pistons",
+   "games": 76,
+   "net": -1.73,
+   "m_off": 0.72,
+   "m_def": -2.455,
+   "t_off": 0.267,
+   "t_def": -8.125
+  },
+  "737": {
+   "name": "Toronto Raptors",
+   "games": 74,
+   "net": -1.5,
+   "m_off": 1.159,
+   "m_def": -2.655,
+   "t_off": 2.234,
+   "t_def": -8.443
+  },
+  "738": {
+   "name": "Boston Celtics",
+   "games": 73,
+   "net": 2.22,
+   "m_off": 2.75,
+   "m_def": -0.533,
+   "t_off": 8.955,
+   "t_def": 0.556
+  },
+  "739": {
+   "name": "Philadelphia 76ers",
+   "games": 73,
+   "net": 0.61,
+   "m_off": 1.596,
+   "m_def": -0.986,
+   "t_off": 4.215,
+   "t_def": -1.488
+  },
+  "741": {
+   "name": "Milwaukee Bucks",
+   "games": 71,
+   "net": 0.31,
+   "m_off": 2.1,
+   "m_def": -1.789,
+   "t_off": 7.214,
+   "t_def": -5.568
+  },
+  "742": {
+   "name": "New York Knicks",
+   "games": 71,
+   "net": 0.74,
+   "m_off": 1.097,
+   "m_def": -0.355,
+   "t_off": 1.9,
+   "t_def": 1.525
+  },
+  "743": {
+   "name": "Miami Heat",
+   "games": 72,
+   "net": 0.37,
+   "m_off": 0.718,
+   "m_def": -0.347,
+   "t_off": -0.322,
+   "t_def": 1.529
+  },
+  "744": {
+   "name": "Washington Wizards",
+   "games": 73,
+   "net": -1.71,
+   "m_off": 1.599,
+   "m_def": -3.31,
+   "t_off": 4.363,
+   "t_def": -12.157
+  },
+  "745": {
+   "name": "Atlanta Hawks",
+   "games": 76,
+   "net": -0.53,
+   "m_off": 2.13,
+   "m_def": -2.664,
+   "t_off": 6.688,
+   "t_def": -9.176
+  },
+  "746": {
+   "name": "Chicago Bulls",
+   "games": 75,
+   "net": -0.19,
+   "m_off": 1.374,
+   "m_def": -1.565,
+   "t_off": 2.5,
+   "t_def": -3.627
+  },
+  "747": {
+   "name": "Cleveland Cavaliers",
+   "games": 75,
+   "net": 0.23,
+   "m_off": 1.205,
+   "m_def": -0.973,
+   "t_off": 2.065,
+   "t_def": -0.992
+  },
+  "748": {
+   "name": "Orlando Magic",
+   "games": 75,
+   "net": 0.29,
+   "m_off": 0.806,
+   "m_def": -0.52,
+   "t_off": 0.105,
+   "t_def": 0.678
+  },
+  "749": {
+   "name": "Los Angeles Lakers",
+   "games": 74,
+   "net": 0.12,
+   "m_off": 2.392,
+   "m_def": -2.276,
+   "t_off": 7.228,
+   "t_def": -6.835
+  },
+  "750": {
+   "name": "Sacramento Kings",
+   "games": 70,
+   "net": 0.51,
+   "m_off": 1.956,
+   "m_def": -1.446,
+   "t_off": 6.128,
+   "t_def": -3.817
+  },
+  "751": {
+   "name": "Dallas Mavericks",
+   "games": 72,
+   "net": 0.54,
+   "m_off": 2.154,
+   "m_def": -1.61,
+   "t_off": 6.78,
+   "t_def": -4.596
+  },
+  "752": {
+   "name": "Denver Nuggets",
+   "games": 70,
+   "net": 1.24,
+   "m_off": 1.922,
+   "m_def": -0.683,
+   "t_off": 5.601,
+   "t_def": -0.209
+  },
+  "753": {
+   "name": "San Antonio Spurs",
+   "games": 72,
+   "net": -1.2,
+   "m_off": 1.108,
+   "m_def": -2.305,
+   "t_off": 1.899,
+   "t_def": -7.367
+  },
+  "754": {
+   "name": "Houston Rockets",
+   "games": 72,
+   "net": 0.08,
+   "m_off": 1.665,
+   "m_def": -1.584,
+   "t_off": 3.975,
+   "t_def": -3.656
+  },
+  "755": {
+   "name": "Minnesota Timberwolves",
+   "games": 75,
+   "net": 1.08,
+   "m_off": 1.371,
+   "m_def": -0.29,
+   "t_off": 2.753,
+   "t_def": 2.208
+  },
+  "756": {
+   "name": "Memphis Grizzlies",
+   "games": 73,
+   "net": -1.41,
+   "m_off": 0.061,
+   "m_def": -1.473,
+   "t_off": -2.93,
+   "t_def": -3.074
+  },
+  "757": {
+   "name": "Utah Jazz",
+   "games": 75,
+   "net": -0.98,
+   "m_off": 1.739,
+   "m_def": -2.714,
+   "t_off": 5.021,
+   "t_def": -8.898
+  },
+  "758": {
+   "name": "Portland Trail Blazers",
+   "games": 68,
+   "net": -1.45,
+   "m_off": 0.054,
+   "m_def": -1.502,
+   "t_off": -2.728,
+   "t_def": -3.473
+  },
+  "760": {
+   "name": "Golden State Warriors",
+   "games": 72,
+   "net": 0.66,
+   "m_off": 2.139,
+   "m_def": -1.481,
+   "t_off": 6.57,
+   "t_def": -3.71
+  },
+  "761": {
+   "name": "Los Angeles Clippers",
+   "games": 75,
+   "net": 0.49,
+   "m_off": 1.798,
+   "m_def": -1.312,
+   "t_off": 5.186,
+   "t_def": -2.508
+  },
+  "762": {
+   "name": "Phoenix Suns",
+   "games": 76,
+   "net": 0.75,
+   "m_off": 2.072,
+   "m_def": -1.318,
+   "t_off": 5.993,
+   "t_def": -2.543
+  },
+  "784": {
+   "name": "CSKA Moscow",
+   "games": 11,
+   "net": 15.52,
+   "m_off": -1.329,
+   "m_def": 16.847,
+   "t_off": -2.233,
+   "t_def": 19.564
+  },
+  "1347": {
+   "name": "Charlotte Hornets",
+   "games": 71,
+   "net": -1.64,
+   "m_off": 0.239,
+   "m_def": -1.88,
+   "t_off": -1.903,
+   "t_def": -5.621
+  },
+  "1637": {
+   "name": "Unics Kazan",
+   "games": 11,
+   "net": 11.21,
+   "m_off": -3.49,
+   "m_def": 14.702,
+   "t_off": -4.763,
+   "t_def": 18.113
+  },
+  "3629": {
+   "name": "Lokomotiv Kuban Krasnodar",
+   "games": 10,
+   "net": 8.15,
+   "m_off": -2.54,
+   "m_def": 10.695,
+   "t_off": -4.694,
+   "t_def": 13.203
+  },
+  "4270": {
+   "name": "Avtodor Saratov",
+   "games": 10,
+   "net": -11.86,
+   "m_off": -17.118,
+   "m_def": 5.262,
+   "t_off": -18.772,
+   "t_def": 9.063
+  },
+  "5704": {
+   "name": "Enisey Krasnoyarsk",
+   "games": 9,
+   "net": -3.59,
+   "m_off": -10.912,
+   "m_def": 7.319,
+   "t_off": -13.451,
+   "t_def": 10.98
+  },
+  "9440": {
+   "name": "Oklahoma City Thunder",
+   "games": 72,
+   "net": 1.15,
+   "m_off": 2.575,
+   "m_def": -1.424,
+   "t_off": 8.812,
+   "t_def": -3.358
+  },
+  "34374": {
+   "name": "Brooklyn Nets",
+   "games": 77,
+   "net": -0.61,
+   "m_off": 0.664,
+   "m_def": -1.271,
+   "t_off": 0.028,
+   "t_def": -2.507
+  },
+  "46726": {
+   "name": "BC Samara",
+   "games": 11,
+   "net": -17.62,
+   "m_off": -18.462,
+   "m_def": 0.845,
+   "t_off": -20.222,
+   "t_def": 3.042
+  },
+  "46728": {
+   "name": "MBA Moscow",
+   "games": 11,
+   "net": -1.88,
+   "m_off": -8.237,
+   "m_def": 6.357,
+   "t_off": -11.582,
+   "t_def": 9.933
+  },
+  "46730": {
+   "name": "Parma Basket Perm",
+   "games": 11,
+   "net": 2.15,
+   "m_off": -7.147,
+   "m_def": 9.298,
+   "t_off": -9.433,
+   "t_def": 12.631
+  },
+  "51469": {
+   "name": "Zenith Saint-Petersburg",
+   "games": 12,
+   "net": 9.19,
+   "m_off": -6.992,
+   "m_def": 16.181,
+   "t_off": -7.099,
+   "t_def": 19.059
+  },
+  "63501": {
+   "name": "Uralmash Ekaterinburg",
+   "games": 11,
+   "net": 2.03,
+   "m_off": -8.661,
+   "m_def": 10.689,
+   "t_off": -11.119,
+   "t_def": 14.164
+  },
+  "94158": {
+   "name": "Dinamo Vladivostok",
+   "games": 11,
+   "net": -5.11,
+   "m_off": -4.096,
+   "m_def": -1.011,
+   "t_off": -3.966,
+   "t_def": -0.094
+  }
+ },
+ "upcoming": []
+}
