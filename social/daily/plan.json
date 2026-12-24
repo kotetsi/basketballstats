@@ -2,81 +2,30 @@
  "date": "2026-12-24",
  "items": [
   {
-   "key": "stat:2026-12-23",
-   "ytTitle": "8 σερί νίκες για την Αρμάνι Μιλάνο στην EuroLeague",
-   "image": "social/daily/2026-12-24/stat.png",
-   "video": "social/daily/2026-12-24/stat.mp4",
-   "text": "📊 Στατιστικό της ημέρας\n\n8 σερί νίκες για την Αρμάνι Μιλάνο στην EuroLeague.\n\nΌλα τα στατιστικά: basketballstats.eu\n\n#EuroLeague #μπάσκετ #basketball",
-   "short": "📊 8 σερί νίκες για την Αρμάνι Μιλάνο στην EuroLeague. basketballstats.eu",
-   "textIg": "📊 Στατιστικό της ημέρας\n\n8 σερί νίκες για την Αρμάνι Μιλάνο στην EuroLeague.\n\nΌλα τα στατιστικά: basketballstats.eu\n\n#EuroLeague #μπάσκετ #basketball",
+   "key": "art:leantro-mpolmaro-ptosi-diaseisi-armani-fantasy",
+   "image": "social/daily/2026-12-24/art-leantro-mpolmaro-ptosi-diaseisi-armani-f.png",
+   "video": "social/daily/2026-12-24/art-leantro-mpolmaro-ptosi-diaseisi-armani-f.mp4",
+   "text": "📰 Νέο άρθρο\n\nΛεάντρο Μπολμάρο: η πτώση στο Αρμάνι – Παρί, η διάσειση και τι κάνουμε στο Fantasy\n\nΟ Αργεντινός έπεσε με το κεφάλι μετά από κάρφωμα, έχασε για λίγο τις αισθήσεις του και βγήκε με φορείο. Οι εξετάσεις βγήκαν καθαρές, αλλά το πρωτόκολλο της EuroLeague τον κρατά εκτός για 10-15 μέρες.\n\nΑξίζει στο Fantasy; Η απάντηση στο άρθρο 👇\nhttps://basketballstats.eu/arthra/leantro-mpolmaro-ptosi-diaseisi-armani-fantasy/\n\n#EuroLeague #μπάσκετ #EuroLeagueFantasy",
+   "textIg": "📰 Νέο άρθρο\n\nΛεάντρο Μπολμάρο: η πτώση στο Αρμάνι – Παρί, η διάσειση και τι κάνουμε στο Fantasy\n\nΟ Αργεντινός έπεσε με το κεφάλι μετά από κάρφωμα, έχασε για λίγο τις αισθήσεις του και βγήκε με φορείο. Οι εξετάσεις βγήκαν καθαρές, αλλά το πρωτόκολλο της EuroLeague τον κρατά εκτός για 10-15 μέρες.\n\nΑξίζει στο Fantasy; Η απάντηση στο άρθρο 👇\nΤο άρθρο: basketballstats.eu (link στο προφίλ)\n\n#EuroLeague #μπάσκετ #EuroLeagueFantasy",
+   "short": "📰 Λεάντρο Μπολμάρο: η πτώση στο Αρμάνι – Παρί, η διάσειση και τι κάνουμε στο Fantasy · https://basketballstats.eu/arthra/leantro-mpolmaro-ptosi-diaseisi-armani-fantasy/",
+   "link": "https://basketballstats.eu/arthra/leantro-mpolmaro-ptosi-diaseisi-armani-fantasy/",
+   "linkText": "https://basketballstats.eu/arthra/leantro-mpolmaro-ptosi-diaseisi-armani-fantasy/",
    "kinds": [
     "post",
-    "reel",
     "story"
-   ],
-   "alt": "8 σερί νίκες για την Αρμάνι Μιλάνο στην EuroLeague."
-  },
-  {
-   "key": "shots:2026-12-23",
-   "image": "social/daily/2026-12-24/shots.png",
-   "video": "social/daily/2026-12-24/shots.mp4",
-   "text": "🎯 Όλα τα σουτ του Κέντρικ Ναν χθες\n\n22 πόντοι με 10/20 εντός παιδιάς και 2/5 τρίποντα (Ήττα 70-73 κόντρα στην Ντουμπάι).\n\nΤα shot charts όλων των παικτών: basketballstats.eu\n\n#EuroLeague #μπάσκετ #basketball #shotchart",
-   "short": "🎯 Όλα τα σουτ του Κέντρικ Ναν: 22 πόντοι, 10/20 · basketballstats.eu",
-   "kinds": [
-    "reel"
    ],
    "nets": [
     "fb",
     "ig",
-    "yt"
+    "telegram",
+    "discord",
+    "threads",
+    "bluesky",
+    "x",
+    "viber"
    ],
-   "ytTitle": "Όλα τα σουτ του Κέντρικ Ναν: 22 πόντοι, 10/20 εντός παιδιάς",
-   "alt": "Shot chart: Κέντρικ Ναν, 10/20"
-  },
-  {
-   "key": "top5:19",
-   "image": "social/daily/2026-12-24/top5.png",
-   "video": "social/daily/2026-12-24/top5.mp4",
-   "text": "🏆 Το Top 5 της 19ης αγωνιστικής (PIR)\n\n1. Dain Dainja (Μπαρτσελόνα): 36 PIR · 18 πόντοι · 10 ριμπάουντ · 3 ασίστ\n2. Κάρλικ Τζόουνς (Παρτιζάν): 32 PIR · 33 πόντοι · 2 ριμπάουντ · 5 ασίστ\n3. Τσίμα Μονέκε (Ερυθρός Αστέρας): 29 PIR · 21 πόντοι · 8 ριμπάουντ · 1 ασίστ\n4. Γκαμπριέλε Πρότσιντα (Ρεάλ Μαδρίτης): 28 PIR · 23 πόντοι · 2 ριμπάουντ · 1 ασίστ\n5. Νταν Οτούρου (Χάποελ Τελ Αβίβ): 28 PIR · 18 πόντοι · 10 ριμπάουντ · 2 ασίστ\n\nΌλα τα στατιστικά: basketballstats.eu\n\n#EuroLeague #μπάσκετ #basketball",
-   "short": "🏆 Top 5 της 19ης αγωνιστικής: 1. Dain Dainja 36 PIR · basketballstats.eu",
-   "kinds": [
-    "reel"
-   ],
-   "nets": [
-    "fb",
-    "ig",
-    "yt"
-   ],
-   "ytTitle": "Το Top 5 της 19ης αγωνιστικής EuroLeague: Dain Dainja στο Νο1",
-   "alt": "Top 5 19ης αγωνιστικής"
-  },
-  {
-   "key": "result:/tipsters/high-fidelity/19-tel-ist-48/",
-   "image": "social/daily/2026-12-24/result-1.png",
-   "video": "social/daily/2026-12-24/result-1.mp4",
-   "text": "❌ Δεν βγήκε · High Fidelity\n\n🏀 Μακάμπι Τελ Αβίβ 103-94 Αναντολού Εφές\n👉 Αναντολού Εφές +5.5 @1.92\n\n📊 Ρεκόρ High Fidelity: 33-20 · +6,9 μονάδες\nΚάθε επιλογή καταγράφεται πριν από τον αγώνα, μαζί και όσες χάνουν: https://basketballstats.eu/tipsters/\n\n21+ | Παίζουμε υπεύθυνα. Στατιστική ανάλυση, όχι συμβουλή στοιχήματος. Κανένα σημείο δεν είναι σίγουρο.\n\n#EuroLeague #μπάσκετ",
-   "textIg": "❌ Δεν βγήκε · High Fidelity\n\n🏀 Μακάμπι Τελ Αβίβ 103-94 Αναντολού Εφές\n👉 Αναντολού Εφές +5.5 @1.92\n\n📊 Ρεκόρ High Fidelity: 33-20 · +6,9 μονάδες\nΚάθε επιλογή καταγράφεται πριν από τον αγώνα, μαζί και όσες χάνουν στο basketballstats.eu (link στο προφίλ)\n\n21+ | Παίζουμε υπεύθυνα. Στατιστική ανάλυση, όχι συμβουλή στοιχήματος. Κανένα σημείο δεν είναι σίγουρο.\n\n#EuroLeague #μπάσκετ",
-   "short": "❌ Δεν βγήκε: Μακάμπι Τελ Αβίβ 103-94 Αναντολού Εφές · Αναντολού Εφές +5.5 @1.92 · Ρεκόρ High Fidelity: 33-20 · +6,9 μονάδες · basketballstats.eu · 21+",
-   "link": "https://basketballstats.eu/tipsters/",
-   "kinds": [
-    "post",
-    "story"
-   ],
-   "alt": "Δεν βγήκε: Αναντολού Εφές +5.5"
-  },
-  {
-   "key": "result:/tipsters/high-fidelity/19-tel-ist-52/",
-   "image": "social/daily/2026-12-24/result-2.png",
-   "video": "social/daily/2026-12-24/result-2.mp4",
-   "text": "✅ Το είπαμε · High Fidelity\n\n🏀 Μακάμπι Τελ Αβίβ 103-94 Αναντολού Εφές\n👉 O'Shae J Brissett under 5.5 ριμπάουντ @1.80\n📈 Έφερε 3 ριμπάουντ\n\n📊 Ρεκόρ High Fidelity: 33-20 · +6,9 μονάδες\nΚάθε επιλογή καταγράφεται πριν από τον αγώνα, μαζί και όσες χάνουν: https://basketballstats.eu/tipsters/\n\n21+ | Παίζουμε υπεύθυνα. Στατιστική ανάλυση, όχι συμβουλή στοιχήματος. Κανένα σημείο δεν είναι σίγουρο.\n\n#EuroLeague #μπάσκετ",
-   "textIg": "✅ Το είπαμε · High Fidelity\n\n🏀 Μακάμπι Τελ Αβίβ 103-94 Αναντολού Εφές\n👉 O'Shae J Brissett under 5.5 ριμπάουντ @1.80\n📈 Έφερε 3 ριμπάουντ\n\n📊 Ρεκόρ High Fidelity: 33-20 · +6,9 μονάδες\nΚάθε επιλογή καταγράφεται πριν από τον αγώνα, μαζί και όσες χάνουν στο basketballstats.eu (link στο προφίλ)\n\n21+ | Παίζουμε υπεύθυνα. Στατιστική ανάλυση, όχι συμβουλή στοιχήματος. Κανένα σημείο δεν είναι σίγουρο.\n\n#EuroLeague #μπάσκετ",
-   "short": "✅ Το είπαμε: Μακάμπι Τελ Αβίβ 103-94 Αναντολού Εφές · O'Shae J Brissett under 5.5 ριμπάουντ @1.80 · Ρεκόρ High Fidelity: 33-20 · +6,9 μονάδες · basketballstats.eu · 21+",
-   "link": "https://basketballstats.eu/tipsters/",
-   "kinds": [
-    "post",
-    "story"
-   ],
-   "alt": "Πέτυχε: O'Shae J Brissett under 5.5 ριμπάουντ"
+   "discord": "news",
+   "alt": "Λεάντρο Μπολμάρο: η πτώση στο Αρμάνι – Παρί, η διάσειση και τι κάνουμε στο Fantasy"
   }
  ]
 }
