@@ -454,7 +454,23 @@
   "2026-12-23|Micic|HTA|+",
   "2026-12-23|Osmani|IST|-",
   "2026-12-23|Madar|TEL|-",
-  "2026-12-23|Sorkin|TEL|!-"
+  "2026-12-23|Sorkin|TEL|!-",
+  "2026-12-24|Bolmaro|MIL|-",
+  "2026-12-22|Larkin|ULK|?-",
+  "2026-12-22|Sanli|ULK|?-",
+  "2026-12-22|Nkamhoua|BAR|?-",
+  "2026-12-23|Ntilikina|PRS|+",
+  "2026-12-22|Washington|MUN|+",
+  "2026-12-23|Shorts|PAM|+",
+  "2026-12-22|Nwora|RED|?-",
+  "2026-12-23|Bacon|DUB|+",
+  "2026-12-23|Wright IV|DUB|-",
+  "2026-12-22|Mintz|DUB|-",
+  "2026-12-23|Ojeleye|RED|+",
+  "2026-12-23|Baldwin|TEL|+",
+  "2026-12-21|Smith Jr|MAD|!-",
+  "2026-12-23|Williams-Goss|ZAL|+",
+  "2026-12-22|Lucic|MUN|+"
  ],
  "last": {
   "Montero|OLY": {
@@ -478,9 +494,9 @@
    "ts": 1796247905981
   },
   "Smith Jr|MAD": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797765586486
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1798111365436
   },
   "Reuvers|PAM": {
    "kind": "out",
@@ -538,9 +554,9 @@
    "ts": 1796901161706
   },
   "Williams-Goss|ZAL": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797938248426
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798111365436
   },
   "Miljenovic|RED": {
    "kind": "out",
@@ -708,9 +724,9 @@
    "ts": 1796814895335
   },
   "Lucic|MUN": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797500020656
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798111365436
   },
   "Hollatz|MUN": {
    "kind": "doubt",
@@ -813,9 +829,9 @@
    "ts": 1797333502330
   },
   "Bolmaro|MIL": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796247905982
+   "kind": "out",
+   "ret": "-",
+   "ts": 1798111365436
   },
   "Martin|BAR": {
    "kind": "back",
@@ -1053,9 +1069,9 @@
    "ts": 1797938248426
   },
   "Ojeleye|RED": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797506407618
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798111365436
   },
   "Minaya|BAR": {
    "kind": "out",
@@ -1088,14 +1104,14 @@
    "ts": 1797938248426
   },
   "Wright IV|DUB": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797592253888
+   "kind": "out",
+   "ret": "-",
+   "ts": 1798111365436
   },
   "Mintz|DUB": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797592253888
+   "kind": "out",
+   "ret": "-",
+   "ts": 1798111365436
   },
   "Rhoden|PRS": {
    "kind": "doubt",
@@ -1123,9 +1139,9 @@
    "ts": 1797938248426
   },
   "Bacon|DUB": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797592253888
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798111365436
   },
   "Papanikolaou|OLY": {
    "kind": "out",
@@ -1153,9 +1169,9 @@
    "ts": 1797938248426
   },
   "Baldwin|TEL": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797592253888
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798111365436
   },
   "Dotson|BES": {
    "kind": "back",
@@ -1178,14 +1194,14 @@
    "ts": 1797851699173
   },
   "Shorts|PAM": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797851699173
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798111365436
   },
   "Ntilikina|PRS": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797938248426
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798111365436
   },
   "Waters|ASV": {
    "kind": "back",
@@ -1198,9 +1214,9 @@
    "ts": 1797938248426
   },
   "Washington|MUN": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797938248426
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798111365436
   },
   "Ward|OLY": {
    "kind": "back",
@@ -1211,6 +1227,21 @@
    "kind": "other",
    "ret": "!-",
    "ts": 1798024635519
+  },
+  "Larkin|ULK": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798111365436
+  },
+  "Sanli|ULK": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798111365436
+  },
+  "Nkamhoua|BAR": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798111365436
   }
  }
 }
