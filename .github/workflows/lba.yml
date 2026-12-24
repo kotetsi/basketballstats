@@ -1,0 +1,46 @@
+# Lega Basket Serie A (LBA): κάθε βράδυ κατεβάζει πρόγραμμα και σκορ από το legabasket.it (data/lba) και ξαναβγάζει το
+# μοντέλο πόντων (predictor/acb.py lba → data/lba/model). Δεν χτίζει σελίδες.
+name: LBA δεδομένα
+
+on:
+  schedule:
+    - cron: "55 23 * * *"   # 01:55 ώρα Ελλάδας τον χειμώνα
+  push:
+    branches: [lba-model]   # δοκιμαστική εκτέλεση στο branch πριν από το merge
+    paths: [src/lba/**, scripts/lba.mjs, predictor/acb.py, .github/workflows/lba.yml, test/lba.test.mjs]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lba-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Τεστ
+        run: node --test test/lba.test.mjs
+      - name: Λήψη από το legabasket.it
+        run: node scripts/lba.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Μοντέλο LBA (backtest + ratings)
+        continue-on-error: true   # τα δεδομένα αποθηκεύονται ακόμα κι αν αποτύχει το μοντέλο
+        run: |
+          pip install -q numpy
+          python predictor/acb.py lba
+      - name: Αποθήκευση
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          [ -d data/lba ] && git add data/lba
+          git diff --cached --quiet || (git commit -m "LBA: δεδομένα $(date -u +%F)" && for i in 1 2 3 4; do git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 15; git pull --rebase -q origin "${GITHUB_REF_NAME}"; done)
