@@ -1,15 +1,8 @@
-const U = [
-  'https://www.eurobasket.com/robots.txt',
-  'https://www.eurobasket.com/Germany/basketball-BBL-Results.aspx',
-  'https://www.eurobasket.com/Germany/basketball-BBL-Schedule.aspx',
-  'https://www.eurobasket.com/France/basketball-LNB-Pro-A.aspx',
-  'https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php?s=Basketball',
-  'https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id=4422&s=2025-2026',
-];
-for (const u of U) {
-  try {
-    const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; basketballstats.eu data bot; +https://basketballstats.eu)' }, signal: AbortSignal.timeout(20000) });
-    const t = await r.text();
-    console.log(`${r.status} ${t.length} ${u} :: ${u.includes('robots')||u.includes('sportsdb') ? t.slice(0, 1500).replace(/\s+/g, ' ') : (t.match(/<table[\s\S]{0,600}/)||[''])[0].replace(/\s+/g,' ')}`);
-  } catch (e) { console.log(`ERR ${u} ${e.message}`); }
-}
+const H = { headers: { 'user-agent': 'Mozilla/5.0 (compatible; basketballstats.eu data bot; +https://basketballstats.eu)' } };
+const get = async u => { const r = await fetch(u, H); return [r.status, await r.text()]; };
+const [s, t] = await get('https://www.eurobasket.com/Germany/basketball-BBL-Results.aspx');
+const rows = [...t.matchAll(/<tr class="gamesschedulegames-[^"]*">([\s\S]*?)<\/tr>/g)].map(m => m[1].replace(/<[^>]+>/g, '|').replace(/\s+/g, ' ').replace(/\|+/g, '|'));
+console.log('rows', rows.length, 'first', rows.slice(0, 6).join(' ## '), 'last', rows.slice(-4).join(' ## '));
+console.log('seasonlinks', [...new Set([...t.matchAll(/href="([^"]*(?:Season|season|Year|year|20\d\d)[^"]*)"/g)].map(m => m[1]).filter(x => /BBL|Germany/.test(x)))].slice(0, 25).join(' '));
+console.log('selects', (t.match(/<select[\s\S]{0,1500}?<\/select>/g) || []).map(x => x.replace(/\s+/g, ' ').slice(0, 700)).join(' ## '));
+console.log('trclasses', [...new Set([...t.matchAll(/class="(gamesschedulegames-[^"]*)"/g)].map(m => m[1]))].slice(0, 30).join(' '));
