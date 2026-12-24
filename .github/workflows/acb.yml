@@ -1,0 +1,46 @@
+# Liga Endesa (ACB): κάθε βράδυ κατεβάζει πρόγραμμα και σκορ από το acb.com (data/acb) και ξαναβγάζει το μοντέλο
+# (predictor/acb.py → data/acb/model). Δεν χτίζει σελίδες.
+name: ACB δεδομένα
+
+on:
+  schedule:
+    - cron: "50 23 * * *"   # 01:50 ώρα Ελλάδας τον χειμώνα
+  push:
+    branches: [acb-model]   # δοκιμαστική εκτέλεση στο branch πριν από το merge
+    paths: [src/acb/**, scripts/acb.mjs, predictor/acb.py, .github/workflows/acb.yml, test/acb-calendar.test.mjs]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: acb-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  acb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Τεστ parser
+        run: node --test test/acb-calendar.test.mjs
+      - name: Λήψη από το acb.com
+        run: node scripts/acb.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Μοντέλο ACB (backtest + ratings)
+        continue-on-error: true   # τα δεδομένα αποθηκεύονται ακόμα κι αν αποτύχει το μοντέλο
+        run: |
+          pip install -q numpy
+          python predictor/acb.py
+      - name: Αποθήκευση
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          [ -d data/acb ] && git add data/acb
+          git diff --cached --quiet || (git commit -m "ACB: δεδομένα $(date -u +%F)" && for i in 1 2 3 4; do git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 15; git pull --rebase -q origin "${GITHUB_REF_NAME}"; done)
