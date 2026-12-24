@@ -1,4 +1,5 @@
-"""Μοντέλο Liga Endesa (ACB) από τα σκορ του acb.com (data/acb, από το scripts/acb.mjs).
+"""Μοντέλο πόντων για λίγκες χωρίς box scores: Liga Endesa (ACB, data/acb από το scripts/acb.mjs) και
+Lega Basket Serie A (LBA, data/lba από το scripts/lba.mjs).   python predictor/acb.py [acb|lba]
 
 Δεν υπάρχουν δημόσια box scores (το API του live.acb.com θέλει κλειδί), οπότε το μοντέλο είναι ratings πόντων:
     πόντοι γηπεδούχου    = μ + έδρα + Επ(γηπ) − Άμ(φιλ)
@@ -17,21 +18,25 @@ from __future__ import annotations
 import itertools
 import json
 import math
+import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / 'data' / 'acb'
+LEAGUE = (sys.argv[1] if len(sys.argv) > 1 else 'acb').lower()
+DATA = ROOT / 'data' / LEAGUE
 OUT = DATA / 'model'
-MODEL_VERSION = 'acb-pts-2'
+MODEL_VERSION = f'{LEAGUE}-pts-2'
 PROMOTED_PRIOR = 1.5          # πόντοι: επίθεση −1.5, άμυνα −1.5 για ομάδα που ανέβηκε
 LAM_LEVEL = 30.0              # πόσο κρατά το επίπεδο πόντων της τρέχουσας σεζόν κοντά στο «πέρσι + τάση» (≈15 αγώνες)
 GRID = {'tau': [30, 60, 120, 240], 'lam': [3.0, 8.0, 20.0], 'w_season': [0.25, 0.5, 1.0]}
 
 
 def load(root: Path = DATA):
+    """→ (αγώνες με σκορ, ονόματα, σεζόν). Οι αγώνες χωρίς σκορ μπαίνουν στο UPCOMING."""
+    UPCOMING.clear()
     games, names, seasons = [], {}, []
     for sd in sorted(p for p in root.iterdir() if p.is_dir() and (p / 'games.json').exists()) if root.exists() else []:
         G = json.loads((sd / 'games.json').read_text())
@@ -39,11 +44,17 @@ def load(root: Path = DATA):
         for k, v in G.get('teams', {}).items():
             names[int(k)] = v                                     # το πιο πρόσφατο όνομα κερδίζει (χορηγοί αλλάζουν)
         for g in G['games']:
-            if g.get('hs') is None or g.get('as') is None or not g.get('date'):
+            if not g.get('date'):
+                continue
+            if g.get('hs') is None or g.get('as') is None:
+                UPCOMING.append({**g, 'season': G['season']})
                 continue
             games.append({**g, 'season': G['season'], 'd': date.fromisoformat(g['date'])})
     games.sort(key=lambda g: (g['d'], g['id']))
     return games, names, seasons
+
+
+UPCOMING: list = []
 
 
 def team_sets(games):
@@ -236,6 +247,14 @@ def main():
              for t in sorted(sets[cur])}
     test_rows = by.get(cur, [])
     allm = metrics(rows)
+    soon = sorted((g for g in UPCOMING if g['season'] == cur and 0 <= (date.fromisoformat(g['date']) - today).days <= 14),
+                  key=lambda g: (g.get('time') or g['date'], g['id']))
+    upcoming = []
+    for g in soon:
+        m, _ = Rm.predict(g['home'], g['away']); _, t = Rt.predict(g['home'], g['away'])
+        upcoming.append({'id': g['id'], 'date': g['date'], 'time': g.get('time'), 'home': g['home'], 'away': g['away'],
+                         'home_name': names.get(g['home']), 'away_name': names.get(g['away']),
+                         'margin': round(m, 2), 'total': round(t, 2), 'p_home': round(Phi(m / allm['margin_rmse']), 4)})
     res = {
         'generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'model': MODEL_VERSION,
@@ -249,6 +268,7 @@ def main():
                      'current_season_untuned': metrics(test_rows),
                      'baseline': metrics(base)},
         'teams': teams,
+        'upcoming': upcoming,
     }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'latest.json').write_text(json.dumps(res, ensure_ascii=False, indent=1) + '\n')
