@@ -1,0 +1,33 @@
+{
+ "updated": "2026-12-24T10:58:47.186Z",
+ "seasons": [
+  {
+   "season": "2023-24",
+   "editionId": 88,
+   "games": 326,
+   "playoffs": 20,
+   "last": "2024-06-12"
+  },
+  {
+   "season": "2024-25",
+   "editionId": 89,
+   "games": 325,
+   "playoffs": 19,
+   "last": "2025-06-25"
+  },
+  {
+   "season": "2025-26",
+   "editionId": 90,
+   "games": 327,
+   "playoffs": 21,
+   "last": "2026-06-24"
+  },
+  {
+   "season": "2026-27",
+   "editionId": 91,
+   "games": 117,
+   "playoffs": 0,
+   "last": "2026-12-20"
+  }
+ ]
+}
