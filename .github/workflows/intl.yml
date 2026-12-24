@@ -1,0 +1,63 @@
+# Διεθνείς λίγκες (RealGM): αποτελέσματα και πρόγραμμα όλων των λιγκών (data/intl) και μοντέλο πόντων για όσες
+# λίγκες είναι στη λίστα MODEL_LEAGUES (predictor/acb.py data/intl/<id>). Δεν χτίζει σελίδες.
+# Τις πρώτες νύχτες γεμίζει το παρελθόν (BACKFILL ημέρες ανά εκτέλεση, 2,5″ ανά σελίδα).
+name: Διεθνείς λίγκες
+
+on:
+  schedule:
+    - cron: "5 0 * * *"     # 02:05 ώρα Ελλάδας τον χειμώνα
+  push:
+    branches: [intl-model]
+    paths: [src/intl/**, scripts/intl.mjs, predictor/acb.py, .github/workflows/intl.yml, test/intl-realgm.test.mjs]
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Ημέρες παρελθόντος σε αυτή την εκτέλεση"
+        required: false
+        default: "300"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intl-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # RealGM league ids: 15 BBL, 12 Jeep Elite, 7 BSL Τουρκία, 18 ABA, 10 LKL, 11 Ισραήλ, 35 VTB, 5 NBL Αυστραλία, 40 CBA,
+  # 105 B.League, 145 BNXT, 21 Πολωνία, 13 Σερβία, 14 Κροατία, 24 Τσεχία, 59 Βραζιλία, 58 Αργεντινή, 63 Κορέα, 94 Pro A,
+  # 54 Serie A2, 55 Primera FEB, 56 TBL, 123 ELBL, 106 BCL, 102 FIBA Europe Cup, 6 LBA, 4 ACB, 8 GBL (έλεγχος με τα δικά μας)
+  MODEL_LEAGUES: "15 12 7 18 10 11 35 5 40 105 145 21 13 14 24 59 58 63 94 54 55 56 123 106 102 6 4 8"
+
+jobs:
+  intl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Τεστ
+        run: node --test test/intl-realgm.test.mjs
+      - name: Λήψη από το RealGM
+        env:
+          BACKFILL: ${{ github.event.inputs.backfill || '300' }}
+        run: node scripts/intl.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Μοντέλα λιγκών
+        continue-on-error: true
+        run: |
+          pip install -q numpy
+          for lg in $MODEL_LEAGUES; do
+            n=$(ls -d data/intl/$lg/*/ 2>/dev/null | grep -v /model/ | wc -l)
+            if [ "$n" -ge 2 ]; then echo "== λίγκα $lg"; python predictor/acb.py data/intl/$lg | grep -E "αγώνες|backtest όλο|baseline" | cut -c1-300 || true; fi
+          done
+      - name: Αποθήκευση
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          [ -d data/intl ] && git add data/intl
+          git diff --cached --quiet || (git commit -m "Διεθνείς λίγκες: δεδομένα $(date -u +%F)" && for i in 1 2 3 4; do git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 15; git pull --rebase -q origin "${GITHUB_REF_NAME}"; done)
