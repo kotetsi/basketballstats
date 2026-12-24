@@ -27,6 +27,11 @@ export function fromReport(rep, t = new Date().toISOString()) {
     out.push({ t, gid: p.game, round: +r, game: `${h}-${a}`, tip: p.start, kind: 'prop', who: p.player, team: p.team, stat: SBSTAT[p.stat] || p.stat,
       side: p.side, line: p.line, odds: p.price, book: p.book, ev: p.ev, p_model: p.p_model, p_blend: p.p_blend, proj: p.projection });
   }
+  for (const p of rep.wide || []) {
+    const [, r, h, a] = String(p.game).split('-');
+    out.push({ t, gid: p.game, round: +r, game: `${h}-${a}`, tip: p.start, kind: 'prop', tier: 'wide', who: p.player, team: p.team, stat: SBSTAT[p.stat] || p.stat,
+      side: p.side, line: p.line, odds: p.price, book: p.book, ev: p.ev, p_model: p.p_model, proj: p.projection });
+  }
   for (const g of rep.games || []) {
     const [, r, h, a] = String(g.game).split('-');
     out.push({ t, gid: g.game, round: +r, game: `${h}-${a}`, tip: g.start, kind: g.market === 'ml' ? 'ml' : 'hc', team: g.side, side: g.side === h ? 1 : 2,

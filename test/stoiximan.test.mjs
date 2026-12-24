@@ -80,3 +80,9 @@ test('ημερολόγιο picks μοντέλου: μόνο νέα ή με κα�
   assert.equal(newOnes(L, [{ ...L[0], odds: 2.6 }]).length, 1);
   assert.equal(newOnes(L, [{ ...L[0], odds: 2.5 }]).length, 0);
 });
+
+test('ευρεία λίστα props (μόνο για τον Νίκο): γράφεται στο ημερολόγιο με tier wide', async () => {
+  const { fromReport } = await import('../scripts/model-picks.mjs');
+  const L = fromReport({ wide: [{ game: 'E-20-BAS-PAM', start: '2026-12-29T19:30:00Z', player: 'X, Y', team: 'PAM', stat: 'reb', side: 'under', line: 5.5, price: 1.9, book: 'Superbet', ev: 9.1, p_model: 0.574 }] }, 't0');
+  assert.equal(L.length, 1); assert.equal(L[0].tier, 'wide'); assert.equal(L[0].kind, 'prop'); assert.equal(L[0].round, 20);
+});
