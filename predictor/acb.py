@@ -42,7 +42,7 @@ def load(root: Path = DATA):
         G = json.loads((sd / 'games.json').read_text())
         seasons.append(G['season'])
         for k, v in G.get('teams', {}).items():
-            names[int(k)] = v                                     # το πιο πρόσφατο όνομα κερδίζει (χορηγοί αλλάζουν)
+            names[int(k) if str(k).isdigit() else k] = v                                     # το πιο πρόσφατο όνομα κερδίζει (χορηγοί αλλάζουν)
         for g in G['games']:
             if not g.get('date'):
                 continue
