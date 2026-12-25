@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-25T06:00:05.663Z",
+  "generatedAt": "2026-12-25T20:25:48.215Z",
   "provider": "oddspapi",
-  "collectorUpdated": "2026-12-23T20:26:02.270Z",
-  "collectorUpdatedAgeHours": 33.57,
-  "lastIngestAt": "2026-12-23T20:26:02.270Z",
+  "collectorUpdated": "2026-12-25T20:25:45.918Z",
+  "collectorUpdatedAgeHours": 0,
+  "lastIngestAt": "2026-12-25T20:25:44.727Z",
   "lastIngestEvents": 0,
   "lastIngestMatched": 0,
-  "latestQuoteUpdated": "2026-12-24T19:17:56.174Z",
-  "latestQuoteAgeHours": 10.7,
+  "latestQuoteUpdated": "2026-12-25T20:09:00.893Z",
+  "latestQuoteAgeHours": 0.28,
   "upcomingGames": 10,
   "gamesWithGreekBooks": 10,
   "greekBookGameQuotes": 10,
@@ -24,15 +24,15 @@
       "props": 0,
       "complete": 0,
       "oneSided": 0,
-      "newest": "2026-12-24T19:17:56.174Z",
+      "newest": "2026-12-25T20:09:00.893Z",
       "oldest": "2026-12-22T09:10:29.488Z",
-      "newestAgeHours": 10.7
+      "newestAgeHours": 0.28
     }
   ],
   "events": [
     {
       "event": "E-20-HTA-TEL",
-      "commence": "2026-12-29T19:00:00.000Z",
+      "commence": "2026-12-29T19:00:00Z",
       "greekBooks": 1,
       "booksWithProps": 0,
       "props": 0,
@@ -44,14 +44,14 @@
           "props": 0,
           "complete": 0,
           "oneSided": 0,
-          "updated": "2026-12-24T08:44:56.883Z",
-          "ageHours": 21.25
+          "updated": "2026-12-25T20:09:00.893Z",
+          "ageHours": 0.28
         }
       ]
     },
     {
       "event": "E-20-BAS-PAM",
-      "commence": "2026-12-29T19:30:00.000Z",
+      "commence": "2026-12-29T19:30:00Z",
       "greekBooks": 1,
       "booksWithProps": 0,
       "props": 0,
@@ -64,13 +64,13 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-22T09:10:29.488Z",
-          "ageHours": 68.83
+          "ageHours": 83.26
         }
       ]
     },
     {
       "event": "E-20-PAR-ZAL",
-      "commence": "2026-12-29T19:45:00.000Z",
+      "commence": "2026-12-29T19:45:00Z",
       "greekBooks": 1,
       "booksWithProps": 0,
       "props": 0,
@@ -83,13 +83,13 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-24T08:44:56.883Z",
-          "ageHours": 21.25
+          "ageHours": 35.68
         }
       ]
     },
     {
       "event": "E-20-MAD-DUB",
-      "commence": "2026-12-29T20:00:00.000Z",
+      "commence": "2026-12-29T20:00:00Z",
       "greekBooks": 1,
       "booksWithProps": 0,
       "props": 0,
@@ -102,13 +102,13 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-22T14:46:31.322Z",
-          "ageHours": 63.23
+          "ageHours": 77.65
         }
       ]
     },
     {
       "event": "E-20-ULK-PAN",
-      "commence": "2026-12-29T17:45:00.000Z",
+      "commence": "2026-12-29T17:45:00Z",
       "greekBooks": 1,
       "booksWithProps": 0,
       "props": 0,
@@ -121,13 +121,13 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-24T14:46:35.014Z",
-          "ageHours": 15.23
+          "ageHours": 29.65
         }
       ]
     },
     {
       "event": "E-20-VIR-MIL",
-      "commence": "2026-12-30T19:30:00.000Z",
+      "commence": "2026-12-30T19:30:00Z",
       "greekBooks": 1,
       "booksWithProps": 0,
       "props": 0,
@@ -140,13 +140,13 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-24T14:46:35.014Z",
-          "ageHours": 15.23
+          "ageHours": 29.65
         }
       ]
     },
     {
       "event": "E-20-MUN-BES",
-      "commence": "2026-12-30T19:00:00.000Z",
+      "commence": "2026-12-30T19:00:00Z",
       "greekBooks": 1,
       "booksWithProps": 0,
       "props": 0,
@@ -159,13 +159,13 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-23T01:17:18.050Z",
-          "ageHours": 52.71
+          "ageHours": 67.14
         }
       ]
     },
     {
       "event": "E-20-ASV-OLY",
-      "commence": "2026-12-30T19:00:00.000Z",
+      "commence": "2026-12-30T19:00:00Z",
       "greekBooks": 1,
       "booksWithProps": 0,
       "props": 0,
@@ -178,13 +178,13 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-24T19:17:56.174Z",
-          "ageHours": 10.7
+          "ageHours": 25.13
         }
       ]
     },
     {
       "event": "E-20-PRS-RED",
-      "commence": "2026-12-30T19:45:00.000Z",
+      "commence": "2026-12-30T19:45:00Z",
       "greekBooks": 1,
       "booksWithProps": 0,
       "props": 0,
@@ -197,13 +197,13 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-23T01:17:18.050Z",
-          "ageHours": 52.71
+          "ageHours": 67.14
         }
       ]
     },
     {
       "event": "E-20-IST-BAR",
-      "commence": "2026-12-30T17:30:00.000Z",
+      "commence": "2026-12-30T17:30:00Z",
       "greekBooks": 1,
       "booksWithProps": 0,
       "props": 0,
@@ -216,7 +216,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-23T07:48:51.338Z",
-          "ageHours": 46.19
+          "ageHours": 60.62
         }
       ]
     }
