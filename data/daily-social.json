@@ -1,7 +1,5 @@
 {
  "posted": [
-  "dp:profile-ULK-r15@2026-12-01:fb",
-  "dp:profile-ULK-r15@2026-12-01:ig",
   "gbl:profile-0000000A-r9@2026-12-02:fb",
   "gbl:profile-0000000A-r9@2026-12-02:ig",
   "dp:profile-HTA-r15@2026-12-02:fb",
@@ -599,6 +597,8 @@
   "race:19:ig",
   "race:19:yt",
   "gbl:profile-0000000A-r12@2026-12-25:fb",
-  "gbl:profile-0000000A-r12@2026-12-25:ig"
+  "gbl:profile-0000000A-r12@2026-12-25:ig",
+  "dp:profile-OLY-r20@2026-12-25:fb",
+  "dp:profile-OLY-r20@2026-12-25:ig"
  ]
 }
