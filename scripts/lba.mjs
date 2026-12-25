@@ -43,7 +43,7 @@ const summary = [];
 for (let y = cur - SEASONS + 1; y <= cur; y++) {
   const season = seasonLabel(y), file = path.join(OUT, season, 'games.json');
   const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
-  if (old && old.closed && !FULL) { summary.push({ season, games: old.games.length, cached: true }); continue; }
+  if (old && old.closed && old.keys === 'club' && !FULL) { summary.push({ season, games: old.games.length, cached: true }); continue; }
   const comps = (await get(`/championships/get-championships?s=${y}&cs_id=1&items=1000`)).competitions || [];
   const games = [], teams = {};
   let closed = comps.length > 0;
@@ -55,7 +55,7 @@ for (let y = cur - SEASONS + 1; y <= cur; y++) {
   if (!games.length) { console.log(`${season}: κανένας αγώνας`); continue; }
   games.sort((a, b) => (a.time || '').localeCompare(b.time || '') || a.id - b.id);
   await fs.mkdir(path.dirname(file), { recursive: true });
-  await fs.writeFile(file, JSON.stringify({ season, year: y, closed: closed && y < cur, source: 'legabasket.it', teams, games }) + '\n');
+  await fs.writeFile(file, JSON.stringify({ season, year: y, closed: closed && y < cur, keys: 'club', source: 'legabasket.it', teams, games }) + '\n');
   const played = games.filter(g => g.hs != null).length;
   summary.push({ season, games: games.length, played });
   console.log(`${season}: ${games.length} αγώνες (${played} με σκορ), ${Object.keys(teams).length} ομάδες`);
