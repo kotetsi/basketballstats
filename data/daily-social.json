@@ -1,7 +1,5 @@
 {
  "posted": [
-  "gbl:profile-0000000A-r9@2026-12-02:fb",
-  "gbl:profile-0000000A-r9@2026-12-02:ig",
   "dp:profile-HTA-r15@2026-12-02:fb",
   "dp:profile-HTA-r15@2026-12-02:ig",
   "dp:profile-MIL-r15@2026-12-02:fb",
@@ -599,6 +597,8 @@
   "gbl:profile-0000000A-r12@2026-12-25:fb",
   "gbl:profile-0000000A-r12@2026-12-25:ig",
   "dp:profile-OLY-r20@2026-12-25:fb",
-  "dp:profile-OLY-r20@2026-12-25:ig"
+  "dp:profile-OLY-r20@2026-12-25:ig",
+  "dp:profile-ULK-r20@2026-12-25:fb",
+  "dp:profile-ULK-r20@2026-12-25:ig"
  ]
 }
