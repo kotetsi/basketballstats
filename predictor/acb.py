@@ -25,8 +25,9 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-LEAGUE = (sys.argv[1] if len(sys.argv) > 1 else 'acb').lower()
-DATA = ROOT / 'data' / LEAGUE
+ARG = (sys.argv[1] if len(sys.argv) > 1 else 'acb').rstrip('/')
+DATA = ROOT / ARG if '/' in ARG else ROOT / 'data' / ARG.lower()   # «lba» ή διαδρομή «data/intl/15»
+LEAGUE = ARG.lower() if '/' not in ARG else 'intl-' + Path(ARG).name
 OUT = DATA / 'model'
 MODEL_VERSION = f'{LEAGUE}-pts-2'
 PROMOTED_PRIOR = 1.5          # πόντοι: επίθεση −1.5, άμυνα −1.5 για ομάδα που ανέβηκε
@@ -50,7 +51,7 @@ def load(root: Path = DATA):
                 UPCOMING.append({**g, 'season': G['season']})
                 continue
             games.append({**g, 'season': G['season'], 'd': date.fromisoformat(g['date'])})
-    games.sort(key=lambda g: (g['d'], g['id']))
+    games.sort(key=lambda g: (g['d'], g.get('id') or 0))
     return games, names, seasons
 
 
@@ -248,7 +249,7 @@ def main():
     test_rows = by.get(cur, [])
     allm = metrics(rows)
     soon = sorted((g for g in UPCOMING if g['season'] == cur and 0 <= (date.fromisoformat(g['date']) - today).days <= 14),
-                  key=lambda g: (g.get('time') or g['date'], g['id']))
+                  key=lambda g: (g.get('time') or g['date'], g.get('id') or 0))
     upcoming = []
     for g in soon:
         m, _ = Rm.predict(g['home'], g['away']); _, t = Rt.predict(g['home'], g['away'])

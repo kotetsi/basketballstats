@@ -1,0 +1,378 @@
+{
+ "generated_at": "2026-12-24T13:31:03+00:00",
+ "model": "intl-lnb-pts-2",
+ "games": 957,
+ "seasons": [
+  "2022-23",
+  "2023-24",
+  "2025-26",
+  "2026-27"
+ ],
+ "current_season": "2026-27",
+ "params": {
+  "margin": {
+   "tau": 240,
+   "lam": 3.0,
+   "w_season": 0.25
+  },
+  "total": {
+   "tau": 60,
+   "lam": 3.0,
+   "w_season": 1.0
+  }
+ },
+ "margin": {
+  "mu": 87.055,
+  "home": 3.582
+ },
+ "total": {
+  "mu": 87.106,
+  "home": 3.702
+ },
+ "sigma_margin": 13.39,
+ "sigma_total": 17.26,
+ "backtest": {
+  "all": {
+   "n": 651,
+   "margin_mae": 10.504041429021624,
+   "margin_rmse": 13.38519606469516,
+   "margin_bias": -0.0405005358165503,
+   "total_mae": 13.500694382924596,
+   "total_rmse": 17.26220227991715,
+   "total_bias": 0.7317293369289269,
+   "accuracy": 0.7019969278033794,
+   "log_loss": 0.5945486661678938,
+   "home_win_rate": 0.5960061443932412
+  },
+  "by_season": {
+   "2023-24": {
+    "n": 306,
+    "margin_mae": 10.124651759998649,
+    "margin_rmse": 12.839123716747402,
+    "margin_bias": 0.34143534805554515,
+    "total_mae": 13.732342865962389,
+    "total_rmse": 17.72551009084484,
+    "total_bias": -0.8137649637492775,
+    "accuracy": 0.6993464052287581,
+    "log_loss": 0.597641260284245,
+    "home_win_rate": 0.6111111111111112
+   },
+   "2025-26": {
+    "n": 243,
+    "margin_mae": 11.026141619731275,
+    "margin_rmse": 14.281144601810723,
+    "margin_bias": -0.772542534165655,
+    "total_mae": 12.713142236174898,
+    "total_rmse": 16.16296000505066,
+    "total_bias": 2.813834139528161,
+    "accuracy": 0.720164609053498,
+    "log_loss": 0.5868675044533765,
+    "home_win_rate": 0.5720164609053497
+   },
+   "2026-27": {
+    "n": 102,
+    "margin_mae": 10.398383511164619,
+    "margin_rmse": 12.769954893760795,
+    "margin_bias": 0.5576742203988537,
+    "total_mae": 14.681976106950199,
+    "total_rmse": 18.35447180550836,
+    "total_bias": 0.40790373865359986,
+    "accuracy": 0.6666666666666666,
+    "log_loss": 0.5983200665455286,
+    "home_win_rate": 0.6078431372549019
+   }
+  },
+  "current_season_untuned": {
+   "n": 102,
+   "margin_mae": 10.398383511164619,
+   "margin_rmse": 12.769954893760795,
+   "margin_bias": 0.5576742203988537,
+   "total_mae": 14.681976106950199,
+   "total_rmse": 18.35447180550836,
+   "total_bias": 0.40790373865359986,
+   "accuracy": 0.6666666666666666,
+   "log_loss": 0.5983200665455286,
+   "home_win_rate": 0.6078431372549019
+  },
+  "baseline": {
+   "n": 651,
+   "margin_mae": 12.134734501804678,
+   "margin_rmse": 15.488123901515968,
+   "margin_bias": -0.5111374712067913,
+   "total_mae": 14.055131713044366,
+   "total_rmse": 17.95804495669029,
+   "total_bias": 0.6391190495716311,
+   "accuracy": 0.5960061443932412,
+   "log_loss": 0.6750260109089048,
+   "home_win_rate": 0.5960061443932412
+  }
+ },
+ "teams": {
+  "387": {
+   "name": "SLUC Nancy Basket",
+   "games": 12,
+   "net": -1.29,
+   "m_off": -3.354,
+   "m_def": 2.064,
+   "t_off": -2.894,
+   "t_def": 1.834
+  },
+  "388": {
+   "name": "ASVEL Lyon-Villeurbanne",
+   "games": 12,
+   "net": 1.82,
+   "m_off": 1.427,
+   "m_def": 0.393,
+   "t_off": 0.946,
+   "t_def": -0.699
+  },
+  "390": {
+   "name": "JDA Dijon Bourgogne",
+   "games": 13,
+   "net": 3.71,
+   "m_off": 2.886,
+   "m_def": 0.829,
+   "t_off": 2.542,
+   "t_def": 0.901
+  },
+  "391": {
+   "name": "BCM Gravelines Dunkerque",
+   "games": 13,
+   "net": -6.09,
+   "m_off": -3.932,
+   "m_def": -2.163,
+   "t_off": -3.306,
+   "t_def": -2.326
+  },
+  "392": {
+   "name": "JL Bourg-en-Bresse Basket",
+   "games": 12,
+   "net": -0.44,
+   "m_off": 0.099,
+   "m_def": -0.541,
+   "t_off": -0.554,
+   "t_def": -1.068
+  },
+  "393": {
+   "name": "Limoges CSP",
+   "games": 13,
+   "net": -2.28,
+   "m_off": -1.917,
+   "m_def": -0.359,
+   "t_off": -1.859,
+   "t_def": -0.007
+  },
+  "394": {
+   "name": "Le Mans Sarthe Basket",
+   "games": 13,
+   "net": 6.85,
+   "m_off": 7.21,
+   "m_def": -0.363,
+   "t_off": 7.146,
+   "t_def": -0.252
+  },
+  "395": {
+   "name": "Cholet Basket",
+   "games": 13,
+   "net": -1.49,
+   "m_off": -3.72,
+   "m_def": 2.232,
+   "t_off": -3.989,
+   "t_def": 2.168
+  },
+  "397": {
+   "name": "Elan Bearnais Pau-Lacq-Orthez",
+   "games": 13,
+   "net": -3.12,
+   "m_off": -5.244,
+   "m_def": 2.127,
+   "t_off": -5.046,
+   "t_def": 2.594
+  },
+  "398": {
+   "name": "Elan Chalon-sur-Saone",
+   "games": 12,
+   "net": 2.96,
+   "m_off": 3.114,
+   "m_def": -0.158,
+   "t_off": 3.09,
+   "t_def": -1.143
+  },
+  "399": {
+   "name": "Strasbourg IG Basket",
+   "games": 13,
+   "net": -1.39,
+   "m_off": -2.044,
+   "m_def": 0.653,
+   "t_off": -1.697,
+   "t_def": 0.018
+  },
+  "554": {
+   "name": "Chorale de Roanne Basket",
+   "games": 13,
+   "net": -0.69,
+   "m_off": -5.323,
+   "m_def": 4.632,
+   "t_off": -5.524,
+   "t_def": 4.282
+  },
+  "1615": {
+   "name": "Saint-Quentin Basket-Ball",
+   "games": 13,
+   "net": -6.51,
+   "m_off": -1.226,
+   "m_def": -5.282,
+   "t_off": -0.644,
+   "t_def": -5.837
+  },
+  "1629": {
+   "name": "Nanterre 92 Basket",
+   "games": 13,
+   "net": 5.46,
+   "m_off": 0.213,
+   "m_def": 5.245,
+   "t_off": 0.126,
+   "t_def": 5.286
+  },
+  "2006": {
+   "name": "Boulazac Basket Dordogne Pro",
+   "games": 13,
+   "net": -3.84,
+   "m_off": -5.759,
+   "m_def": 1.919,
+   "t_off": -5.649,
+   "t_def": 1.388
+  },
+  "76268": {
+   "name": "Paris Basketball",
+   "games": 13,
+   "net": 11.18,
+   "m_off": 9.038,
+   "m_def": 2.142,
+   "t_off": 8.118,
+   "t_def": 2.555
+  }
+ },
+ "upcoming": [
+  {
+   "id": "632466-388-390",
+   "date": "2026-12-26",
+   "time": null,
+   "home": 388,
+   "away": 390,
+   "home_name": "ASVEL Lyon-Villeurbanne",
+   "away_name": "JDA Dijon Bourgogne",
+   "margin": 1.69,
+   "total": 181.2,
+   "p_home": 0.5501
+  },
+  {
+   "id": "632466-399-387",
+   "date": "2026-12-26",
+   "time": null,
+   "home": 399,
+   "away": 387,
+   "home_name": "Strasbourg IG Basket",
+   "away_name": "SLUC Nancy Basket",
+   "margin": 3.48,
+   "total": 171.47,
+   "p_home": 0.6026
+  },
+  {
+   "id": "632466-554-398",
+   "date": "2026-12-26",
+   "time": null,
+   "home": 554,
+   "away": 398,
+   "home_name": "Chorale de Roanne Basket",
+   "away_name": "Elan Chalon-sur-Saone",
+   "margin": -0.06,
+   "total": 172.34,
+   "p_home": 0.4981
+  },
+  {
+   "id": "632466-76268-1615",
+   "date": "2026-12-26",
+   "time": null,
+   "home": 76268,
+   "away": 1615,
+   "home_name": "Paris Basketball",
+   "away_name": "Saint-Quentin Basket-Ball",
+   "margin": 21.27,
+   "total": 188.67,
+   "p_home": 0.944
+  },
+  {
+   "id": "632466-2006-1629",
+   "date": "2026-12-27",
+   "time": null,
+   "home": 2006,
+   "away": 1629,
+   "home_name": "Boulazac Basket Dordogne Pro",
+   "away_name": "Nanterre 92 Basket",
+   "margin": -5.72,
+   "total": 165.72,
+   "p_home": 0.3346
+  },
+  {
+   "id": "632466-391-397",
+   "date": "2026-12-27",
+   "time": null,
+   "home": 391,
+   "away": 397,
+   "home_name": "BCM Gravelines Dunkerque",
+   "away_name": "Elan Bearnais Pau-Lacq-Orthez",
+   "margin": 0.6,
+   "total": 169.29,
+   "p_home": 0.518
+  },
+  {
+   "id": "632466-392-393",
+   "date": "2026-12-27",
+   "time": null,
+   "home": 392,
+   "away": 393,
+   "home_name": "JL Bourg-en-Bresse Basket",
+   "away_name": "Limoges CSP",
+   "margin": 5.42,
+   "total": 176.58,
+   "p_home": 0.6571
+  },
+  {
+   "id": "632466-394-395",
+   "date": "2026-12-27",
+   "time": null,
+   "home": 394,
+   "away": 395,
+   "home_name": "Le Mans Sarthe Basket",
+   "away_name": "Cholet Basket",
+   "margin": 11.92,
+   "total": 179.16,
+   "p_home": 0.8133
+  },
+  {
+   "id": "632465-398-388",
+   "date": "2026-12-28",
+   "time": null,
+   "home": 398,
+   "away": 388,
+   "home_name": "Elan Chalon-sur-Saone",
+   "away_name": "ASVEL Lyon-Villeurbanne",
+   "margin": 4.72,
+   "total": 183.79,
+   "p_home": 0.6377
+  },
+  {
+   "id": "632465-387-392",
+   "date": "2027-01-03",
+   "time": null,
+   "home": 387,
+   "away": 392,
+   "home_name": "SLUC Nancy Basket",
+   "away_name": "JL Bourg-en-Bresse Basket",
+   "margin": 2.73,
+   "total": 173.7,
+   "p_home": 0.5809
+  }
+ ]
+}

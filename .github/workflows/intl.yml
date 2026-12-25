@@ -1,0 +1,57 @@
+# Διεθνείς λίγκες από το the-sports.org (scripts/thesports.mjs → data/ts/<λίγκα>) και μοντέλο πόντων ανά λίγκα
+# (predictor/acb.py data/ts/<λίγκα>). Το RealGM μπλοκάρει τους servers του GitHub (403), γι' αυτό δεν χρησιμοποιείται εδώ.
+# Δεν χτίζει σελίδες.
+name: Διεθνείς λίγκες
+
+on:
+  schedule:
+    - cron: "5 0 * * *"     # 02:05 ώρα Ελλάδας τον χειμώνα
+  push:
+    branches: [intl-model]
+    paths: [src/intl/**, scripts/thesports.mjs, predictor/acb.py, .github/workflows/intl.yml, test/intl-thesports.test.mjs]
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Μόνο αυτές οι λίγκες (π.χ. bbl,lnb)· κενό = όλες"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intl-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  intl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Τεστ
+        run: node --test test/intl-thesports.test.mjs
+      - name: Λήψη από το the-sports.org
+        env:
+          ONLY: ${{ github.event.inputs.only || '' }}
+        run: node scripts/thesports.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Μοντέλα λιγκών
+        continue-on-error: true
+        run: |
+          pip install -q numpy
+          for d in data/ts/*/; do
+            n=$(ls -d $d*/ 2>/dev/null | grep -v /model/ | wc -l)
+            if [ "$n" -ge 2 ]; then echo "== $d"; python predictor/acb.py ${d%/} | grep -E "αγώνες|καλύτερες|backtest όλο|τρέχουσα|baseline" | cut -c1-420 || true; fi
+          done
+      - name: Αποθήκευση
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          [ -d data/ts ] && git add data/ts
+          git diff --cached --quiet || (git commit -m "Διεθνείς λίγκες: δεδομένα $(date -u +%F)" && for i in 1 2 3 4; do git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 15; git pull --rebase -q origin "${GITHUB_REF_NAME}"; done)
