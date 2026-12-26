@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:51:15.036Z",
+ "updated": "2026-12-26T13:29:24.889Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -560,6 +560,14 @@
    "sel": "under 185.5",
    "odds": 1.87,
    "kind": "tot",
+   "s": "open"
+  },
+  {
+   "round": 20,
+   "game": "BAS-PAM",
+   "sel": "Mirotic πόντοι under 11.5",
+   "odds": 1.8,
+   "kind": "prop",
    "s": "open"
   }
  ]
