@@ -1608,3 +1608,28 @@ TR:
 13. haftada sakatlıktan dönmesinden bu yana **Nikola Mirotic** **11, 8, 11, 9, 9, 10, 3** sayı attı, yani **7'de 7** 11.5'in altında kaldı. Son 10 maçının **8'inde** altta kaldı.
 
 Son beş maçta istikrarlı şekilde **yaklaşık 17 dakika** oynuyor ve bu süreyle sayı ortalaması **yaklaşık 9.7** sayıya denk geliyor. Modelimiz alta **%69** ihtimal veriyor.
+
+20 | HTA-TEL | 1 -5.5 | 1.80
+Η **Μακάμπι** δυσκολεύεται πολύ εκτός έδρας: φέτος είναι **2-8** φέτος και χάνει κατά μέσο όρο με **11.9** πόντους. Στα έξι τελευταία της εκτός έδρας παιχνίδια έχασε τα πέντε, τα τέσσερα με διαφορά πάνω από 12.
+
+Η **Χάποελ** στο γήπεδό της έχει μέση διαφορά **+8.6** και έχει κερδίσει με 6 ή περισσότερους πόντους σε **5 από τα 10** εντός έδρας ματς της. Στον πρώτο γύρο η Μακάμπι νίκησε 80-73 στην έδρα της, τώρα όμως το ντέρμπι γίνεται στο γήπεδο της Χάποελ. Το μοντέλο μας περιμένει τη Χάποελ νικήτρια **κατά περίπου 9 πόντους**, και η αγορά κινείται προς την ίδια κατεύθυνση: η γραμμή πήγε από −6 σε −6.5.
+
+EN:
+**Maccabi** struggle badly on the road: they are **2-8** away from home this season and lose by **11.9** points on average. They have lost five of their last six road games, four of them by more than 12.
+
+**Hapoel** have a **+8.6** average margin at home and have won by 6 or more in **5 of their 10** home games. Maccabi won the first meeting 80-73 on their own floor, but this derby is at Hapoel's arena. Our model expects Hapoel to win **by about 9 points**, and the market is moving the same way: the line has gone from −6 to −6.5.
+
+ES:
+El **Maccabi** sufre mucho fuera de casa: va **2-8** como visitante esta temporada y pierde de media por **11,9** puntos. Ha perdido cinco de sus últimos seis partidos a domicilio, cuatro de ellos por más de 12.
+
+El **Hapoel** tiene una diferencia media de **+8,6** en casa y ha ganado por 6 o más en **5 de sus 10** partidos como local. El Maccabi ganó el primer duelo 80-73 en su pista, pero este derbi se juega en el pabellón del Hapoel. Nuestro modelo espera una victoria del Hapoel **por unos 9 puntos**, y el mercado va en la misma dirección: la línea ha pasado de −6 a −6,5.
+
+SR:
+**Makabi** se veoma muči u gostima: ove sezone ima učinak **2-8** na strani i u proseku gubi sa **11,9** poena razlike. Izgubio je pet od poslednjih šest gostovanja, četiri od njih sa više od 12 poena.
+
+**Hapoel** kod kuće ima prosečnu razliku od **+8,6** i pobedio je sa 6 ili više poena u **5 od 10** domaćih utakmica. Makabi je dobio prvi meč 80-73 na svom terenu, ali se ovaj derbi igra u Hapoelovoj dvorani. Naš model očekuje pobedu Hapoela **sa oko 9 poena**, a i tržište ide u istom pravcu: linija je otišla sa −6 na −6,5.
+
+TR:
+**Maccabi** deplasmanda çok zorlanıyor: bu sezon dış sahada **2-8** ve ortalama **11.9** sayı farkla kaybediyor. Son altı deplasman maçının beşini kaybetti, bunların dördünü 12 sayıdan fazla farkla.
+
+**Hapoel** iç sahada ortalama **+8.6** fark yakalıyor ve **10 iç saha maçının 5'ini** 6 sayı veya daha fazla farkla kazandı. İlk maçı Maccabi kendi sahasında 80-73 kazandı, ama bu derbi Hapoel'in salonunda oynanıyor. Modelimiz Hapoel'in **yaklaşık 9 sayı farkla** kazanmasını bekliyor ve piyasa da aynı yöne gidiyor: çizgi −6'dan −6.5'e çıktı.
