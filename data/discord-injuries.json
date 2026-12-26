@@ -478,7 +478,9 @@
   "2026-12-24|Caboclo|HTA|?-",
   "2026-12-24|Campazzo|MAD|-",
   "2026-12-26|Madar|TEL|?-",
-  "2026-12-26|Sorkin|TEL|+"
+  "2026-12-26|Sorkin|TEL|+",
+  "2026-12-24|Satoransky|HTA|!-",
+  "2026-12-26|Santos|BAS|?-"
  ],
  "last": {
   "Montero|OLY": {
@@ -552,9 +554,9 @@
    "ts": 1797333502330
   },
   "Satoransky|HTA": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796247905981
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1798328401056
   },
   "Walkup|DUB": {
    "kind": "back",
