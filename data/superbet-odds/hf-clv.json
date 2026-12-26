@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:29:24.889Z",
+ "updated": "2026-12-26T18:49:32.847Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -568,6 +568,14 @@
    "sel": "Mirotic πόντοι under 11.5",
    "odds": 1.8,
    "kind": "prop",
+   "s": "open"
+  },
+  {
+   "round": 20,
+   "game": "HTA-TEL",
+   "sel": "1 -5.5",
+   "odds": 1.8,
+   "kind": "hc",
    "s": "open"
   }
  ]
