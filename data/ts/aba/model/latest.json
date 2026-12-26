@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T13:30:42+00:00",
+ "generated_at": "2026-12-26T05:46:26+00:00",
  "model": "intl-aba-pts-2",
  "games": 574,
  "seasons": [
@@ -22,12 +22,12 @@
   }
  },
  "margin": {
-  "mu": 84.626,
-  "home": 2.204
+  "mu": 84.633,
+  "home": 2.202
  },
  "total": {
-  "mu": 86.317,
-  "home": -4.762
+  "mu": 86.33,
+  "home": -4.791
  },
  "sigma_margin": 11.45,
  "sigma_total": 16.96,
@@ -111,128 +111,128 @@
   "778": {
    "name": "Partizan Belgrade",
    "games": 1,
-   "net": 10.38,
-   "m_off": 4.207,
-   "m_def": 6.169,
-   "t_off": 0.086,
-   "t_def": 1.328
+   "net": 10.36,
+   "m_off": 4.204,
+   "m_def": 6.161,
+   "t_off": 0.083,
+   "t_def": 1.273
   },
   "780": {
    "name": "KK Cibona Zagreb",
    "games": 1,
-   "net": -7.71,
-   "m_off": -4.949,
-   "m_def": -2.758,
-   "t_off": -1.879,
-   "t_def": -1.816
+   "net": -7.7,
+   "m_off": -4.942,
+   "m_def": -2.757,
+   "t_off": -1.865,
+   "t_def": -1.802
   },
   "782": {
    "name": "Krka Novo Mesto",
    "games": 1,
-   "net": -3.42,
-   "m_off": -3.983,
-   "m_def": 0.567,
-   "t_off": -0.429,
-   "t_def": 0.421
+   "net": -3.41,
+   "m_off": -3.977,
+   "m_def": 0.565,
+   "t_off": -0.41,
+   "t_def": 0.404
   },
   "1590": {
    "name": "Buducnost Podgorica",
    "games": 1,
-   "net": 7.61,
-   "m_off": 2.25,
-   "m_def": 5.359,
-   "t_off": -0.415,
-   "t_def": 0.434
+   "net": 7.6,
+   "m_off": 2.249,
+   "m_def": 5.351,
+   "t_off": -0.399,
+   "t_def": 0.416
   },
   "1596": {
    "name": "KK Zadar",
    "games": 2,
    "net": -0.13,
-   "m_off": -4.329,
-   "m_def": 4.203,
-   "t_off": -0.345,
-   "t_def": 0.562
+   "m_off": -4.323,
+   "m_def": 4.196,
+   "t_off": -0.331,
+   "t_def": 0.542
   },
   "5239": {
    "name": "Bosna Sarajevo",
    "games": 1,
-   "net": 1.85,
-   "m_off": 0.296,
-   "m_def": 1.553,
-   "t_off": 0.393,
-   "t_def": 0.115
+   "net": 1.84,
+   "m_off": 0.295,
+   "m_def": 1.548,
+   "t_off": 0.377,
+   "t_def": 0.109
   },
   "6118": {
    "name": "Siroki Brijeg",
    "games": 1,
    "net": -1.62,
-   "m_off": -4.211,
-   "m_def": 2.594,
-   "t_off": -2.01,
-   "t_def": -0.491
+   "m_off": -4.2,
+   "m_def": 2.576,
+   "t_off": -1.99,
+   "t_def": -0.532
   },
   "9030": {
    "name": "U-BT Cluj Napoca",
    "games": 2,
-   "net": 3.44,
-   "m_off": 5.081,
-   "m_def": -1.641,
-   "t_off": 0.559,
-   "t_def": -0.402
+   "net": 3.43,
+   "m_off": 5.071,
+   "m_def": -1.638,
+   "t_off": 0.537,
+   "t_def": -0.386
   },
   "10588": {
    "name": "KK Mega Basket",
    "games": 2,
    "net": -1.89,
-   "m_off": -0.442,
+   "m_off": -0.441,
    "m_def": -1.451,
-   "t_off": -0.842,
-   "t_def": 0.145
+   "t_off": -0.811,
+   "t_def": 0.14
   },
   "14210": {
    "name": "BC Hallmann Vienna",
    "games": 1,
    "net": -3.84,
    "m_off": -0.144,
-   "m_def": -3.696,
-   "t_off": 0.101,
-   "t_def": -0.397
+   "m_def": -3.691,
+   "t_off": 0.098,
+   "t_def": -0.381
   },
   "51292": {
    "name": "KK Spartak Subotica",
    "games": 1,
    "net": 0.23,
-   "m_off": -0.746,
-   "m_def": 0.977,
-   "t_off": -0.118,
-   "t_def": -0.396
+   "m_off": -0.744,
+   "m_def": 0.974,
+   "t_off": -0.112,
+   "t_def": -0.379
   },
   "63216": {
    "name": "Studentski Centar Podgorica",
    "games": 1,
    "net": -2.91,
-   "m_off": -2.826,
-   "m_def": -0.089,
-   "t_off": -1.042,
-   "t_def": 0.114
+   "m_off": -2.821,
+   "m_def": -0.09,
+   "t_off": -0.999,
+   "t_def": 0.109
   },
   "84355": {
    "name": "Cedevita Olimpija Ljubljana",
    "games": 2,
-   "net": 4.74,
-   "m_off": 2.219,
-   "m_def": 2.521,
-   "t_off": -0.682,
-   "t_def": 0.883
+   "net": 4.73,
+   "m_off": 2.217,
+   "m_def": 2.517,
+   "t_off": -0.656,
+   "t_def": 0.848
   },
   "100370": {
    "name": "Dubai BC",
    "games": 1,
-   "net": 8.45,
+   "net": 8.43,
    "m_off": 1.901,
-   "m_def": 6.545,
-   "t_off": 0.304,
-   "t_def": -0.156
+   "m_def": 6.534,
+   "t_off": 0.291,
+   "t_def": -0.151
   }
  },
  "upcoming": []
