@@ -33007,3 +33007,4 @@
 {"provider":"theoddsapi","event":"E-20-BAS-PAM","book":"toa_betsson","market":"spread","sel":"away","line":-5.5,"price":1.96,"t":"2026-12-26T12:01:36Z","seen":"2026-12-26T12:16:02.886Z"}
 {"provider":"superbetgr","event":"E-20-BAS-PAM","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":2.65,"t":"2026-12-26T11:57:24.652Z","seen":"2026-12-26T11:57:24.652Z"}
 {"provider":"superbetgr","event":"E-20-BAS-PAM","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.48,"t":"2026-12-26T11:57:24.652Z","seen":"2026-12-26T11:57:24.652Z"}
+{"provider":"superbetgr","event":"E-20-HTA-TEL","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":3,"t":"2026-12-26T14:10:00.147Z","seen":"2026-12-26T14:10:00.147Z"}
