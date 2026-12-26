@@ -1583,3 +1583,28 @@ TR:
 Skoru yükselten taraf **Valencia**: maç başına 93.9 sayı. Ancak deplasmanda maçlarının toplam ortalaması **180.3** sayı. Modelimiz toplamda **yaklaşık 178** bekliyor.
 
 Risk: Valencia **19 maçının 9'unda** 185.5'i geçti; temposunu dayatırsa over hâlâ çok açık.
+
+20 | BAS-PAM | Mirotic πόντοι under 11.5 | 1.80
+Από τότε που γύρισε από τον τραυματισμό του στην 13η αγωνιστική, ο **Νίκολα Μίροτιτς** έχει **11, 8, 11, 9, 9, 10, 3** πόντους, δηλαδή **7 στα 7** κάτω από τα 11.5. Στα 10 τελευταία του ματς έμεινε κάτω σε **8**.
+
+Παίζει σταθερά **περίπου 17 λεπτά** στα πέντε τελευταία ματς, και με αυτόν τον χρόνο ο ρυθμός του βγάζει **περίπου 9.7** πόντους. Το μοντέλο μας δίνει **69%** πιθανότητα για under.
+
+EN:
+Since returning from injury in Round 13, **Nikola Mirotic** has scored **11, 8, 11, 9, 9, 10, 3**, so **7 out of 7** under 11.5. Over his last 10 games he stayed under in **8**.
+
+He has been playing a steady **17 minutes or so** over his last five games, and at that workload his scoring rate works out to **about 9.7** points. Our model gives the under a **69%** chance.
+
+ES:
+Desde que volvió de su lesión en la jornada 13, **Nikola Mirotic** ha anotado **11, 8, 11, 9, 9, 10, 3**, es decir, **7 de 7** por debajo de 11,5. En sus últimos 10 partidos se quedó por debajo en **8**.
+
+En los cinco últimos partidos juega de forma estable **unos 17 minutos**, y con ese tiempo su ritmo de anotación da **unos 9,7** puntos. Nuestro modelo da al under un **69%** de probabilidad.
+
+SR:
+Od povratka posle povrede u 13. kolu, **Nikola Mirotić** je postigao **11, 8, 11, 9, 9, 10, 3** poena, dakle **7 od 7** ispod 11,5. U poslednjih 10 utakmica ostao je ispod u **8**.
+
+U poslednjih pet utakmica stabilno igra **oko 17 minuta**, a sa tom minutažom njegov učinak daje **oko 9,7** poena. Naš model daje andu **69%** šanse.
+
+TR:
+13. haftada sakatlıktan dönmesinden bu yana **Nikola Mirotic** **11, 8, 11, 9, 9, 10, 3** sayı attı, yani **7'de 7** 11.5'in altında kaldı. Son 10 maçının **8'inde** altta kaldı.
+
+Son beş maçta istikrarlı şekilde **yaklaşık 17 dakika** oynuyor ve bu süreyle sayı ortalaması **yaklaşık 9.7** sayıya denk geliyor. Modelimiz alta **%69** ihtimal veriyor.
