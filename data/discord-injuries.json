@@ -470,7 +470,15 @@
   "2026-12-23|Baldwin|TEL|+",
   "2026-12-21|Smith Jr|MAD|!-",
   "2026-12-23|Williams-Goss|ZAL|+",
-  "2026-12-22|Lucic|MUN|+"
+  "2026-12-22|Lucic|MUN|+",
+  "2026-12-24|Bolmaro|MIL|2027-01",
+  "2026-12-25|Alston Jr.|VIR|-",
+  "2026-12-24|Kalaitzakis|PAN|?-",
+  "2026-12-24|Hayes-Davis|PAN|?-",
+  "2026-12-24|Caboclo|HTA|?-",
+  "2026-12-24|Campazzo|MAD|-",
+  "2026-12-26|Madar|TEL|?-",
+  "2026-12-26|Sorkin|TEL|+"
  ],
  "last": {
   "Montero|OLY": {
@@ -830,7 +838,7 @@
   },
   "Bolmaro|MIL": {
    "kind": "out",
-   "ret": "-",
+   "ret": "2027-01",
    "ts": 1798111365436
   },
   "Martin|BAR": {
@@ -884,9 +892,9 @@
    "ts": 1797419787207
   },
   "Kalaitzakis|PAN": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797592253888
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798287533646
   },
   "Pons|ASV": {
    "kind": "out",
@@ -969,9 +977,9 @@
    "ts": 1796988477020
   },
   "Madar|TEL": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1798024635519
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798287533646
   },
   "Blakeney|HTA": {
    "kind": "back",
@@ -1149,9 +1157,9 @@
    "ts": 1797592253888
   },
   "Hayes-Davis|PAN": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797592253888
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798287533646
   },
   "Baldwin|RED": {
    "kind": "back",
@@ -1224,9 +1232,9 @@
    "ts": 1798024635519
   },
   "Sorkin|TEL": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1798024635519
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798287533646
   },
   "Larkin|ULK": {
    "kind": "doubt",
