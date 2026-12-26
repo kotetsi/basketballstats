@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-25T21:37:31.214Z",
+ "updated": "2026-12-26T03:28:08.748Z",
  "seasons": [
   {
    "season": "2023-24",
    "games": 249,
-   "played": 249
+   "cached": true
   },
   {
    "season": "2024-25",
    "games": 266,
-   "played": 266
+   "cached": true
   },
   {
    "season": "2025-26",
    "games": 240,
-   "played": 240
+   "cached": true
   },
   {
    "season": "2026-27",
