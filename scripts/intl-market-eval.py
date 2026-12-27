@@ -59,7 +59,7 @@ for lg, d in LG.items():
         if not c or c[0][0] < .72 or str(c[0][1]['id']) in used: miss.append((o['start'][:10], o['n1'], o['n2'], round(c[0][0], 2) if c else None)); continue
         g = c[0][1]; used.add(str(g['id'])); p = P.get(str(g['id']))
         if not p: miss.append((o['start'][:10], o['n1'], o['n2'], 'χωρίς πρόβλεψη')); continue
-        rows.append(dict(lg=lg, id=str(g['id']), date=g['date'], m=p['m'], t=p['t'], pm=p['pm'], pt=p['pt'], pw=Phi(p['pm'] / sm), sm=sm, st=stt, odds=o['odds']))
+        rows.append(dict(lg=lg, fx=o['id'], id=str(g['id']), date=g['date'], m=p['m'], t=p['t'], pm=p['pm'], pt=p['pt'], pw=Phi(p['pm'] / sm), sm=sm, st=stt, odds=o['odds']))
     rep[lg] = {'fixtures': len(O), 'played': sum(len(v) for k, v in G.items() if k >= '2026-09-01'), 'matched': sum(r['lg'] == lg for r in rows), 'unmatched': miss}
 def evalset(X):
     out = {'games': len(X)}
@@ -106,6 +106,7 @@ def evalset(X):
                     out['bets'][f'{when}|{mode}|{th}|{k}'] = {'n': len(v), 'roi': round(sum(x[2] for x in v) / len(v), 3) if v else None, 'ci95': boot([x[2] for x in v]), 'clv': round(sum(clv) / len(clv), 4) if clv else None}
     return out
 out = {'generated': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'match': rep, 'all': evalset(rows), 'by_league': {l: evalset([r for r in rows if r['lg'] == l]) for l in rep}}
+(H / 'results-intl.json').write_text(json.dumps({r['fx']: [r['m'], r['t']] for r in rows}))
 (H / 'market-eval.json').write_text(json.dumps(out, ensure_ascii=False, indent=1))
 for l, x in rep.items(): print(l, x['fixtures'], 'με αποδόσεις ·', x['played'], 'παιγμένοι ·', x['matched'], 'ταίριαξαν', x['unmatched'][:12])
 for l, x in [('ΟΛΕΣ', out['all'])] + list(out['by_league'].items()):
