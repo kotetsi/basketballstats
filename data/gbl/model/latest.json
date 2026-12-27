@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T03:20:49+00:00",
+ "generated_at": "2026-12-27T02:53:58+00:00",
  "model": "mp-1.4",
  "games_with_box": 580,
  "games_played": 580,
@@ -387,9 +387,9 @@
    "round": 12,
    "home": "ΠΕΡΙΣΤΕΡΙ Betsson",
    "away": "ΑΡΗΣ",
-   "p_home": 0.4322,
-   "margin": -1.9,
-   "total": 168.5,
+   "p_home": 0.4319,
+   "margin": -1.8,
+   "total": 168.2,
    "elo_p": 0.47
   },
   {
@@ -442,9 +442,9 @@
    "round": 12,
    "home": "ΠΑΟΚ",
    "away": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
-   "p_home": 0.4098,
-   "margin": 0.2,
-   "total": 159.0,
+   "p_home": 0.4056,
+   "margin": 0.1,
+   "total": 158.6,
    "elo_p": 0.3519
   },
   {
@@ -519,9 +519,9 @@
    "round": 13,
    "home": "ΑΡΗΣ",
    "away": "ΗΡΑΚΛΗΣ",
-   "p_home": 0.8764,
-   "margin": 14.1,
-   "total": 168.8,
+   "p_home": 0.8759,
+   "margin": 13.9,
+   "total": 169.5,
    "elo_p": 0.8586
   },
   {
@@ -530,9 +530,9 @@
    "round": 13,
    "home": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
    "away": "ΟΛΥΜΠΙΑΚΟΣ",
-   "p_home": 0.5127,
-   "margin": 0.2,
-   "total": 166.7,
+   "p_home": 0.5058,
+   "margin": -0.4,
+   "total": 167.2,
    "elo_p": 0.4923
   }
  ]
