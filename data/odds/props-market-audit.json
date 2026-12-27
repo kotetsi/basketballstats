@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-27T11:23:14.311Z",
+  "generatedAt": "2026-12-27T12:33:37.778Z",
   "provider": "oddspapi",
-  "collectorUpdated": "2026-12-27T11:23:12.017Z",
+  "collectorUpdated": "2026-12-27T12:33:35.835Z",
   "collectorUpdatedAgeHours": 0,
-  "lastIngestAt": "2026-12-27T11:23:12.017Z",
+  "lastIngestAt": "2026-12-27T12:33:35.835Z",
   "lastIngestEvents": 0,
   "lastIngestMatched": 0,
-  "latestQuoteUpdated": "2026-12-27T10:25:27.413Z",
-  "latestQuoteAgeHours": 0.96,
+  "latestQuoteUpdated": "2026-12-27T12:25:54.086Z",
+  "latestQuoteAgeHours": 0.13,
   "upcomingGames": 10,
   "gamesWithGreekBooks": 10,
   "greekBookGameQuotes": 15,
-  "gamesWithPlayerProps": 2,
+  "gamesWithPlayerProps": 3,
   "independentGreekPropBookmakers": 1,
-  "totalDistinctPlayerProps": 144,
-  "completeOverUnderPairs": 144,
+  "totalDistinctPlayerProps": 248,
+  "completeOverUnderPairs": 248,
   "oneSidedProps": 0,
   "bookmakers": [
     {
       "feed": "stoiximan",
       "brand": "Stoiximan",
       "games": 5,
-      "props": 144,
-      "complete": 144,
+      "props": 248,
+      "complete": 248,
       "oneSided": 0,
-      "newest": "2026-12-27T10:25:27.413Z",
-      "oldest": "2026-12-27T10:25:27.413Z",
-      "newestAgeHours": 0.96
+      "newest": "2026-12-27T12:25:54.086Z",
+      "oldest": "2026-12-27T12:25:54.086Z",
+      "newestAgeHours": 0.13
     },
     {
       "feed": "superbet.gr",
@@ -37,7 +37,7 @@
       "oneSided": 0,
       "newest": "2026-12-26T14:10:00.147Z",
       "oldest": "2026-12-22T14:46:31.322Z",
-      "newestAgeHours": 21.22
+      "newestAgeHours": 22.39
     }
   ],
   "events": [
@@ -56,7 +56,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-26T14:10:00.147Z",
-          "ageHours": 21.22
+          "ageHours": 22.39
         },
         {
           "feed": "stoiximan",
@@ -65,8 +65,8 @@
           "props": 72,
           "complete": 72,
           "oneSided": 0,
-          "updated": "2026-12-27T10:25:27.413Z",
-          "ageHours": 0.96
+          "updated": "2026-12-27T12:25:54.086Z",
+          "ageHours": 0.13
         }
       ]
     },
@@ -85,7 +85,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-26T11:57:24.652Z",
-          "ageHours": 23.43
+          "ageHours": 24.6
         },
         {
           "feed": "stoiximan",
@@ -94,8 +94,8 @@
           "props": 72,
           "complete": 72,
           "oneSided": 0,
-          "updated": "2026-12-27T10:25:27.413Z",
-          "ageHours": 0.96
+          "updated": "2026-12-27T12:25:54.086Z",
+          "ageHours": 0.13
         }
       ]
     },
@@ -114,7 +114,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-24T08:44:56.883Z",
-          "ageHours": 74.64
+          "ageHours": 75.81
         },
         {
           "feed": "stoiximan",
@@ -123,8 +123,8 @@
           "props": 0,
           "complete": 0,
           "oneSided": 0,
-          "updated": "2026-12-27T10:25:27.413Z",
-          "ageHours": 0.96
+          "updated": "2026-12-27T12:25:54.086Z",
+          "ageHours": 0.13
         }
       ]
     },
@@ -143,7 +143,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-22T14:46:31.322Z",
-          "ageHours": 116.61
+          "ageHours": 117.79
         },
         {
           "feed": "stoiximan",
@@ -152,8 +152,8 @@
           "props": 0,
           "complete": 0,
           "oneSided": 0,
-          "updated": "2026-12-27T10:25:27.413Z",
-          "ageHours": 0.96
+          "updated": "2026-12-27T12:25:54.086Z",
+          "ageHours": 0.13
         }
       ]
     },
@@ -161,8 +161,8 @@
       "event": "E-20-ULK-PAN",
       "commence": "2026-12-29T17:45:00Z",
       "greekBooks": 2,
-      "booksWithProps": 0,
-      "props": 0,
+      "booksWithProps": 1,
+      "props": 104,
       "books": [
         {
           "feed": "superbet.gr",
@@ -172,17 +172,17 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-24T14:46:35.014Z",
-          "ageHours": 68.61
+          "ageHours": 69.78
         },
         {
           "feed": "stoiximan",
           "brand": "Stoiximan",
           "games": 1,
-          "props": 0,
-          "complete": 0,
+          "props": 104,
+          "complete": 104,
           "oneSided": 0,
-          "updated": "2026-12-27T10:25:27.413Z",
-          "ageHours": 0.96
+          "updated": "2026-12-27T12:25:54.086Z",
+          "ageHours": 0.13
         }
       ]
     },
@@ -201,7 +201,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-24T14:46:35.014Z",
-          "ageHours": 68.61
+          "ageHours": 69.78
         }
       ]
     },
@@ -220,7 +220,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-23T01:17:18.050Z",
-          "ageHours": 106.1
+          "ageHours": 107.27
         }
       ]
     },
@@ -239,7 +239,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-24T19:17:56.174Z",
-          "ageHours": 64.09
+          "ageHours": 65.26
         }
       ]
     },
@@ -258,7 +258,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-23T01:17:18.050Z",
-          "ageHours": 106.1
+          "ageHours": 107.27
         }
       ]
     },
@@ -277,7 +277,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-23T07:48:51.338Z",
-          "ageHours": 99.57
+          "ageHours": 100.75
         }
       ]
     }
