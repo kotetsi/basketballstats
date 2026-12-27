@@ -31,6 +31,15 @@ const jfetch = async (url, opt, label) => {
 
 // ---------- Meta: Facebook + Instagram ----------
 const mpost = (p, params) => jfetch(`${G}/${p}`, { method: 'POST', body: new URLSearchParams({ ...params, access_token: META }) }, p);
+// Φωτογραφία στη Σελίδα FB: πρώτα με url· αν το FB δεν τραβήξει την εικόνα («Missing or invalid image file»), ανέβασμα των bytes (multipart).
+async function fbPhoto(url, caption, buf) {
+  try { return await mpost(`${PAGE}/photos`, { url, caption }); }
+  catch (e) {
+    if (!buf || !/invalid image|Missing/i.test(e.message)) throw e;
+    const fd = new FormData(); fd.append('caption', caption); fd.append('access_token', META); fd.append('source', new Blob([buf], { type: 'image/png' }), 'image.png');
+    return jfetch(`${G}/${PAGE}/photos`, { method: 'POST', body: fd }, `${PAGE}/photos (upload)`);
+  }
+}
 const mget = (p, params) => jfetch(`${G}/${p}?${new URLSearchParams({ ...params, access_token: META })}`, {}, p);
 async function rupload(url, buf) {
   const r = await fetch(url, { method: 'POST', headers: { Authorization: `OAuth ${META}`, offset: '0', file_size: String(buf.length) }, body: buf });
@@ -109,7 +118,7 @@ export async function postTo(net, p) {
   if (net === 'fb' || net === 'ig') {
     const done = [];
     for (const k of p.kinds || ['post']) {
-      if (k === 'post') done.push(net === 'fb' ? await mpost(`${PAGE}/photos`, { url: p.imageUrl, caption: p.text })
+      if (k === 'post') done.push(net === 'fb' ? await fbPhoto(p.imageUrl, p.text, img)
         : await (async () => { const c = await mpost(`${IG}/media`, { image_url: p.imageUrl, caption: p.textIg || p.text }); for (let i = 0; ; i++) { try { return await mpost(`${IG}/media_publish`, { creation_id: c.id }); } catch (e) { if (i === 9) throw e; await wait(3000); } } })());
       if (k === 'reel' && vid) done.push(net === 'fb' ? await fbVideo('video_reels', vid, { video_state: 'PUBLISHED', description: p.text }) : await igVideo('REELS', vid, p.textIg || p.text));
       if (k === 'story' && vid) done.push(net === 'fb' ? await fbVideo('video_stories', vid, {}) : await igVideo('STORIES', vid));
