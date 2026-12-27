@@ -22,7 +22,10 @@ def sim(a, b):
 def nv(a, b): return (1 / a) / (1 / a + 1 / b)
 def pair(o, m, i): 
     ks = [x['id'] for x in MK[m]['outcomes']]
-    return (o[m][ks[0]][i], o[m][ks[1]][i]) if all(k in o[m] for k in ks) else None
+    if not all(k in o[m] for k in ks): return None
+    g = (lambda x: x[i]) if i < 10 else (lambda x: x[5][i - 10] if len(x) > 5 else None)      # i ≥ 10: τιμή στις SNAP[i-10] ώρες πριν
+    a, b = g(o[m][ks[0]]), g(o[m][ks[1]])
+    return (a, b) if a and b else None
 def mainline(o, kind, i):
     """γραμμή με τις πιο ισορροπημένες τιμές → (line, p1 χωρίς γκανιότα, τιμή1, τιμή2)"""
     best = None
@@ -75,8 +78,9 @@ def evalset(X):
             'mean_abs_diff': round(sum(abs(p - l) for _, p, l in E) / len(E), 2), 'bias_model': round(sum(a - p for a, p, _ in E) / len(E), 2)}
     # στοιχήματα
     out['bets'] = {}
-    for when, i in (('open', 0), ('close', 1)):
-        for mode in ('model', 'blend30'):
+    # οι τιμές ανά ώρα είναι συγχρονισμένες (ίδια στιγμή σε κάθε book)· το «open» ΟΧΙ: η Pinnacle ανοίγει αργότερα, άρα βλέπει το μέλλον
+    for when, i in [('close', 1)] + [(f'{h}h', 10 + k) for k, h in enumerate((72, 48, 24, 12, 6, 3, 1))]:
+        for mode in ('model', 'blend30', 'pinnacle'):
             for th in (.03, .05, .08):
                 res = collections.defaultdict(list)
                 for r in X:
@@ -89,10 +93,10 @@ def evalset(X):
                             line = MK[m]['line']
                             p1 = r['pw'] if k == 'winner' else Phi((r['pm'] + line) / r['sm']) if k == 'spread' else 1 - Phi((line - r['pt']) / r['st'])
                             y = r['m'] if k == 'winner' else r['m'] + line if k == 'spread' else r['t'] - line
-                            if mode == 'blend30':
+                            if mode != 'model':
                                 ref = pair(pin, m, i) if m in pin else None
                                 if not ref: continue
-                                p1 = .3 * p1 + .7 * nv(*ref)
+                                p1 = .3 * p1 + .7 * nv(*ref) if mode == 'blend30' else nv(*ref)
                             cl = nv(*pair(pin, m, 1)) if m in pin and pair(pin, m, 1) else None
                             for s, p, o in ((1, p1, pr[0]), (2, 1 - p1, pr[1])):
                                 if 1.4 <= o <= 3 and p * o - 1 >= th: cand[k].append((abs(o - 1.9), o, 0 if y == 0 else o - 1 if (y > 0) == (s == 1) else -1, None if cl is None else o * (cl if s == 1 else 1 - cl) - 1))
@@ -107,4 +111,4 @@ for l, x in rep.items(): print(l, x['fixtures'], 'με αποδόσεις ·', x
 for l, x in [('ΟΛΕΣ', out['all'])] + list(out['by_league'].items()):
     print('==', l, {k: v for k, v in x.items() if k != 'bets'})
     for k, v in x['bets'].items():
-        if (l == 'ΟΛΕΣ' and v['n']) or (k.endswith('all') and '|0.05|' in k): print('   ', k, v)
+        if (l == 'ΟΛΕΣ' and v['n']) or (k.endswith('all') and '|0.05|' in k and k[:3] in ('24h', '3h|', 'clo')): print('   ', k, v)
