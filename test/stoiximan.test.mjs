@@ -86,3 +86,10 @@ test('ευρεία λίστα props (μόνο για τον Νίκο): γράφ�
   const L = fromReport({ wide: [{ game: 'E-20-BAS-PAM', start: '2026-12-29T19:30:00Z', player: 'X, Y', team: 'PAM', stat: 'reb', side: 'under', line: 5.5, price: 1.9, book: 'Superbet', ev: 9.1, p_model: 0.574 }] }, 't0');
   assert.equal(L.length, 1); assert.equal(L[0].tier, 'wide'); assert.equal(L[0].kind, 'prop'); assert.equal(L[0].round, 20);
 });
+
+test('ιδιωτική λίστα props: μία γραμμή ανά παίκτη/στατιστικό, χωρίς αμφίβολους και longshot, με τις άλλες σημαίες', async () => {
+  const { choose } = await import('../scripts/props-report.mjs');
+  const b = { src: 'engine', gid: 'E-20-BAS-PAM', c: '1', stat: 'pts', side: 'under', start: '2026-12-29T19:30:00Z', pm: 0.6, flags: [] }, now = Date.parse('2026-12-29T10:00:00Z');
+  const L = choose([{ ...b, line: 11.5, price: 1.85 }, { ...b, line: 9.5, price: 2.4 }, { ...b, c: '2', line: 5.5, price: 2, flags: ['doubtful'] }, { ...b, c: '3', line: 5.5, price: 2, flags: ['gap'] }, { ...b, c: '4', line: 5.5, price: 1.6 }], r => r.pm * r.price - 1, 0.08, now);
+  assert.deepEqual(L.map(x => [x.c, x.line]), [['3', 5.5], ['1', 11.5]]);
+});
