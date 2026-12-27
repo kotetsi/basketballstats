@@ -73,13 +73,13 @@
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-27T20:46:52.030Z",
- "lastSuccess": "2026-12-27T20:46:52.030Z",
+ "lastCall": "2026-12-27T21:30:15.018Z",
+ "lastSuccess": "2026-12-27T21:30:15.018Z",
  "events": 0,
  "matched": 0,
  "added": 0,
  "quota": {
-  "used": 196,
+  "used": 202,
   "cap": 240,
   "month": "2026-12"
  },
@@ -350,7 +350,7 @@
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-27T20:46:52.770Z",
+   "lastRun": "2026-12-27T21:30:16.081Z",
    "checked": "2026-12-27T18:00:00.000Z",
    "games": 10,
    "unmatched": 552,
