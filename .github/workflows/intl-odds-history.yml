@@ -4,16 +4,16 @@ name: Ιστορικό αποδόσεων ευρωπαϊκών λιγκών
 on:
   workflow_dispatch:
     inputs:
-      leagues: { description: 'acb,lba,bbl,lnb', default: 'acb,lba,bbl,lnb' }
+      leagues: { description: 'acb,lba,bbl,lnb,el,gbl', default: 'acb,lba,bbl,lnb' }
       from: { description: 'Από ημερομηνία', default: '2026-09-01' }
-      max: { description: 'Μέγιστοι αγώνες', default: '600' }
+      max: { description: 'Μέγιστοι αγώνες', default: '900' }
 permissions:
   contents: write
 concurrency: { group: intl-odds-history, cancel-in-progress: false }
 jobs:
   hist:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

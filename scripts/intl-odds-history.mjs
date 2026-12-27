@@ -11,7 +11,8 @@ import { fileURLToPath } from 'node:url';
 
 export const LEAGUES = {
   acb: { cat: /^spain$/i, name: /acb|endesa/i }, lba: { cat: /^italy$/i, name: /lega\s?a|serie\s?a(?!\s?2)|lba/i },
-  bbl: { cat: /^germany$/i, name: /^bbl$|bundesliga/i }, lnb: { cat: /^france$/i, name: /lnb|pro\s?a|elite/i } };
+  bbl: { cat: /^germany$/i, name: /^bbl$|bundesliga/i }, lnb: { cat: /^france$/i, name: /lnb|pro\s?a|elite/i },
+  el: { id: 138, title: 'Euroleague' }, gbl: { id: 304, title: 'Basketball League (Greece)' } };   // γνωστά id: χωρίς κλήση /tournaments
 const BAD = /women|\bw\b|cup|copa|coppa|pokal|coupe|super|u-?\d\d|espoirs|2|all.?star|play/i;
 const tid = t => +(t.tournamentId ?? t.id), tname = t => t.tournamentName || t.name || '', tcat = t => t.categoryName || t.category || '';
 /** Καθαρή συνάρτηση: υποψήφια τουρνουά μιας λίγκας, η πιθανότερη πρώτη */
@@ -20,6 +21,15 @@ const FULL = /^(winner \(incl\. overtime\)|handicap|asian handicap|over.?under|t
 export const keepMarket = m => !!m && FULL.test(m.name || '') && !PART.test(m.name || '');
 export const SNAP = [72, 48, 24, 12, 6, 3, 1];
 /** Καθαρή συνάρτηση: απάντηση historical-odds → { book: { market: { outcome: [open, close, ώρα close, active] } } } με τιμές πριν το τζάμπολ */
+/** Καθαρή συνάρτηση: λεπτά από την τελευταία αλλαγή ΟΠΟΙΑΣΔΗΠΟΤΕ τιμής του book στον αγώνα, στις SNAP ώρες πριν (μεγάλο = πιθανό «πάγωμα» της ροής) */
+export function feedAge(res, start) {
+  const T = Date.parse(start), out = {};
+  for (const [bk, b] of Object.entries(res?.bookmakers || {})) {
+    const ts = []; for (const mk of Object.values(b?.markets || {})) for (const oc of Object.values(mk?.outcomes || {})) for (const pe of Object.values(oc?.players || {})) for (const e of Array.isArray(pe) ? pe : [pe]) { const t = Date.parse(e?.createdAt); if (t <= T) ts.push(t); }
+    out[bk] = SNAP.map(h => { const t = T - h * 36e5; let m = -Infinity; for (const x of ts) if (x <= t && x > m) m = x; return m === -Infinity ? null : Math.round((t - m) / 6e4); });
+  }
+  return out;
+}
 export function compact(res, start, markets) {
   const out = {}, T = Date.parse(start);
   for (const [bk, b] of Object.entries(res?.bookmakers || {})) for (const [mid, mk] of Object.entries(b?.markets || {})) {
@@ -49,7 +59,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   async function call(p, o, free = false) {
     if (!free && used0 + paid + RESERVE >= CAP) throw new Error(`όριο: ${used0 + paid}/${CAP}, απόθεμα ${RESERVE}`);
     for (let k = 0; ; k++) {
-      const w = (free ? 5200 : 1500) - (Date.now() - last); if (w > 0) await sleep(w);
+      const w = (free ? 3600 : 1500) - (Date.now() - last); if (w > 0) await sleep(w);
       last = Date.now(); if (!free) { paid++; await fs.writeFile(path.join(HD, 'calls.json'), JSON.stringify({ month, paid })); }
       const r = await fetch(`https://api.oddspapi.io/v4/${p}?${new URLSearchParams({ apiKey: KEY, ...o })}`, { signal: AbortSignal.timeout(60000) }), txt = await r.text();
       if (r.status === 429 && /REQUEST_LIMIT/i.test(txt)) { stop = true; throw new Error('εξαντλήθηκε το μηνιαίο όριο'); }
@@ -62,27 +72,28 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const tF = path.join(HD, 'tournaments.json'); let T = await readJ(tF, null);
   if (!T) {
     const all = arr(await call('tournaments', { sportId: 11 })); T = {};
-    for (const lg of Object.keys(LEAGUES)) { const c = candidates(all, lg); console.log(lg, JSON.stringify(c.map(t => [tid(t), tname(t), tcat(t)]))); if (c[0]) T[lg] = { id: tid(c[0]), name: tname(c[0]), cat: tcat(c[0]), candidates: c.map(t => [tid(t), tname(t)]) }; }
+    for (const lg of Object.keys(LEAGUES).filter(l => !LEAGUES[l].id)) { const c = candidates(all, lg); console.log(lg, JSON.stringify(c.map(t => [tid(t), tname(t), tcat(t)]))); if (c[0]) T[lg] = { id: tid(c[0]), name: tname(c[0]), cat: tcat(c[0]), candidates: c.map(t => [tid(t), tname(t)]) }; }
     await fs.writeFile(tF, JSON.stringify(T, null, 1));
   }
+  for (const [lg, L] of Object.entries(LEAGUES)) if (L.id) T[lg] ||= { id: L.id, name: L.title };
   let n = 0;
   for (const lg of WANT) {
     if (stop || !T[lg]) { console.log(lg, 'χωρίς τουρνουά'); continue; }
-    const F = path.join(HD, `${lg}.json`), D = await readJ(F, { games: [] }), have = new Set(D.games.filter(g => D.v === 2).map(g => g.id));
+    const F = path.join(HD, `${lg}.json`), D = await readJ(F, { games: [] }), have = new Set(D.games.filter(g => D.v === 3).map(g => g.id));
     // αρχείο παλιάς μορφής (χωρίς τιμές ανά ώρα): ξανακατεβαίνουν οι ίδιοι αγώνες, χωρίς νέα κλήση /fixtures
-    const redo = D.v !== 2 && D.games.length ? D.games.map(g => ({ fixtureId: g.id, startTime: g.start, participant1Name: g.n1, participant2Name: g.n2 })) : null;
+    const redo = D.v !== 3 && D.games.length ? D.games.map(g => ({ fixtureId: g.id, startTime: g.start, participant1Name: g.n1, participant2Name: g.n2 })) : null;
     if (redo) D.games = [];
     let fx; try { fx = redo || arr(await call('fixtures', { tournamentId: T[lg].id, from: FROM, to: new Date().toISOString().slice(0, 10), statusId: 2 })); } catch (e) { console.log(lg, e.message); continue; }
     console.log(lg, T[lg].name, 'τελειωμένοι αγώνες:', fx.length, fx[0] ? `${fx[0].participant1Name} - ${fx[0].participant2Name} ${fx[0].startTime}` : '');
-    const save = () => fs.writeFile(F, JSON.stringify({ v: 2, snap: SNAP, league: lg, tournament: T[lg].id, books: BOOKS, games: D.games.sort((a, b) => a.start.localeCompare(b.start)) }));
+    const save = () => fs.writeFile(F, JSON.stringify({ v: 3, snap: SNAP, league: lg, tournament: T[lg].id, books: BOOKS, games: D.games.sort((a, b) => a.start.localeCompare(b.start)) }));
     let empty = 0;
     for (const f of fx) {
       const id = String(f.fixtureId ?? f.id); if (have.has(id)) continue;
       if (n >= MAX || stop) break;
       const start = f.trueStartTime && Math.abs(Date.parse(f.trueStartTime) - Date.parse(f.startTime)) < 6 * 36e5 ? f.trueStartTime : f.startTime;
-      try { n++; const odds = compact(await call('historical-odds', { fixtureId: id, bookmakers: BOOKS }, true), start, markets);
+      try { n++; const raw = await call('historical-odds', { fixtureId: id, bookmakers: BOOKS }, true), odds = compact(raw, start, markets);
         if (!Object.keys(odds).length) empty++;
-        D.games.push({ id, start, n1: f.participant1Name, n2: f.participant2Name, odds });
+        D.games.push({ id, start, n1: f.participant1Name, n2: f.participant2Name, odds, feed: feedAge(raw, start) });
       } catch (e) { console.log(lg, id, e.message); }
       if (n % 20 === 0) await save();
     }
