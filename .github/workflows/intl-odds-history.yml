@@ -1,0 +1,41 @@
+# Ιστορικές αποδόσεις Ισπανίας, Ιταλίας, Γερμανίας, Γαλλίας (OddsPapi) από την αρχή της σεζόν (χειροκίνητα).
+# Οι κλήσεις historical-odds δεν μετρούν στο μηνιαίο όριο· μετρούν μόνο 1 /tournaments (μία φορά) και 1 /fixtures ανά λίγκα.
+name: Ιστορικό αποδόσεων ευρωπαϊκών λιγκών
+on:
+  workflow_dispatch:
+    inputs:
+      leagues: { description: 'acb,lba,bbl,lnb', default: 'acb,lba,bbl,lnb' }
+      from: { description: 'Από ημερομηνία', default: '2026-09-01' }
+      max: { description: 'Μέγιστοι αγώνες', default: '600' }
+permissions:
+  contents: write
+concurrency: { group: intl-odds-history, cancel-in-progress: false }
+jobs:
+  hist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test test/intl-odds-history.test.mjs
+      - run: node scripts/intl-odds-history.mjs
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          LEAGUES: ${{ inputs.leagues }}
+          FROM: ${{ inputs.from }}
+          MAX: ${{ inputs.max }}
+      - name: Αποθήκευση
+        if: always()
+        run: |
+          [ -d data/odds/hist-intl ] || exit 0
+          cp data/odds/hist-intl/calls.json /tmp/calls.json 2>/dev/null || echo '{"paid":0}' > /tmp/calls.json
+          rm -f data/odds/hist-intl/calls.json; cp -r data/odds/hist-intl /tmp/hist-intl
+          git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && mkdir -p data/odds/hist-intl && cp -r /tmp/hist-intl/. data/odds/hist-intl/
+            node -e 'const fs=require("fs"),c=JSON.parse(fs.readFileSync("/tmp/calls.json")),f="data/odds/status.json",s=JSON.parse(fs.readFileSync(f));if(c.paid&&s.oddspapi&&s.oddspapi.month===c.month){s.oddspapi.calls=(s.oddspapi.calls||0)+c.paid;fs.writeFileSync(f,JSON.stringify(s,null,1))}'
+            git add data/odds/hist-intl data/odds/status.json
+            git diff --cached --quiet && break
+            git commit -q -m "Ιστορικό αποδόσεων: ${{ inputs.leagues }}" && git push -q && break; sleep 8
+          done
