@@ -93,7 +93,7 @@ test('gameProps: απόδοση ≥ maxPrice δεν γίνεται ποτέ πρ
   const r = (round, pts) => { const x = new Array(26).fill(0); Object.assign(x, { 0: round, 2: 'PAN', 3: 1, 7: 1500, 8: pts, 15: 1, 16: 4, 17: 3, 11: 1, 4: 80 }); return x; };
   const players = [{ c: '1', n: 'ALPHA, A', t: 'OLY', g: [r(1, 10), r(2, 12), r(3, 14), r(4, 11)] }];
   // engine 12 ± 4, διόρθωση κλίσης που «σπρώχνει» προς το 50%: η ακραία γραμμή βγαίνει με τεράστια «αξία» @36
-  const books = { b: { title: 'B', lic: ['gr'], props: [{ name: 'Alpha, A', stat: 'pts', line: 24.5, over: 36 }, { name: 'Alpha, A', stat: 'pts', line: 10.5, over: 2.4 }] } };
+  const books = { b: { title: 'B', lic: ['gr'], props: [{ name: 'Alpha, A', stat: 'pts', line: 24.5, over: 36, under: 1.01 }, { name: 'Alpha, A', stat: 'pts', line: 10.5, over: 2.4, under: 1.55 }] } };
   const E = engineIndex(proj), engine = (c, s, o) => engineDist(E, c, s, 5, o);
   const R = gameProps({ h: 'OLY', a: 'PAN', books }, { players, jur: 'gr', priors: { pts: 0.4 }, teamGames: { OLY: [1, 2, 3, 4] }, engine, cal: { a: 0.47, c: 0.07 } });
   const far = R.best.find(b => b.line === 24.5), near = R.best.find(b => b.line === 10.5);
