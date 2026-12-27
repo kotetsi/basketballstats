@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-26T14:43:12+00:00",
+ "generated_at": "2026-12-27T01:30:25+00:00",
  "model": "mp-1.4",
- "lineups_at": "2026-12-26T14:42:54.165Z",
+ "lineups_at": "2026-12-27T01:30:06.046Z",
  "games_with_box": 1764,
  "games_played": 1784,
  "elo": {
@@ -12,37 +12,6 @@
   "home_accuracy": 0.5
  },
  "predictions": [
-  {
-   "id": "401910187",
-   "date": "2026-12-26T18:00Z",
-   "home": {
-    "id": "27",
-    "abbr": "WSH",
-    "name": "Washington Wizards",
-    "score": 0
-   },
-   "away": {
-    "id": "22",
-    "abbr": "POR",
-    "name": "Portland Trail Blazers",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.3265,
-   "margin": -3.5,
-   "total": 221.3,
-   "elo_p": 0.2803,
-   "out": [
-    "Vit Krejci",
-    "Damian Lillard",
-    "Shaedon Sharpe",
-    "Justin Champagnie",
-    "Tristan Vukcevic",
-    "Jamir Watkins"
-   ],
-   "h_absent": 0.0,
-   "a_absent": 0.0
-  },
   {
    "id": "401910188",
    "date": "2026-12-26T20:30Z",
@@ -59,14 +28,12 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.7194,
-   "margin": 7.0,
-   "total": 213.3,
+   "p_home": 0.699,
+   "margin": 5.1,
+   "total": 213.7,
    "elo_p": 0.7164,
    "out": [
-    "Moussa Diabate",
     "Kon Knueppel",
-    "Coby White",
     "Henri Veesaar",
     "Mouhamed Gueye",
     "Jalen Johnson",
@@ -75,7 +42,7 @@
     "Aaron Wiggins"
    ],
    "h_absent": 0.0,
-   "a_absent": 0.176
+   "a_absent": 0.0
   },
   {
    "id": "401910189",
@@ -93,18 +60,19 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.2932,
-   "margin": -5.8,
-   "total": 231.9,
+   "p_home": 0.2801,
+   "margin": -6.9,
+   "total": 231.7,
    "elo_p": 0.2855,
    "out": [
     "Tyrese Haliburton",
     "Quenton Jackson",
     "Ben Sheppard",
     "Josh Green",
+    "Jusuf Nurkic",
     "Darryn Peterson"
    ],
-   "h_absent": 0.0,
+   "h_absent": 0.087,
    "a_absent": 0.0
   },
   {
@@ -149,12 +117,13 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.7084,
-   "margin": 7.2,
-   "total": 217.0,
+   "p_home": 0.7008,
+   "margin": 6.6,
+   "total": 216.9,
    "elo_p": 0.7081,
    "out": [
     "Scottie Barnes",
+    "Jamison Battle",
     "Trayce Jackson-Davis",
     "Kawhi Leonard",
     "Goga Bitadze",
@@ -162,10 +131,11 @@
     "Jonathan Isaac",
     "Izaiyah Nelson",
     "Noah Penda",
+    "Jase Richardson",
     "Franz Wagner"
    ],
-   "h_absent": 0.032,
-   "a_absent": 0.0
+   "h_absent": 0.049,
+   "a_absent": 0.064
   },
   {
    "id": "401910192",
@@ -183,17 +153,18 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.4783,
-   "margin": -1.2,
-   "total": 223.9,
+   "p_home": 0.467,
+   "margin": -2.0,
+   "total": 223.8,
    "elo_p": 0.4852,
    "out": [
     "Cade Cunningham",
     "Jalen Duren",
     "Taurean Prince",
-    "Jalen Smith"
+    "Jalen Smith",
+    "Patrick Williams"
    ],
-   "h_absent": 0.0,
+   "h_absent": 0.062,
    "a_absent": 0.0
   },
   {
@@ -222,6 +193,7 @@
     "Mark Williams",
     "Jett Howard",
     "Kyrie Irving",
+    "Tobi Lawal",
     "Dereck Lively",
     "P.J. Washington"
    ],
@@ -857,6 +829,78 @@
    "margin": -4.9,
    "total": 223.6,
    "elo_p": 0.5174,
+   "out": [],
+   "h_absent": 0.0,
+   "a_absent": 0.0
+  },
+  {
+   "id": "401910220",
+   "date": "2026-12-31T00:00Z",
+   "home": {
+    "id": "8",
+    "abbr": "DET",
+    "name": "Detroit Pistons",
+    "score": 0
+   },
+   "away": {
+    "id": "3",
+    "abbr": "NO",
+    "name": "New Orleans Pelicans",
+    "score": 0
+   },
+   "neutral": false,
+   "p_home": 0.8531,
+   "margin": 11.2,
+   "total": 222.6,
+   "elo_p": 0.894,
+   "out": [],
+   "h_absent": 0.0,
+   "a_absent": 0.0
+  },
+  {
+   "id": "401910221",
+   "date": "2026-12-31T00:30Z",
+   "home": {
+    "id": "28",
+    "abbr": "TOR",
+    "name": "Toronto Raptors",
+    "score": 0
+   },
+   "away": {
+    "id": "27",
+    "abbr": "WSH",
+    "name": "Washington Wizards",
+    "score": 0
+   },
+   "neutral": false,
+   "p_home": 0.7237,
+   "margin": 8.0,
+   "total": 222.5,
+   "elo_p": 0.7315,
+   "out": [],
+   "h_absent": 0.0,
+   "a_absent": 0.0
+  },
+  {
+   "id": "401910222",
+   "date": "2026-12-31T01:00Z",
+   "home": {
+    "id": "4",
+    "abbr": "CHI",
+    "name": "Chicago Bulls",
+    "score": 0
+   },
+   "away": {
+    "id": "2",
+    "abbr": "BOS",
+    "name": "Boston Celtics",
+    "score": 0
+   },
+   "neutral": false,
+   "p_home": 0.2387,
+   "margin": -8.2,
+   "total": 222.9,
+   "elo_p": 0.2084,
    "out": [],
    "h_absent": 0.0,
    "a_absent": 0.0
