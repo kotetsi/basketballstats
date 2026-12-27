@@ -1,13 +1,5 @@
 {
  "posted": [
-  "pick:2026-12-03:fb",
-  "pick:2026-12-03:ig",
-  "pick:2026-12-03:viber",
-  "gbl:profile-0000000F-r9@2026-12-03:fb",
-  "gbl:profile-0000000F-r9@2026-12-03:ig",
-  "dp:matchup-15-ULK-RED@2026-12-03:fb",
-  "dp:matchup-15-ULK-RED@2026-12-03:ig",
-  "dp:profile-PRS-r15@2026-12-03:fb",
   "dp:profile-PRS-r15@2026-12-03:ig",
   "gbl:profile-00000010-r9@2026-12-03:fb",
   "gbl:profile-00000010-r9@2026-12-03:ig",
@@ -599,6 +591,14 @@
   "gbl:matchup-5E50B000@2026-12-27:fb",
   "gbl:matchup-5E50B000@2026-12-27:ig",
   "dp:profile-PAM-r20@2026-12-27:fb",
-  "dp:profile-PAM-r20@2026-12-27:ig"
+  "dp:profile-PAM-r20@2026-12-27:ig",
+  "art:ntein-nteintza-neos-senter-mpartselona-mvp-fantasy:ig",
+  "art:ntein-nteintza-neos-senter-mpartselona-mvp-fantasy:telegram",
+  "art:ntein-nteintza-neos-senter-mpartselona-mvp-fantasy:viber",
+  "art:ntein-nteintza-neos-senter-mpartselona-mvp-fantasy:discord",
+  "art:tzorntan-loint-giati-ton-efere-o-olympiakos:ig",
+  "art:tzorntan-loint-giati-ton-efere-o-olympiakos:telegram",
+  "art:tzorntan-loint-giati-ton-efere-o-olympiakos:viber",
+  "art:tzorntan-loint-giati-ton-efere-o-olympiakos:discord"
  ]
 }
