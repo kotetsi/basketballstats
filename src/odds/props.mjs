@@ -304,7 +304,7 @@ export function gameProps({ h, a, books }, { players, fx = [], inj = {}, teamGam
   }
   for (const r of rows) for (const side of ['over', 'under']) { const b = best[`${r.c}|${r.stat}|${r.line}|${side}`]; if (b && r[side]) b.books.push([r.title, r[side]]); }
   // Market benchmark: median of de-vigged Over probabilities from distinct books,
-  // only when at least two books quote both sides at the exact same player/market/line.
+  // when at least one book quotes both sides at the exact same player/market/line (marketBooks = πόσα).
   const marketQuotes = new Map();
   for (const r of rows) {
     if (r.mkt == null) continue;
@@ -313,7 +313,7 @@ export function gameProps({ h, a, books }, { players, fx = [], inj = {}, teamGam
     if (!q.some(x => x.book === r.book)) q.push({ book: r.book, probability: r.mkt });
     marketQuotes.set(k, q);
   }
-  const marketByKey = new Map([...marketQuotes].map(([k, q]) => [k, consensusProbability(q)]));
+  const marketByKey = new Map([...marketQuotes].map(([k, q]) => [k, consensusProbability(q, 1)]));   // και ένα book αρκεί: έτσι μετριέται η μείξη στο engine-market-eval (κάθε book με τη δική του αγορά)
   const all = Object.values(best);
   for (const b of all) {
     const market = marketByKey.get(`${b.c}|${b.stat}|${b.line}`);
@@ -324,7 +324,7 @@ export function gameProps({ h, a, books }, { players, fx = [], inj = {}, teamGam
     b.modelEv = +ev(b.pm, b.price).toFixed(4);
     const pmk = b.mkt == null ? null : b.side === 'over' ? b.mkt : 1 - b.mkt;
     b.pb = pmk == null ? b.pm : PARAMS.blend * b.pm + (1 - PARAMS.blend) * pmk;   // συντηρητική πιθανότητα
-    b.ev = +ev(b.pb, b.price).toFixed(4);
+    b.ev = pmk == null ? null : +ev(b.pb, b.price).toFixed(4);   // χωρίς πιθανότητα αγοράς (μονόπλευρη γραμμή) δεν υπολογίζεται αξία (27/12/2026)
     b.flags = [];
     if (b.st === 'doubtful') b.flags.push('doubtful');
     if (b.gp < 5) b.flags.push('sample');
@@ -332,7 +332,7 @@ export function gameProps({ h, a, books }, { players, fx = [], inj = {}, teamGam
     if (Math.abs(b.min - b.base) >= 2) b.flags.push('minutes');
     if (b.price >= PARAMS.maxPrice) b.flags.push('longshot');   // εκτός του εύρους όπου μετρήθηκε η βαθμονόμηση: ποτέ πρόταση αξίας
   }
-  const value = all.filter(b => b.ev >= minEv && !b.flags.includes('doubtful') && !b.flags.includes('longshot')).sort((x, y) => y.ev - x.ev);
+  const value = all.filter(b => b.ev != null && b.ev >= minEv && !b.flags.includes('doubtful') && !b.flags.includes('longshot')).sort((x, y) => y.ev - x.ev);
   const shifts = Object.entries(teams).flatMap(([t, T]) => T.roster.filter(p => !p.isOut && T.M[p.c] - p.min >= 0.5).map(p => ({ c: p.c, n: p.n, t, base: +p.min.toFixed(1), adj: +T.M[p.c].toFixed(1) }))).sort((x, y) => (y.adj - y.base) - (x.adj - x.base));
   return { rows, best: all, value, absences, shifts };
 }
@@ -363,9 +363,13 @@ export function trackSettle(track, players, doneRounds) {
 export function trackSummary(track, P = PARAMS, minEv = 0.08) {
   const S = { lines: 0, overRate: 0, model: 0, market: 0, brierModel: 0, brierMarket: 0, picks: 0, won: 0, profit: 0, pending: 0 };
   for (const x of Object.values(track.lines || {})) {
-    const [, , , , line, po, pu, pm, mk, , , y] = x;
-    const pb = mk == null ? pm : P.blend * pm + (1 - P.blend) * mk;
-    const side = po && pb * po - 1 >= minEv ? 'over' : pu && (1 - pb) * pu - 1 >= minEv ? 'under' : null;
+    const [, , , , line, po, pu, pm, mk0, , , y] = x;
+    // ίδιοι κανόνες με το value του gameProps: πιθανότητα αγοράς υποχρεωτική, απόδοση < maxPrice, η πλευρά με το μεγαλύτερο EV.
+    // Παλιές γραμμές χωρίς αποθηκευμένη αγορά: χωρίς γκανιότα από τις δύο τιμές της γραμμής. Ως 27/12/2026 μετρούσαν και
+    // ακραίες/μονόπλευρες γραμμές που δεν προτάθηκαν ποτέ («6.213 επιλογές, ROI −48%»).
+    const mk = mk0 ?? noVig(po, pu)?.over ?? null, pb = mk == null ? null : P.blend * pm + (1 - P.blend) * mk;
+    const eo = pb != null && po && po < P.maxPrice ? pb * po - 1 : -1, eu = pb != null && pu && pu < P.maxPrice ? (1 - pb) * pu - 1 : -1;
+    const side = Math.max(eo, eu) < minEv ? null : eo >= eu ? 'over' : 'under';
     if (y == null) { if (side) S.pending++; continue; }
     if (y === 'void') continue;
     const o = y > line ? 1 : 0;

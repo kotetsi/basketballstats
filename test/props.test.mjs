@@ -1,7 +1,7 @@
 // Player props: εξαγωγή από το OddsPapi, κατανομή, χωρίς-vig, ανακατανομή λεπτών, αντιστοίχιση ονομάτων, value.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { statOfMarket, extractProps, pOver, pmf, noVig, ev, redistribute, matchPlayer, project, gameProps, leaguePriors } from '../src/odds/props.mjs';
+import { statOfMarket, extractProps, pOver, pmf, noVig, ev, redistribute, matchPlayer, project, gameProps, leaguePriors, trackSummary } from '../src/odds/props.mjs';
 
 const meta = { markets: {
   '1': { name: 'Over Under Player Points (incl. overtime)', line: 13.5, outcomes: [{ id: '2', name: 'Under' }, { id: '1', name: 'Over' }] },
@@ -122,4 +122,20 @@ test('role detector: classifies only from prior minutes and waits for minimum sa
   const falling = roleMinutes([row(1,30),row(2,30),row(3,30),row(4,15),row(5,15)]);
   assert.equal(falling.state, 'decreasing');
   assert.ok(falling.minutes < falling.season && falling.minutes > falling.recent);
+});
+
+test('value: χωρίς πιθανότητα αγοράς (μονόπλευρη γραμμή) δεν υπάρχει EV ούτε πρόταση· με ένα book η αγορά μετράει στη μείξη', () => {
+  const players = [{ c: 'P2', n: 'BRIZUELA, DARIO', t: 'BAR', g: [1, 2, 3, 4, 5].map(r => g(r, 25, 15)) }];
+  const run = props => gameProps({ h: 'PAN', a: 'BAR', books: { stoiximan: { title: 'Stoiximan', lic: ['gr'], props } } },
+    { players, fx: [{ c: 'P2', pos: 'Guard', status: 'playing' }], inj: {}, teamGames: { BAR: [1, 2, 3, 4, 5] }, jur: 'gr', priors: leaguePriors(players) });
+  const one = run([{ name: 'Brizuela, Dario', stat: 'pts', line: 8.5, over: 2.5 }]);
+  assert.equal(one.best[0].ev, null); assert.equal(one.value.length, 0);
+  const two = run([{ name: 'Brizuela, Dario', stat: 'pts', line: 8.5, over: 1.9, under: 1.9 }]).best.find(b => b.side === 'over');
+  assert.equal(two.marketBooks, 1); assert.ok(Math.abs(two.pb - (two.pm + 0.5) / 2) < 1e-3);
+});
+
+test('ρεκόρ value: ίδια φίλτρα με τις προτάσεις (όχι ακραίες αποδόσεις, όχι μονόπλευρες γραμμές)', () => {
+  const L = (po, pu, pm, mk, y) => ['E-1-A-B', 1, 'P', 'pts', 10.5, po, pu, pm, mk, '', '', y];
+  const S = trackSummary({ lines: { a: L(26, null, 0.2, null, 5), b: L(3.5, 1.3, 0.6, 0.28, 5), c: L(1.9, 1.9, 0.7, null, 12), d: L(2, 1.8, 0.4, 0.5, 5), e: L(2.4, null, 0.6, null, 5) } });
+  assert.equal(S.picks, 1); assert.equal(S.won, 1); assert.ok(Math.abs(S.roi - 0.9) < 1e-9);
 });

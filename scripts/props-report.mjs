@@ -9,8 +9,8 @@ const d = JSON.parse(fs.readFileSync(file, 'utf8'));
 const rows = d.rows || [], MIN = +min, seen = new Set(), out = [];
 const by = {};
 for (const r of rows) by[r.book] = (by[r.book] || 0) + 1;
-for (const r of rows.sort((a, b) => b.ev - a.ev)) {
-  if (r.mkt == null || r.src !== 'engine' || !['pts', 'reb', 'ast', 'fg3'].includes(r.stat) || (r.flags || []).length) continue;
+for (const r of rows.sort((a, b) => (b.ev ?? -9) - (a.ev ?? -9))) {
+  if (r.mkt == null || !(r.marketBooks >= 2) || r.src !== 'engine' || !['pts', 'reb', 'ast', 'fg3'].includes(r.stat) || (r.flags || []).length) continue;
   if (new Date(r.start) <= new Date() || r.ev < MIN) continue;
   const k = `${r.c}|${r.stat}|${r.line}|${r.side}`; if (seen.has(k)) continue; seen.add(k);
   out.push({ ev: +(100 * r.ev).toFixed(1), player: r.n, team: r.t ?? '', game: r.gid, start: r.start, stat: r.stat, side: r.side, line: r.line,
@@ -22,7 +22,7 @@ for (const r of rows.sort((a, b) => b.ev - a.ev)) {
 const WIDE_OK = (stat, side) => stat === 'reb' || (stat === 'fg3' && side === 'under') || (stat === 'pts' && side === 'over');
 const WMIN = +(process.env.WIDE_MIN ?? 0.08), wbest = new Map();
 for (const r of rows) {
-  if (r.src !== 'engine' || !(r.price > 1) || r.pm == null || (r.flags || []).length || !WIDE_OK(r.stat, r.side)) continue;
+  if (r.src !== 'engine' || !(r.price > 1) || r.pm == null || (r.flags || []).some(f => f !== 'gap' || r.marketBooks >= 2) || !WIDE_OK(r.stat, r.side)) continue;
   if (new Date(r.start) <= new Date()) continue;
   const ev = r.pm * r.price - 1; if (ev < WMIN) continue;
   const k = `${r.gid}|${r.c}|${r.stat}`, cur = wbest.get(k);

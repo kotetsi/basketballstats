@@ -3,6 +3,7 @@
   "base": "/",
   "season": "E2026",
   "siteName": "BasketballStats",
+  "propsValuePublic": false,
   "owner": "SPORT FANATICS ΜΟΝΟΠΡΟΣΩΠΗ Ι.Κ.Ε.",
   "email": "basketballstatseu@gmail.com",
   "adsenseClient": "",
