@@ -1180,13 +1180,13 @@ async function main() {
   try { ESUM = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'engine', 'evaluation-summary.json'), 'utf8')); } catch { }
   // αγωνιστικές με αποδόσεις που δεν είναι αυτή του latest.json (π.χ. οι αγώνες της Παρασκευής όταν το latest.json πέρασε ήδη
   // στην επόμενη): engine από το κλειδωμένο αρχείο pregame προβλέψεων της αγωνιστικής
-  const EARCH = new Map();
+  const EARCH = new Map(), EMIN = new Map(ENGP?.season === SEASON ? [[ENGP.round, BET.minutesIndex(ENGP)]] : []);   // EMIN: λεπτά όλων (και των απόντων) για το μοίρασμα απουσιών
   if (ENGP?.season === SEASON) for (const [gid, G] of Object.entries(OB.latest?.games || {})) {
     const r = +gid.split('-')[1];
     if (new Date(G.t) - Date.now() < -3 * 3600e3) continue;   // ίδιο φίλτρο με τα props παρακάτω
     if (!r || r === ENGP.round || EARCH.has(r)) continue;
     try { const rows = (await fs.readFile(path.join(ROOT, 'data', 'predictions', SEASON, `r${r}.jsonl`), 'utf8')).split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } });
-      const ix = BET.engineIndex(BET.archiveProjections(rows, r)); if (ix.size) EARCH.set(r, ix); } catch { }
+      const AP = BET.archiveProjections(rows, r), ix = BET.engineIndex(AP); if (ix.size) { EARCH.set(r, ix); EMIN.set(r, BET.minutesIndex(AP)); } } catch { }
   }
   const engFor = r => { const E = ENGP?.round === r ? EIDX : EARCH.get(r); return E?.size ? (c, st, o) => BET.engineDist(E, c, st, r, o) : null; };
   console.log('Props engine:', EIDX.size, 'παίκτες', ENGP ? `(αγωνιστική ${ENGP.round})` : '', EARCH.size ? `· από το αρχείο: ${[...EARCH].map(([r, E]) => `αγωνιστική ${r} (${E.size})`).join(', ')}` : '', '· πλαίσιο:', PCTXF(1) ? 'ναι' : 'όχι', '· πύλη EV:', MGATE.open ? 'ανοιχτή' : `κλειστή (${MGATE.reasons.join(', ')})`, '· δημόσιες προτάσεις:', PGATE.open ? 'ναι' : 'όχι');
@@ -1211,7 +1211,7 @@ async function main() {
       for (const [gid, G] of Object.entries(OB.latest?.games || {})) {
         const [, r, h, a] = gid.split('-');
         if (new Date(G.t) - now < -3 * 3600e3 || !Object.values(G.books || {}).some(b => b.props?.length)) continue;
-        const R = PROPM.gameProps({ h, a, books: G.books }, { players: solo, fx: FXD?.players || [], inj: INJ.el, teamGames, jur, priors, ctx: PCTX, adj: XADJ, engine: engFor(+r), ctxf: PCTXF(+r) });
+        const R = PROPM.gameProps({ h, a, books: G.books }, { players, fx: FXD?.players || [], inj: INJ.el, teamGames, jur, priors, ctx: PCTX, adj: XADJ, engine: engFor(+r), ctxf: PCTXF(+r), emin: EMIN.get(+r) || null });
         if (PRIVATE_PICKS_OUT && jur === 'gr' && new Date(G.t) > now) { (PRIVATE_PICKS.rows ||= []).push(...(R.best || []).map(x => ({ gid, start: G.t, ...x }))); } for (const b of R.value) PRIVATE_PICKS.props.push({ gid, t: G.t, player: b.n, team: b.t, stat: b.stat, line: b.line, side: b.side, price: b.price, book: b.book, p_model: b.pm, p_market: b.mkt == null ? null : (b.side === 'over' ? b.mkt : 1 - b.mkt), ev: b.ev, fair_odds: BET.fairOdds(b.pb), projection: b.mu, minutes: b.min, model: b.src, market_timestamp: b.upd || null, flags: b.flags });
         if (!PGATE.open) { R.hiddenValue = R.value.length; R.value = []; }   // χωρίς αποδεδειγμένο πλεονέκτημα: καμία πρόταση με θετικό EV
         if (R.best.length) games[gid] = { r: +r, h, a, t: G.t, ...R, rows: undefined };
@@ -1224,7 +1224,7 @@ async function main() {
       const [, r, h, a] = gid.split('-');
       const books = Object.fromEntries(Object.entries(G.books || {}).filter(([k, b]) => /^superbet/.test(k) && b.props?.length));
       if (new Date(G.t) - now < -3 * 3600e3 || !Object.keys(books).length) continue;
-      const R = PROPM.gameProps({ h, a, books }, { players: solo, fx: FXD?.players || [], inj: INJ.el, teamGames, jur: 'rs', priors, ctx: PCTX, adj: XADJ, engine: engFor(+r), ctxf: PCTXF(+r) });
+      const R = PROPM.gameProps({ h, a, books }, { players, fx: FXD?.players || [], inj: INJ.el, teamGames, jur: 'rs', priors, ctx: PCTX, adj: XADJ, engine: engFor(+r), ctxf: PCTXF(+r), emin: EMIN.get(+r) || null });
       if (!PGATE.open) { R.hiddenValue = R.value.length; R.value = []; }
       if (R.best.length) sbg[gid] = { r: +r, h, a, t: G.t, ...R, rows: undefined };
     }
@@ -1240,7 +1240,7 @@ async function main() {
     const ts = new Date().toISOString();
     for (const [gid, g] of Object.entries(PROPSJ.gr || {})) if (new Date(g.t) > now) PROPM.trackUpdate(TR, gid, g.r, g.best, ts);
     const rounds = {}; for (const g of league.games) (rounds[g[0]] ||= []).push(!!g[6]);
-    PROPM.trackSettle(TR, solo, new Set(Object.entries(rounds).filter(([, v]) => v.every(Boolean)).map(([r]) => +r)));
+    PROPM.trackSettle(TR, players, new Set(Object.entries(rounds).filter(([, v]) => v.every(Boolean)).map(([r]) => +r)));
     if (Object.keys(TR.lines).length) await writeData(TF, JSON.stringify(TR));
     PROPSJ._track = PROPM.trackSummary(TR);
     const n = Object.values(PROPSJ.gr || {}).reduce((s, g) => s + g.value.length, 0);
@@ -1262,13 +1262,13 @@ async function main() {
     }
     const FXP = Object.fromEntries((FXD?.players || []).map(p => [p.c, p]));
     const posOf = p => FXP[p.c]?.pos || (['Guard', 'Forward', 'Center'].includes(p.pos) ? p.pos : null);
-    const PJ = PROPM.nextProjections(Object.keys(next), { players: solo, fx: FXD?.players || [], inj: INJ.el, teamGames, priors, ctx: PCTX, adj: XADJ });
+    const PJ = PROPM.nextProjections(Object.keys(next), { players, fx: FXD?.players || [], inj: INJ.el, teamGames, priors, ctx: PCTX, adj: XADJ, emin: EMIN.get(ENGP?.round) || null });
     // ίδιες πιθανότητες με τη σελίδα props: πόντοι/ριμπάουντ/ασίστ/τρίποντα από το κοινό engine (οι συνδυασμοί μένουν στο props μοντέλο)
     let nEng = 0;
     for (const [c, x] of Object.entries(PJ)) {
       if (x.out || !(x.min > 0)) continue;
       const rr = next[x.t]?.r; let used = false;
-      for (const st of BET.ENGINE_STATS) { const d = BET.engineDist(EIDX, c, st, rr, { minAdj: x.min, minBase: x.base }); if (d) { x.pj[st] = [+d[0].toFixed(3), +d[1].toFixed(3)]; used = true; } }
+      for (const st of BET.ENGINE_STATS) { const d = BET.engineDist(EIDX, c, st, rr, x.em ? { minAdj: x.em.min, minBase: x.em.base } : { minAdj: x.min, minBase: x.base }); if (d) { x.pj[st] = [+d[0].toFixed(3), +d[1].toFixed(3)]; used = true; } }
       if (used) { x.src = 'engine'; nEng++; }
     }
     const DEF = PROPM.defenseVsPos(solo, posOf);

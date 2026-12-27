@@ -1,4 +1,5 @@
 import { consensusProbability } from './core.mjs';
+import { absenceMinutes } from '../engine/absence.mjs';
 // Player props: στατιστικό μοντέλο (λεπτά × ρυθμός ανά λεπτό, αρνητική διωνυμική κατανομή) και σύγκριση με αποδόσεις
 // αδειοδοτημένων bookmakers. Καθαρές συναρτήσεις: ίδιος κώδικας στο build, στα tests και στο backtest.
 //   γραμμή αγώνα (data/cache.json players[].g): r[0] αγωνιστική, r[7] δευτερόλεπτα, r[8] πόντοι, r[11] τρίποντα εύστοχα,
@@ -212,18 +213,26 @@ function teamRoster(t, { players, FX, inj, teamGames, adj = null }) {
   return { roster, M: TM.M };
 }
 
+/** λεπτά του engine με μοίρασμα απουσιών: Map(c → { min, base, gain }). gain = ποσοστό αύξησης, μόνο όταν υπάρχει νέα απουσία */
+export function engineMinutes(roster, emin) {
+  const L = roster.filter(p => p.pl.length && (emin.get(p.c) || p.isOut)).map(p => { const e = emin.get(p.c);
+    return { c: p.c, pos: p.pos, p: p.isOut ? 0 : e.p, cond: e ? e.cond : p.min, avg: p.pl.reduce((s, r) => s + r[7], 0) / p.pl.length / 60, out: p.isOut, fresh: p.fresh }; });
+  const M = absenceMinutes(L), news = L.some(x => x.out && x.fresh && x.avg >= 10);
+  return new Map(L.filter(x => !x.out && x.cond > 0).map(x => [x.c, { min: M.get(x.c), base: x.cond, gain: news ? +(M.get(x.c) / x.cond - 1).toFixed(3) : 0 }]));
+}
+
 /** Prop Analyzer: πρόβλεψη (μέση τιμή, διασπορά) για κάθε stat και κάθε παίκτη των ομάδων που παίζουν,
  *  με τα ίδια λεπτά (και ανακατανομή για απουσίες) που χρησιμοποιεί και η σελίδα value.
  *  Επιστρέφει { [code]: { t, st, out, min, base, pj: { stat: [mu, var] } } }· out = εκτός (χωρίς πρόβλεψη) */
-export function nextProjections(teams, { players, fx = [], inj = {}, teamGames = {}, priors, ctx = {}, adj = null }) {
+export function nextProjections(teams, { players, fx = [], inj = {}, teamGames = {}, priors, ctx = {}, adj = null, emin = null }) {
   const FX = Object.fromEntries(fx.map(p => [p.c, p])), out = {};
   for (const t of teams) {
-    const { roster, M } = teamRoster(t, { players, FX, inj, teamGames, adj });
+    const { roster, M } = teamRoster(t, { players, FX, inj, teamGames, adj }), E = emin ? engineMinutes(roster, emin) : null;
     for (const p of roster) {
       if (!p.pl.length) continue;
       const min = p.isOut ? 0 : M[p.c], pj = {};
       if (!p.isOut && min > 0 && p.pl.length >= 3) for (const s of Object.keys(STATS)) { const pr = project(p.pl, s, { prior: priors[s], minutes: min, teamPts: ctx[t], xrows: p.px }); if (pr) pj[s] = [+pr.mu.toFixed(3), +pr.var.toFixed(3)]; }
-      out[p.c] = { t, st: p.st, out: p.isOut, min: +(min || 0).toFixed(1), base: +(p.min || 0).toFixed(1), pj };
+      out[p.c] = { t, st: p.st, out: p.isOut, min: +(min || 0).toFixed(1), base: +(p.min || 0).toFixed(1), pj, ...(E?.get(p.c) && !p.isOut ? { em: E.get(p.c) } : {}) };
     }
   }
   return out;
@@ -269,11 +278,12 @@ export function hitRate(values, line) {
  *  inj: { [code]: {m:1|0} }, teamGames: { [team]: [rounds που έχει παίξει η ομάδα] }, jur: χώρα αδειοδότησης */
 // engine (προαιρετικό): (c, stat, { minAdj, minBase }) → [mean, var] από το κοινό engine (src/engine/betting.mjs engineDist) ή null.
 // Όταν δίνει κατανομή, η γραμμή χρησιμοποιεί αυτήν (χωρίς το calShift, που βαθμονομήθηκε για το παλιό μοντέλο) και src = 'engine'.
-export function gameProps({ h, a, books }, { players, fx = [], inj = {}, teamGames = {}, jur, priors, minEv = 0.08, ctx = {}, adj = null, engine = null, cal = null, ctxf = null }) {
+export function gameProps({ h, a, books }, { players, fx = [], inj = {}, teamGames = {}, jur, priors, minEv = 0.08, ctx = {}, adj = null, engine = null, cal = null, ctxf = null, emin = null }) {
   const FX = Object.fromEntries(fx.map(p => [p.c, p]));
   const teams = {}, absences = [];
   for (const t of [h, a]) {
     teams[t] = teamRoster(t, { players, FX, inj, teamGames, adj });
+    if (emin) teams[t].E = engineMinutes(teams[t].roster, emin);
     for (const p of teams[t].roster.filter(p => p.fresh && p.min > 0)) absences.push({ c: p.c, n: p.n, t, min: p.min });
   }
   const rows = [];
@@ -283,13 +293,15 @@ export function gameProps({ h, a, books }, { players, fx = [], inj = {}, teamGam
       let p = null, t = null;
       for (const tt of [h, a]) { p = matchPlayer(x.name, teams[tt].roster); if (p) { t = tt; break; } }
       if (!p || p.isOut || p.pl.length < 3) continue;
-      const min = teams[t].M[p.c]; if (!(min > 0)) continue;
-      let ed = engine ? engine(p.c, x.stat, { minAdj: min, minBase: p.min }) : null;
+      // λεπτά: με το engine, το μοίρασμα abs-min-1 πάνω στα δικά του λεπτά (μόνο για στατιστικά του engine)· αλλιώς το παλιό redistribute
+      const em = engine ? teams[t].E?.get(p.c) : null; let min = em ? em.min : teams[t].M[p.c], base = em ? em.base : p.min; if (!(min > 0)) continue;
+      let ed = engine ? engine(p.c, x.stat, { minAdj: min, minBase: base }) : null;
+      if (em && !ed) { min = teams[t].M[p.c]; base = p.min; if (!(min > 0)) continue; }
       if (ed && ctxf) { const f = ctxf(p.c, t, t === h ? a : h, x.stat, t === h); if (f !== 1) ed = [ed[0] * f, ed[1] * f]; }
       const pr = ed ? { mu: ed[0], var: ed[1], last: p.pl.slice(-5).map(STATS[x.stat]), n: p.pl.length } : project(p.pl, x.stat, { prior: priors[x.stat], minutes: min, teamPts: ctx[t], xrows: p.px }); if (!pr) continue;
       const po0 = Math.min(Math.max(pOver(pr.mu, pr.var, x.line), 1e-4), 1 - 1e-4), po = ed ? (cal ? 1 / (1 + Math.exp(-(cal.a * Math.log(po0 / (1 - po0)) + cal.c))) : po0) : 1 / (1 + Math.exp(-(Math.log(po0 / (1 - po0)) + PARAMS.calShift))), nv = noVig(x.over, x.under);
       const row = { c: p.c, n: p.n, t, stat: x.stat, line: x.line, book: bk, title: B.title, over: x.over || null, under: x.under || null,
-        p: +po.toFixed(4), mkt: nv ? +nv.over.toFixed(4) : null, mu: +pr.mu.toFixed(2), sd: +Math.sqrt(pr.var).toFixed(2), min: +min.toFixed(1), base: +p.min.toFixed(1),
+        p: +po.toFixed(4), mkt: nv ? +nv.over.toFixed(4) : null, mu: +pr.mu.toFixed(2), sd: +Math.sqrt(pr.var).toFixed(2), min: +min.toFixed(1), base: +base.toFixed(1), gain: ed && em ? em.gain : 0,
         avg: +(p.pl.reduce((s, r) => s + STATS[x.stat](r), 0) / p.pl.length).toFixed(1), last: pr.last, gp: pr.n, st: p.st, upd: x.upd || B.upd || null, src: ed ? 'engine' : 'props-v1' };
       row.evO = x.over ? +ev(po, x.over).toFixed(4) : null; row.evU = x.under ? +ev(1 - po, x.under).toFixed(4) : null;
       rows.push(row);
@@ -330,6 +342,7 @@ export function gameProps({ h, a, books }, { players, fx = [], inj = {}, teamGam
     if (b.gp < 5) b.flags.push('sample');
     if (b.mkt != null && Math.abs((b.side === 'over' ? b.mkt : 1 - b.mkt) - b.pm) > 0.2) b.flags.push('gap');   // μεγάλη διαφωνία με την αγορά: πιθανή είδηση που δεν ξέρουμε
     if (Math.abs(b.min - b.base) >= 2) b.flags.push('minutes');
+    if (b.gain >= 0.12) b.flags.push('absence');   // κερδίζει ≥ 12% λεπτά επειδή λείπει συμπαίκτης: το μοντέλο τον υποτιμά ακόμα (βλ. scripts/absence-props-eval.mjs)
     if (b.price >= PARAMS.maxPrice) b.flags.push('longshot');   // εκτός του εύρους όπου μετρήθηκε η βαθμονόμηση: ποτέ πρόταση αξίας
   }
   const value = all.filter(b => b.ev != null && b.ev >= minEv && !b.flags.includes('doubtful') && !b.flags.includes('longshot')).sort((x, y) => y.ev - x.ev);

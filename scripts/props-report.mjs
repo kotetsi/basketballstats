@@ -16,6 +16,7 @@ export function choose(rows, val, min, now = Date.now()) {
   const best = new Map();
   for (const r of rows) {
     if (r.src !== 'engine' || !SK.includes(r.stat) || !(r.price > 1) || r.pm == null || (r.flags || []).some(f => f === 'doubtful' || f === 'longshot') || new Date(r.start) <= now) continue;
+    if (r.side === 'under' && (r.flags || []).includes('absence')) continue;   // κερδίζει λεπτά από απουσία: τέτοια under έχασαν (scripts/absence-props-eval.mjs)
     const v = val(r); if (v == null || v < min) continue;
     const k = `${r.gid}|${r.c}|${r.stat}`, cur = best.get(k);
     if (!cur || Math.abs(r.price - 1.9) < Math.abs(cur.price - 1.9)) best.set(k, { ...r, v });
@@ -24,9 +25,9 @@ export function choose(rows, val, min, now = Date.now()) {
 }
 const row = r => ({ ev: +(100 * r.v).toFixed(1), player: r.n, team: r.t ?? '', game: r.gid, start: r.start, stat: r.stat, side: r.side, line: r.line,
   price: r.price, book: r.title, books: r.books, marketBooks: r.marketBooks, p_model: +r.pm.toFixed(3), p_blend: r.mkt == null ? null : +r.pb.toFixed(3), projection: r.mu, flags: r.flags || [] });
-// 1. Κύρια λίστα: μείξη 50% μοντέλο / 50% αγορά, αξία ≥ 8%. Σε όλη τη σεζόν +9,0% (876 επιλογές, 95% +2,0 έως +15,9), θετική και στις 2–13 και στις 14–19.
+// 1. Κύρια λίστα: μείξη 50% μοντέλο / 50% αγορά, αξία ≥ 8%. Με το μοίρασμα απουσιών abs-min-1: σε όλη τη σεζόν +10,3% (867 επιλογές, 95% +3,5 έως +16,3)· παλιό μοίρασμα +7,9%.
 const out = choose(rows, r => (r.mkt == null ? null : r.ev), MIN).map(row);
-// 2. Δεύτερη λίστα (wide): σκέτο μοντέλο ≥ 8%, όσες δεν είναι στην κύρια. Σε όλη τη σεζόν ολόκληρος ο κανόνας +4,6% (2.802).
+// 2. Δεύτερη λίστα (wide): σκέτο μοντέλο ≥ 8%, όσες δεν είναι στην κύρια. Σε όλη τη σεζόν ολόκληρος ο κανόνας +4,9% (2.856).
 //    Το φίλτρο κατηγοριών της 24/12 (ριμπάουντ, under τρίποντα, over πόντοι) βγήκε στις 28/12: στις 2–13 έδωσε +0,9%, λιγότερο από τα υπόλοιπα.
 const pk = o => `${o.game}|${o.player}|${o.stat}`, inPicks = new Set(out.map(pk));
 const wide = choose(rows, r => r.pm * r.price - 1, WMIN).map(row).filter(o => !inPicks.has(pk(o)));

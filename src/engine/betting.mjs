@@ -56,6 +56,11 @@ export function engineIndex(projections) {
   return m;
 }
 
+/** λεπτά του engine για όλους, και για όσους είναι εκτός: Map(c → { p, cond }). Είσοδος του absenceMinutes (src/engine/absence.mjs) */
+export function minutesIndex(projections) {
+  return new Map((projections?.players || []).filter(p => p.minutes).map(p => [p.player_id, { p: p.minutes.p_play, cond: p.minutes.if_plays }]));
+}
+
 /** προβλέψεις μιας αγωνιστικής από το κλειδωμένο αρχείο (data/predictions/<season>/r<round>.jsonl), στη μορφή του
  *  data/projections/latest.json: για κάθε παίκτη η τελευταία pregame πρόβλεψη (predicted_at < tip).
  *  Χρειάζεται όταν η αγωνιστική μοιράζεται σε δύο μέρες: μετά τους αγώνες της Πέμπτης το latest.json περνά στην επόμενη
