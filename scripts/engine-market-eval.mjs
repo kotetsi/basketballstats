@@ -99,7 +99,7 @@ const F = { engine: r => r.pm, market: r => r.pk, blend: r => 0.5 * r.pm + 0.5 *
 // bootstrap ανά αγώνα (οι γραμμές του ίδιου αγώνα συσχετίζονται): διαφορά Brier engine − market
 function bootstrap(xs, stat, B = 400) {
   const byG = new Map(); for (const r of xs) (byG.get(r.event) || byG.set(r.event, []).get(r.event)).push(r);
-  const G = [...byG.values()]; let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const G = [...byG.values()]; let seed = 12345; const rnd = () => ((seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff) / 2147483648);
   const out = []; for (let b = 0; b < B; b++) { const s = []; for (let i = 0; i < G.length; i++) s.push(...G[Math.floor(rnd() * G.length)]); out.push(stat(s)); }
   out.sort((p, q) => p - q); return [out[Math.floor(0.025 * B)], out[Math.floor(0.975 * B)]];
 }
@@ -112,7 +112,7 @@ function picks(xs, prob, thr) {   // στοίχημα 1 μονάδας όπου 
     const win = side === 'over' ? r.y === 1 : r.y === 0; n++; const v = win ? (side === 'over' ? r.over : r.under) - 1 : -1; pnl += v; ps.push({ event: r.event, v });
   }
   let ci = null;
-  if (n >= 30) { const byG = new Map(); for (const x of ps) (byG.get(x.event) || byG.set(x.event, []).get(x.event)).push(x.v); const G = [...byG.values()]; let seed = 7; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648); const o = []; for (let b = 0; b < 400; b++) { let s = 0, m = 0; for (let i = 0; i < G.length; i++) { const g = G[Math.floor(rnd() * G.length)]; s += g.reduce((a, c) => a + c, 0); m += g.length; } o.push(s / m); } o.sort((a, c) => a - c); ci = [+o[10].toFixed(3), +o[389].toFixed(3)]; }
+  if (n >= 30) { const byG = new Map(); for (const x of ps) (byG.get(x.event) || byG.set(x.event, []).get(x.event)).push(x.v); const G = [...byG.values()]; let seed = 7; const rnd = () => ((seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff) / 2147483648); const o = []; for (let b = 0; b < 400; b++) { let s = 0, m = 0; for (let i = 0; i < G.length; i++) { const g = G[Math.floor(rnd() * G.length)]; s += g.reduce((a, c) => a + c, 0); m += g.length; } o.push(s / m); } o.sort((a, c) => a - c); ci = [+o[10].toFixed(3), +o[389].toFixed(3)]; }
   // βάση σύγκρισης χωρίς μοντέλο: όλα τα under ή όλα τα over στις ίδιες γραμμές. Οι επιλογές πρέπει να την κερδίζουν,
   // αλλιώς το ROI μπορεί να είναι απλώς μια περίοδος όπου «βγήκαν τα unders» (έλεγχος 27/11/2026).
   const nvU = r => (r.y === 0 ? r.under - 1 : -1), nvO = r => (r.y === 1 ? r.over - 1 : -1);
@@ -123,7 +123,7 @@ function picks(xs, prob, thr) {   // στοίχημα 1 μονάδας όπου 
     const byG = new Map();
     for (const r of xs) { const g = byG.get(r.event) || byG.set(r.event, { u: 0, o: 0, k: 0, p: 0, m: 0 }).get(r.event); g.u += nvU(r); g.o += nvO(r); g.k++; }
     for (const x of ps) { const g = byG.get(x.event); g.p += x.v; g.m++; }
-    const G = [...byG.values()]; let seed = 11; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648); const o = [];
+    const G = [...byG.values()]; let seed = 11; const rnd = () => ((seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff) / 2147483648); const o = [];
     for (let b = 0; b < 400; b++) { let u = 0, ov = 0, k = 0, p = 0, m = 0; for (let i = 0; i < G.length; i++) { const g = G[Math.floor(rnd() * G.length)]; u += g.u; ov += g.o; k += g.k; p += g.p; m += g.m; } if (m && k) o.push(p / m - Math.max(u / k, ov / k)); }
     o.sort((a, c) => a - c); if (o.length >= 100) edgeCi = [+o[Math.floor(0.025 * o.length)].toFixed(3), +o[Math.floor(0.975 * o.length) - 1].toFixed(3)];
   }

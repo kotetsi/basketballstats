@@ -74,7 +74,7 @@ for (const p of pairs.values()) {
 export function bootstrapMean(xs) {
   if (xs.length < 30) return null;
   const byG = new Map(); for (const x of xs) (byG.get(x.event) || byG.set(x.event, []).get(x.event)).push(x.v);
-  const G = [...byG.values()]; let seed = 99; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648); const o = [];
+  const G = [...byG.values()]; let seed = 99; const rnd = () => ((seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff) / 2147483648); const o = [];
   for (let b = 0; b < 1000; b++) { let s = 0, n = 0; for (let i = 0; i < G.length; i++) { const g = G[Math.floor(rnd() * G.length)]; for (const v of g) { s += v; n++; } } o.push(s / n); }
   o.sort((a, b) => a - b); return [+o[25].toFixed(4), +o[974].toFixed(4)];
 }

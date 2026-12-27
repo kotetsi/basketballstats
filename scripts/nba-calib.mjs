@@ -48,7 +48,7 @@ for (let i = MIN_TRAIN; i < rows.length; i += STEP) {
 const test = rows.filter(r => r.self != null);
 const mean = xs => xs.length ? xs.reduce((a, x) => a + x, 0) / xs.length : null;
 const brier = (L, k) => +mean(L.map(r => (r[k] - r.y) ** 2)).toFixed(4), logl = (L, k) => +mean(L.map(r => -(r.y * Math.log(clip(r[k])) + (1 - r.y) * Math.log(1 - clip(r[k]))))).toFixed(4);
-function boot(xs) { if (xs.length < 30) return null; let seed = 7; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648), o = [];
+function boot(xs) { if (xs.length < 30) return null; let seed = 7; const rnd = () => ((seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff) / 2147483648), o = [];
   for (let b = 0; b < 1000; b++) { let s = 0; for (let i = 0; i < xs.length; i++) s += xs[Math.floor(rnd() * xs.length)]; o.push(s / xs.length); } o.sort((a, b) => a - b); return [+o[25].toFixed(4), +o[974].toFixed(4)]; }
 function bets(L, k, thr) {
   const out = [];
