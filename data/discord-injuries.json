@@ -480,7 +480,16 @@
   "2026-12-26|Madar|TEL|?-",
   "2026-12-26|Sorkin|TEL|+",
   "2026-12-24|Satoransky|HTA|!-",
-  "2026-12-26|Santos|BAS|?-"
+  "2026-12-26|Santos|BAS|?-",
+  "2026-12-24|Moore|PAM|?-",
+  "2026-12-24|Silva|PAR|?-",
+  "2026-12-27|Bolmaro|MIL|?2026-12-30",
+  "2026-12-26|Yabusele|PAN|-",
+  "2026-12-26|Hayes-Davis|PAN|?-",
+  "2026-12-27|Baldwin|TEL|-",
+  "2026-12-26|Rhoden|PRS|+",
+  "2026-12-26|Birsen|BES|+",
+  "2026-12-26|Ugurlu|BES|+"
  ],
  "last": {
   "Montero|OLY": {
@@ -679,9 +688,9 @@
    "ts": 1796247905982
   },
   "Ugurlu|BES": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797419787207
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798370106510
   },
   "Maledon|MAD": {
    "kind": "back",
@@ -839,9 +848,9 @@
    "ts": 1797333502330
   },
   "Bolmaro|MIL": {
-   "kind": "out",
-   "ret": "2027-01",
-   "ts": 1798111365436
+   "kind": "doubt",
+   "ret": "?2026-12-30",
+   "ts": 1798370106510
   },
   "Martin|BAR": {
    "kind": "back",
@@ -954,9 +963,9 @@
    "ts": 1796468859482
   },
   "Birsen|BES": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797419787207
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798370106510
   },
   "Mills|ASV": {
    "kind": "back",
@@ -1124,9 +1133,9 @@
    "ts": 1798111365436
   },
   "Rhoden|PRS": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797500020656
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798370106510
   },
   "Francisco|PAN": {
    "kind": "back",
@@ -1179,9 +1188,9 @@
    "ts": 1797938248426
   },
   "Baldwin|TEL": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1798111365436
+   "kind": "out",
+   "ret": "-",
+   "ts": 1798370106510
   },
   "Dotson|BES": {
    "kind": "back",
@@ -1252,6 +1261,16 @@
    "kind": "doubt",
    "ret": "?-",
    "ts": 1798111365436
+  },
+  "Moore|PAM": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798370106510
+  },
+  "Silva|PAR": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798370106510
   }
  }
 }
