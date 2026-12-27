@@ -1,0 +1,62 @@
+{
+ "acb": {
+  "id": 264,
+  "name": "Liga ACB",
+  "cat": "Spain",
+  "candidates": [
+   [
+    264,
+    "Liga ACB"
+   ]
+  ]
+ },
+ "lba": {
+  "id": 262,
+  "name": "Serie A",
+  "cat": "Italy",
+  "candidates": [
+   [
+    262,
+    "Serie A"
+   ]
+  ]
+ },
+ "bbl": {
+  "id": 227,
+  "name": "BBL",
+  "cat": "Germany",
+  "candidates": [
+   [
+    227,
+    "BBL"
+   ]
+  ]
+ },
+ "lnb": {
+  "id": 156,
+  "name": "LNB Elite",
+  "cat": "France",
+  "candidates": [
+   [
+    156,
+    "LNB Elite"
+   ],
+   [
+    405,
+    "Leaders Cup LNB"
+   ],
+   [
+    1189,
+    "LNB Elite 2"
+   ],
+   [
+    33153,
+    "Leaders Cup LNB Elite 2"
+   ],
+   [
+    39935,
+    "U21 Espoirs Elite"
+   ]
+  ]
+ }
+}
