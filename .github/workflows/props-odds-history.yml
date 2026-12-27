@@ -1,0 +1,28 @@
+# Props EuroLeague όλης της σεζόν με τιμή ανά ώρα (χειροκίνητα). Δεν μετρά στο μηνιαίο όριο του OddsPapi.
+name: Ιστορικό props EuroLeague ανά ώρα
+on:
+  workflow_dispatch:
+    inputs:
+      rounds: { description: 'Αγωνιστικές, π.χ. 1-19', default: '1-38' }
+permissions:
+  contents: write
+concurrency: { group: intl-odds-history, cancel-in-progress: false }
+jobs:
+  hist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/props-odds-history.mjs
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ROUNDS: ${{ inputs.rounds }}
+      - name: Αποθήκευση
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/odds/hist-props; git diff --cached --quiet && exit 0
+          git commit -q -m "Ιστορικό props ανά ώρα: ${{ inputs.rounds }}"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 8; done

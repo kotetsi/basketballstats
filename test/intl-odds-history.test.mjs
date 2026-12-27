@@ -16,3 +16,10 @@ test('feedAge: λεπτά από την τελευταία αλλαγή του b
   const p = createdAt => ({ price: 2, createdAt });
   assert.deepEqual(feedAge({ bookmakers: { x: { markets: { 1: { outcomes: { 1: { players: { 0: [p('2026-10-01T10:00:00Z'), p('2026-10-01T16:30:00Z')] } } } } } } } }, '2026-10-01T18:00:00Z').x, [null, null, null, null, 120, 300, 30]);
 });
+import { propLines } from '../scripts/props-odds-history.mjs';
+test('propLines: τιμές ανά ώρα, κλειστή τιμή = null', () => {
+  const e = (price, createdAt, active = true) => ({ price, createdAt, active, playerName: 'Nunn, Kendrick' });
+  const L = propLines({ bookmakers: { stoiximan: { markets: { 5: { outcomes: { 5: { players: { 77: [e(1.9, '2026-10-01T10:00:00Z'), e(1.8, '2026-10-01T16:00:00Z'), e(1.8, '2026-10-01T17:30:00Z', false)] } } } } } } } },
+    '2026-10-01T18:00:00Z', { 5: { name: 'Over Under Player Points (incl. overtime)', line: 14.5, outcomes: [{ id: '5', name: 'Over' }] } });
+  assert.deepEqual(L, [['stoiximan', 'Nunn, Kendrick', 'pts', 14.5, [null, null, 1.9, 1.9, 1.8, null], null]]);
+});
