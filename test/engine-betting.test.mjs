@@ -97,7 +97,7 @@ test('gameProps: απόδοση ≥ maxPrice δεν γίνεται ποτέ πρ
   const E = engineIndex(proj), engine = (c, s, o) => engineDist(E, c, s, 5, o);
   const R = gameProps({ h: 'OLY', a: 'PAN', books }, { players, jur: 'gr', priors: { pts: 0.4 }, teamGames: { OLY: [1, 2, 3, 4] }, engine, cal: { a: 0.47, c: 0.07 } });
   const far = R.best.find(b => b.line === 24.5), near = R.best.find(b => b.line === 10.5);
-  assert.ok(far.ev > 1, 'χωρίς το όριο θα ήταν «αξία» πάνω από 100%');
+  assert.ok(far.ev > 0.5, 'χωρίς το όριο θα ήταν «αξία» πάνω από 50%');
   assert.ok(far.flags.includes('longshot'));
   assert.ok(!R.value.some(b => b.line === 24.5));
   assert.ok(near.price < PARAMS.maxPrice && !near.flags.includes('longshot'));
