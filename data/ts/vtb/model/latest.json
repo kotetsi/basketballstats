@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T05:46:54+00:00",
+ "generated_at": "2026-12-27T05:36:10+00:00",
  "model": "intl-vtb-pts-2",
  "games": 719,
  "seasons": [
@@ -26,8 +26,8 @@
   "home": 3.018
  },
  "total": {
-  "mu": 82.801,
-  "home": 3.15
+  "mu": 82.8,
+  "home": 3.152
  },
  "sigma_margin": 13.91,
  "sigma_total": 16.86,
@@ -111,101 +111,101 @@
   "784": {
    "name": "CSKA Moscow",
    "games": 11,
-   "net": 15.0,
-   "m_off": 7.872,
-   "m_def": 7.129,
-   "t_off": 4.016,
-   "t_def": 3.524
+   "net": 14.98,
+   "m_off": 7.864,
+   "m_def": 7.12,
+   "t_off": 4.003,
+   "t_def": 3.512
   },
   "1637": {
    "name": "Unics Kazan",
    "games": 11,
-   "net": 11.3,
-   "m_off": 5.224,
-   "m_def": 6.073,
-   "t_off": 2.517,
-   "t_def": 2.952
+   "net": 11.28,
+   "m_off": 5.218,
+   "m_def": 6.066,
+   "t_off": 2.508,
+   "t_def": 2.942
   },
   "3629": {
    "name": "Lokomotiv Kuban Krasnodar",
    "games": 10,
-   "net": 8.27,
-   "m_off": 6.034,
-   "m_def": 2.234,
-   "t_off": 2.867,
-   "t_def": 1.072
+   "net": 8.26,
+   "m_off": 6.027,
+   "m_def": 2.23,
+   "t_off": 2.857,
+   "t_def": 1.068
   },
   "4270": {
    "name": "Avtodor Saratov",
    "games": 10,
-   "net": -11.46,
-   "m_off": -8.188,
-   "m_def": -3.268,
-   "t_off": -4.137,
-   "t_def": -1.907
+   "net": -11.45,
+   "m_off": -8.18,
+   "m_def": -3.266,
+   "t_off": -4.122,
+   "t_def": -1.902
   },
   "5704": {
    "name": "Enisey Krasnoyarsk",
    "games": 9,
    "net": -3.77,
-   "m_off": -2.314,
-   "m_def": -1.452,
-   "t_off": -1.328,
-   "t_def": -0.968
+   "m_off": -2.312,
+   "m_def": -1.453,
+   "t_off": -1.323,
+   "t_def": -0.966
   },
   "46726": {
    "name": "BC Samara",
    "games": 11,
-   "net": -17.56,
-   "m_off": -9.374,
-   "m_def": -8.188,
-   "t_off": -5.03,
-   "t_def": -4.369
+   "net": -17.55,
+   "m_off": -9.366,
+   "m_def": -8.182,
+   "t_off": -5.014,
+   "t_def": -4.356
   },
   "46728": {
    "name": "MBA Moscow",
    "games": 11,
    "net": -1.44,
-   "m_off": 0.938,
-   "m_def": -2.381,
-   "t_off": 0.324,
-   "t_def": -1.175
+   "m_off": 0.937,
+   "m_def": -2.379,
+   "t_off": 0.323,
+   "t_def": -1.171
   },
   "46730": {
    "name": "Parma Basket Perm",
    "games": 11,
-   "net": 2.35,
-   "m_off": 1.421,
-   "m_def": 0.926,
-   "t_off": 0.437,
-   "t_def": 0.31
+   "net": 2.34,
+   "m_off": 1.418,
+   "m_def": 0.924,
+   "t_off": 0.435,
+   "t_def": 0.309
   },
   "51469": {
    "name": "Zenith Saint-Petersburg",
    "games": 12,
-   "net": 9.24,
-   "m_off": 2.103,
-   "m_def": 7.136,
-   "t_off": 1.141,
-   "t_def": 3.633
+   "net": 9.23,
+   "m_off": 2.101,
+   "m_def": 7.128,
+   "t_off": 1.138,
+   "t_def": 3.621
   },
   "63501": {
    "name": "Uralmash Ekaterinburg",
    "games": 11,
    "net": 1.63,
-   "m_off": -0.006,
-   "m_def": 1.639,
+   "m_off": -0.007,
+   "m_def": 1.636,
    "t_off": -0.047,
-   "t_def": 0.758
+   "t_def": 0.755
   },
   "94158": {
    "name": "Dinamo Vladivostok",
    "games": 11,
    "net": -4.69,
-   "m_off": 4.207,
-   "m_def": -8.899,
-   "t_off": 0.366,
-   "t_def": -4.451
+   "m_off": 4.196,
+   "m_def": -8.888,
+   "t_off": 0.357,
+   "t_def": -4.439
   }
  },
  "upcoming": []
