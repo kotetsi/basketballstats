@@ -9,6 +9,6 @@ test('compact: άνοιγμα και τελευταία τιμή πριν το �
   const p = (price, createdAt) => ({ price, createdAt, active: true });
   const r = compact({ bookmakers: { pinnacle: { markets: { 111: { outcomes: { 111: { players: { 0: [p(1.5, '2026-10-01T18:30:00Z'), p(1.9, '2026-10-01T10:00:00Z'), p(1.8, '2026-10-01T17:00:00Z')] } } } }, 9: { outcomes: { 9: { players: { 0: [p(2, '2026-10-01T10:00:00Z')] } } } } } } } },
     '2026-10-01T18:00:00Z', { 111: { name: 'Winner (incl. overtime)' }, 9: { name: '1st Half Winner' } });
-  assert.deepEqual(r, { pinnacle: { 111: { 111: [1.9, 1.8, '2026-10-01T17:00:00Z', 1] } } });
+  assert.deepEqual(r, { pinnacle: { 111: { 111: [1.9, 1.8, '2026-10-01T17:00:00Z', 1, '2026-10-01T10:00:00Z', [null, null, null, null, 1.9, 1.9, 1.8]] } } });
   assert.equal(keepMarket({ name: '1st Quarter Handicap' }), false);
 });

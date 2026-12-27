@@ -2,7 +2,8 @@
 // Το /historical-odds ΔΕΝ μετράει στο μηνιαίο όριο (docs OddsPapi: «never use your request quota»), μόνο θέλει ≥5″ ανάμεσα στις κλήσεις
 // και να μην έχει εξαντληθεί το όριο. Στο όριο μετρούν μόνο: 1 κλήση /tournaments (μία φορά) και 1 /fixtures ανά λίγκα.
 //   LEAGUES=acb,lba,bbl,lnb  FROM=2026-09-01  BOOKS=pinnacle,stoiximan,superbet  MAX=600
-// Έξοδος: data/odds/hist-intl/<λίγκα>.json { tournament, books, games: [{ id, start, n1, n2, odds: { book: { market: { outcome: [open, close, ώρα close, active] } } } }] }
+// Έξοδος: data/odds/hist-intl/<λίγκα>.json { tournament, books, games: [{ id, start, n1, n2, odds: { book: { market: { outcome: [open, close, ώρα close, active, ώρα open, [τιμή στις SNAP ώρες πριν]] } } } }] }
+// Οι τιμές «στις Χ ώρες πριν» είναι ό,τι ίσχυε εκείνη τη στιγμή (null αν δεν υπήρχε ή ήταν κλειστή): έτσι δύο bookmakers συγκρίνονται την ίδια ώρα.
 // και data/odds/hist-intl/calls.json (πόσες κλήσεις μέτρησαν στο όριο, για το data/odds/status.json).
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -17,6 +18,7 @@ const tid = t => +(t.tournamentId ?? t.id), tname = t => t.tournamentName || t.n
 export const candidates = (list, lg) => list.filter(t => LEAGUES[lg].cat.test(tcat(t)) && LEAGUES[lg].name.test(tname(t))).sort((a, b) => BAD.test(tname(a)) - BAD.test(tname(b)));
 const FULL = /^(winner \(incl\. overtime\)|handicap|asian handicap|over.?under|total)/i, PART = /half|quarter|1st|2nd|3rd|4th|team|player|odd|even|\bp\d|\bq\d|\bh\d/i;
 export const keepMarket = m => !!m && FULL.test(m.name || '') && !PART.test(m.name || '');
+export const SNAP = [72, 48, 24, 12, 6, 3, 1];
 /** Καθαρή συνάρτηση: απάντηση historical-odds → { book: { market: { outcome: [open, close, ώρα close, active] } } } με τιμές πριν το τζάμπολ */
 export function compact(res, start, markets) {
   const out = {}, T = Date.parse(start);
@@ -27,7 +29,7 @@ export function compact(res, start, markets) {
       const E = (Array.isArray(pe) ? pe : [pe]).filter(e => e?.price > 1 && Date.parse(e.createdAt) <= T).sort((x, y) => Date.parse(x.createdAt) - Date.parse(y.createdAt));
       if (!E.length) continue;
       const z = E[E.length - 1];
-      ((out[bk] ||= {})[mid] ||= {})[oid] = [E[0].price, z.price, z.createdAt, z.active === false ? 0 : 1];
+      ((out[bk] ||= {})[mid] ||= {})[oid] = [E[0].price, z.price, z.createdAt, z.active === false ? 0 : 1, E[0].createdAt, SNAP.map(h => { const t = T - h * 36e5; let v = null; for (const e of E) { if (Date.parse(e.createdAt) > t) break; v = e.active === false ? null : e.price; } return v; })];
     }
   }
   return out;
@@ -66,10 +68,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   let n = 0;
   for (const lg of WANT) {
     if (stop || !T[lg]) { console.log(lg, 'χωρίς τουρνουά'); continue; }
-    const F = path.join(HD, `${lg}.json`), D = await readJ(F, { games: [] }), have = new Set(D.games.map(g => g.id));
-    let fx; try { fx = arr(await call('fixtures', { tournamentId: T[lg].id, from: FROM, to: new Date().toISOString().slice(0, 10), statusId: 2 })); } catch (e) { console.log(lg, e.message); continue; }
+    const F = path.join(HD, `${lg}.json`), D = await readJ(F, { games: [] }), have = new Set(D.games.filter(g => D.v === 2).map(g => g.id));
+    // αρχείο παλιάς μορφής (χωρίς τιμές ανά ώρα): ξανακατεβαίνουν οι ίδιοι αγώνες, χωρίς νέα κλήση /fixtures
+    const redo = D.v !== 2 && D.games.length ? D.games.map(g => ({ fixtureId: g.id, startTime: g.start, participant1Name: g.n1, participant2Name: g.n2 })) : null;
+    if (redo) D.games = [];
+    let fx; try { fx = redo || arr(await call('fixtures', { tournamentId: T[lg].id, from: FROM, to: new Date().toISOString().slice(0, 10), statusId: 2 })); } catch (e) { console.log(lg, e.message); continue; }
     console.log(lg, T[lg].name, 'τελειωμένοι αγώνες:', fx.length, fx[0] ? `${fx[0].participant1Name} - ${fx[0].participant2Name} ${fx[0].startTime}` : '');
-    const save = () => fs.writeFile(F, JSON.stringify({ league: lg, tournament: T[lg].id, books: BOOKS, games: D.games.sort((a, b) => a.start.localeCompare(b.start)) }));
+    const save = () => fs.writeFile(F, JSON.stringify({ v: 2, snap: SNAP, league: lg, tournament: T[lg].id, books: BOOKS, games: D.games.sort((a, b) => a.start.localeCompare(b.start)) }));
     let empty = 0;
     for (const f of fx) {
       const id = String(f.fixtureId ?? f.id); if (have.has(id)) continue;
