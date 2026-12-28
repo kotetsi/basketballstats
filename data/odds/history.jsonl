@@ -33300,3 +33300,11 @@
 {"provider":"theoddsapi","event":"E-20-IST-BAR","book":"toa_casumo","market":"total","sel":"under","line":171.5,"price":1.85,"t":"2026-12-28T06:23:39Z","seen":"2026-12-28T06:24:16.340Z"}
 {"provider":"theoddsapi","event":"E-20-VIR-MIL","book":"toa_williamhill","market":"total","sel":"over","line":172.5,"price":1.91,"t":"2026-12-28T06:23:45Z","seen":"2026-12-28T06:24:16.340Z"}
 {"provider":"theoddsapi","event":"E-20-VIR-MIL","book":"toa_williamhill","market":"total","sel":"under","line":172.5,"price":1.91,"t":"2026-12-28T06:23:45Z","seen":"2026-12-28T06:24:16.340Z"}
+{"provider":"superbetgr","event":"E-20-HTA-TEL","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.36,"t":"2026-12-28T09:42:23.584Z","seen":"2026-12-28T09:42:23.584Z"}
+{"provider":"superbetgr","event":"E-20-HTA-TEL","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":3.1,"t":"2026-12-28T09:42:23.584Z","seen":"2026-12-28T09:42:23.584Z"}
+{"provider":"superbetgr","event":"E-20-ULK-PAN","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.62,"t":"2026-12-28T09:42:23.584Z","seen":"2026-12-28T09:42:23.584Z"}
+{"provider":"superbetgr","event":"E-20-ULK-PAN","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.3,"t":"2026-12-28T09:42:23.584Z","seen":"2026-12-28T09:42:23.584Z"}
+{"provider":"superbetgr","event":"E-20-ASV-OLY","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":5.35,"t":"2026-12-28T09:42:23.584Z","seen":"2026-12-28T09:42:23.584Z"}
+{"provider":"superbetgr","event":"E-20-ASV-OLY","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.15,"t":"2026-12-28T09:42:23.584Z","seen":"2026-12-28T09:42:23.584Z"}
+{"provider":"superbetgr","event":"E-20-PRS-RED","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.83,"t":"2026-12-28T09:42:23.584Z","seen":"2026-12-28T09:42:23.584Z"}
+{"provider":"superbetgr","event":"E-20-PRS-RED","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2,"t":"2026-12-28T09:42:23.584Z","seen":"2026-12-28T09:42:23.584Z"}
