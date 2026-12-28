@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T00:44:44.138Z",
+ "generated": "2026-12-28T06:23:17.812Z",
  "note": "μόνο συγκεντρωτικές μετρήσεις, χωρίς γραμμές ή αποδόσεις",
  "leagues": [
   {
@@ -11,10 +11,10 @@
   },
   {
    "league": "Stoiximan GBL",
-   "games": 387,
-   "accuracy": 0.7519,
-   "brier": 0.1592,
-   "margin_mae": 9.6384
+   "games": 392,
+   "accuracy": 0.7474,
+   "brier": 0.1615,
+   "margin_mae": 9.6126
   },
   {
    "league": "NBA",
@@ -28,33 +28,33 @@
   {
    "league": "Stoiximan GBL",
    "stat": "pts",
-   "n": 6771,
-   "model_mae": 4.09,
-   "season_avg_mae": 4.13,
+   "n": 6905,
+   "model_mae": 4.085,
+   "season_avg_mae": 4.125,
    "gain": 0.0097
   },
   {
    "league": "Stoiximan GBL",
    "stat": "reb",
-   "n": 6771,
-   "model_mae": 1.686,
+   "n": 6905,
+   "model_mae": 1.684,
    "season_avg_mae": 1.71,
-   "gain": 0.014
+   "gain": 0.0152
   },
   {
    "league": "Stoiximan GBL",
    "stat": "ast",
-   "n": 6771,
+   "n": 6905,
    "model_mae": 1.154,
-   "season_avg_mae": 1.15,
-   "gain": -0.0035
+   "season_avg_mae": 1.151,
+   "gain": -0.0026
   },
   {
    "league": "Stoiximan GBL",
    "stat": "fg3",
-   "n": 6771,
-   "model_mae": 0.751,
-   "season_avg_mae": 0.741,
+   "n": 6905,
+   "model_mae": 0.75,
+   "season_avg_mae": 0.74,
    "gain": -0.0135
   },
   {
