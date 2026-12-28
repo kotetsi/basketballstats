@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T18:49:32.847Z",
+ "updated": "2026-12-28T14:47:21.217Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
@@ -576,6 +576,22 @@
    "sel": "1 -5.5",
    "odds": 1.8,
    "kind": "hc",
+   "s": "open"
+  },
+  {
+   "round": 20,
+   "game": "PRS-RED",
+   "sel": "Chris Jones πόντοι over 14.5",
+   "odds": 1.9,
+   "kind": "prop",
+   "s": "open"
+  },
+  {
+   "round": 20,
+   "game": "VIR-MIL",
+   "sel": "1",
+   "odds": 1.78,
+   "kind": "ml",
    "s": "open"
   }
  ]
