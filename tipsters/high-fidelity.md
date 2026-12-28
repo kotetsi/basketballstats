@@ -1658,3 +1658,28 @@ TR:
 **Jared Butler** 15. haftadan beri forma giymiyor ve **Chris Jones** **Kızılyıldız**'ın dış hattında onun rolünü üstlendi. Butler'sız **4** maçta **yaklaşık 26 dakika** oynuyor (önceden 19.6) ve **16, 25, 19, 17** sayı attı; yani **4'te 4** 14.5'in üstünde, ortalaması **19.3**.
 
 **Paris** maç başına **90.5** sayı yiyor, lig ortalamasının (87.1) üzerinde. Jones'un yeni rolündeki sayı temposuyla modelimiz onu **19 sayı civarında** görüyor.
+
+20 | VIR-MIL | 1 | 1.78
+Η **Αρμάνι** πηγαίνει στη Μπολόνια χωρίς δύο βασικούς: ο **Λεαντρο Μπολμάρο** πέρασε διάσειση στο ματς με την Παρί και είναι εκτός, και ο **Μάρκο Γκούντουριτς** λείπει με διάστρεμμα στον αστράγαλο από τη 16η αγωνιστική. Κανείς από τους δύο δεν ήταν στη δωδεκάδα στο 97-96 με τη Ρόμα στο ιταλικό πρωτάθλημα. Ο Μπολμάρο παίζει περίπου **25 λεπτά** και είναι ο παίκτης με τη μεγαλύτερη επίδραση στη διαφορά της Μιλάνο στο μοντέλο μας.
+
+Η **Βίρτους** έρχεται με **4 σερί νίκες** στην Ευρωλίγκα, με τελευταία το **113-105** επί της Ρεάλ στο γήπεδό της. Χωρίς τον Μπολμάρο, το μοντέλο μας βλέπει τη Βίρτους νικήτρια **κατά περίπου 4.5 πόντους** και της δίνει **περίπου 64%**, ενώ η απόδοση 1.78 αντιστοιχεί σε περίπου 56%.
+
+EN:
+**Milano** travel to Bologna without two key players: **Leandro Bolmaro** suffered a concussion against Paris and is out, and **Marko Guduric** has been missing with an ankle sprain since Round 16. Neither was in the 12-man roster for the 97-96 league win over Roma. Bolmaro plays about **25 minutes** and is the player with the biggest impact on Milano's margin in our model.
+
+**Virtus** come in on a **4-game winning streak** in the EuroLeague, the latest a **113-105** home win over Real Madrid. Without Bolmaro, our model sees Virtus winning **by about 4.5 points** and gives them **about 64%**, while odds of 1.78 imply about 56%.
+
+ES:
+El **Armani** viaja a Bolonia sin dos piezas clave: **Leandro Bolmaro** sufrió una conmoción ante el Paris y está de baja, y **Marko Guduric** falta por un esguince de tobillo desde la jornada 16. Ninguno de los dos estuvo en la convocatoria del 97-96 ante el Roma en la liga. Bolmaro juega **unos 25 minutos** y es el jugador con más impacto en la diferencia del Milán en nuestro modelo.
+
+La **Virtus** llega con **4 victorias seguidas** en la Euroliga, la última un **113-105** ante el Real Madrid en casa. Sin Bolmaro, nuestro modelo ve ganar a la Virtus **por unos 4,5 puntos** y le da **alrededor de un 64%**, mientras que la cuota 1,78 implica cerca del 56%.
+
+SR:
+**Armani** putuje u Bolonju bez dva ključna igrača: **Leandro Bolmaro** je doživeo potres mozga protiv Pariza i van je terena, a **Marko Gudurić** odsustvuje zbog uganuća skočnog zgloba od 16. kola. Nijedan od njih nije bio u sastavu u pobedi 97-96 nad Romom u prvenstvu. Bolmaro igra **oko 25 minuta** i igrač je sa najvećim uticajem na razliku Milana u našem modelu.
+
+**Virtus** dolazi sa **4 uzastopne pobede** u Evroligi, poslednjom **113-105** nad Real Madridom kod kuće. Bez Bolmara, naš model vidi pobedu Virtusa **sa oko 4,5 poena** i daje mu **oko 64%**, dok kvota 1,78 odgovara verovatnoći od oko 56%.
+
+TR:
+**Milano**, Bologna'ya iki önemli oyuncusu olmadan gidiyor: **Leandro Bolmaro** Paris maçında beyin sarsıntısı geçirdi ve forma giyemeyecek, **Marko Guduric** ise ayak bileği burkulması nedeniyle 16. haftadan beri yok. İkisi de ligde Roma'yı 97-96 yendikleri maçın kadrosunda değildi. Bolmaro yaklaşık **25 dakika** oynuyor ve modelimizde Milano'nun skor farkına en çok etki eden oyuncu.
+
+**Virtus**, EuroLeague'de **4 maçlık galibiyet serisiyle** geliyor; sonuncusu evinde Real Madrid'e karşı **113-105**. Bolmaro olmadan modelimiz Virtus'un **yaklaşık 4.5 sayı farkla** kazanmasını bekliyor ve ona **yaklaşık %64** veriyor; 1.78 oranı ise yaklaşık %56'ya karşılık geliyor.
