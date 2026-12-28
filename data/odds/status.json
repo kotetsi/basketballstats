@@ -1,7 +1,7 @@
 {
  "oddspapi": {
   "month": "2026-12",
-  "calls": 205,
+  "calls": 210,
   "fixtures": [
    {
     "id": "id1100013873263318",
@@ -65,26 +65,95 @@
    }
   ],
   "fixturesDay": "2026-12-28",
-  "done": {},
-  "props": {},
-  "propDone": {},
-  "propAttempts": {}
+  "done": {
+   "id1100013873263318": [
+    "mid"
+   ],
+   "id1100013873263320": [
+    "mid"
+   ],
+   "id1100013873263322": [
+    "mid"
+   ],
+   "id1100013873263324": [
+    "mid"
+   ],
+   "id1100013873263326": [
+    "mid"
+   ]
+  },
+  "props": {
+   "id1100013873263318": 8551,
+   "id1100013873263320": 5172,
+   "id1100013873263322": 5444,
+   "id1100013873263324": 5850,
+   "id1100013873263326": 6383
+  },
+  "propDone": {
+   "id1100013873263318": [
+    "mid"
+   ],
+   "id1100013873263320": [
+    "mid"
+   ],
+   "id1100013873263322": [
+    "mid"
+   ],
+   "id1100013873263324": [
+    "mid"
+   ],
+   "id1100013873263326": [
+    "mid"
+   ]
+  },
+  "propAttempts": {
+   "id1100013873263318": {
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-28T21:22:30.387Z"
+    }
+   },
+   "id1100013873263320": {
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-28T21:22:30.387Z"
+    }
+   },
+   "id1100013873263322": {
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-28T21:22:30.387Z"
+    }
+   },
+   "id1100013873263324": {
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-28T21:22:30.387Z"
+    }
+   },
+   "id1100013873263326": {
+    "mid": {
+     "count": 1,
+     "lastAttempt": "2026-12-28T21:22:30.387Z"
+    }
+   }
+  }
  },
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-28T16:35:59.867Z",
- "lastSuccess": "2026-12-28T16:35:59.867Z",
- "events": 0,
- "matched": 0,
- "added": 0,
+ "lastCall": "2026-12-28T21:22:35.836Z",
+ "lastSuccess": "2026-12-28T21:22:35.836Z",
+ "events": 5,
+ "matched": 5,
+ "added": 9600,
  "quota": {
-  "used": 205,
+  "used": 210,
   "cap": 240,
   "month": "2026-12"
  },
- "lastChange": "2026-12-23T16:32:44.509Z",
- "propAdded": 0,
+ "lastChange": "2026-12-28T21:22:35.836Z",
+ "propAdded": 8646,
  "playerNames": {
   "607374": "Faried, Kenneth",
   "607378": "Papanikolaou, Kostas",
@@ -335,26 +404,26 @@
  "providers": {
   "theoddsapi": {
    "provider": "theoddsapi",
-   "lastCall": "2026-12-28T06:24:16.340Z",
-   "lastSuccess": "2026-12-28T06:24:16.340Z",
+   "lastCall": "2026-12-28T21:22:36.697Z",
+   "lastSuccess": "2026-12-28T21:22:36.697Z",
    "events": 10,
    "matched": 10,
-   "added": 48,
+   "added": 218,
    "propAdded": 0,
    "quota": {
-    "remaining": "179",
-    "used": "321"
+    "remaining": "170",
+    "used": "330"
    },
    "error": null,
-   "lastChange": "2026-12-28T06:24:16.340Z"
+   "lastChange": "2026-12-28T21:22:36.697Z"
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-28T16:36:00.836Z",
-   "checked": "2026-12-28T15:00:00.000Z",
+   "lastRun": "2026-12-28T21:22:37.350Z",
+   "checked": "2026-12-28T18:00:00.000Z",
    "games": 10,
    "unmatched": 552,
-   "added": 20,
+   "added": 12,
    "error": null
   }
  }
