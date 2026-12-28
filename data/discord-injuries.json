@@ -1,10 +1,5 @@
 {
  "posted": [
-  "2026-11-30|Montero|OLY|2027-03",
-  "2026-10-20|Fournier|OLY|2026-11-10",
-  "2026-11-18|Lundberg|TEL|2027-02",
-  "2026-11-17|Dozier|IST|+",
-  "2026-10-29|Smith Jr|MAD|-",
   "2026-10-30|Reuvers|PAM|-",
   "2026-10-30|Jantunen|MAD|2027-01",
   "2026-11-02|Campazzo|MAD|-",
@@ -491,7 +486,20 @@
   "2026-12-26|Birsen|BES|+",
   "2026-12-26|Ugurlu|BES|+",
   "2026-12-27|Loyd|IST|!-",
-  "2026-12-28|Hayes-Davis|PAN|-"
+  "2026-12-28|Hayes-Davis|PAN|-",
+  "2026-12-27|Moore|PAM|+",
+  "2026-12-27|Nkamhoua|BAR|+",
+  "2026-12-28|Alston Jr.|VIR|?-",
+  "2026-12-27|Kalaitzakis|PAN|-",
+  "2026-12-28|Walker IV|BES|?-",
+  "2026-12-27|Baldwin|TEL|2027-02",
+  "2026-12-26|Lee|ZAL|+",
+  "2026-12-28|Birsen|BES|-",
+  "2026-12-27|Smith Jr|MAD|+",
+  "2026-12-26|Santos|BAS|2027-01",
+  "2026-12-27|Hollatz|MUN|+",
+  "2026-12-27|Madar|TEL|?-",
+  "2026-12-27|Okeke|MAD|?-"
  ],
  "last": {
   "Montero|OLY": {
@@ -515,9 +523,9 @@
    "ts": 1796247905981
   },
   "Smith Jr|MAD": {
-   "kind": "other",
-   "ret": "!-",
-   "ts": 1798111365436
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798456458204
   },
   "Reuvers|PAM": {
    "kind": "out",
@@ -620,9 +628,9 @@
    "ts": 1796633939894
   },
   "Santos|BAS": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797938248426
+   "kind": "out",
+   "ret": "2027-01",
+   "ts": 1798456458204
   },
   "Dorsey|OLY": {
    "kind": "other",
@@ -750,9 +758,9 @@
    "ts": 1798111365436
   },
   "Hollatz|MUN": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797938248426
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798456458204
   },
   "Wiley|MUN": {
    "kind": "back",
@@ -905,9 +913,9 @@
    "ts": 1797419787207
   },
   "Kalaitzakis|PAN": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1798287533646
+   "kind": "out",
+   "ret": "-",
+   "ts": 1798456458204
   },
   "Pons|ASV": {
    "kind": "out",
@@ -965,9 +973,9 @@
    "ts": 1796468859482
   },
   "Birsen|BES": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1798370807684
+   "kind": "out",
+   "ret": "-",
+   "ts": 1798456458204
   },
   "Mills|ASV": {
    "kind": "back",
@@ -1075,9 +1083,9 @@
    "ts": 1797938248426
   },
   "Walker IV|BES": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797592253888
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798456458204
   },
   "Butkevicius|ZAL": {
    "kind": "out",
@@ -1115,9 +1123,9 @@
    "ts": 1797419787207
   },
   "Lee|ZAL": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797419787207
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798456458204
   },
   "Perrin|BAS": {
    "kind": "out",
@@ -1191,7 +1199,7 @@
   },
   "Baldwin|TEL": {
    "kind": "out",
-   "ret": "-",
+   "ret": "2027-02",
    "ts": 1798370807684
   },
   "Dotson|BES": {
@@ -1230,9 +1238,9 @@
    "ts": 1798024635519
   },
   "Alston Jr.|VIR": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797938248426
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798456458204
   },
   "Washington|MUN": {
    "kind": "back",
@@ -1260,14 +1268,14 @@
    "ts": 1798111365436
   },
   "Nkamhoua|BAR": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1798111365436
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798456458204
   },
   "Moore|PAM": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1798370807684
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798456458204
   },
   "Silva|PAR": {
    "kind": "doubt",
@@ -1278,6 +1286,11 @@
    "kind": "other",
    "ret": "!-",
    "ts": 1798418869061
+  },
+  "Okeke|MAD": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798456458204
   }
  }
 }
