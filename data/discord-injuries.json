@@ -490,7 +490,8 @@
   "2026-12-26|Rhoden|PRS|+",
   "2026-12-26|Birsen|BES|+",
   "2026-12-26|Ugurlu|BES|+",
-  "2026-12-27|Loyd|IST|!-"
+  "2026-12-27|Loyd|IST|!-",
+  "2026-12-28|Hayes-Davis|PAN|-"
  ],
  "last": {
   "Montero|OLY": {
@@ -1169,9 +1170,9 @@
    "ts": 1797592253888
   },
   "Hayes-Davis|PAN": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1798287533646
+   "kind": "out",
+   "ret": "-",
+   "ts": 1798455858232
   },
   "Baldwin|RED": {
    "kind": "back",
