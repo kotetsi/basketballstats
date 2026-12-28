@@ -489,7 +489,8 @@
   "2026-12-27|Baldwin|TEL|-",
   "2026-12-26|Rhoden|PRS|+",
   "2026-12-26|Birsen|BES|+",
-  "2026-12-26|Ugurlu|BES|+"
+  "2026-12-26|Ugurlu|BES|+",
+  "2026-12-27|Loyd|IST|!-"
  ],
  "last": {
   "Montero|OLY": {
@@ -1271,6 +1272,11 @@
    "kind": "doubt",
    "ret": "?-",
    "ts": 1798370807684
+  },
+  "Loyd|IST": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1798418869061
   }
  }
 }
