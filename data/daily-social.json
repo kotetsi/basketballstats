@@ -1,7 +1,5 @@
 {
  "posted": [
-  "stat:2026-12-03:yt",
-  "shots:2026-12-03:fb",
   "shots:2026-12-03:ig",
   "shots:2026-12-03:yt",
   "result:/tipsters/high-fidelity/15-mun-prs-28/:fb",
@@ -599,6 +597,8 @@
   "dp:profile-ZAL-r20@2026-12-27:fb",
   "dp:profile-ZAL-r20@2026-12-27:ig",
   "gbl:profile-0041ADCB-r12@2026-12-28:fb",
-  "gbl:profile-0041ADCB-r12@2026-12-28:ig"
+  "gbl:profile-0041ADCB-r12@2026-12-28:ig",
+  "dp:profile-DUB-r20@2026-12-28:fb",
+  "dp:profile-DUB-r20@2026-12-28:ig"
  ]
 }
