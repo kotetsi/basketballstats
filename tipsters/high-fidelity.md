@@ -1633,3 +1633,28 @@ TR:
 **Maccabi** deplasmanda çok zorlanıyor: bu sezon dış sahada **2-8** ve ortalama **11.9** sayı farkla kaybediyor. Son altı deplasman maçının beşini kaybetti, hepsini 12 sayıdan fazla farkla.
 
 **Hapoel** iç sahada ortalama **+8.6** fark yakalıyor ve **10 iç saha maçının 5'ini** 6 sayı veya daha fazla farkla kazandı. İlk maçı Maccabi kendi sahasında 80-73 kazandı, ama bu derbi Hapoel'in salonunda oynanıyor. Modelimiz Hapoel'in **yaklaşık 9 sayı farkla** kazanmasını bekliyor ve piyasa da aynı yöne gidiyor: çizgi −6'dan −6.5'e çıktı.
+
+20 | PRS-RED | Chris Jones πόντοι over 14.5 | 1.90
+Ο **Τζάρεντ Μπάτλερ** δεν έχει αγωνιστεί από τη 15η αγωνιστική, και ο **Κρις Τζόουνς** πήρε τον ρόλο του στην περιφέρεια του **Ερυθρού Αστέρα**. Στα **4** ματς χωρίς τον Μπάτλερ παίζει **περίπου 26 λεπτά** (από 19.6 πριν) και έχει **16, 25, 19, 17** πόντους, δηλαδή **4 στα 4** πάνω από τα 14.5, με μέσο όρο **19.3**.
+
+Η **Παρί** δέχεται **90.5** πόντους ανά αγώνα, πάνω από τον μέσο όρο της λίγκας (87.1). Με τον ρυθμό που σκοράρει ο Τζόουνς στον νέο του ρόλο, το μοντέλο μας τον βλέπει **γύρω στους 19** πόντους.
+
+EN:
+**Jared Butler** has not played since Round 15, and **Chris Jones** has taken over his role in the **Crvena Zvezda** backcourt. In the **4** games without Butler he has played **about 26 minutes** (up from 19.6 before) and scored **16, 25, 19, 17**, so **4 out of 4** over 14.5, at an average of **19.3**.
+
+**Paris** allow **90.5** points per game, above the league average of 87.1. At the rate Jones has been scoring in his new role, our model sees him at **around 19** points.
+
+ES:
+**Jared Butler** no juega desde la jornada 15, y **Chris Jones** ha asumido su papel en el perímetro del **Estrella Roja**. En los **4** partidos sin Butler juega **unos 26 minutos** (antes 19,6) y ha anotado **16, 25, 19, 17**, es decir, **4 de 4** por encima de 14,5, con un promedio de **19,3**.
+
+El **Paris** recibe **90,5** puntos por partido, por encima de la media de la liga (87,1). Al ritmo de anotación de Jones en su nuevo papel, nuestro modelo lo ve **en torno a 19** puntos.
+
+SR:
+**Džared Batler** nije igrao od 15. kola, a **Kris Džons** je preuzeo njegovu ulogu na spoljnim pozicijama **Crvene zvezde**. U **4** utakmice bez Batlera igra **oko 26 minuta** (ranije 19,6) i postigao je **16, 25, 19, 17** poena, dakle **4 od 4** preko 14,5, uz prosek od **19,3**.
+
+**Pariz** prima **90,5** poena po utakmici, više od proseka lige (87,1). Po ritmu kojim Džons postiže poene u novoj ulozi, naš model ga vidi na **oko 19** poena.
+
+TR:
+**Jared Butler** 15. haftadan beri forma giymiyor ve **Chris Jones** **Kızılyıldız**'ın dış hattında onun rolünü üstlendi. Butler'sız **4** maçta **yaklaşık 26 dakika** oynuyor (önceden 19.6) ve **16, 25, 19, 17** sayı attı; yani **4'te 4** 14.5'in üstünde, ortalaması **19.3**.
+
+**Paris** maç başına **90.5** sayı yiyor, lig ortalamasının (87.1) üzerinde. Jones'un yeni rolündeki sayı temposuyla modelimiz onu **19 sayı civarında** görüyor.
