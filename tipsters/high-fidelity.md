@@ -1683,3 +1683,28 @@ TR:
 **Milano**, Bologna'ya iki önemli oyuncusu olmadan gidiyor: **Leandro Bolmaro** Paris maçında beyin sarsıntısı geçirdi ve forma giyemeyecek, **Marko Guduric** ise ayak bileği burkulması nedeniyle 16. haftadan beri yok. İkisi de ligde Roma'yı 97-96 yendikleri maçın kadrosunda değildi. Bolmaro yaklaşık **25 dakika** oynuyor ve modelimizde Milano'nun skor farkına en çok etki eden oyuncu.
 
 **Virtus**, EuroLeague'de **4 maçlık galibiyet serisiyle** geliyor; sonuncusu evinde Real Madrid'e karşı **113-105**. Bolmaro olmadan modelimiz Virtus'un **yaklaşık 4.5 sayı farkla** kazanmasını bekliyor ve ona **yaklaşık %64** veriyor; 1.78 oranı ise yaklaşık %56'ya karşılık geliyor.
+
+20 | MUN-BES | Jokubaitis πόντοι under 9.5 | 1.75
+Ο **Ρόκας Γιοκουμπάιτις** παίζει σταθερά γύρω στα **19 λεπτά** στην Ευρωλίγκα και φέτος έχει μέσο όρο **7.6** πόντους. Σε **13 από τα 18** ματς έμεινε κάτω από 9.5, και στα τελευταία 5 είχε **9, 7, 11, 0, 8**.
+
+Στη **Μπάγερν** ο ρόλος του είναι περισσότερο δημιουργικός: στην ήττα 93-91 στο Χάγκεν για την Bundesliga είχε **7 πόντους και 7 ασίστ**. Ο ρόλος του δεν αλλάζει, γιατί η απουσία του **Μποσάμπ** κρατάει από τις αρχές Δεκεμβρίου και ο **Χόλατς** επέστρεψε. Το μοντέλο μας τον βλέπει **γύρω στους 7.5** πόντους.
+
+EN:
+**Rokas Jokubaitis** has been playing a steady **19 minutes or so** in the EuroLeague and averages **7.6** points this season. He has stayed under 9.5 in **13 of 18** games, and his last five read **9, 7, 11, 0, 8**.
+
+At **Bayern** his role is more about playmaking: in the 93-91 Bundesliga loss in Hagen he had **7 points and 7 assists**. His role is not changing, as **Beauchamp** has been out since early December and **Hollatz** is back. Our model sees him at **around 7.5** points.
+
+ES:
+**Rokas Jokubaitis** juega de forma estable **unos 19 minutos** en la Euroliga y promedia **7,6** puntos esta temporada. Se ha quedado por debajo de 9,5 en **13 de 18** partidos, y en los últimos cinco firmó **9, 7, 11, 0, 8**.
+
+En el **Bayern** su papel es más de generador: en la derrota 93-91 en Hagen en la Bundesliga sumó **7 puntos y 7 asistencias**. Su rol no cambia, ya que **Beauchamp** está de baja desde principios de diciembre y **Hollatz** ha vuelto. Nuestro modelo lo sitúa **en torno a 7,5** puntos.
+
+SR:
+**Rokas Jokubaitis** u Evroligi stabilno igra **oko 19 minuta** i ove sezone ima prosek od **7,6** poena. Ispod 9,5 je ostao u **13 od 18** utakmica, a u poslednjih pet je imao **9, 7, 11, 0, 8**.
+
+U **Bajernu** mu je uloga više organizatorska: u porazu 93-91 u Hagenu u Bundesligi imao je **7 poena i 7 asistencija**. Uloga mu se ne menja, jer **Bošan** odsustvuje od početka decembra, a **Holac** se vratio. Naš model ga vidi na **oko 7,5** poena.
+
+TR:
+**Rokas Jokubaitis** EuroLeague'de istikrarlı şekilde **19 dakika civarında** oynuyor ve bu sezon **7.6** sayı ortalaması var. **18 maçın 13'ünde** 9.5'in altında kaldı; son beş maçında **9, 7, 11, 0, 8** sayı attı.
+
+**Bayern**'deki rolü daha çok oyun kurmaya dönük: Bundesliga'da Hagen deplasmanında 93-91 kaybedilen maçta **7 sayı ve 7 asist** yaptı. **Beauchamp** aralık başından beri yok ve **Hollatz** geri döndü, bu yüzden rolü değişmiyor. Modelimiz onu **7.5 sayı civarında** görüyor.
