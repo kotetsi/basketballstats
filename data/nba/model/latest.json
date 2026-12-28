@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-28T02:09:27+00:00",
+ "generated_at": "2026-12-28T14:45:00+00:00",
  "model": "mp-1.4",
- "lineups_at": "2026-12-28T02:09:07.722Z",
+ "lineups_at": "2026-12-28T14:44:40.765Z",
  "games_with_box": 1772,
  "games_played": 1792,
  "elo": {
@@ -12,397 +12,6 @@
   "home_accuracy": 0.5
  },
  "predictions": [
-  {
-   "id": "401910195",
-   "date": "2026-12-27T20:30Z",
-   "home": {
-    "id": "10",
-    "abbr": "HOU",
-    "name": "Houston Rockets",
-    "score": 0
-   },
-   "away": {
-    "id": "25",
-    "abbr": "OKC",
-    "name": "Oklahoma City Thunder",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.7265,
-   "margin": 6.7,
-   "total": 218.9,
-   "elo_p": 0.7609,
-   "out": [
-    "Ajay Mitchell",
-    "Chet Holmgren",
-    "Thomas Sorber",
-    "Cason Wallace",
-    "Jalen Williams"
-   ],
-   "h_absent": 0.0,
-   "a_absent": 0.0
-  },
-  {
-   "id": "401910196",
-   "date": "2026-12-27T23:00Z",
-   "home": {
-    "id": "5",
-    "abbr": "CLE",
-    "name": "Cleveland Cavaliers",
-    "score": 0
-   },
-   "away": {
-    "id": "27",
-    "abbr": "WSH",
-    "name": "Washington Wizards",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.7435,
-   "margin": 7.6,
-   "total": 227.1,
-   "elo_p": 0.767,
-   "out": [
-    "Justin Champagnie",
-    "Kyshawn George",
-    "Tristan Vukcevic",
-    "Jamir Watkins",
-    "Nae'Qwan Tomlin",
-    "Jaylon Tyson"
-   ],
-   "h_absent": 0.0,
-   "a_absent": 0.1
-  },
-  {
-   "id": "401910197",
-   "date": "2026-12-27T23:00Z",
-   "home": {
-    "id": "14",
-    "abbr": "MIA",
-    "name": "Miami Heat",
-    "score": 0
-   },
-   "away": {
-    "id": "30",
-    "abbr": "CHA",
-    "name": "Charlotte Hornets",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.6589,
-   "margin": 6.1,
-   "total": 219.1,
-   "elo_p": 0.6522,
-   "out": [
-    "Moussa Diabate",
-    "Kon Knueppel",
-    "Naz Reid",
-    "Coby White"
-   ],
-   "h_absent": 0.0,
-   "a_absent": 0.231
-  },
-  {
-   "id": "401910198",
-   "date": "2026-12-27T23:00Z",
-   "home": {
-    "id": "18",
-    "abbr": "NY",
-    "name": "New York Knicks",
-    "score": 0
-   },
-   "away": {
-    "id": "17",
-    "abbr": "BKN",
-    "name": "Brooklyn Nets",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.716,
-   "margin": 7.1,
-   "total": 211.3,
-   "elo_p": 0.7339,
-   "out": [
-    "Nolan Traore",
-    "Mohamed Diawara",
-    "Miles McBride"
-   ],
-   "h_absent": 0.0,
-   "a_absent": 0.0
-  },
-  {
-   "id": "401910199",
-   "date": "2026-12-27T23:00Z",
-   "home": {
-    "id": "19",
-    "abbr": "ORL",
-    "name": "Orlando Magic",
-    "score": 0
-   },
-   "away": {
-    "id": "15",
-    "abbr": "MIL",
-    "name": "Milwaukee Bucks",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.879,
-   "margin": 14.9,
-   "total": 220.6,
-   "elo_p": 0.8821,
-   "out": [
-    "Ousmane Dieng",
-    "Jaime Jaquez",
-    "Kyle Kuzma",
-    "Myles Turner",
-    "Goga Bitadze",
-    "Paolo Banchero",
-    "Jonathan Isaac",
-    "Izaiyah Nelson",
-    "Noah Penda",
-    "Jase Richardson",
-    "Franz Wagner"
-   ],
-   "h_absent": 0.017,
-   "a_absent": 0.182
-  },
-  {
-   "id": "401910200",
-   "date": "2026-12-27T23:00Z",
-   "home": {
-    "id": "23",
-    "abbr": "SAC",
-    "name": "Sacramento Kings",
-    "score": 0
-   },
-   "away": {
-    "id": "26",
-    "abbr": "UTAH",
-    "name": "Utah Jazz",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.4345,
-   "margin": -0.9,
-   "total": 232.1,
-   "elo_p": 0.4336,
-   "out": [
-    "Josh Green",
-    "Jusuf Nurkic",
-    "Darryn Peterson",
-    "Ben Simmons",
-    "Leaky Black",
-    "Keegan Murray"
-   ],
-   "h_absent": 0.037,
-   "a_absent": 0.051
-  },
-  {
-   "id": "401910201",
-   "date": "2026-12-28T00:00Z",
-   "home": {
-    "id": "8",
-    "abbr": "DET",
-    "name": "Detroit Pistons",
-    "score": 0
-   },
-   "away": {
-    "id": "22",
-    "abbr": "POR",
-    "name": "Portland Trail Blazers",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.6474,
-   "margin": 2.1,
-   "total": 218.0,
-   "elo_p": 0.711,
-   "out": [
-    "Vit Krejci",
-    "Damian Lillard",
-    "Shaedon Sharpe",
-    "Robert Williams",
-    "John Collins",
-    "Cade Cunningham",
-    "Jalen Duren",
-    "Taurean Prince",
-    "Tolu Smith"
-   ],
-   "h_absent": 0.122,
-   "a_absent": 0.06
-  },
-  {
-   "id": "401910202",
-   "date": "2026-12-28T00:00Z",
-   "home": {
-    "id": "24",
-    "abbr": "SA",
-    "name": "San Antonio Spurs",
-    "score": 0
-   },
-   "away": {
-    "id": "1",
-    "abbr": "ATL",
-    "name": "Atlanta Hawks",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.7308,
-   "margin": 4.6,
-   "total": 215.0,
-   "elo_p": 0.8113,
-   "out": [
-    "Henri Veesaar",
-    "Mouhamed Gueye",
-    "Jalen Johnson",
-    "Corey Kispert",
-    "CJ McCollum",
-    "Asa Newell",
-    "Aaron Wiggins",
-    "De'Aaron Fox",
-    "Keldon Johnson",
-    "Jordan McLaughlin",
-    "Jayden Quaintance",
-    "Victor Wembanyama"
-   ],
-   "h_absent": 0.121,
-   "a_absent": 0.094
-  },
-  {
-   "id": "401910203",
-   "date": "2026-12-28T01:00Z",
-   "home": {
-    "id": "7",
-    "abbr": "DEN",
-    "name": "Denver Nuggets",
-    "score": 0
-   },
-   "away": {
-    "id": "11",
-    "abbr": "IND",
-    "name": "Indiana Pacers",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.6491,
-   "margin": 4.6,
-   "total": 226.1,
-   "elo_p": 0.6472,
-   "out": [
-    "Johnny Furphy",
-    "Tyrese Haliburton",
-    "Quenton Jackson",
-    "Aaron Nesmith",
-    "Ben Sheppard",
-    "Pascal Siakam",
-    "Trevon Brazile",
-    "DeMar DeRozan",
-    "Rui Hachimura",
-    "Spencer Jones"
-   ],
-   "h_absent": 0.133,
-   "a_absent": 0.305
-  },
-  {
-   "id": "401910204",
-   "date": "2026-12-28T01:30Z",
-   "home": {
-    "id": "9",
-    "abbr": "GS",
-    "name": "Golden State Warriors",
-    "score": 0
-   },
-   "away": {
-    "id": "16",
-    "abbr": "MIN",
-    "name": "Minnesota Timberwolves",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.374,
-   "margin": -0.9,
-   "total": 225.9,
-   "elo_p": 0.3056,
-   "out": [
-    "Joan Beringer",
-    "Jaylen Clark",
-    "Donte DiVincenzo",
-    "Anthony Edwards",
-    "Bones Hyland",
-    "Terrence Shannon",
-    "Jimmy Butler",
-    "De'Anthony Melton",
-    "Moses Moody",
-    "Kristaps Porzingis"
-   ],
-   "h_absent": 0.0,
-   "a_absent": 0.158
-  },
-  {
-   "id": "401910205",
-   "date": "2026-12-28T02:00Z",
-   "home": {
-    "id": "12",
-    "abbr": "LAC",
-    "name": "LA Clippers",
-    "score": 0
-   },
-   "away": {
-    "id": "20",
-    "abbr": "PHI",
-    "name": "Philadelphia 76ers",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.2745,
-   "margin": -6.7,
-   "total": 221.5,
-   "elo_p": 0.2676,
-   "out": [
-    "Ariel Hukporti",
-    "LeBron James",
-    "Bradley Beal",
-    "Darius Garland",
-    "Brandon Ingram",
-    "Isaiah Jackson",
-    "Jordan Miller",
-    "Baba Miller"
-   ],
-   "h_absent": 0.246,
-   "a_absent": 0.092
-  },
-  {
-   "id": "401910206",
-   "date": "2026-12-28T02:00Z",
-   "home": {
-    "id": "13",
-    "abbr": "LAL",
-    "name": "Los Angeles Lakers",
-    "score": 0
-   },
-   "away": {
-    "id": "29",
-    "abbr": "MEM",
-    "name": "Memphis Grizzlies",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.6004,
-   "margin": -0.1,
-   "total": 222.1,
-   "elo_p": 0.6893,
-   "out": [
-    "GG Jackson",
-    "Ty Jerome",
-    "Karim Lopez",
-    "Kris Murray",
-    "Quinten Post",
-    "Cameron Carr",
-    "Luka Doncic"
-   ],
-   "h_absent": 0.107,
-   "a_absent": 0.103
-  },
   {
    "id": "401910207",
    "date": "2026-12-29T00:30Z",
@@ -423,7 +32,11 @@
    "margin": 6.0,
    "total": 224.1,
    "elo_p": 0.779,
-   "out": [],
+   "out": [
+    "Scottie Barnes",
+    "Trayce Jackson-Davis",
+    "Kawhi Leonard"
+   ],
    "h_absent": 0.0,
    "a_absent": 0.0
   },
@@ -447,7 +60,10 @@
    "margin": 14.9,
    "total": 221.0,
    "elo_p": 0.8852,
-   "out": [],
+   "out": [
+    "Nae'Qwan Tomlin",
+    "Jaylon Tyson"
+   ],
    "h_absent": 0.0,
    "a_absent": 0.0
   },
@@ -467,13 +83,24 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.6533,
-   "margin": 3.0,
-   "total": 221.4,
+   "p_home": 0.6859,
+   "margin": 5.7,
+   "total": 221.8,
    "elo_p": 0.7148,
-   "out": [],
+   "out": [
+    "Jimmy Butler",
+    "Stephen Curry",
+    "Draymond Green",
+    "Al Horford",
+    "De'Anthony Melton",
+    "Moses Moody",
+    "Kristaps Porzingis",
+    "Dillon Brooks",
+    "Koa Peat",
+    "Mark Williams"
+   ],
    "h_absent": 0.0,
-   "a_absent": 0.0
+   "a_absent": 0.207
   },
   {
    "id": "401910210",
@@ -491,13 +118,25 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.5796,
-   "margin": 2.1,
-   "total": 225.1,
+   "p_home": 0.5844,
+   "margin": 2.3,
+   "total": 225.0,
    "elo_p": 0.5794,
-   "out": [],
-   "h_absent": 0.0,
-   "a_absent": 0.0
+   "out": [
+    "Jonathan Kuminga",
+    "Joan Beringer",
+    "Jaylen Clark",
+    "Donte DiVincenzo",
+    "Anthony Edwards",
+    "Bones Hyland",
+    "Terrence Shannon",
+    "Trevon Brazile",
+    "DeMar DeRozan",
+    "Rui Hachimura",
+    "Spencer Jones"
+   ],
+   "h_absent": 0.133,
+   "a_absent": 0.25
   },
   {
    "id": "401910211",
