@@ -84,7 +84,7 @@
   },
   "props": {
    "id1100013873263318": 8551,
-   "id1100013873263320": 5172,
+   "id1100013873263320": 5167,
    "id1100013873263322": 5444,
    "id1100013873263324": 5850,
    "id1100013873263326": 6383
@@ -110,31 +110,31 @@
    "id1100013873263318": {
     "mid": {
      "count": 1,
-     "lastAttempt": "2026-12-28T21:22:30.387Z"
+     "lastAttempt": "2026-12-28T21:32:30.657Z"
     }
    },
    "id1100013873263320": {
     "mid": {
      "count": 1,
-     "lastAttempt": "2026-12-28T21:22:30.387Z"
+     "lastAttempt": "2026-12-28T21:32:30.657Z"
     }
    },
    "id1100013873263322": {
     "mid": {
      "count": 1,
-     "lastAttempt": "2026-12-28T21:22:30.387Z"
+     "lastAttempt": "2026-12-28T21:32:30.657Z"
     }
    },
    "id1100013873263324": {
     "mid": {
      "count": 1,
-     "lastAttempt": "2026-12-28T21:22:30.387Z"
+     "lastAttempt": "2026-12-28T21:32:30.657Z"
     }
    },
    "id1100013873263326": {
     "mid": {
      "count": 1,
-     "lastAttempt": "2026-12-28T21:22:30.387Z"
+     "lastAttempt": "2026-12-28T21:32:30.657Z"
     }
    }
   }
@@ -142,18 +142,18 @@
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-28T21:22:35.836Z",
- "lastSuccess": "2026-12-28T21:22:35.836Z",
+ "lastCall": "2026-12-28T21:32:36.769Z",
+ "lastSuccess": "2026-12-28T21:32:36.769Z",
  "events": 5,
  "matched": 5,
- "added": 9600,
+ "added": 9596,
  "quota": {
   "used": 210,
   "cap": 240,
   "month": "2026-12"
  },
- "lastChange": "2026-12-28T21:22:35.836Z",
- "propAdded": 8646,
+ "lastChange": "2026-12-28T21:32:36.769Z",
+ "propAdded": 8642,
  "playerNames": {
   "607374": "Faried, Kenneth",
   "607378": "Papanikolaou, Kostas",
@@ -404,22 +404,22 @@
  "providers": {
   "theoddsapi": {
    "provider": "theoddsapi",
-   "lastCall": "2026-12-28T21:22:36.697Z",
-   "lastSuccess": "2026-12-28T21:22:36.697Z",
+   "lastCall": "2026-12-28T21:32:38.020Z",
+   "lastSuccess": "2026-12-28T21:32:38.020Z",
    "events": 10,
    "matched": 10,
    "added": 218,
    "propAdded": 0,
    "quota": {
-    "remaining": "170",
-    "used": "330"
+    "remaining": "164",
+    "used": "336"
    },
    "error": null,
-   "lastChange": "2026-12-28T21:22:36.697Z"
+   "lastChange": "2026-12-28T21:32:38.020Z"
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-28T21:22:37.350Z",
+   "lastRun": "2026-12-28T21:32:39.127Z",
    "checked": "2026-12-28T18:00:00.000Z",
    "games": 10,
    "unmatched": 552,
