@@ -1,7 +1,5 @@
 {
  "posted": [
-  "shots:2026-12-04:yt",
-  "top5:15:fb",
   "top5:15:ig",
   "top5:15:yt",
   "result:/tipsters/high-fidelity/15-bes-pan-29/:fb",
@@ -599,6 +597,8 @@
   "result:/tipsters/high-fidelity/20-hta-tel-56/:discord",
   "pick:2026-12-30:fb",
   "pick:2026-12-30:ig",
-  "pick:2026-12-30:viber"
+  "pick:2026-12-30:viber",
+  "gbl:profile-00000001-r13@2026-12-30:fb",
+  "gbl:profile-00000001-r13@2026-12-30:ig"
  ]
 }
