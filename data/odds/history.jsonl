@@ -34660,3 +34660,9 @@
 {"provider":"theoddsapi","event":"E-20-PRS-RED","book":"toa_casumo","market":"total","sel":"under","line":176.5,"price":1.85,"t":"2026-12-29T10:23:08Z","seen":"2026-12-29T10:23:59.965Z"}
 {"provider":"theoddsapi","event":"E-20-PRS-RED","book":"toa_betsson","market":"total","sel":"over","line":176.5,"price":1.88,"t":"2026-12-29T10:23:15Z","seen":"2026-12-29T10:23:59.965Z"}
 {"provider":"theoddsapi","event":"E-20-PRS-RED","book":"toa_betsson","market":"total","sel":"under","line":176.5,"price":1.88,"t":"2026-12-29T10:23:15Z","seen":"2026-12-29T10:23:59.965Z"}
+{"provider":"superbetgr","event":"E-20-BAS-PAM","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":2.77,"t":"2026-12-29T12:22:10.697Z","seen":"2026-12-29T12:22:10.697Z"}
+{"provider":"superbetgr","event":"E-20-BAS-PAM","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.44,"t":"2026-12-29T12:22:10.697Z","seen":"2026-12-29T12:22:10.697Z"}
+{"provider":"superbetgr","event":"E-20-ULK-PAN","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.49,"t":"2026-12-29T12:22:10.697Z","seen":"2026-12-29T12:22:10.697Z"}
+{"provider":"superbetgr","event":"E-20-ULK-PAN","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.6,"t":"2026-12-29T12:22:10.697Z","seen":"2026-12-29T12:22:10.697Z"}
+{"provider":"superbetgr","event":"E-20-PRS-RED","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.88,"t":"2026-12-29T12:22:10.697Z","seen":"2026-12-29T12:22:10.697Z"}
+{"provider":"superbetgr","event":"E-20-PRS-RED","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.92,"t":"2026-12-29T12:22:10.697Z","seen":"2026-12-29T12:22:10.697Z"}
