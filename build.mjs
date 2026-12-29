@@ -542,7 +542,7 @@ async function secondHalf(h, a) {
 }
 async function loadTipsters(games, players, extra = {}) {
   // EuroCup και GBL (src/tipsters/comps.mjs): αγώνες και ονόματα ομάδων για τις γραμμές «EC …» και «GBL …»
-  const ecGames = extra.ec?.games || [], ecTeams = extra.ec?.teams || {};
+  const ecGames = extra.ec?.games || [], ecTeams = extra.ec?.teams || {}; let ecCache = null;
   const gblGames = extra.gbl?.seasons?.[extra.gbl?.cur] || [], gblBox = extra.gbl?.box || {};
   const gblRosterC = new Map(); const gblRosterOf = (hn, an) => { const k = hn + '|' + an; if (!gblRosterC.has(k)) gblRosterC.set(k, TCOMP.gblRoster(gblBox, [hn, an])); return gblRosterC.get(k); };
   // γραμμή EuroCup ή GBL → { h, a, hn, an, date, score, res, val } ή null (με το σφάλμα στο errors)
@@ -551,8 +551,25 @@ async function loadTipsters(games, players, extra = {}) {
     if (comp === 'U') {
       const gm = gtxt.toUpperCase().match(/^([A-Z]{3})\s*-\s*([A-Z]{3})$/);
       if (!gm) { errors.push(line + '  (γράψε τους κωδικούς ομάδων EuroCup, π.χ. BLK-BCR)'); return null; }
-      if (p.kind === 'prop') { errors.push(line + '  (τα picks παικτών στο EuroCup δεν υποστηρίζονται ακόμα)'); return null; }
       const [, h, a] = gm, g = ecGames.find(x => x[0] === round && x[2] === h && x[3] === a);
+      if (p.kind === 'prop') {
+        // picks παικτών EuroCup: παίκτες και γραμμές αγώνων από το data/cache-eurocup.json (scripts/eurocup-cache.mjs)
+        if (!ecCache) { try { ecCache = JSON.parse(fsSync.readFileSync(path.join(ROOT, 'data/cache-eurocup.json'), 'utf8')).players || []; } catch { ecCache = []; } }
+        const words = p.who.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().split(/\s+/).filter(Boolean);
+        const c = ecCache.filter(x => (x.t === h || x.t === a) && words.every(w => x.n.toUpperCase().replace(/[^A-Z ,-]/g, '').split(/[ ,-]+/).some(y => y.startsWith(w))));
+        if (c.length !== 1) { errors.push(line + (c.length ? '  (βρέθηκαν πολλοί παίκτες EuroCup με αυτό το όνομα: γράψε και το μικρό όνομα)' : '  (δεν βρέθηκε παίκτης EuroCup με αυτό το όνομα σε αυτές τις ομάδες)')); return null; }
+        const pl = c[0], [sur, first = ''] = pl.n.split(',').map(x => x.trim()), tc = x => x.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (m0, b, l) => b + l.toUpperCase());
+        p.name = tc(sur);
+        const hn0 = ecTeams[h]?.[1] || ecTeams[h]?.[0] || h, an0 = ecTeams[a]?.[1] || ecTeams[a]?.[0] || a;
+        if (!g) { errors.push(line + '  (δεν βρέθηκε αυτός ο αγώνας EuroCup σε αυτή την αγωνιστική: έλεγξε ποιος είναι γηπεδούχος)'); return { h, a, hn: hn0, an: an0, date: '', score: '', res: 'unknown', val: null }; }
+        let res = 'pending', val = null;
+        if (g[6]) {
+          const opp = pl.t === h ? a : h, row = pl.g.find(r => r[0] === round && r[2] === opp);
+          if (row) { const v = propValue(p.stat, row); const d = p.min != null ? v - p.min + 0.5 : (p.over ? v - p.line : p.line - v); res = d > 0 ? 'W' : d < 0 ? 'L' : 'P'; val = v; }
+          else if (ecCache.some(x => x.t === pl.t && x.g.some(r => r[0] === round && r[2] === opp))) res = 'P';   // δεν αγωνίστηκε: η επιλογή ακυρώνεται
+        }
+        return { h, a, hn: hn0, an: an0, date: TCOMP.dateToEnc(new Date(g[1])), score: g[6] ? `${g[4]}-${g[5]}` : '', res, val };
+      }
       const hn = ecTeams[h]?.[1] || ecTeams[h]?.[0] || h, an = ecTeams[a]?.[1] || ecTeams[a]?.[0] || a;
       if (!g) { errors.push(line + '  (δεν βρέθηκε αυτός ο αγώνας EuroCup σε αυτή την αγωνιστική: έλεγξε ποιος είναι γηπεδούχος)'); return { h, a, hn, an, date: '', score: '', res: 'unknown', val: null }; }
       const done = !!g[6];

@@ -8,7 +8,7 @@ bio_sr:
 
 # Επιλογές του High Fidelity, μία ανά γραμμή:
 # αγωνιστική | ΓΗΠΕΔΟΥΧΟΣ-ΦΙΛΟΞΕΝΟΥΜΕΝΟΣ | επιλογή | απόδοση
-# EuroCup: «EC» πριν από την αγωνιστική και κωδικοί ομάδων, π.χ.  EC 10 | BLK-BCR | 1 -3.5 | 1.85  (όχι ακόμα picks παικτών)
+# EuroCup: «EC» πριν από την αγωνιστική και κωδικοί ομάδων, π.χ.  EC 10 | BLK-BCR | 1 -3.5 | 1.85 · picks παικτών με το επώνυμο: EC 12 | LJU-ARI | Mokoka πόντοι+ριμπάουντ over 10.5 | 1.97
 # Stoiximan GBL: «GBL» πριν από την αγωνιστική και ονόματα ομάδων, π.χ.  GBL 11 | Παναθηναϊκός-Δόξα | under 158.5 | 1.85
 #   Picks παικτών στη GBL με το επώνυμο με λατινικά, όπως στο esake.gr: GBL 11 | Άρης-Προμηθέας | Jones πόντοι over 9.5 | 1.85
 # Από κάτω, όσες γραμμές θέλεις με την ανάλυση της επιλογής.
@@ -1708,3 +1708,28 @@ TR:
 **Rokas Jokubaitis** EuroLeague'de istikrarlı şekilde **19 dakika civarında** oynuyor ve bu sezon **7.6** sayı ortalaması var. **18 maçın 13'ünde** 9.5'in altında kaldı; son beş maçında **9, 7, 11, 0, 8** sayı attı.
 
 **Bayern**'deki rolü daha çok oyun kurmaya dönük: Bundesliga'da Hagen deplasmanında 93-91 kaybedilen maçta **7 sayı ve 7 asist** yaptı. **Beauchamp** aralık başından beri yok ve **Hollatz** geri döndü, bu yüzden rolü değişmiyor. Modelimiz onu **7.5 sayı civarında** görüyor.
+
+EC 12 | LJU-ARI | Mokoka πόντοι+ριμπάουντ over 10.5 | 1.97
+Ο **Αντάμ Μοκοκά** είναι από τους πιο σταθερούς του **Άρη** στην EuroCup: παίζει γύρω στα **22 λεπτά** και φέτος έχει μέσο όρο **10 πόντους και 2.7 ριμπάουντ**. Στα τελευταία 5 ματς είχε **22, 22, 8, 14, 11** σε πόντους και ριμπάουντ μαζί, και πέρασε τα 10.5 σε **7 από τα 10** τελευταία.
+
+Ο Άρης δεν έχει απουσίες, οπότε ο ρόλος του μένει ίδιος, ενώ η **Τσεντεβίτα** παίζει χωρίς πέντε παίκτες και στο τελευταίο της ματς έχασε με 23 πόντους στη Λε Μαν. Το μοντέλο μας τον βλέπει **γύρω στα 13**.
+
+EN:
+**Adam Mokoka** is one of **Aris**'s most consistent players in the EuroCup: he plays about **22 minutes** and averages **10 points and 2.7 rebounds** this season. His points plus rebounds over the last five games read **22, 22, 8, 14, 11**, and he has cleared 10.5 in **7 of his last 10**.
+
+Aris have no absences, so his role stays the same, while **Cedevita** are without five players and lost by 23 at Le Mans in their last game. Our model sees him at **around 13**.
+
+ES:
+**Adam Mokoka** es de los jugadores más regulares del **Aris** en la EuroCup: juega **unos 22 minutos** y promedia **10 puntos y 2,7 rebotes** esta temporada. En puntos más rebotes, sus últimos cinco partidos fueron **22, 22, 8, 14, 11**, y ha superado los 10,5 en **7 de los últimos 10**.
+
+El Aris no tiene bajas, así que su papel no cambia, mientras que el **Cedevita** juega sin cinco jugadores y en su último partido perdió por 23 en Le Mans. Nuestro modelo lo sitúa **en torno a 13**.
+
+SR:
+**Adam Mokoka** je jedan od najstabilnijih igrača **Arisa** u Evrokupu: igra **oko 22 minuta** i ove sezone ima prosek od **10 poena i 2,7 skokova**. U poslednjih pet utakmica imao je **22, 22, 8, 14, 11** poena i skokova zajedno, a 10,5 je prešao u **7 od poslednjih 10**.
+
+Aris nema odsutnih, pa mu uloga ostaje ista, dok **Cedevita** igra bez petorice igrača i u poslednjoj utakmici izgubila je sa 23 razlike u Le Manu. Naš model ga vidi na **oko 13**.
+
+TR:
+**Adam Mokoka**, EuroCup'ta **Aris**'in en istikrarlı oyuncularından biri: **yaklaşık 22 dakika** oynuyor ve bu sezon **10 sayı ve 2.7 ribaund** ortalaması var. Son beş maçta sayı ve ribaund toplamı **22, 22, 8, 14, 11** oldu; son 10 maçın **7'sinde** 10.5'i geçti.
+
+Aris'te eksik yok, bu yüzden rolü değişmiyor; **Cedevita** ise beş oyuncudan yoksun ve son maçında Le Mans'ta 23 sayı farkla kaybetti. Modelimiz onu **13 civarında** görüyor.
