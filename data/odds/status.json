@@ -1,7 +1,7 @@
 {
  "oddspapi": {
   "month": "2026-12",
-  "calls": 213,
+  "calls": 215,
   "fixtures": [
    {
     "id": "id1100013873263318",
@@ -79,18 +79,20 @@
     "close"
    ],
    "id1100013873263324": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263326": [
-    "mid"
+    "mid",
+    "close"
    ]
   },
   "props": {
    "id1100013873263318": 5705,
    "id1100013873263320": 3086,
    "id1100013873263322": 2989,
-   "id1100013873263324": 5850,
-   "id1100013873263326": 6383
+   "id1100013873263324": 7622,
+   "id1100013873263326": 7544
   },
   "propDone": {
    "id1100013873263318": [
@@ -106,10 +108,12 @@
     "close"
    ],
    "id1100013873263324": [
-    "mid"
+    "mid",
+    "close"
    ],
    "id1100013873263326": [
-    "mid"
+    "mid",
+    "close"
    ]
   },
   "propAttempts": {
@@ -147,12 +151,20 @@
     "mid": {
      "count": 1,
      "lastAttempt": "2026-12-28T21:32:30.657Z"
+    },
+    "close": {
+     "count": 1,
+     "lastAttempt": "2026-12-29T16:36:08.135Z"
     }
    },
    "id1100013873263326": {
     "mid": {
      "count": 1,
      "lastAttempt": "2026-12-28T21:32:30.657Z"
+    },
+    "close": {
+     "count": 1,
+     "lastAttempt": "2026-12-29T16:36:08.135Z"
     }
    }
   }
@@ -160,18 +172,18 @@
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-29T15:38:52.188Z",
- "lastSuccess": "2026-12-29T15:38:52.188Z",
+ "lastCall": "2026-12-29T16:36:11.257Z",
+ "lastSuccess": "2026-12-29T16:36:11.257Z",
  "events": 2,
  "matched": 2,
- "added": 1471,
+ "added": 3739,
  "quota": {
-  "used": 213,
+  "used": 215,
   "cap": 240,
   "month": "2026-12"
  },
- "lastChange": "2026-12-29T15:38:52.188Z",
- "propAdded": 1202,
+ "lastChange": "2026-12-29T16:36:11.257Z",
+ "propAdded": 3436,
  "playerNames": {
   "607374": "Faried, Kenneth",
   "607378": "Papanikolaou, Kostas",
@@ -437,11 +449,11 @@
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-29T15:38:52.885Z",
+   "lastRun": "2026-12-29T16:36:12.231Z",
    "checked": "2026-12-29T15:00:00.000Z",
    "games": 10,
    "unmatched": 552,
-   "added": 25,
+   "added": 5,
    "error": null
   }
  }
