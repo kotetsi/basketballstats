@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-29T18:30:55.535Z",
+ "updated": "2026-12-29T19:02:50.193Z",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ. Κάθε pick μετράει μία φορά, με την απόδοση της πρώτης φοράς που προτάθηκε.",
  "all": {
-  "n": 37,
-  "withClose": 22,
-  "avgClv": -0.0174,
-  "beatClose": 0.364,
-  "lineBetter": 16,
-  "lineWorse": 7,
+  "n": 57,
+  "withClose": 35,
+  "avgClv": -0.0252,
+  "beatClose": 0.371,
+  "lineBetter": 27,
+  "lineWorse": 12,
   "settled": 7,
   "wins": 3,
   "units": -0.05,
@@ -15,12 +15,12 @@
  },
  "byKind": {
   "prop": {
-   "n": 35,
-   "withClose": 20,
-   "avgClv": -0.0291,
-   "beatClose": 0.3,
-   "lineBetter": 14,
-   "lineWorse": 7,
+   "n": 55,
+   "withClose": 33,
+   "avgClv": -0.0328,
+   "beatClose": 0.333,
+   "lineBetter": 25,
+   "lineWorse": 12,
    "settled": 5,
    "wins": 3,
    "units": 1.95,
@@ -53,35 +53,35 @@
  },
  "byStat": {
   "pts": {
-   "n": 6,
-   "withClose": 3,
-   "avgClv": -0.0426,
+   "n": 12,
+   "withClose": 6,
+   "avgClv": -0.0604,
    "beatClose": 0.333,
-   "lineBetter": 3,
-   "lineWorse": 1,
+   "lineBetter": 6,
+   "lineWorse": 4,
    "settled": 0,
    "wins": 0,
    "units": 0,
    "roi": null
   },
   "reb": {
-   "n": 14,
-   "withClose": 8,
-   "avgClv": -0.0362,
-   "beatClose": 0.25,
-   "lineBetter": 6,
-   "lineWorse": 3,
+   "n": 20,
+   "withClose": 11,
+   "avgClv": -0.0516,
+   "beatClose": 0.182,
+   "lineBetter": 7,
+   "lineWorse": 5,
    "settled": 1,
    "wins": 1,
    "units": 1.1,
    "roi": 1.1
   },
   "ast": {
-   "n": 7,
-   "withClose": 3,
-   "avgClv": -0.0754,
-   "beatClose": 0,
-   "lineBetter": 1,
+   "n": 10,
+   "withClose": 6,
+   "avgClv": -0.0376,
+   "beatClose": 0.333,
+   "lineBetter": 4,
    "lineWorse": 1,
    "settled": 1,
    "wins": 0,
@@ -89,11 +89,11 @@
    "roi": -1
   },
   "3pm": {
-   "n": 8,
-   "withClose": 6,
-   "avgClv": 0.0101,
+   "n": 13,
+   "withClose": 10,
+   "avgClv": 0.0073,
    "beatClose": 0.5,
-   "lineBetter": 4,
+   "lineBetter": 8,
    "lineWorse": 2,
    "settled": 3,
    "wins": 2,
@@ -103,12 +103,12 @@
  },
  "byBook": {
   "Superbet.gr": {
-   "n": 15,
-   "withClose": 12,
-   "avgClv": -0.0671,
-   "beatClose": 0.083,
-   "lineBetter": 6,
-   "lineWorse": 5,
+   "n": 30,
+   "withClose": 23,
+   "avgClv": -0.0547,
+   "beatClose": 0.217,
+   "lineBetter": 16,
+   "lineWorse": 9,
    "settled": 3,
    "wins": 2,
    "units": 1.4,
@@ -127,12 +127,12 @@
    "roi": -1
   },
   "Stoiximan": {
-   "n": 20,
-   "withClose": 8,
-   "avgClv": 0.0135,
-   "beatClose": 0.625,
-   "lineBetter": 8,
-   "lineWorse": 2,
+   "n": 25,
+   "withClose": 10,
+   "avgClv": 0.0061,
+   "beatClose": 0.6,
+   "lineBetter": 9,
+   "lineWorse": 3,
    "settled": 2,
    "wins": 1,
    "units": 0.55,
@@ -353,7 +353,14 @@
    "ev": 20.7,
    "p_model": 0.444,
    "proj": 1.02,
-   "s": "open"
+   "s": "better",
+   "close": 2.47,
+   "pc": 0.3731,
+   "clv": 0.0148,
+   "move": 0.1012,
+   "at": "2026-12-29T18:32:03.600Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-27T10:27:35.957Z",
@@ -373,7 +380,9 @@
    "ev": 13.9,
    "p_model": 0.438,
    "proj": 1.03,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-27T10:27:35.957Z",
@@ -636,7 +645,14 @@
    "p_model": 0.671,
    "p_blend": 0.575,
    "proj": 5.53,
-   "s": "open"
+   "s": "same",
+   "close": 1.95,
+   "pc": 0.4758,
+   "clv": -0.0722,
+   "move": 0,
+   "at": "2026-12-29T16:29:24.752Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -992,7 +1008,14 @@
    "ev": 19.2,
    "p_model": 0.596,
    "proj": 2.35,
-   "s": "open"
+   "s": "better",
+   "close": 1.72,
+   "pc": 0.5376,
+   "clv": 0.0753,
+   "move": 0.1628,
+   "at": "2026-12-29T18:52:29.096Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1280,7 +1303,11 @@
    "ev": 14.7,
    "p_model": 0.67,
    "proj": 3.76,
-   "s": "open"
+   "s": "better",
+   "moved": 3.5,
+   "by": "line",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1300,7 +1327,14 @@
    "ev": 14.6,
    "p_model": 0.546,
    "proj": 5.05,
-   "s": "open"
+   "s": "better",
+   "close": 1.83,
+   "pc": 0.5067,
+   "clv": 0.0642,
+   "move": 0.1475,
+   "at": "2026-12-29T18:42:16.350Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1367,7 +1401,11 @@
    "ev": 13.5,
    "p_model": 0.638,
    "proj": 13.07,
-   "s": "open"
+   "s": "better",
+   "moved": 13.5,
+   "by": "line",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1407,7 +1445,9 @@
    "ev": 12.7,
    "p_model": 0.564,
    "proj": 2.48,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1427,7 +1467,14 @@
    "ev": 12.4,
    "p_model": 0.607,
    "proj": 4.12,
-   "s": "open"
+   "s": "better",
+   "close": 1.71,
+   "pc": 0.5416,
+   "clv": 0.0019,
+   "move": 0.0819,
+   "at": "2026-12-29T16:29:24.752Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1447,7 +1494,11 @@
    "ev": 12,
    "p_model": 0.569,
    "proj": 13.28,
-   "s": "open"
+   "s": "worse",
+   "moved": 14.5,
+   "by": "line",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1527,7 +1578,11 @@
    "ev": 11.5,
    "p_model": 0.581,
    "proj": 9.26,
-   "s": "open"
+   "s": "better",
+   "moved": 8.5,
+   "by": "line",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1607,7 +1662,14 @@
    "ev": 10.5,
    "p_model": 0.709,
    "proj": 1.08,
-   "s": "open"
+   "s": "better",
+   "close": 1.54,
+   "pc": 0.601,
+   "clv": -0.0624,
+   "move": 0.013,
+   "at": "2026-12-29T18:52:29.096Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1876,7 +1938,14 @@
    "ev": 8.1,
    "p_model": 0.591,
    "proj": 11.06,
-   "s": "open"
+   "s": "worse",
+   "close": 1.9,
+   "pc": 0.4906,
+   "clv": -0.1022,
+   "move": -0.0368,
+   "at": "2026-12-29T18:42:16.350Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T11:03:23.145Z",
@@ -3044,7 +3113,14 @@
    "ev": 22.6,
    "p_model": 0.662,
    "proj": 11.76,
-   "s": "open"
+   "s": "worse",
+   "close": 2.12,
+   "pc": 0.4392,
+   "clv": -0.1876,
+   "move": -0.1274,
+   "at": "2026-12-29T18:32:03.600Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T14:30:12.380Z",
@@ -3124,7 +3200,14 @@
    "ev": 18.8,
    "p_model": 0.743,
    "proj": 1.73,
-   "s": "open"
+   "s": "better",
+   "close": 1.5,
+   "pc": 0.6154,
+   "clv": -0.0154,
+   "move": 0.0667,
+   "at": "2026-12-29T18:52:29.096Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T14:30:12.380Z",
@@ -3584,7 +3667,14 @@
    "ev": 12.7,
    "p_model": 0.584,
    "proj": 13.07,
-   "s": "open"
+   "s": "better",
+   "close": 1.7,
+   "pc": 0.5467,
+   "clv": 0.0551,
+   "move": 0.1353,
+   "at": "2026-12-29T18:52:29.096Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T16:30:34.281Z",
@@ -3904,7 +3994,9 @@
    "ev": 11.1,
    "p_model": 0.582,
    "proj": 5.27,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-29T10:31:40.098Z",
@@ -3971,7 +4063,14 @@
    "p_model": 0.502,
    "p_blend": 0.455,
    "proj": 3.76,
-   "s": "open"
+   "s": "worse",
+   "close": 2.5,
+   "pc": 0.3703,
+   "clv": -0.1039,
+   "move": -0.032,
+   "at": "2026-12-29T18:52:29.096Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-29T10:31:40.098Z",
@@ -4018,7 +4117,14 @@
    "ev": 19.8,
    "p_model": 0.685,
    "proj": 3.69,
-   "s": "open"
+   "s": "worse",
+   "close": 1.8,
+   "pc": 0.5135,
+   "clv": -0.1014,
+   "move": -0.0278,
+   "at": "2026-12-29T16:19:12.415Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-29T10:31:40.098Z",
@@ -4292,7 +4398,14 @@
    "ev": 18.7,
    "p_model": 0.618,
    "proj": 4.99,
-   "s": "open"
+   "s": "better",
+   "close": 1.9,
+   "pc": 0.4865,
+   "clv": -0.0659,
+   "move": 0.0105,
+   "at": "2026-12-29T18:52:29.096Z",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-29T12:31:12.549Z",
