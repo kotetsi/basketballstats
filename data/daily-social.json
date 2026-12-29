@@ -1,7 +1,5 @@
 {
  "posted": [
-  "result:/tipsters/high-fidelity/15-mun-prs-28/:telegram",
-  "result:/tipsters/high-fidelity/15-mun-prs-28/:viber",
   "result:/tipsters/high-fidelity/15-mun-prs-28/:discord",
   "result:/tipsters/high-fidelity/15-hta-mil-31/:fb",
   "result:/tipsters/high-fidelity/15-hta-mil-31/:ig",
@@ -599,6 +597,8 @@
   "gbl:recap-5E50B000@2026-12-28:fb",
   "gbl:recap-5E50B000@2026-12-28:ig",
   "dp:matchup-20-ULK-PAN@2026-12-29:fb",
-  "dp:matchup-20-ULK-PAN@2026-12-29:ig"
+  "dp:matchup-20-ULK-PAN@2026-12-29:ig",
+  "dp:profile-MAD-r20@2026-12-29:fb",
+  "dp:profile-MAD-r20@2026-12-29:ig"
  ]
 }
