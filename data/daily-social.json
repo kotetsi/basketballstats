@@ -1,7 +1,5 @@
 {
  "posted": [
-  "pick:2026-12-04:viber",
-  "result:/tipsters/high-fidelity/15-ist-pam-32/:fb",
   "result:/tipsters/high-fidelity/15-ist-pam-32/:ig",
   "result:/tipsters/high-fidelity/15-ist-pam-32/:telegram",
   "result:/tipsters/high-fidelity/15-ist-pam-32/:viber",
@@ -599,6 +597,8 @@
   "gbl:leaders-r12@2026-12-29:fb",
   "gbl:leaders-r12@2026-12-29:ig",
   "dp:profile-BAR-r20@2026-12-29:fb",
-  "dp:profile-BAR-r20@2026-12-29:ig"
+  "dp:profile-BAR-r20@2026-12-29:ig",
+  "gbl:ratings-r12@2026-12-29:fb",
+  "gbl:ratings-r12@2026-12-29:ig"
  ]
 }
