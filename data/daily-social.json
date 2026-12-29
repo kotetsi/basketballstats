@@ -1,7 +1,5 @@
 {
  "posted": [
-  "result:/tipsters/high-fidelity/15-ist-pam-30/:viber",
-  "result:/tipsters/high-fidelity/15-ist-pam-30/:discord",
   "pick:2026-12-04:fb",
   "pick:2026-12-04:ig",
   "pick:2026-12-04:viber",
@@ -599,6 +597,8 @@
   "team:20:yt",
   "pick:2026-12-29:fb",
   "pick:2026-12-29:ig",
-  "pick:2026-12-29:viber"
+  "pick:2026-12-29:viber",
+  "gbl:leaders-r12@2026-12-29:fb",
+  "gbl:leaders-r12@2026-12-29:ig"
  ]
 }
