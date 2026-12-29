@@ -2,10 +2,10 @@
  "date": "2026-12-29",
  "items": [
   {
-   "key": "dp:profile-MAD-r20@2026-12-29",
-   "image": "social/data/2026-12-29/profile-MAD-r20.png",
-   "text": "Τα βασικά της Ρεάλ Μαδρίτης μετά από 19 αγώνες (10-9)\n\nΘέση ανάμεσα στις 20 ομάδες της EuroLeague:\n• Πόντοι: 95,8 (1η)\n• Πόντοι που δέχεται: 91,1 (16η)\n• Ριμπάουντ: 38,7 (4η)\n• Ασίστ: 19,5 (10η)\n• Λάθη: 13,1 (8η)\n• Τρίποντο: 38,3% (1η)\n• Βολές: 82,6% (1η)\n\nΔυνατό σημείο: πόντοι. Αδύνατο: πόντοι που δέχεται.\nΕπόμενος αγώνας με τη Ντουμπάι.\n\nΣυμφωνείς; Τι πρέπει να διορθώσει; \n\nΌλα τα στατιστικά της ομάδας: basketballstats.eu\n\n#EuroLeague #μπάσκετ #basketball",
-   "short": "Τα βασικά της Ρεάλ Μαδρίτης μετά από 19 αγώνες (10-9) · basketballstats.eu",
+   "key": "gbl:leaders-r12@2026-12-29",
+   "image": "social/data/2026-12-29/gbl-leaders-r12.png",
+   "text": "Οι κορυφαίοι της Stoiximan GBL μετά από 12 αγωνιστικές\n\nPIR ανά αγώνα:\n1. De’Vion Harmon (Δόξα Λευκάδας) 18,9\n2. Nelly Joseph (ΑΕΚ) 18,8\n3. Ja’Vier Francis (Καρδίτσα) 18,2\n4. Sasha Vezenkov (Ολυμπιακός) 17,5\n5. Nikola Milutinov (Ολυμπιακός) 16,8\n\nΠόντοι ανά αγώνα:\n1. Jordan Floyd (Vikos Falcons) 19,7\n2. De’Vion Harmon (Δόξα Λευκάδας) 19,6\n3. Jordan Walker (Μαρούσι) 19,1\n4. Ty Nichols (Περιστέρι) 17,4\n5. Sasha Vezenkov (Ολυμπιακός) 17,4\n\nΚαι στις δύο λίστες: De’Vion Harmon, Sasha Vezenkov.\nΠοιος είναι ο MVP μέχρι τώρα; \n\n(τουλάχιστον 8 αγώνες) · basketballstats.eu\n\n#GBL #μπάσκετ #basketleague",
+   "short": "Οι κορυφαίοι της Stoiximan GBL μετά από 12 αγωνιστικές · basketballstats.eu",
    "kinds": [
     "post"
    ],
@@ -14,7 +14,7 @@
     "ig",
     "threads"
    ],
-   "alt": "Προφίλ της Ρεάλ Μαδρίτης: θέση σε 7 κατηγορίες"
+   "alt": "Κορυφαίοι της GBL σε PIR και πόντους ανά αγώνα"
   }
  ]
 }
