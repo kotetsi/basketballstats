@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-29T19:33:25.300Z",
+ "updated": "2026-12-29T19:53:47.045Z",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ. Κάθε pick μετράει μία φορά, με την απόδοση της πρώτης φοράς που προτάθηκε.",
  "all": {
-  "n": 82,
+  "n": 101,
   "withClose": 49,
   "avgClv": -0.0303,
   "beatClose": 0.327,
@@ -15,7 +15,7 @@
  },
  "byKind": {
   "prop": {
-   "n": 80,
+   "n": 99,
    "withClose": 47,
    "avgClv": -0.0359,
    "beatClose": 0.298,
@@ -53,7 +53,7 @@
  },
  "byStat": {
   "pts": {
-   "n": 25,
+   "n": 29,
    "withClose": 13,
    "avgClv": -0.0298,
    "beatClose": 0.385,
@@ -65,7 +65,7 @@
    "roi": null
   },
   "reb": {
-   "n": 23,
+   "n": 28,
    "withClose": 13,
    "avgClv": -0.0533,
    "beatClose": 0.154,
@@ -77,7 +77,7 @@
    "roi": 1.1
   },
   "ast": {
-   "n": 15,
+   "n": 19,
    "withClose": 8,
    "avgClv": -0.0681,
    "beatClose": 0.25,
@@ -89,7 +89,7 @@
    "roi": -1
   },
   "3pm": {
-   "n": 17,
+   "n": 23,
    "withClose": 13,
    "avgClv": -0.0045,
    "beatClose": 0.385,
@@ -103,7 +103,7 @@
  },
  "byBook": {
   "Superbet.gr": {
-   "n": 43,
+   "n": 53,
    "withClose": 33,
    "avgClv": -0.0461,
    "beatClose": 0.212,
@@ -127,7 +127,7 @@
    "roi": -1
   },
   "Stoiximan": {
-   "n": 37,
+   "n": 46,
    "withClose": 14,
    "avgClv": -0.0197,
    "beatClose": 0.5,
@@ -552,7 +552,9 @@
    "ev": 13.6,
    "p_model": 0.433,
    "proj": 1.07,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-27T18:07:42.523Z",
@@ -572,7 +574,9 @@
    "ev": 12.4,
    "p_model": 0.499,
    "proj": 2.63,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-27T18:07:42.523Z",
@@ -592,7 +596,9 @@
    "ev": 9.2,
    "p_model": 0.433,
    "proj": 1.09,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-27T18:07:42.523Z",
@@ -612,7 +618,9 @@
    "ev": 8.8,
    "p_model": 0.494,
    "proj": 3.64,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -976,7 +984,9 @@
    "ev": 20,
    "p_model": 0.6,
    "proj": 1.43,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -996,7 +1006,9 @@
    "ev": 19.4,
    "p_model": 0.555,
    "proj": 1.59,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1813,7 +1825,9 @@
    "ev": 9.7,
    "p_model": 0.563,
    "proj": 6.18,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1833,7 +1847,9 @@
    "ev": 9.7,
    "p_model": 0.51,
    "proj": 1.76,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1893,7 +1909,9 @@
    "ev": 8.9,
    "p_model": 0.712,
    "proj": 2.63,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1913,7 +1931,9 @@
    "ev": 8.9,
    "p_model": 0.564,
    "proj": 8.6,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -1975,7 +1995,9 @@
    "ev": 8.4,
    "p_model": 0.602,
    "proj": 9.02,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T10:29:06.984Z",
@@ -2912,7 +2934,9 @@
    "ev": 8.8,
    "p_model": 0.652,
    "proj": 1.26,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T12:31:24.314Z",
@@ -3993,7 +4017,9 @@
    "ev": 22.3,
    "p_model": 0.654,
    "proj": 10.98,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-28T21:22:18.770Z",
@@ -4274,7 +4300,9 @@
    "ev": 17.3,
    "p_model": 0.567,
    "proj": 7.31,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-29T10:31:40.098Z",
@@ -4468,7 +4496,9 @@
    "ev": 8.7,
    "p_model": 0.625,
    "proj": 4.5,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-29T12:31:12.549Z",
@@ -4566,7 +4596,9 @@
    "ev": 14.2,
    "p_model": 0.617,
    "proj": 1.35,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-29T12:31:12.549Z",
@@ -5001,7 +5033,9 @@
    "ev": 9.3,
    "p_model": 0.572,
    "proj": 2.01,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-29T18:30:55.259Z",
@@ -5021,7 +5055,9 @@
    "ev": 12.1,
    "p_model": 0.634,
    "proj": 8.6,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-29T18:30:55.259Z",
@@ -5041,7 +5077,9 @@
    "ev": 10,
    "p_model": 0.679,
    "proj": 1.18,
-   "s": "open"
+   "s": "nodata",
+   "res": null,
+   "pnl": null
   },
   {
    "t": "2026-12-29T18:30:55.259Z",
