@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-28T06:08:50+00:00",
+ "generated_at": "2026-12-29T07:01:36+00:00",
  "model": "intl-bbl-pts-2",
- "games": 996,
+ "games": 997,
  "seasons": [
   "2023-24",
   "2024-25",
@@ -22,27 +22,27 @@
   }
  },
  "margin": {
-  "mu": 84.299,
-  "home": 2.547
+  "mu": 84.374,
+  "home": 2.523
  },
  "total": {
-  "mu": 84.016,
-  "home": 2.194
+  "mu": 84.09,
+  "home": 2.137
  },
- "sigma_margin": 13.78,
- "sigma_total": 17.75,
+ "sigma_margin": 13.77,
+ "sigma_total": 17.76,
  "backtest": {
   "all": {
-   "n": 691,
-   "margin_mae": 11.02654478960021,
-   "margin_rmse": 13.777250539476471,
-   "margin_bias": -0.027309679840350404,
-   "total_mae": 13.898818326965587,
-   "total_rmse": 17.74834485554993,
-   "total_bias": 0.6033117535232064,
-   "accuracy": 0.6541244573082489,
-   "log_loss": 0.6239242307175638,
-   "home_win_rate": 0.6020260492040521
+   "n": 692,
+   "margin_mae": 11.020937689436783,
+   "margin_rmse": 13.76997238329778,
+   "margin_bias": -0.037597428101432115,
+   "total_mae": 13.911540375304215,
+   "total_rmse": 17.756501303824496,
+   "total_bias": 0.6352469616500459,
+   "accuracy": 0.6546242774566474,
+   "log_loss": 0.6232801248246254,
+   "home_win_rate": 0.6026011560693642
   },
   "by_season": {
    "2024-25": {
@@ -70,220 +70,208 @@
     "home_win_rate": 0.574750830564784
    },
    "2026-27": {
-    "n": 117,
-    "margin_mae": 11.761022977878078,
-    "margin_rmse": 14.810473966914465,
-    "margin_bias": -0.3920724275649339,
-    "total_mae": 12.387308747205365,
-    "total_rmse": 15.784825682084307,
-    "total_bias": 0.44405140339148474,
-    "accuracy": 0.6581196581196581,
-    "log_loss": 0.620986970673293,
-    "home_win_rate": 0.5982905982905983
+    "n": 118,
+    "margin_mae": 11.721916270239356,
+    "margin_rmse": 14.762250804576704,
+    "margin_bias": -0.44931275848818764,
+    "total_mae": 12.474725416951898,
+    "total_rmse": 15.856134689026263,
+    "total_bias": 0.6326821184245756,
+    "accuracy": 0.6610169491525424,
+    "log_loss": 0.6173973473540668,
+    "home_win_rate": 0.6016949152542372
    }
   },
   "current_season_untuned": {
-   "n": 117,
-   "margin_mae": 11.761022977878078,
-   "margin_rmse": 14.810473966914465,
-   "margin_bias": -0.3920724275649339,
-   "total_mae": 12.387308747205365,
-   "total_rmse": 15.784825682084307,
-   "total_bias": 0.44405140339148474,
-   "accuracy": 0.6581196581196581,
-   "log_loss": 0.620986970673293,
-   "home_win_rate": 0.5982905982905983
+   "n": 118,
+   "margin_mae": 11.721916270239356,
+   "margin_rmse": 14.762250804576704,
+   "margin_bias": -0.44931275848818764,
+   "total_mae": 12.474725416951898,
+   "total_rmse": 15.856134689026263,
+   "total_bias": 0.6326821184245756,
+   "accuracy": 0.6610169491525424,
+   "log_loss": 0.6173973473540668,
+   "home_win_rate": 0.6016949152542372
   },
   "baseline": {
-   "n": 691,
-   "margin_mae": 11.955242224250545,
-   "margin_rmse": 15.058310981455799,
-   "margin_bias": -0.1592721241688122,
-   "total_mae": 14.728514110399846,
-   "total_rmse": 18.81144888619004,
-   "total_bias": 0.2790703519907394,
-   "accuracy": 0.6020260492040521,
-   "log_loss": 0.6752032948732708,
-   "home_win_rate": 0.6020260492040521
+   "n": 692,
+   "margin_mae": 11.943090407075264,
+   "margin_rmse": 15.048030596743095,
+   "margin_bias": -0.15391741771921008,
+   "total_mae": 14.727308077572593,
+   "total_rmse": 18.80527046509047,
+   "total_bias": 0.2987450182363299,
+   "accuracy": 0.6026011560693642,
+   "log_loss": 0.6750473057160173,
+   "home_win_rate": 0.6026011560693642
   }
  },
  "teams": {
   "785": {
    "name": "Alba Berlin",
    "games": 14,
-   "net": 4.15,
-   "m_off": 2.206,
-   "m_def": 1.941,
-   "t_off": 3.089,
-   "t_def": 0.281
+   "net": 4.13,
+   "m_off": 2.167,
+   "m_def": 1.963,
+   "t_off": 2.995,
+   "t_def": 0.321
   },
   "1006": {
    "name": "Skyliners Frankfurt",
    "games": 12,
    "net": -1.01,
-   "m_off": -1.103,
-   "m_def": 0.093,
-   "t_off": 0.148,
-   "t_def": 0.144
+   "m_off": -1.12,
+   "m_def": 0.115,
+   "t_off": 0.105,
+   "t_def": 0.218
   },
   "1608": {
    "name": "Brose Bamberg",
    "games": 13,
-   "net": 2.6,
-   "m_off": 2.119,
-   "m_def": 0.478,
-   "t_off": 1.287,
-   "t_def": -0.013
+   "net": 2.59,
+   "m_off": 2.09,
+   "m_def": 0.504,
+   "t_off": 1.251,
+   "t_def": 0.021
   },
   "1611": {
    "name": "Telekom Baskets Bonn",
    "games": 13,
-   "net": 3.26,
-   "m_off": 0.431,
-   "m_def": 2.827,
-   "t_off": 0.067,
-   "t_def": 3.564
+   "net": 3.25,
+   "m_off": 0.398,
+   "m_def": 2.857,
+   "t_off": -0.038,
+   "t_def": 3.646
   },
   "1645": {
    "name": "Braunschweig",
    "games": 14,
    "net": -5.38,
-   "m_off": -0.277,
-   "m_def": -5.107,
-   "t_off": 0.003,
-   "t_def": -7.563
+   "m_off": -0.307,
+   "m_def": -5.073,
+   "t_off": -0.06,
+   "t_def": -7.483
   },
   "3513": {
    "name": "BV Niners Chemnitz 99",
    "games": 13,
    "net": 1.55,
-   "m_off": 1.472,
-   "m_def": 0.077,
-   "t_off": 2.631,
-   "t_def": 0.957
+   "m_off": 1.441,
+   "m_def": 0.106,
+   "t_off": 2.565,
+   "t_def": 1.016
   },
   "3692": {
    "name": "Mitteldeutschen BC",
    "games": 13,
-   "net": -0.68,
-   "m_off": -0.013,
-   "m_def": -0.671,
-   "t_off": -0.686,
-   "t_def": 0.019
+   "net": -0.69,
+   "m_off": -0.047,
+   "m_def": -0.639,
+   "t_off": -0.774,
+   "t_def": 0.106
   },
   "4285": {
    "name": "FC Bayern Munich BB",
-   "games": 13,
-   "net": 11.69,
-   "m_off": 3.543,
-   "m_def": 8.147,
-   "t_off": 4.164,
-   "t_def": 8.502
+   "games": 14,
+   "net": 11.45,
+   "m_off": 3.787,
+   "m_def": 7.666,
+   "t_off": 4.757,
+   "t_def": 7.355
   },
   "4572": {
    "name": "MHP Riesen Ludwigsburg",
-   "games": 13,
-   "net": 1.09,
-   "m_off": -0.826,
-   "m_def": 1.917,
-   "t_off": -0.357,
-   "t_def": 2.234
+   "games": 14,
+   "net": 1.32,
+   "m_off": -0.352,
+   "m_def": 1.669,
+   "t_off": 0.784,
+   "t_def": 1.615
   },
   "4577": {
    "name": "Ratiopharm Ulm",
    "games": 13,
    "net": 1.11,
-   "m_off": -0.873,
-   "m_def": 1.98,
-   "t_off": -1.908,
-   "t_def": 0.738
+   "m_off": -0.886,
+   "m_def": 1.996,
+   "t_off": -1.904,
+   "t_def": 0.749
   },
   "4579": {
    "name": "EWE Oldenburg",
    "games": 13,
    "net": -4.1,
-   "m_off": -3.649,
-   "m_def": -0.453,
-   "t_off": -6.514,
-   "t_def": -1.236
+   "m_off": -3.676,
+   "m_def": -0.424,
+   "t_off": -6.556,
+   "t_def": -1.166
   },
   "4581": {
    "name": "Gladiators Trier",
    "games": 12,
    "net": 2.01,
-   "m_off": 5.156,
-   "m_def": -3.148,
-   "t_off": 4.498,
-   "t_def": -2.19
+   "m_off": 5.129,
+   "m_def": -3.117,
+   "t_off": 4.462,
+   "t_def": -2.145
   },
   "5651": {
    "name": "Science City Jena",
    "games": 13,
    "net": -6.94,
-   "m_off": -4.864,
-   "m_def": -2.072,
-   "t_off": -5.873,
-   "t_def": -2.35
+   "m_off": -4.889,
+   "m_def": -2.048,
+   "t_off": -5.929,
+   "t_def": -2.302
   },
   "12757": {
    "name": "Phoenix Hagen",
    "games": 13,
    "net": -5.12,
-   "m_off": -1.204,
-   "m_def": -3.919,
-   "t_off": -1.045,
-   "t_def": -4.479
+   "m_off": -1.265,
+   "m_def": -3.857,
+   "t_off": -1.193,
+   "t_def": -4.339
   },
   "25502": {
    "name": "Wurzburg Baskets",
    "games": 13,
    "net": 0.98,
-   "m_off": -0.179,
-   "m_def": 1.16,
-   "t_off": 0.898,
-   "t_def": -0.631
+   "m_off": -0.213,
+   "m_def": 1.192,
+   "t_off": 0.798,
+   "t_def": -0.526
   },
   "39115": {
    "name": "SC Rasta Vechta",
    "games": 13,
    "net": -0.4,
-   "m_off": 1.956,
-   "m_def": -2.357,
-   "t_off": 2.768,
-   "t_def": -3.345
+   "m_off": 1.948,
+   "m_def": -2.349,
+   "t_off": 2.781,
+   "t_def": -3.358
   },
   "51325": {
    "name": "Hamburg Towers",
    "games": 13,
    "net": -2.99,
-   "m_off": 0.538,
-   "m_def": -3.531,
-   "t_off": 1.373,
-   "t_def": -5.134
+   "m_off": 0.505,
+   "m_def": -3.495,
+   "t_off": 1.283,
+   "t_def": -5.012
   },
   "74854": {
    "name": "Rostock Seawolves",
    "games": 13,
-   "net": 3.5,
-   "m_off": 1.627,
-   "m_def": 1.868,
-   "t_off": 3.105,
-   "t_def": 1.95
+   "net": 3.49,
+   "m_off": 1.599,
+   "m_def": 1.894,
+   "t_off": 3.037,
+   "t_def": 1.997
   }
  },
  "upcoming": [
-  {
-   "id": "632636-4285-4572",
-   "date": "2026-12-28",
-   "time": null,
-   "home": 4285,
-   "away": 4572,
-   "home_name": "FC Bayern Munich BB",
-   "away_name": "MHP Riesen Ludwigsburg",
-   "margin": 13.15,
-   "total": 163.3,
-   "p_home": 0.83
-  },
   {
    "id": "632636-25502-5651",
    "date": "2026-12-29",
@@ -292,9 +280,9 @@
    "away": 5651,
    "home_name": "Wurzburg Baskets",
    "away_name": "Science City Jena",
-   "margin": 10.46,
-   "total": 168.23,
-   "p_home": 0.7762
+   "margin": 10.44,
+   "total": 168.01,
+   "p_home": 0.7758
   },
   {
    "id": "632636-4581-3692",
@@ -304,9 +292,9 @@
    "away": 3692,
    "home_name": "Gladiators Trier",
    "away_name": "Mitteldeutschen BC",
-   "margin": 5.24,
-   "total": 176.21,
-   "p_home": 0.6481
+   "margin": 5.22,
+   "total": 176.04,
+   "p_home": 0.6477
   },
   {
    "id": "632636-1611-12757",
@@ -316,9 +304,9 @@
    "away": 12757,
    "home_name": "Telekom Baskets Bonn",
    "away_name": "Phoenix Hagen",
-   "margin": 10.93,
-   "total": 170.16,
-   "p_home": 0.7862
+   "margin": 10.9,
+   "total": 169.78,
+   "p_home": 0.7857
   },
   {
    "id": "632636-1645-51325",
@@ -328,9 +316,9 @@
    "away": 51325,
    "home_name": "Braunschweig",
    "away_name": "Hamburg Towers",
-   "margin": 0.16,
-   "total": 184.3,
-   "p_home": 0.5045
+   "margin": 0.13,
+   "total": 184.04,
+   "p_home": 0.5038
   },
   {
    "id": "632636-39115-4579",
@@ -340,9 +328,9 @@
    "away": 4579,
    "home_name": "SC Rasta Vechta",
    "away_name": "EWE Oldenburg",
-   "margin": 6.25,
-   "total": 171.06,
-   "p_home": 0.6749
+   "margin": 6.22,
+   "total": 171.07,
+   "p_home": 0.6743
   },
   {
    "id": "632636-785-74854",
@@ -352,9 +340,9 @@
    "away": 74854,
    "home_name": "Alba Berlin",
    "away_name": "Rostock Seawolves",
-   "margin": 3.2,
-   "total": 174.19,
-   "p_home": 0.5918
+   "margin": 3.16,
+   "total": 174.03,
+   "p_home": 0.5908
   },
   {
    "id": "632637-25502-4581",
@@ -364,9 +352,9 @@
    "away": 4581,
    "home_name": "Wurzburg Baskets",
    "away_name": "Gladiators Trier",
-   "margin": 1.52,
-   "total": 178.44,
-   "p_home": 0.5439
+   "margin": 1.49,
+   "total": 178.25,
+   "p_home": 0.5431
   },
   {
    "id": "632637-3513-1006",
@@ -376,9 +364,9 @@
    "away": 1006,
    "home_name": "BV Niners Chemnitz 99",
    "away_name": "Skyliners Frankfurt",
-   "margin": 5.11,
-   "total": 171.9,
-   "p_home": 0.6446
+   "margin": 5.07,
+   "total": 171.75,
+   "p_home": 0.6438
   },
   {
    "id": "632637-4285-4577",
@@ -388,9 +376,9 @@
    "away": 4577,
    "home_name": "FC Bayern Munich BB",
    "away_name": "Ratiopharm Ulm",
-   "margin": 13.13,
-   "total": 163.24,
-   "p_home": 0.8297
+   "margin": 12.87,
+   "total": 165.07,
+   "p_home": 0.8249
   },
   {
    "id": "632637-4572-39115",
@@ -400,9 +388,9 @@
    "away": 39115,
    "home_name": "MHP Riesen Ludwigsburg",
    "away_name": "SC Rasta Vechta",
-   "margin": 4.04,
-   "total": 173.75,
-   "p_home": 0.6153
+   "margin": 4.24,
+   "total": 175.63,
+   "p_home": 0.621
   },
   {
    "id": "632637-51325-1608",
@@ -412,9 +400,9 @@
    "away": 1608,
    "home_name": "Hamburg Towers",
    "away_name": "Brose Bamberg",
-   "margin": -3.04,
-   "total": 178.03,
-   "p_home": 0.4126
+   "margin": -3.06,
+   "total": 177.84,
+   "p_home": 0.4121
   },
   {
    "id": "632637-74854-1611",
@@ -424,9 +412,9 @@
    "away": 1611,
    "home_name": "Rostock Seawolves",
    "away_name": "Telekom Baskets Bonn",
-   "margin": 2.78,
-   "total": 167.88,
-   "p_home": 0.5801
+   "margin": 2.76,
+   "total": 167.67,
+   "p_home": 0.5795
   },
   {
    "id": "632637-3692-12757",
@@ -436,9 +424,9 @@
    "away": 12757,
    "home_name": "Mitteldeutschen BC",
    "away_name": "Phoenix Hagen",
-   "margin": 6.99,
-   "total": 172.96,
-   "p_home": 0.694
+   "margin": 6.96,
+   "total": 172.58,
+   "p_home": 0.6934
   },
   {
    "id": "632637-4579-1645",
@@ -448,9 +436,9 @@
    "away": 1645,
    "home_name": "EWE Oldenburg",
    "away_name": "Braunschweig",
-   "margin": 3.83,
-   "total": 172.51,
-   "p_home": 0.6095
+   "margin": 3.8,
+   "total": 172.35,
+   "p_home": 0.6088
   },
   {
    "id": "632637-5651-785",
@@ -461,8 +449,8 @@
    "home_name": "Science City Jena",
    "away_name": "Alba Berlin",
    "margin": -8.54,
-   "total": 169.51,
-   "p_home": 0.2678
+   "total": 169.36,
+   "p_home": 0.2675
   },
   {
    "id": "632629-4581-4285",
@@ -472,9 +460,9 @@
    "away": 4285,
    "home_name": "Gladiators Trier",
    "away_name": "FC Bayern Munich BB",
-   "margin": -7.13,
-   "total": 172.58,
-   "p_home": 0.3023
+   "margin": -6.92,
+   "total": 174.33,
+   "p_home": 0.3077
   },
   {
    "id": "632638-39115-3692",
@@ -484,9 +472,9 @@
    "away": 3692,
    "home_name": "SC Rasta Vechta",
    "away_name": "Mitteldeutschen BC",
-   "margin": 2.83,
-   "total": 175.63,
-   "p_home": 0.5814
+   "margin": 2.81,
+   "total": 175.58,
+   "p_home": 0.5808
   },
   {
    "id": "632638-1608-74854",
@@ -496,9 +484,9 @@
    "away": 74854,
    "home_name": "Brose Bamberg",
    "away_name": "Rostock Seawolves",
-   "margin": 1.65,
-   "total": 172.68,
-   "p_home": 0.5476
+   "margin": 1.62,
+   "total": 172.59,
+   "p_home": 0.547
   },
   {
    "id": "632638-1611-4579",
@@ -508,9 +496,9 @@
    "away": 4579,
    "home_name": "Telekom Baskets Bonn",
    "away_name": "EWE Oldenburg",
-   "margin": 9.91,
-   "total": 161.45,
-   "p_home": 0.764
+   "margin": 9.88,
+   "total": 161.24,
+   "p_home": 0.7634
   },
   {
    "id": "632638-4581-51325",
@@ -520,9 +508,9 @@
    "away": 51325,
    "home_name": "Gladiators Trier",
    "away_name": "Hamburg Towers",
-   "margin": 7.55,
-   "total": 183.42,
-   "p_home": 0.7081
+   "margin": 7.52,
+   "total": 183.22,
+   "p_home": 0.7076
   },
   {
    "id": "632638-1006-4285",
@@ -532,9 +520,9 @@
    "away": 4285,
    "home_name": "Skyliners Frankfurt",
    "away_name": "FC Bayern Munich BB",
-   "margin": -10.15,
-   "total": 165.89,
-   "p_home": 0.2306
+   "margin": -9.93,
+   "total": 167.61,
+   "p_home": 0.2353
   },
   {
    "id": "632638-1645-5651",
@@ -544,9 +532,9 @@
    "away": 5651,
    "home_name": "Braunschweig",
    "away_name": "Science City Jena",
-   "margin": 4.1,
-   "total": 174.27,
-   "p_home": 0.617
+   "margin": 4.08,
+   "total": 174.11,
+   "p_home": 0.6165
   },
   {
    "id": "632638-4577-3513",
@@ -556,9 +544,9 @@
    "away": 3513,
    "home_name": "Ratiopharm Ulm",
    "away_name": "BV Niners Chemnitz 99",
-   "margin": 2.1,
-   "total": 169.25,
-   "p_home": 0.5607
+   "margin": 2.09,
+   "total": 169.21,
+   "p_home": 0.5602
   },
   {
    "id": "632638-785-4572",
@@ -568,9 +556,9 @@
    "away": 4572,
    "home_name": "Alba Berlin",
    "away_name": "MHP Riesen Ludwigsburg",
-   "margin": 5.6,
-   "total": 170.44,
-   "p_home": 0.6579
+   "margin": 5.34,
+   "total": 172.16,
+   "p_home": 0.6508
   }
  ]
 }
