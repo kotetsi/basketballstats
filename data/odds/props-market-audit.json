@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-30T10:17:49.876Z",
+  "generatedAt": "2026-12-30T10:31:49.775Z",
   "provider": "oddspapi",
-  "collectorUpdated": "2026-12-30T10:17:47.824Z",
+  "collectorUpdated": "2026-12-30T10:31:48.280Z",
   "collectorUpdatedAgeHours": 0,
-  "lastIngestAt": "2026-12-30T10:17:47.824Z",
+  "lastIngestAt": "2026-12-30T10:31:48.280Z",
   "lastIngestEvents": 0,
   "lastIngestMatched": 0,
-  "latestQuoteUpdated": "2026-12-30T08:37:48.152Z",
-  "latestQuoteAgeHours": 1.67,
+  "latestQuoteUpdated": "2026-12-30T10:24:35.666Z",
+  "latestQuoteAgeHours": 0.12,
   "upcomingGames": 6,
   "gamesWithGreekBooks": 6,
   "greekBookGameQuotes": 16,
   "gamesWithPlayerProps": 5,
   "independentGreekPropBookmakers": 2,
-  "totalDistinctPlayerProps": 1184,
-  "completeOverUnderPairs": 341,
-  "oneSidedProps": 843,
+  "totalDistinctPlayerProps": 1193,
+  "completeOverUnderPairs": 356,
+  "oneSidedProps": 837,
   "bookmakers": [
     {
       "feed": "bet365.gr",
@@ -26,18 +26,18 @@
       "oneSided": 837,
       "newest": "2026-12-29T20:01:44.432Z",
       "oldest": "2026-12-28T08:56:54.923Z",
-      "newestAgeHours": 14.27
+      "newestAgeHours": 14.5
     },
     {
       "feed": "stoiximan",
       "brand": "Stoiximan",
       "games": 5,
-      "props": 347,
-      "complete": 341,
-      "oneSided": 6,
-      "newest": "2026-12-29T21:22:04.079Z",
-      "oldest": "2026-12-29T15:22:16.744Z",
-      "newestAgeHours": 12.93
+      "props": 356,
+      "complete": 356,
+      "oneSided": 0,
+      "newest": "2026-12-30T10:24:35.666Z",
+      "oldest": "2026-12-30T10:24:35.666Z",
+      "newestAgeHours": 0.12
     },
     {
       "feed": "superbet.gr",
@@ -48,7 +48,7 @@
       "oneSided": 0,
       "newest": "2026-12-30T08:37:48.152Z",
       "oldest": "2026-12-29T15:28:05.517Z",
-      "newestAgeHours": 1.67
+      "newestAgeHours": 1.9
     }
   ],
   "events": [
@@ -67,7 +67,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-29T20:14:14.985Z",
-          "ageHours": 14.06
+          "ageHours": 14.29
         },
         {
           "feed": "bet365.gr",
@@ -77,7 +77,7 @@
           "complete": 0,
           "oneSided": 169,
           "updated": "2026-12-29T20:01:44.432Z",
-          "ageHours": 14.27
+          "ageHours": 14.5
         },
         {
           "feed": "stoiximan",
@@ -86,8 +86,8 @@
           "props": 67,
           "complete": 67,
           "oneSided": 0,
-          "updated": "2026-12-29T19:07:07.700Z",
-          "ageHours": 15.18
+          "updated": "2026-12-30T10:24:35.666Z",
+          "ageHours": 0.12
         }
       ]
     },
@@ -96,7 +96,7 @@
       "commence": "2026-12-30T19:00:00Z",
       "greekBooks": 3,
       "booksWithProps": 2,
-      "props": 216,
+      "props": 220,
       "books": [
         {
           "feed": "superbet.gr",
@@ -106,7 +106,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-29T15:28:05.517Z",
-          "ageHours": 18.83
+          "ageHours": 19.06
         },
         {
           "feed": "bet365.gr",
@@ -116,17 +116,17 @@
           "complete": 0,
           "oneSided": 155,
           "updated": "2026-12-28T08:56:54.923Z",
-          "ageHours": 49.35
+          "ageHours": 49.58
         },
         {
           "feed": "stoiximan",
           "brand": "Stoiximan",
           "games": 1,
-          "props": 61,
-          "complete": 61,
+          "props": 65,
+          "complete": 65,
           "oneSided": 0,
-          "updated": "2026-12-29T21:22:04.079Z",
-          "ageHours": 12.93
+          "updated": "2026-12-30T10:24:35.666Z",
+          "ageHours": 0.12
         }
       ]
     },
@@ -145,7 +145,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-30T08:37:48.152Z",
-          "ageHours": 1.67
+          "ageHours": 1.9
         },
         {
           "feed": "bet365.gr",
@@ -155,7 +155,7 @@
           "complete": 0,
           "oneSided": 201,
           "updated": "2026-12-29T19:23:37.328Z",
-          "ageHours": 14.9
+          "ageHours": 15.14
         },
         {
           "feed": "stoiximan",
@@ -164,8 +164,8 @@
           "props": 80,
           "complete": 80,
           "oneSided": 0,
-          "updated": "2026-12-29T21:14:00.305Z",
-          "ageHours": 13.06
+          "updated": "2026-12-30T10:24:35.666Z",
+          "ageHours": 0.12
         }
       ]
     },
@@ -174,7 +174,7 @@
       "commence": "2026-12-30T19:45:00Z",
       "greekBooks": 3,
       "booksWithProps": 2,
-      "props": 243,
+      "props": 245,
       "books": [
         {
           "feed": "superbet.gr",
@@ -184,7 +184,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-30T08:37:48.152Z",
-          "ageHours": 1.67
+          "ageHours": 1.9
         },
         {
           "feed": "bet365.gr",
@@ -194,17 +194,17 @@
           "complete": 0,
           "oneSided": 171,
           "updated": "2026-12-29T19:16:35.498Z",
-          "ageHours": 15.02
+          "ageHours": 15.25
         },
         {
           "feed": "stoiximan",
           "brand": "Stoiximan",
           "games": 1,
-          "props": 72,
-          "complete": 72,
+          "props": 74,
+          "complete": 74,
           "oneSided": 0,
-          "updated": "2026-12-29T20:17:39.985Z",
-          "ageHours": 14
+          "updated": "2026-12-30T10:24:35.666Z",
+          "ageHours": 0.12
         }
       ]
     },
@@ -213,7 +213,7 @@
       "commence": "2026-12-30T17:30:00Z",
       "greekBooks": 3,
       "booksWithProps": 2,
-      "props": 208,
+      "props": 211,
       "books": [
         {
           "feed": "superbet.gr",
@@ -223,7 +223,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-29T15:28:05.517Z",
-          "ageHours": 18.83
+          "ageHours": 19.06
         },
         {
           "feed": "bet365.gr",
@@ -233,17 +233,17 @@
           "complete": 0,
           "oneSided": 141,
           "updated": "2026-12-29T17:28:03.519Z",
-          "ageHours": 16.83
+          "ageHours": 17.06
         },
         {
           "feed": "stoiximan",
           "brand": "Stoiximan",
           "games": 1,
-          "props": 67,
-          "complete": 61,
-          "oneSided": 6,
-          "updated": "2026-12-29T15:22:16.744Z",
-          "ageHours": 18.93
+          "props": 70,
+          "complete": 70,
+          "oneSided": 0,
+          "updated": "2026-12-30T10:24:35.666Z",
+          "ageHours": 0.12
         }
       ]
     },
@@ -262,7 +262,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-30T01:34:00.376Z",
-          "ageHours": 8.73
+          "ageHours": 8.96
         }
       ]
     }
