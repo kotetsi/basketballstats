@@ -36439,3 +36439,7 @@
 {"provider":"superbetgr","event":"E-20-PRS-RED","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.07,"t":"2026-12-30T01:34:00.376Z","seen":"2026-12-30T01:34:00.376Z"}
 {"provider":"superbetgr","event":"E-21-BAR-BES","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.23,"t":"2026-12-30T01:34:00.376Z","seen":"2026-12-30T01:34:00.376Z"}
 {"provider":"superbetgr","event":"E-21-BAR-BES","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":4.1,"t":"2026-12-30T01:34:00.376Z","seen":"2026-12-30T01:34:00.376Z"}
+{"provider":"superbetgr","event":"E-20-ASV-OLY","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":5.8,"t":"2026-12-30T08:37:48.152Z","seen":"2026-12-30T08:37:48.152Z"}
+{"provider":"superbetgr","event":"E-20-ASV-OLY","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.13,"t":"2026-12-30T08:37:48.152Z","seen":"2026-12-30T08:37:48.152Z"}
+{"provider":"superbetgr","event":"E-20-PRS-RED","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.67,"t":"2026-12-30T08:37:48.152Z","seen":"2026-12-30T08:37:48.152Z"}
+{"provider":"superbetgr","event":"E-20-PRS-RED","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.2,"t":"2026-12-30T08:37:48.152Z","seen":"2026-12-30T08:37:48.152Z"}

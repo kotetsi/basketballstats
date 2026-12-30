@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-30T06:18:50.251Z",
+ "generated": "2026-12-30T10:16:54.526Z",
  "note": "μόνο συγκεντρωτικές μετρήσεις, χωρίς γραμμές ή αποδόσεις",
  "leagues": [
   {
    "league": "EuroLeague + EuroCup",
-   "games": 1328,
-   "accuracy": 0.6363,
-   "brier": 0.2184,
-   "margin_mae": 9.9395
+   "games": 1329,
+   "accuracy": 0.6358,
+   "brier": 0.2183,
+   "margin_mae": 9.9571
   },
   {
    "league": "Stoiximan GBL",
