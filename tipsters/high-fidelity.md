@@ -1733,3 +1733,28 @@ TR:
 **Adam Mokoka**, EuroCup'ta **Aris**'in en istikrarlı oyuncularından biri: **yaklaşık 22 dakika** oynuyor ve bu sezon **10 sayı ve 2.7 ribaund** ortalaması var. Son beş maçta sayı ve ribaund toplamı **22, 22, 8, 14, 11** oldu; son 10 maçın **7'sinde** 10.5'i geçti.
 
 Aris'te eksik yok, bu yüzden rolü değişmiyor; **Cedevita** ise beş oyuncudan yoksun ve son maçında Le Mans'ta 23 sayı farkla kaybetti. Modelimiz onu **13 civarında** görüyor.
+
+EC 12 | ULM-LKB | Jaramaz πόντοι under 7.5 | 1.95
+Ο **Ογκνιέν Γιάραμαζ** της **Λιετκαμπέλις** έχει μέσο όρο **6.8 πόντους** στην EuroCup και έχει μείνει κάτω από τους 7.5 στα **7 τελευταία ματς στη σειρά**. Στα τελευταία 5 είχε **3, 2, 6, 6, 2**, και στα 10 τελευταία έμεινε κάτω στα **8**.
+
+Τα λεπτά του πέφτουν, από **25 σε 22** τις τελευταίες αγωνιστικές, και απόψε επιστρέφει ο γκαρντ **Valinskas**, που του παίρνει χρόνο στην περιφέρεια. Το μοντέλο μας τον βλέπει **γύρω στους 6 πόντους**.
+
+EN:
+**Ognjen Jaramaz** of **Lietkabelis** averages **6.8 points** in the EuroCup and has stayed under 7.5 in his **last 7 games in a row**. His last five read **3, 2, 6, 6, 2**, and he went under in **8 of his last 10**.
+
+His minutes are dropping, from **25 to 22** over recent rounds, and guard **Valinskas** returns tonight, taking time from him in the backcourt. Our model sees him at **around 6 points**.
+
+ES:
+**Ognjen Jaramaz**, del **Lietkabelis**, promedia **6,8 puntos** en la EuroCup y se ha quedado por debajo de 7,5 en sus **últimos 7 partidos seguidos**. En los últimos cinco anotó **3, 2, 6, 6, 2**, y se quedó por debajo en **8 de los últimos 10**.
+
+Sus minutos van a la baja, de **25 a 22** en las últimas jornadas, y esta noche vuelve el base **Valinskas**, que le quita tiempo en el perímetro. Nuestro modelo lo sitúa **en torno a 6 puntos**.
+
+SR:
+**Ognjen Jaramaz** iz **Lietkabelisa** ima prosek od **6,8 poena** u Evrokupu i ostao je ispod 7,5 u **poslednjih 7 utakmica zaredom**. U poslednjih pet imao je **3, 2, 6, 6, 2**, a ispod je ostao u **8 od poslednjih 10**.
+
+Minutaža mu opada, sa **25 na 22** u poslednjim kolima, a večeras se vraća bek **Valinskas**, koji mu uzima vreme na spoljnim pozicijama. Naš model ga vidi na **oko 6 poena**.
+
+TR:
+**Lietkabelis**'in oyuncusu **Ognjen Jaramaz**, EuroCup'ta **6.8 sayı** ortalamasına sahip ve **üst üste son 7 maçta** 7.5'in altında kaldı. Son beş maçta **3, 2, 6, 6, 2** sayı attı; son 10 maçın **8'inde** altında kaldı.
+
+Son haftalarda süresi **25'ten 22 dakikaya** düştü ve bu akşam guard **Valinskas** dönüyor, bu da ondan çevrede süre alıyor. Modelimiz onu **6 sayı civarında** görüyor.
