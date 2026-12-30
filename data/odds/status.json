@@ -237,18 +237,18 @@
  "lastError": "2026-11-30T23:40:17.931Z",
  "error": null,
  "provider": "oddspapi",
- "lastCall": "2026-12-29T21:44:52.376Z",
- "lastSuccess": "2026-12-29T21:44:52.376Z",
- "events": 4,
- "matched": 4,
- "added": 7674,
+ "lastCall": "2026-12-30T06:19:37.317Z",
+ "lastSuccess": "2026-12-30T06:19:37.317Z",
+ "events": 0,
+ "matched": 0,
+ "added": 0,
  "quota": {
   "used": 220,
   "cap": 240,
   "month": "2026-12"
  },
  "lastChange": "2026-12-29T21:44:52.376Z",
- "propAdded": 6906,
+ "propAdded": 0,
  "playerNames": {
   "607374": "Faried, Kenneth",
   "607378": "Papanikolaou, Kostas",
@@ -501,26 +501,26 @@
  "providers": {
   "theoddsapi": {
    "provider": "theoddsapi",
-   "lastCall": "2026-12-29T10:23:59.965Z",
-   "lastSuccess": "2026-12-29T10:23:59.965Z",
-   "events": 10,
-   "matched": 10,
-   "added": 140,
+   "lastCall": "2026-12-30T06:19:38.332Z",
+   "lastSuccess": "2026-12-30T06:19:38.332Z",
+   "events": 5,
+   "matched": 5,
+   "added": 105,
    "propAdded": 0,
    "quota": {
-    "remaining": "155",
-    "used": "345"
+    "remaining": "143",
+    "used": "357"
    },
    "error": null,
-   "lastChange": "2026-12-29T10:23:59.965Z"
+   "lastChange": "2026-12-30T06:19:38.332Z"
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-29T21:44:53.264Z",
-   "checked": "2026-12-29T18:00:00.000Z",
-   "games": 7,
-   "unmatched": 595,
-   "added": 6,
+   "lastRun": "2026-12-30T06:19:39.172Z",
+   "checked": "2026-12-30T00:00:00.000Z",
+   "games": 6,
+   "unmatched": 610,
+   "added": 3,
    "error": null
   }
  }
