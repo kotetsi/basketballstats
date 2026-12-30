@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-29T19:33:24.810Z",
+ "updated": "2026-12-30T19:01:14.125Z",
  "book": "superbet.gr",
  "note": "Κλείσιμο = τελευταία τιμή της Superbet.gr πριν από το τζάμπολ (λήψη κάθε 30′).",
  "all": {
-  "n": 26,
-  "better": 22,
+  "n": 27,
+  "better": 23,
   "worse": 4,
   "avgClv": 0.0715
  },
@@ -28,8 +28,8 @@
    "avgClv": 0.0898
   },
   "prop": {
-   "n": 9,
-   "better": 6,
+   "n": 10,
+   "better": 7,
    "worse": 3,
    "avgClv": -0.0453
   }
@@ -615,7 +615,9 @@
    "sel": "Jokubaitis πόντοι under 9.5",
    "odds": 1.75,
    "kind": "prop",
-   "s": "open"
+   "s": "better",
+   "moved": 8.5,
+   "by": "line"
   }
  ]
 }
