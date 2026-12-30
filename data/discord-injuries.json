@@ -1,17 +1,5 @@
 {
  "posted": [
-  "2026-11-11|Makoundou|BAR|-",
-  "2026-11-25|Sedekerskis|BAS|-",
-  "2026-11-19|Santos|BAS|-",
-  "2026-11-19|Dorsey|OLY|!-",
-  "2026-11-10|Nowell|BES|-",
-  "2026-11-11|Koloko|RED|!?2026-11-12",
-  "2026-11-17|Motley|RED|-",
-  "2026-11-17|Medarevic|RED|+",
-  "2026-11-25|Milutinov|OLY|+",
-  "2026-11-14|Fernando|IST|2026-12-10",
-  "2026-11-14|Faried|BAS|-",
-  "2026-11-24|Mirotic|PAM|+",
   "2026-11-12|Bertans|DUB|-",
   "2026-11-19|Thompson|PAR|-",
   "2026-11-19|Mantzoukas|PAN|-",
@@ -499,7 +487,19 @@
   "2026-11-06|Booker|MIL|2027-01",
   "2026-11-10|Miljenovic|RED|-",
   "2026-11-11|James|IST|2027-06",
-  "2026-11-17|Jeffries|BES|+"
+  "2026-11-17|Jeffries|BES|+",
+  "2026-12-30|Massa|ASV|?-",
+  "2026-12-30|Francisco|PAN|+",
+  "2026-12-30|Rivero|PAM|+",
+  "2026-12-30|Diakite|DUB|+",
+  "2026-12-30|Sarr|MAD|+",
+  "2026-12-30|Wright IV|DUB|+",
+  "2026-12-30|Walker IV|BES|+",
+  "2026-12-30|Baldwin IV|ULK|?-",
+  "2026-12-30|Pereira|PRS|+",
+  "2026-12-30|Malcolm|IST|?-",
+  "2026-12-30|Fernando|IST|?-",
+  "2026-12-30|Madar|TEL|+"
  ],
  "last": {
   "Montero|OLY": {
@@ -663,9 +663,9 @@
    "ts": 1796247905982
   },
   "Fernando|IST": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796901161706
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798629396756
   },
   "Faried|BAS": {
    "kind": "back",
@@ -833,9 +833,9 @@
    "ts": 1796988477020
   },
   "Rivero|PAM": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1798543565002
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798629396756
   },
   "Sloukas|PAN": {
    "kind": "back",
@@ -998,9 +998,9 @@
    "ts": 1796988477020
   },
   "Madar|TEL": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1798287533646
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798629396756
   },
   "Blakeney|HTA": {
    "kind": "back",
@@ -1038,9 +1038,9 @@
    "ts": 1797160593649
   },
   "Pereira|PRS": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1796901161706
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798629396756
   },
   "Guduric|MIL": {
    "kind": "out",
@@ -1068,9 +1068,9 @@
    "ts": 1797333502330
   },
   "Malcolm|IST": {
-   "kind": "out",
-   "ret": "2027-01",
-   "ts": 1797160593649
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798629396756
   },
   "Nakic|PAR": {
    "kind": "back",
@@ -1083,9 +1083,9 @@
    "ts": 1797938248426
   },
   "Walker IV|BES": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1798456458204
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798629396756
   },
   "Butkevicius|ZAL": {
    "kind": "out",
@@ -1113,9 +1113,9 @@
    "ts": 1797506407618
   },
   "Sarr|MAD": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1798543565002
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798629396756
   },
   "Lessort|PAN": {
    "kind": "back",
@@ -1133,9 +1133,9 @@
    "ts": 1797938248426
   },
   "Wright IV|DUB": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1798111365436
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798629396756
   },
   "Mintz|DUB": {
    "kind": "out",
@@ -1148,9 +1148,9 @@
    "ts": 1798370807684
   },
   "Francisco|PAN": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1798543565002
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798629396756
   },
   "Reeves|PAR": {
    "kind": "back",
@@ -1193,9 +1193,9 @@
    "ts": 1797592253888
   },
   "Baldwin IV|ULK": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1797938248426
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798629396756
   },
   "Baldwin|TEL": {
    "kind": "out",
@@ -1293,9 +1293,14 @@
    "ts": 1798456458204
   },
   "Diakite|DUB": {
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798629396756
+  },
+  "Massa|ASV": {
    "kind": "doubt",
    "ret": "?-",
-   "ts": 1798543565002
+   "ts": 1798629396756
   }
  }
 }
