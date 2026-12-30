@@ -1,7 +1,5 @@
 {
  "posted": [
-  "dp:shotq-r15@2026-12-05:fb",
-  "dp:shotq-r15@2026-12-05:ig",
   "dp:ratings-r15@2026-12-06:fb",
   "dp:ratings-r15@2026-12-06:ig",
   "race:15:fb",
@@ -599,6 +597,8 @@
   "shots:2026-12-29:ig",
   "shots:2026-12-29:yt",
   "gbl:profile-00000002-r13@2026-12-30:fb",
-  "gbl:profile-00000002-r13@2026-12-30:ig"
+  "gbl:profile-00000002-r13@2026-12-30:ig",
+  "dp:matchup-20-PRS-RED@2026-12-30:fb",
+  "dp:matchup-20-PRS-RED@2026-12-30:ig"
  ]
 }
