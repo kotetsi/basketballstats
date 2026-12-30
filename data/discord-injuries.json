@@ -1,6 +1,5 @@
 {
  "posted": [
-  "2026-11-17|Hackett|VIR|+",
   "2026-11-18|Ugurlu|BES|+",
   "2026-11-16|Maledon|MAD|+",
   "2026-11-16|Rogkavopoulos|PAN|+",
@@ -499,7 +498,8 @@
   "2026-12-30|Madar|TEL|+",
   "2026-11-17|Medarevic|RED|+",
   "2026-11-25|Milutinov|OLY|+",
-  "2026-11-24|Mirotic|PAM|+"
+  "2026-11-24|Mirotic|PAM|+",
+  "2026-12-30|Nwora|RED|-"
  ],
  "last": {
   "Montero|OLY": {
@@ -1213,9 +1213,9 @@
    "ts": 1797765586486
   },
   "Nwora|RED": {
-   "kind": "doubt",
-   "ret": "?-",
-   "ts": 1797678628699
+   "kind": "out",
+   "ret": "-",
+   "ts": 1798636392088
   },
   "Marinkovic|PAR": {
    "kind": "out",
