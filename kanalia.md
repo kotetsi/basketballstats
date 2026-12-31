@@ -110,3 +110,4 @@ Novasports (Ελλάδα), Movistar Plus+ (Ισπανία), Arena Sport (Σερ�
 20 | PRS | RED | Novasports 2 | Baloncesto por M+ 3 | - | -
 21 | BAR | BES | - | Movistar Plus+ | - | -
 21 | MAD | OLY | - | M+ Vamos | - | -
+21 | IST | ULK | - | M+ Vamos 2 | - | -
