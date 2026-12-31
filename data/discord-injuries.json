@@ -1,19 +1,5 @@
 {
  "posted": [
-  "2026-11-16|Maledon|MAD|+",
-  "2026-11-16|Rogkavopoulos|PAN|+",
-  "2026-11-17|Konchar|OLY|!-",
-  "2026-11-19|Melli|ULK|2027-01",
-  "2026-11-19|Key|ULK|2027-01",
-  "2026-11-19|Casarin|VIR|2027-01",
-  "2026-11-19|Moneke|RED|!-",
-  "2026-11-17|Lauvergne|PAR|!-",
-  "2026-11-19|Caboclo|HTA|-",
-  "2026-11-17|Kondic|DUB|-",
-  "2026-11-19|Lucic|MUN|?-",
-  "2026-11-19|Hollatz|MUN|?-",
-  "2026-11-19|Wiley|MUN|?-",
-  "2026-11-25|Smits|BAS|+",
   "2026-11-19|Bolomboy|ASV|-",
   "2026-11-24|Butler|RED|+",
   "2026-11-19|Jones|RED|?-",
@@ -499,7 +485,21 @@
   "2026-11-25|Milutinov|OLY|+",
   "2026-11-24|Mirotic|PAM|+",
   "2026-12-30|Nwora|RED|-",
-  "2026-11-17|Hackett|VIR|+"
+  "2026-11-17|Hackett|VIR|+",
+  "2026-12-31|Moneke|RED|?-",
+  "2026-12-31|Hayes|BAR|!-",
+  "2026-12-31|Kone|BAR|!-",
+  "2026-12-31|Massa|ASV|?-",
+  "2026-12-31|Stevens|PAR|?-",
+  "2026-12-31|Bolmaro|MIL|2027-01",
+  "2026-12-31|Cordinier|IST|+",
+  "2026-12-31|Moore|PAM|!-",
+  "2026-12-31|Marinkovic|PAR|2027-01",
+  "2026-12-31|Papanikolaou|OLY|?2027-01",
+  "2026-12-31|Baldwin|RED|!-",
+  "2026-12-31|Luwawu-Cabarrot|MAD|?-",
+  "2026-12-31|Malcolm|IST|?-",
+  "2026-12-31|Nunez|BAR|!-"
  ],
  "last": {
   "Montero|OLY": {
@@ -598,9 +598,9 @@
    "ts": 1796247905982
   },
   "Cordinier|IST": {
-   "kind": "doubt",
-   "ret": "?2026-12-30",
-   "ts": 1798543565002
+   "kind": "back",
+   "ret": "+",
+   "ts": 1798715257720
   },
   "Jeffries|BES": {
    "kind": "back",
@@ -733,9 +733,9 @@
    "ts": 1796901161706
   },
   "Moneke|RED": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796988477020
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798715257720
   },
   "Lauvergne|PAR": {
    "kind": "other",
@@ -798,9 +798,9 @@
    "ts": 1796901161706
   },
   "Nunez|BAR": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796728074769
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1798715257720
   },
   "Cale|ASV": {
    "kind": "other",
@@ -1173,9 +1173,9 @@
    "ts": 1798111365436
   },
   "Papanikolaou|OLY": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797592253888
+   "kind": "doubt",
+   "ret": "?2027-01",
+   "ts": 1798715257720
   },
   "Hayes-Davis|PAN": {
    "kind": "out",
@@ -1183,14 +1183,14 @@
    "ts": 1798455858232
   },
   "Baldwin|RED": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1797851699173
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1798715257720
   },
   "Luwawu-Cabarrot|MAD": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1797592253888
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798715257720
   },
   "Baldwin IV|ULK": {
    "kind": "doubt",
@@ -1219,8 +1219,8 @@
   },
   "Marinkovic|PAR": {
    "kind": "out",
-   "ret": "-",
-   "ts": 1797851699173
+   "ret": "2027-01",
+   "ts": 1798715257720
   },
   "Shorts|PAM": {
    "kind": "back",
@@ -1273,9 +1273,9 @@
    "ts": 1798456458204
   },
   "Moore|PAM": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1798456458204
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1798715257720
   },
   "Silva|PAR": {
    "kind": "doubt",
@@ -1301,6 +1301,16 @@
    "kind": "doubt",
    "ret": "?-",
    "ts": 1798630098343
+  },
+  "Hayes|BAR": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1798715257720
+  },
+  "Kone|BAR": {
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1798715257720
   }
  }
 }
