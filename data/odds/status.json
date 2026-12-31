@@ -546,11 +546,11 @@
   },
   "superbetgr": {
    "provider": "superbetgr",
-   "lastRun": "2026-12-31T11:15:58.657Z",
+   "lastRun": "2026-12-31T11:27:49.620Z",
    "checked": "2026-12-31T09:00:00.000Z",
    "games": 7,
    "unmatched": 649,
-   "added": 10,
+   "added": 0,
    "error": null
   }
  }

@@ -1,10 +1,5 @@
 {
  "posted": [
-  "2026-11-19|Bolomboy|ASV|-",
-  "2026-11-24|Butler|RED|+",
-  "2026-11-19|Jones|RED|?-",
-  "2026-11-20|Kramer|RED|+",
-  "2026-11-19|Jones|OLY|?-",
   "2026-11-19|Nunez|BAR|?-",
   "2026-11-24|Cale|ASV|!-",
   "2026-11-22|Nebo|BAR|2027-03",
@@ -499,7 +494,12 @@
   "2026-12-31|Baldwin|RED|!-",
   "2026-12-31|Luwawu-Cabarrot|MAD|?-",
   "2026-12-31|Malcolm|IST|?-",
-  "2026-12-31|Nunez|BAR|!-"
+  "2026-12-31|Nunez|BAR|!-",
+  "2026-11-16|Rogkavopoulos|PAN|+",
+  "2026-11-17|Konchar|OLY|!-",
+  "2026-11-19|Melli|ULK|2027-01",
+  "2026-11-17|Lauvergne|PAR|!-",
+  "2026-11-25|Smits|BAS|+"
  ],
  "last": {
   "Montero|OLY": {
