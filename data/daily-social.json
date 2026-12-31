@@ -1,7 +1,5 @@
 {
  "posted": [
-  "dp:profile-MUN-r16@2026-12-09:fb",
-  "dp:profile-MUN-r16@2026-12-09:ig",
   "preview:16:fb",
   "preview:16:ig",
   "preview:16:yt",
@@ -599,6 +597,8 @@
   "gbl:profile-0000000D-r13@2026-12-31:fb",
   "gbl:profile-0000000D-r13@2026-12-31:ig",
   "dp:recap-198@2026-12-31:fb",
-  "dp:recap-198@2026-12-31:ig"
+  "dp:recap-198@2026-12-31:ig",
+  "dp:shotq-r20@2026-12-31:fb",
+  "dp:shotq-r20@2026-12-31:ig"
  ]
 }
