@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-30T21:02:23.113Z",
+  "generatedAt": "2026-12-31T06:18:19.147Z",
   "provider": "oddspapi",
   "collectorUpdated": "2026-12-30T21:02:21.563Z",
-  "collectorUpdatedAgeHours": 0,
+  "collectorUpdatedAgeHours": 9.27,
   "lastIngestAt": "2026-12-30T21:02:21.563Z",
   "lastIngestEvents": 0,
   "lastIngestMatched": 0,
-  "latestQuoteUpdated": "2026-12-30T14:47:01.937Z",
-  "latestQuoteAgeHours": 6.26,
+  "latestQuoteUpdated": "2026-12-31T03:02:33.126Z",
+  "latestQuoteAgeHours": 3.26,
   "upcomingGames": 2,
   "gamesWithGreekBooks": 2,
   "greekBookGameQuotes": 2,
@@ -24,9 +24,9 @@
       "props": 0,
       "complete": 0,
       "oneSided": 0,
-      "newest": "2026-12-30T14:47:01.937Z",
+      "newest": "2026-12-31T03:02:33.126Z",
       "oldest": "2026-12-30T14:47:01.937Z",
-      "newestAgeHours": 6.26
+      "newestAgeHours": 3.26
     }
   ],
   "events": [
@@ -45,7 +45,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-30T14:47:01.937Z",
-          "ageHours": 6.26
+          "ageHours": 15.52
         }
       ]
     },
@@ -63,8 +63,8 @@
           "props": 0,
           "complete": 0,
           "oneSided": 0,
-          "updated": "2026-12-30T14:47:01.937Z",
-          "ageHours": 6.26
+          "updated": "2026-12-31T03:02:33.126Z",
+          "ageHours": 3.26
         }
       ]
     }

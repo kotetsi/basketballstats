@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T21:01:26.497Z",
+ "generated": "2026-12-31T06:16:42.321Z",
  "season": "E2026",
  "usage_k": {
   "pts": {
@@ -76,9 +76,9 @@
    19,
    20
   ],
-  "settled": 15858,
+  "settled": 16903,
   "with_absent_known": 15243,
-  "with_absent_actual": 15764
+  "with_absent_actual": 15532
  },
  "weights": {
   "pm": {
@@ -287,7 +287,7 @@
     0.005
    ],
    "self_all": [
-    0.463,
+    0.464,
     0,
     0.05
    ],
@@ -577,8 +577,8 @@
  "market_mid": {
   "all": {
    "logloss_close": 0.6826,
-   "logloss_result": 0.6832,
-   "n_settled": 15858,
+   "logloss_result": 0.6823,
+   "n_settled": 16903,
    "picks": {
     "0.03": {
      "n": 0,
@@ -605,8 +605,8 @@
   },
   "wf": {
    "logloss_close": 0.6835,
-   "logloss_result": 0.6827,
-   "n_settled": 13907,
+   "logloss_result": 0.6818,
+   "n_settled": 14952,
    "picks": {
     "0.03": {
      "n": 0,
@@ -637,8 +637,8 @@
    "name": "μοντέλο (σήμερα)",
    "raw": {
     "logloss_close": 0.6985,
-    "logloss_result": 0.6794,
-    "n_settled": 15858,
+    "logloss_result": 0.679,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 9167,
@@ -683,8 +683,8 @@
    },
    "self_loo": {
     "logloss_close": 0.6881,
-    "logloss_result": 0.6797,
-    "n_settled": 15858,
+    "logloss_result": 0.6794,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 5829,
@@ -729,8 +729,8 @@
    },
    "blend_loo": {
     "logloss_close": 0.6826,
-    "logloss_result": 0.6821,
-    "n_settled": 15858,
+    "logloss_result": 0.6813,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 0,
@@ -757,8 +757,8 @@
    },
    "raw_wf": {
     "logloss_close": 0.6992,
-    "logloss_result": 0.6774,
-    "n_settled": 13907,
+    "logloss_result": 0.6771,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 8112,
@@ -803,8 +803,8 @@
    },
    "self_wf": {
     "logloss_close": 0.6887,
-    "logloss_result": 0.6792,
-    "n_settled": 13907,
+    "logloss_result": 0.6789,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 5028,
@@ -849,8 +849,8 @@
    },
    "blend_wf": {
     "logloss_close": 0.6834,
-    "logloss_result": 0.6818,
-    "n_settled": 13907,
+    "logloss_result": 0.6809,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 0,
@@ -880,8 +880,8 @@
    "name": "μοντέλο + συμπαίκτες εκτός (γνωστό)",
    "raw": {
     "logloss_close": 0.697,
-    "logloss_result": 0.6781,
-    "n_settled": 15858,
+    "logloss_result": 0.6776,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 8735,
@@ -926,8 +926,8 @@
    },
    "self_loo": {
     "logloss_close": 0.6881,
-    "logloss_result": 0.6798,
-    "n_settled": 15858,
+    "logloss_result": 0.6795,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 5900,
@@ -972,8 +972,8 @@
    },
    "blend_loo": {
     "logloss_close": 0.6826,
-    "logloss_result": 0.6821,
-    "n_settled": 15858,
+    "logloss_result": 0.6813,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 0,
@@ -1000,8 +1000,8 @@
    },
    "raw_wf": {
     "logloss_close": 0.6977,
-    "logloss_result": 0.6761,
-    "n_settled": 13907,
+    "logloss_result": 0.6756,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 7707,
@@ -1046,8 +1046,8 @@
    },
    "self_wf": {
     "logloss_close": 0.6888,
-    "logloss_result": 0.6792,
-    "n_settled": 13907,
+    "logloss_result": 0.6789,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 5092,
@@ -1092,8 +1092,8 @@
    },
    "blend_wf": {
     "logloss_close": 0.6835,
-    "logloss_result": 0.6818,
-    "n_settled": 13907,
+    "logloss_result": 0.6809,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 0,
@@ -1122,12 +1122,12 @@
   "pa": {
    "name": "μοντέλο + συμπαίκτες εκτός (πραγματικό, άνω όριο)",
    "raw": {
-    "logloss_close": 0.6966,
-    "logloss_result": 0.6775,
-    "n_settled": 15858,
+    "logloss_close": 0.6965,
+    "logloss_result": 0.6769,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
-      "n": 8736,
+      "n": 8710,
       "clv": -0.0657,
       "ci95": [
        -0.0679,
@@ -1135,16 +1135,16 @@
       ],
       "move": 0.0056,
       "move_ci95": [
-       0.0045,
+       0.0046,
        0.0068
       ]
      },
      "0.05": {
-      "n": 7434,
+      "n": 7406,
       "clv": -0.0649,
       "ci95": [
        -0.0672,
-       -0.0623
+       -0.0622
       ],
       "move": 0.0059,
       "move_ci95": [
@@ -1153,56 +1153,56 @@
       ]
      },
      "0.08": {
-      "n": 5721,
-      "clv": -0.063,
+      "n": 5688,
+      "clv": -0.0629,
       "ci95": [
        -0.0656,
-       -0.0601
+       -0.06
       ],
       "move": 0.0068,
       "move_ci95": [
-       0.0055,
-       0.0081
+       0.0056,
+       0.0082
       ]
      }
     }
    },
    "self_loo": {
     "logloss_close": 0.688,
-    "logloss_result": 0.6795,
-    "n_settled": 15858,
+    "logloss_result": 0.6791,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
-      "n": 5832,
-      "clv": -0.0609,
+      "n": 5800,
+      "clv": -0.0608,
       "ci95": [
-       -0.0642,
-       -0.0573
+       -0.0641,
+       -0.0572
       ],
-      "move": 0.0073,
+      "move": 0.0074,
       "move_ci95": [
-       0.0058,
+       0.0059,
        0.009
       ]
      },
      "0.05": {
-      "n": 4625,
-      "clv": -0.0601,
+      "n": 4619,
+      "clv": -0.06,
       "ci95": [
-       -0.0636,
-       -0.056
+       -0.0635,
+       -0.0559
       ],
-      "move": 0.0076,
+      "move": 0.0077,
       "move_ci95": [
-       0.006,
-       0.0095
+       0.0061,
+       0.0096
       ]
      },
      "0.08": {
-      "n": 3141,
+      "n": 3131,
       "clv": -0.0587,
       "ci95": [
-       -0.0633,
+       -0.0632,
        -0.0534
       ],
       "move": 0.0081,
@@ -1215,8 +1215,8 @@
    },
    "blend_loo": {
     "logloss_close": 0.6826,
-    "logloss_result": 0.6821,
-    "n_settled": 15858,
+    "logloss_result": 0.6812,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 0,
@@ -1242,16 +1242,16 @@
     }
    },
    "raw_wf": {
-    "logloss_close": 0.6973,
-    "logloss_result": 0.6757,
-    "n_settled": 13907,
+    "logloss_close": 0.6972,
+    "logloss_result": 0.6751,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
-      "n": 7711,
+      "n": 7685,
       "clv": -0.0653,
       "ci95": [
        -0.0677,
-       -0.0628
+       -0.0627
       ],
       "move": 0.0058,
       "move_ci95": [
@@ -1260,7 +1260,7 @@
       ]
      },
      "0.05": {
-      "n": 6587,
+      "n": 6559,
       "clv": -0.0646,
       "ci95": [
        -0.067,
@@ -1273,31 +1273,31 @@
       ]
      },
      "0.08": {
-      "n": 5067,
-      "clv": -0.0626,
+      "n": 5034,
+      "clv": -0.0625,
       "ci95": [
-       -0.0651,
-       -0.0596
+       -0.065,
+       -0.0594
       ],
       "move": 0.007,
       "move_ci95": [
-       0.0057,
-       0.0084
+       0.0058,
+       0.0085
       ]
      }
     }
    },
    "self_wf": {
     "logloss_close": 0.6887,
-    "logloss_result": 0.679,
-    "n_settled": 13907,
+    "logloss_result": 0.6787,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
-      "n": 5065,
+      "n": 5041,
       "clv": -0.0609,
       "ci95": [
        -0.0643,
-       -0.0569
+       -0.0568
       ],
       "move": 0.0074,
       "move_ci95": [
@@ -1306,8 +1306,8 @@
       ]
      },
      "0.05": {
-      "n": 4019,
-      "clv": -0.0597,
+      "n": 4010,
+      "clv": -0.0596,
       "ci95": [
        -0.0638,
        -0.0548
@@ -1319,7 +1319,7 @@
       ]
      },
      "0.08": {
-      "n": 2691,
+      "n": 2684,
       "clv": -0.0577,
       "ci95": [
        -0.0634,
@@ -1335,8 +1335,8 @@
    },
    "blend_wf": {
     "logloss_close": 0.6834,
-    "logloss_result": 0.6817,
-    "n_settled": 13907,
+    "logloss_result": 0.6808,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 0,
@@ -1366,8 +1366,8 @@
    "name": "μοντέλο + αντίπαλος ανά θέση",
    "raw": {
     "logloss_close": 0.6988,
-    "logloss_result": 0.679,
-    "n_settled": 15858,
+    "logloss_result": 0.6784,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 9203,
@@ -1412,8 +1412,8 @@
    },
    "self_loo": {
     "logloss_close": 0.6881,
-    "logloss_result": 0.6796,
-    "n_settled": 15858,
+    "logloss_result": 0.6792,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 5843,
@@ -1458,8 +1458,8 @@
    },
    "blend_loo": {
     "logloss_close": 0.6826,
-    "logloss_result": 0.6821,
-    "n_settled": 15858,
+    "logloss_result": 0.6812,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 0,
@@ -1486,8 +1486,8 @@
    },
    "raw_wf": {
     "logloss_close": 0.6996,
-    "logloss_result": 0.6777,
-    "n_settled": 13907,
+    "logloss_result": 0.6771,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 8119,
@@ -1532,8 +1532,8 @@
    },
    "self_wf": {
     "logloss_close": 0.6888,
-    "logloss_result": 0.6793,
-    "n_settled": 13907,
+    "logloss_result": 0.6788,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 5100,
@@ -1578,8 +1578,8 @@
    },
    "blend_wf": {
     "logloss_close": 0.6834,
-    "logloss_result": 0.6818,
-    "n_settled": 13907,
+    "logloss_result": 0.6809,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 0,
@@ -1609,8 +1609,8 @@
    "name": "μοντέλο + συμπαίκτες + αντίπαλος",
    "raw": {
     "logloss_close": 0.6973,
-    "logloss_result": 0.6777,
-    "n_settled": 15858,
+    "logloss_result": 0.677,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 8810,
@@ -1655,8 +1655,8 @@
    },
    "self_loo": {
     "logloss_close": 0.6882,
-    "logloss_result": 0.6797,
-    "n_settled": 15858,
+    "logloss_result": 0.6793,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 5912,
@@ -1701,8 +1701,8 @@
    },
    "blend_loo": {
     "logloss_close": 0.6826,
-    "logloss_result": 0.6821,
-    "n_settled": 15858,
+    "logloss_result": 0.6813,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 0,
@@ -1729,8 +1729,8 @@
    },
    "raw_wf": {
     "logloss_close": 0.698,
-    "logloss_result": 0.6763,
-    "n_settled": 13907,
+    "logloss_result": 0.6756,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 7765,
@@ -1775,8 +1775,8 @@
    },
    "self_wf": {
     "logloss_close": 0.6888,
-    "logloss_result": 0.6793,
-    "n_settled": 13907,
+    "logloss_result": 0.6789,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 5082,
@@ -1821,8 +1821,8 @@
    },
    "blend_wf": {
     "logloss_close": 0.6835,
-    "logloss_result": 0.6818,
-    "n_settled": 13907,
+    "logloss_result": 0.6809,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 0,
@@ -1852,8 +1852,8 @@
    "name": "+ ρυθμός και κατοστάρα",
    "raw": {
     "logloss_close": 0.6977,
-    "logloss_result": 0.678,
-    "n_settled": 15858,
+    "logloss_result": 0.6773,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 9006,
@@ -1898,8 +1898,8 @@
    },
    "self_loo": {
     "logloss_close": 0.6882,
-    "logloss_result": 0.6797,
-    "n_settled": 15858,
+    "logloss_result": 0.6793,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 5913,
@@ -1944,8 +1944,8 @@
    },
    "blend_loo": {
     "logloss_close": 0.6826,
-    "logloss_result": 0.6821,
-    "n_settled": 15858,
+    "logloss_result": 0.6813,
+    "n_settled": 16903,
     "picks": {
      "0.03": {
       "n": 0,
@@ -1972,8 +1972,8 @@
    },
    "raw_wf": {
     "logloss_close": 0.6984,
-    "logloss_result": 0.6766,
-    "n_settled": 13907,
+    "logloss_result": 0.676,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 7919,
@@ -2018,8 +2018,8 @@
    },
    "self_wf": {
     "logloss_close": 0.6888,
-    "logloss_result": 0.6793,
-    "n_settled": 13907,
+    "logloss_result": 0.6789,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 5077,
@@ -2064,8 +2064,8 @@
    },
    "blend_wf": {
     "logloss_close": 0.6835,
-    "logloss_result": 0.6818,
-    "n_settled": 13907,
+    "logloss_result": 0.6809,
+    "n_settled": 14952,
     "picks": {
      "0.03": {
       "n": 0,

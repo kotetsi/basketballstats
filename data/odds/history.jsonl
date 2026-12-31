@@ -37194,3 +37194,7 @@
 {"provider":"superbetgr","event":"E-20-IST-BAR","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.25,"t":"2026-12-30T17:09:28.695Z","seen":"2026-12-30T17:09:28.695Z"}
 {"provider":"superbetgr","event":"E-20-IST-BAR","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.66,"t":"2026-12-30T17:29:47.157Z","seen":"2026-12-30T17:29:47.157Z"}
 {"provider":"superbetgr","event":"E-20-IST-BAR","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":2.22,"t":"2026-12-30T17:29:47.157Z","seen":"2026-12-30T17:29:47.157Z"}
+{"provider":"superbetgr","event":"E-21-TEL-PAN","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":3.8,"t":"2026-12-30T22:27:17.340Z","seen":"2026-12-30T22:27:17.340Z"}
+{"provider":"superbetgr","event":"E-21-TEL-PAN","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.26,"t":"2026-12-30T22:27:17.340Z","seen":"2026-12-30T22:27:17.340Z"}
+{"provider":"superbetgr","event":"E-21-TEL-PAN","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":3.45,"t":"2026-12-31T03:02:33.126Z","seen":"2026-12-31T03:02:33.126Z"}
+{"provider":"superbetgr","event":"E-21-TEL-PAN","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.3,"t":"2026-12-31T03:02:33.126Z","seen":"2026-12-31T03:02:33.126Z"}
