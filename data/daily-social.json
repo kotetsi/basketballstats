@@ -1,7 +1,5 @@
 {
  "posted": [
-  "gbl:profile-00000005-r10@2026-12-09:fb",
-  "gbl:profile-00000005-r10@2026-12-09:ig",
   "dp:profile-MUN-r16@2026-12-09:fb",
   "dp:profile-MUN-r16@2026-12-09:ig",
   "preview:16:fb",
@@ -599,6 +597,8 @@
   "result:/tipsters/high-fidelity/20-mun-bes-59/:viber",
   "result:/tipsters/high-fidelity/20-mun-bes-59/:discord",
   "gbl:profile-0000000D-r13@2026-12-31:fb",
-  "gbl:profile-0000000D-r13@2026-12-31:ig"
+  "gbl:profile-0000000D-r13@2026-12-31:ig",
+  "dp:recap-198@2026-12-31:fb",
+  "dp:recap-198@2026-12-31:ig"
  ]
 }
