@@ -3,7 +3,7 @@
   "public": true,
   "teams": 167,
   "game": "https://euroleaguefantasy.euroleaguebasketball.net/",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "note": "Μόνο ονόματα ομάδων, όχι ονόματα μάνατζερ. Round = πόντοι της αγωνιστικής, total = σύνολο μετά από αυτή.",
   "rounds": {
     "10": {
@@ -463,6 +463,52 @@
         [
           "SuperDzaros",
           3230.45
+        ]
+      ]
+    },
+    "20": {
+      "round": [
+        [
+          "Spanoulis13",
+          220
+        ],
+        [
+          "Boom Sashalaka",
+          216.75
+        ],
+        [
+          "J-S-K",
+          215.3
+        ],
+        [
+          "The Dark Pointsenger",
+          213.3
+        ],
+        [
+          "You are Oreo's",
+          212.9
+        ]
+      ],
+      "total": [
+        [
+          "Red Drops",
+          3532.4
+        ],
+        [
+          "χασιωω",
+          3476.3
+        ],
+        [
+          "ZK BC",
+          3443.15
+        ],
+        [
+          "Red Drops!",
+          3441.8
+        ],
+        [
+          "SuperDzaros",
+          3410.95
         ]
       ]
     }
