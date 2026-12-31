@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T03:50:15+00:00",
+ "generated_at": "2026-12-31T03:56:39+00:00",
  "model": "lba-pts-2",
  "games": 859,
  "seasons": [
@@ -22,76 +22,76 @@
   }
  },
  "margin": {
-  "mu": 86.946,
+  "mu": 86.945,
   "home": 3.33
  },
  "total": {
-  "mu": 87.042,
-  "home": 3.306
+  "mu": 87.041,
+  "home": 3.307
  },
  "sigma_margin": 11.59,
  "sigma_total": 17.44,
  "backtest": {
   "all": {
    "n": 610,
-   "margin_mae": 9.121811455862305,
-   "margin_rmse": 11.587214643967116,
-   "margin_bias": -0.28861923586625243,
-   "total_mae": 13.93949411045389,
-   "total_rmse": 17.441939886281016,
-   "total_bias": 0.11992186133467102,
+   "margin_mae": 9.121811455862314,
+   "margin_rmse": 11.587214643967119,
+   "margin_bias": -0.28861923586625016,
+   "total_mae": 13.939494110453895,
+   "total_rmse": 17.44193988628102,
+   "total_bias": 0.11992186133466062,
    "accuracy": 0.6704918032786885,
-   "log_loss": 0.5995538514499128,
+   "log_loss": 0.5995538514499132,
    "home_win_rate": 0.6
   },
   "by_season": {
    "2024-25": {
     "n": 266,
-    "margin_mae": 9.259477776357445,
-    "margin_rmse": 11.799853262903234,
-    "margin_bias": -0.936119525287165,
-    "total_mae": 14.321042729176648,
-    "total_rmse": 17.90078248612027,
-    "total_bias": 0.3241066804479245,
+    "margin_mae": 9.25947777635745,
+    "margin_rmse": 11.79985326290324,
+    "margin_bias": -0.936119525287187,
+    "total_mae": 14.321042729176655,
+    "total_rmse": 17.900782486120274,
+    "total_bias": 0.3241066804479349,
     "accuracy": 0.6804511278195489,
-    "log_loss": 0.5914596869271848,
+    "log_loss": 0.5914596869271855,
     "home_win_rate": 0.5789473684210527
    },
    "2025-26": {
     "n": 240,
-    "margin_mae": 8.892931380363047,
-    "margin_rmse": 11.208530525003487,
-    "margin_bias": 0.5569632687025485,
-    "total_mae": 13.482857560795098,
-    "total_rmse": 16.920655672518038,
-    "total_bias": -0.9155429711356081,
+    "margin_mae": 8.892931380363056,
+    "margin_rmse": 11.20853052500349,
+    "margin_bias": 0.5569632687025636,
+    "total_mae": 13.482857560795113,
+    "total_rmse": 16.920655672518045,
+    "total_bias": -0.9155429711356143,
     "accuracy": 0.6833333333333333,
-    "log_loss": 0.5999254055982455,
+    "log_loss": 0.5999254055982461,
     "home_win_rate": 0.6166666666666667
    },
    "2026-27": {
     "n": 104,
-    "margin_mae": 9.297888156517267,
+    "margin_mae": 9.297888156517274,
     "margin_rmse": 11.89390799913652,
-    "margin_bias": -0.5838569676984591,
-    "total_mae": 14.017386796394808,
-    "total_rmse": 17.43791184602061,
-    "total_bias": 1.9872141489187243,
+    "margin_bias": -0.583856967698424,
+    "total_mae": 14.01738679639481,
+    "total_rmse": 17.43791184602062,
+    "total_bias": 1.9872141489186512,
     "accuracy": 0.6153846153846154,
-    "log_loss": 0.6197082778028308,
+    "log_loss": 0.6197082778028302,
     "home_win_rate": 0.6153846153846154
    }
   },
   "current_season_untuned": {
    "n": 104,
-   "margin_mae": 9.297888156517267,
+   "margin_mae": 9.297888156517274,
    "margin_rmse": 11.89390799913652,
-   "margin_bias": -0.5838569676984591,
-   "total_mae": 14.017386796394808,
-   "total_rmse": 17.43791184602061,
-   "total_bias": 1.9872141489187243,
+   "margin_bias": -0.583856967698424,
+   "total_mae": 14.01738679639481,
+   "total_rmse": 17.43791184602062,
+   "total_bias": 1.9872141489186512,
    "accuracy": 0.6153846153846154,
-   "log_loss": 0.6197082778028308,
+   "log_loss": 0.6197082778028302,
    "home_win_rate": 0.6153846153846154
   },
   "baseline": {
@@ -112,46 +112,46 @@
    "name": "BC Roma",
    "games": 13,
    "net": -2.84,
-   "m_off": 4.101,
-   "m_def": -6.94,
-   "t_off": 2.067,
-   "t_def": -5.161
+   "m_off": 4.097,
+   "m_def": -6.937,
+   "t_off": 2.058,
+   "t_def": -5.152
   },
   "BOL": {
    "name": "Virtus Costa Bologna",
    "games": 13,
    "net": 7.86,
-   "m_off": 4.318,
-   "m_def": 3.546,
-   "t_off": 4.629,
-   "t_def": 1.371
+   "m_off": 4.317,
+   "m_def": 3.544,
+   "t_off": 4.62,
+   "t_def": 1.368
   },
   "CAN": {
    "name": "Acqua S.Bernardo Cantù",
    "games": 13,
    "net": -9.14,
-   "m_off": -7.147,
+   "m_off": -7.143,
    "m_def": -1.996,
-   "t_off": -5.367,
-   "t_def": -1.993
+   "t_off": -5.357,
+   "t_def": -1.992
   },
   "MIL": {
    "name": "Armani Olimpia Milano",
    "games": 13,
    "net": 6.66,
    "m_off": 1.583,
-   "m_def": 5.078,
-   "t_off": 0.731,
-   "t_def": 3.719
+   "m_def": 5.077,
+   "t_off": 0.73,
+   "t_def": 3.712
   },
   "MXR": {
    "name": "Maxima Roma",
    "games": 13,
    "net": 0.34,
-   "m_off": 2.043,
+   "m_off": 2.04,
    "m_def": -1.7,
-   "t_off": 1.014,
-   "t_def": -1.853
+   "t_off": 1.007,
+   "t_def": -1.852
   },
   "NAP": {
    "name": "Napoli Basketball",
@@ -159,7 +159,7 @@
    "net": 0.0,
    "m_off": 0.667,
    "m_def": -0.664,
-   "t_off": 0.691,
+   "t_off": 0.689,
    "t_def": 0.148
   },
   "REM": {
@@ -167,18 +167,18 @@
    "games": 13,
    "net": -0.29,
    "m_off": -3.418,
-   "m_def": 3.13,
-   "t_off": -2.748,
-   "t_def": 1.025
+   "m_def": 3.128,
+   "t_off": -2.743,
+   "t_def": 1.022
   },
   "SCA": {
    "name": "Longobardi Scafati Basket",
    "games": 13,
-   "net": -6.29,
+   "net": -6.28,
    "m_off": -2.078,
-   "m_def": -4.207,
-   "t_off": -2.185,
-   "t_def": -2.939
+   "m_def": -4.206,
+   "t_off": -2.184,
+   "t_def": -2.936
   },
   "TOR": {
    "name": "Bertram Derthona Tortona",
@@ -186,8 +186,8 @@
    "net": -0.49,
    "m_off": -0.276,
    "m_def": -0.217,
-   "t_off": -0.573,
-   "t_def": -0.835
+   "t_off": -0.572,
+   "t_def": -0.834
   },
   "TRI": {
    "name": "Pallacanestro Trieste",
@@ -195,8 +195,8 @@
    "net": -0.62,
    "m_off": 0.876,
    "m_def": -1.498,
-   "t_off": 1.125,
-   "t_def": -1.643
+   "t_off": 1.123,
+   "t_def": -1.64
   },
   "TRN": {
    "name": "Dolomiti Energia Trentino",
@@ -204,8 +204,8 @@
    "net": 0.09,
    "m_off": -0.852,
    "m_def": 0.941,
-   "t_off": -1.644,
-   "t_def": 0.591
+   "t_off": -1.64,
+   "t_def": 0.588
   },
   "TVB": {
    "name": "Nutribullet Treviso Basket",
@@ -213,44 +213,44 @@
    "net": -1.57,
    "m_off": 1.068,
    "m_def": -2.64,
-   "t_off": 1.511,
-   "t_def": -2.01
+   "t_off": 1.508,
+   "t_def": -2.006
   },
   "UDI": {
    "name": "APU Old Wild West Udine",
    "games": 13,
    "net": -1.8,
-   "m_off": -5.68,
-   "m_def": 3.877,
-   "t_off": -4.596,
-   "t_def": 3.066
+   "m_off": -5.678,
+   "m_def": 3.875,
+   "t_off": -4.586,
+   "t_def": 3.058
   },
   "VAR": {
    "name": "Openjobmetis Varese",
    "games": 13,
    "net": -0.21,
-   "m_off": 1.132,
+   "m_off": 1.131,
    "m_def": -1.344,
-   "t_off": 1.184,
-   "t_def": 0.428
+   "t_off": 1.182,
+   "t_def": 0.426
   },
   "VEN": {
    "name": "Umana Reyer Venezia",
    "games": 13,
-   "net": 1.94,
+   "net": 1.93,
    "m_off": 0.71,
    "m_def": 1.225,
-   "t_off": -0.293,
-   "t_def": 0.45
+   "t_off": -0.292,
+   "t_def": 0.448
   },
   "VER": {
    "name": "Tezenis Verona",
    "games": 13,
    "net": -1.09,
-   "m_off": 0.1,
+   "m_off": 0.099,
    "m_def": -1.188,
-   "t_off": -0.495,
-   "t_def": -1.193
+   "t_off": -0.497,
+   "t_def": -1.194
   }
  },
  "upcoming": [
@@ -275,7 +275,7 @@
    "home_name": "Dolomiti Energia Trentino",
    "away_name": "Tezenis Verona",
    "margin": 4.51,
-   "total": 175.85,
+   "total": 175.86,
    "p_home": 0.6513
   },
   {
@@ -287,7 +287,7 @@
    "home_name": "UNA Hotels Reggio Emilia",
    "away_name": "BC Roma",
    "margin": 5.88,
-   "total": 180.85,
+   "total": 180.83,
    "p_home": 0.6941
   },
   {
@@ -298,9 +298,9 @@
    "away": "SCA",
    "home_name": "Maxima Roma",
    "away_name": "Longobardi Scafati Basket",
-   "margin": 9.96,
-   "total": 181.01,
-   "p_home": 0.8049
+   "margin": 9.95,
+   "total": 181.0,
+   "p_home": 0.8048
   },
   {
    "id": 25468,
@@ -311,8 +311,8 @@
    "home_name": "Napoli Basketball",
    "away_name": "Virtus Costa Bologna",
    "margin": -4.53,
-   "total": 181.19,
-   "p_home": 0.3479
+   "total": 181.18,
+   "p_home": 0.348
   },
   {
    "id": 25466,
@@ -323,8 +323,8 @@
    "home_name": "Bertram Derthona Tortona",
    "away_name": "Pallacanestro Trieste",
    "margin": 3.46,
-   "total": 180.42,
-   "p_home": 0.6173
+   "total": 180.41,
+   "p_home": 0.6174
   },
   {
    "id": 25471,
@@ -336,7 +336,7 @@
    "away_name": "Nutribullet Treviso Basket",
    "margin": -4.24,
    "total": 177.54,
-   "p_home": 0.3572
+   "p_home": 0.3573
   },
   {
    "id": 25467,
@@ -347,8 +347,8 @@
    "home_name": "Umana Reyer Venezia",
    "away_name": "APU Old Wild West Udine",
    "margin": 7.07,
-   "total": 168.98,
-   "p_home": 0.7291
+   "total": 169.0,
+   "p_home": 0.729
   },
   {
    "id": 25475,
@@ -359,7 +359,7 @@
    "home_name": "Dolomiti Energia Trentino",
    "away_name": "Umana Reyer Venezia",
    "margin": 1.48,
-   "total": 174.41,
+   "total": 174.42,
    "p_home": 0.5509
   },
   {
@@ -383,8 +383,8 @@
    "home_name": "Tezenis Verona",
    "away_name": "Maxima Roma",
    "margin": 1.9,
-   "total": 180.96,
-   "p_home": 0.5651
+   "total": 180.95,
+   "p_home": 0.5652
   },
   {
    "id": 25479,
@@ -395,8 +395,8 @@
    "home_name": "APU Old Wild West Udine",
    "away_name": "UNA Hotels Reggio Emilia",
    "margin": 1.82,
-   "total": 165.95,
-   "p_home": 0.5622
+   "total": 165.98,
+   "p_home": 0.5623
   },
   {
    "id": 25473,
@@ -407,8 +407,8 @@
    "home_name": "BC Roma",
    "away_name": "Armani Olimpia Milano",
    "margin": -6.17,
-   "total": 181.63,
-   "p_home": 0.2971
+   "total": 181.62,
+   "p_home": 0.2972
   },
   {
    "id": 25477,
@@ -431,8 +431,8 @@
    "home_name": "Pallacanestro Trieste",
    "away_name": "Longobardi Scafati Basket",
    "margin": 8.99,
-   "total": 180.91,
-   "p_home": 0.7812
+   "total": 180.9,
+   "p_home": 0.7811
   },
   {
    "id": 25472,
@@ -442,9 +442,9 @@
    "away": "CAN",
    "home_name": "Virtus Costa Bologna",
    "away_name": "Acqua S.Bernardo Cantù",
-   "margin": 20.34,
-   "total": 177.27,
-   "p_home": 0.9604
+   "margin": 20.33,
+   "total": 177.28,
+   "p_home": 0.9603
   }
  ]
 }
