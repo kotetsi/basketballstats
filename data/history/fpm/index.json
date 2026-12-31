@@ -1,0 +1,172 @@
+{
+ "E2007": {
+  "fixtures": 231,
+  "boxscores": 5299,
+  "team_boxscores": 462,
+  "shots": 33980,
+  "people": 452,
+  "pbp": 113074,
+  "stints": 7294,
+  "games": 231
+ },
+ "E2008": {
+  "fixtures": 188,
+  "boxscores": 4362,
+  "team_boxscores": 376,
+  "coaches": 2,
+  "shots": 27609,
+  "people": 435,
+  "pbp": 93038,
+  "stints": 6290,
+  "games": 188
+ },
+ "E2009": {
+  "fixtures": 188,
+  "boxscores": 4367,
+  "team_boxscores": 376,
+  "shots": 27187,
+  "people": 413,
+  "pbp": 94433,
+  "stints": 6458,
+  "games": 188
+ },
+ "E2010": {
+  "fixtures": 189,
+  "boxscores": 4420,
+  "team_boxscores": 378,
+  "shots": 27792,
+  "people": 430,
+  "pbp": 96043,
+  "stints": 6613,
+  "games": 189
+ },
+ "E2011": {
+  "fixtures": 188,
+  "boxscores": 4437,
+  "team_boxscores": 376,
+  "shots": 27738,
+  "people": 418,
+  "pbp": 94561,
+  "stints": 6381,
+  "games": 188
+ },
+ "E2012": {
+  "fixtures": 253,
+  "boxscores": 5950,
+  "team_boxscores": 506,
+  "shots": 36806,
+  "people": 416,
+  "pbp": 125998,
+  "stints": 8568,
+  "games": 253
+ },
+ "E2013": {
+  "fixtures": 253,
+  "boxscores": 5949,
+  "team_boxscores": 506,
+  "shots": 36863,
+  "people": 424,
+  "pbp": 126107,
+  "stints": 8560,
+  "games": 253
+ },
+ "E2014": {
+  "fixtures": 251,
+  "boxscores": 5929,
+  "team_boxscores": 502,
+  "coaches": 2,
+  "shots": 37935,
+  "people": 416,
+  "pbp": 129952,
+  "stints": 8755,
+  "games": 251
+ },
+ "E2015": {
+  "fixtures": 250,
+  "boxscores": 5903,
+  "team_boxscores": 500,
+  "coaches": 308,
+  "shots": 37256,
+  "people": 417,
+  "pbp": 129422,
+  "stints": 8868,
+  "games": 250
+ },
+ "E2016": {
+  "fixtures": 259,
+  "boxscores": 6149,
+  "team_boxscores": 518,
+  "coaches": 518,
+  "shots": 38926,
+  "people": 467,
+  "pbp": 133517,
+  "stints": 8957,
+  "games": 259
+ },
+ "E2017": {
+  "fixtures": 260,
+  "boxscores": 6202,
+  "team_boxscores": 520,
+  "coaches": 520,
+  "shots": 39421,
+  "people": 478,
+  "pbp": 134887,
+  "stints": 9056,
+  "games": 260
+ },
+ "E2018": {
+  "fixtures": 260,
+  "boxscores": 6177,
+  "team_boxscores": 518,
+  "coaches": 518,
+  "shots": 38916,
+  "people": 660,
+  "pbp": 134407,
+  "stints": 9192,
+  "games": 260
+ },
+ "E2019": {
+  "fixtures": 252,
+  "boxscores": 6001,
+  "team_boxscores": 504,
+  "coaches": 504,
+  "shots": 38007,
+  "people": 761,
+  "pbp": 132697,
+  "stints": 8990,
+  "games": 252
+ },
+ "E2020": {
+  "fixtures": 328,
+  "boxscores": 7780,
+  "team_boxscores": 656,
+  "coaches": 656,
+  "shots": 48256,
+  "people": 830,
+  "pbp": 169519,
+  "stints": 11370,
+  "games": 328
+ },
+ "E2021": {
+  "fixtures": 299,
+  "boxscores": 7072,
+  "team_boxscores": 598,
+  "coaches": 597,
+  "shots": 43555,
+  "people": 794,
+  "pbp": 151766,
+  "stints": 10451,
+  "games": 299
+ },
+ "E2022": {
+  "fixtures": 328,
+  "boxscores": 7785,
+  "team_boxscores": 656,
+  "coaches": 656,
+  "shots": 49409,
+  "people": 809,
+  "pbp": 171870,
+  "stints": 11784,
+  "games": 328
+ }
+}

@@ -18,7 +18,7 @@ function league(seed = 3, nG = 14, nF = 14, nC = 8, teams = 8) {
 const coaches = [{ t: 'T0', price: 8, exp: 9, p10: -5, p50: 10, p90: 20, pwin: 0.7, day: 0, opp: 'X' }, { t: 'T1', price: 4, exp: 1, p10: -10, p50: 10, p90: 10, pwin: 0.4, day: 1, opp: 'X' }, { t: 'T2', price: 6, exp: 5, p10: -5, p50: 10, p90: 20, pwin: 0.55, day: 0, opp: 'X' }];
 
 // brute force: όλες οι 10άδες × όλες οι τοποθετήσεις, για επαλήθευση του βέλτιστου
-function brute(players, coaches, { budget = 100, maxPerTeam = 6, mode = 'expected' } = {}) {
+function brute(players, coaches, { budget = 100, maxPerTeam = 6, maxPerDay = 10, mode = 'expected' } = {}) {
   const by = { Guard: [], Forward: [], Center: [] }; for (const p of players) by[p.pos].push(p);
   const comb = (a, k) => { const o = []; const rec = (i, acc) => { if (acc.length === k) return o.push(acc.slice()); for (let j = i; j < a.length; j++) { acc.push(a[j]); rec(j + 1, acc); acc.pop(); } }; rec(0, []); return o; };
   const v = p => playerValue(p, mode);
@@ -27,6 +27,7 @@ function brute(players, coaches, { budget = 100, maxPerTeam = 6, mode = 'expecte
   for (const g of comb(by.Guard, 4)) for (const f of comb(by.Forward, 4)) for (const c of comb(by.Center, 2)) {
     const ro = [...g, ...f, ...c], cost = ro.reduce((s, p) => s + p.price, 0);
     const tc = {}; for (const p of ro) tc[p.t] = (tc[p.t] || 0) + 1; if (Object.values(tc).some(n => n > maxPerTeam)) continue;
+    const dc = {}; for (const p of ro) dc[p.day] = (dc[p.day] || 0) + 1; if (Object.values(dc).some(n => n > maxPerDay)) continue;
     const lb = lineupBest(ro);
     for (const co of coaches) if (cost + co.price <= budget + 1e-9) best = Math.max(best, lb + co.exp);
   }
@@ -52,6 +53,16 @@ test('ακριβές βέλτιστο: ίδιο με brute force (πλήρες b
     assert.ok(Math.abs(r.objective - brute(pl, coaches, { ...o, mode: 'expected' })) < 0.02, `${r.objective} vs brute`);
     assert.ok(Math.abs(objectiveOf(r, pl, coaches, 'expected') - r.objective) < 0.02);
   }
+});
+test('προαιρετικό όριο ανά αγωνιστική μέρα: ίδιο με brute force, ανενεργό από προεπιλογή', () => {
+  const pl = league(5, 7, 7, 4, 4);
+  const free = solve(pl, coaches, { budget: 200, mode: 'expected' });
+  const cnt = r => Math.max(...Object.values(r.roster.reduce((m, c) => { const d = pl.find(p => p.c === c).day; m[d] = (m[d] || 0) + 1; return m; }, {})));
+  assert.ok(cnt(free) > 5, 'το παράδειγμα πρέπει να ξεπερνά το όριο');
+  const r = solve(pl, coaches, { budget: 200, mode: 'expected', maxPerDay: 5 });
+  assert.equal(r.status, 'optimal'); assert.equal(cnt(r), 5);
+  assert.ok(Math.abs(r.objective - brute(pl, coaches, { budget: 200, maxPerDay: 5 })) < 0.02);
+  assert.ok(validate(free, pl, coaches, { budget: 200, maxPerDay: 5 }).some(e => e.k === 'day_max'));
 });
 test('locked και excluded παίκτες', () => {
   const pl = league();

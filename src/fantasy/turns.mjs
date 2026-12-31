@@ -39,7 +39,7 @@ export function drawScenarios(players, coach, nSim = 600, seed = 7) {
 }
 
 /** μία προσομοίωση της πολιτικής για μια αρχική τοποθέτηση */
-function runPolicy(lu, P, days, sc, curTurn, record) {
+export function runPolicy(lu, P, days, sc, curTurn, record) {
   let start = lu.start.slice(), sixth = lu.sixth, bench = lu.bench.slice(), cap = lu.captain;
   const played = new Set(), acts = record ? [] : null;
   for (let t = 0; t < days.length; t++) {

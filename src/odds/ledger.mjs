@@ -152,3 +152,23 @@ export function ledgerReport(lines, O, reg, games, { minEv = 0 } = {}) {
     rows,
   };
 }
+
+export const VERDICT_MIN = 200;   // κάτω από τόσους αγώνες δεν βγάζουμε συμπέρασμα
+/**
+ * «Είναι το μοντέλο καλύτερο από το κλείσιμο;» Μόνο αγώνες που έχουν και τα δύο (ζευγαρωτή σύγκριση).
+ * diff = μέση διαφορά (μοντέλο − κλείσιμο), αρνητική = καλύτερο το μοντέλο· 95% διάστημα ±1,96·SE.
+ * verdict: 'small_sample' | 'model_better' | 'close_better' | 'inconclusive'
+ */
+export function closeVerdict(rows, { min = VERDICT_MIN } = {}) {
+  const X = (rows || []).filter(x => x.pc != null).map(x => ({ p: x.p, c: x.pc, y: x.hs > x.as ? 1 : 0 }));
+  const n = X.length;
+  const cmp = f => {
+    if (n < 2) return null;
+    const m = X.map(x => f(x.y, x.p)), c = X.map(x => f(x.y, x.c)), d = m.map((v, i) => v - c[i]);
+    const av = a => a.reduce((s, v) => s + v, 0) / n, md = av(d), se = Math.sqrt(d.reduce((s, v) => s + (v - md) ** 2, 0) / (n - 1) / n);
+    return { model: r4(av(m)), close: r4(av(c)), diff: r4(md), ci95: [r4(md - 1.96 * se), r4(md + 1.96 * se)] };
+  };
+  const brier = cmp((y, p) => (y - p) ** 2), logloss = cmp(ll);
+  const verdict = n < min || !brier ? 'small_sample' : brier.ci95[1] < 0 && logloss.ci95[1] < 0 ? 'model_better' : brier.ci95[0] > 0 && logloss.ci95[0] > 0 ? 'close_better' : 'inconclusive';
+  return { n, min, brier, logloss, verdict };
+}

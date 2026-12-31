@@ -157,15 +157,16 @@ function solveOnce(players, coaches, o, cache) {
   return { obj: best.obj, formation: f, coach: best.coach.t, picks };
 }
 
-function teamViolation(picks, P, cap) {
+/** παραβίαση ορίου ανά ομάδα (key 't') ή ανά αγωνιστική μέρα (key 'day'· παίκτες χωρίς μέρα δεν μετρούν) */
+function capViolation(picks, P, cap, key = 't') {
   const by = {};
-  for (const x of picks) (by[P.get(x.c).t] ||= []).push(x.c);
+  for (const x of picks) { const k = P.get(x.c)[key]; if (k != null) (by[k] ||= []).push(x.c); }
   const bad = Object.entries(by).filter(([, l]) => l.length > cap).sort((a, b) => b[1].length - a[1].length)[0];
-  return bad ? { t: bad[0], players: bad[1] } : null;
+  return bad ? { [key]: bad[0], players: bad[1] } : null;
 }
 
 /**
- * opts: budget, maxPerTeam, mode, formation ('auto' ή σχηματισμός), lock[], exclude[] (και «COACH-XXX»), sold[] (πουλήθηκαν ήδη),
+ * opts: budget, maxPerTeam, maxPerDay (προαιρετικό: έως τόσοι παίκτες στην ίδια αγωνιστική μέρα, p.day), mode, formation ('auto' ή σχηματισμός), lock[], exclude[] (και «COACH-XXX»), sold[] (πουλήθηκαν ήδη),
  *       coach (κλείδωμα προπονητή), fixed {c: slot} για όσους έχουν ήδη παίξει, timeLimitMs
  */
 export function solve(players, coaches, opts = {}) {
@@ -208,7 +209,7 @@ export function solve(players, coaches, opts = {}) {
     const sol = solveOnce(players, coaches, oo, cache);
     if (!sol) continue;
     if (incumbent && sol.obj <= incumbent.obj + 1e-9) continue;
-    const bad = teamViolation(sol.picks, P, o.maxPerTeam);
+    const bad = capViolation(sol.picks, P, o.maxPerTeam) || (o.maxPerDay ? capViolation(sol.picks, P, o.maxPerDay, 'day') : null);
     if (!bad) { incumbent = sol; continue; }
     for (const c of bad.players) if (!o.lock.has(c) && !o.fixed[c]) open.push({ ex: new Set([...node.ex, c]), ub: sol.obj });
   }
@@ -248,6 +249,7 @@ export function validate(sol, players, coaches, opts = {}) {
   if (!FORMATIONS[form]) err.push({ k: 'formation', f: form });
   if (sol.formation && sol.formation !== 'auto' && sol.formation !== form) err.push({ k: 'formation_mismatch', f: sol.formation, have: form });
   for (const [t, n] of Object.entries(teams)) if (n > o.maxPerTeam) err.push({ k: 'team_max', t, n });
+  if (o.maxPerDay) { const days = {}; for (const c of roster) { const d = P.get(c)?.day; if (d != null) days[d] = (days[d] || 0) + 1; } for (const [d, n] of Object.entries(days)) if (n > o.maxPerDay) err.push({ k: 'day_max', d: +d, n }); }
   const cost = roster.reduce((s, c) => s + (P.get(c)?.price || 0), 0) + (coach ? coach.price : 0);
   if (cost > o.budget + 1e-9) err.push({ k: 'budget', cost: +cost.toFixed(1) });
   for (const c of [...(sol.start || []), sol.sixth].filter(Boolean)) if (OUT(P.get(c)?.status)) err.push({ k: 'out_active', c });

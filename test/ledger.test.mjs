@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { appendEntries, verifyChain, ledgerReport } from '../src/odds/ledger.mjs';
+import { appendEntries, verifyChain, ledgerReport, closeVerdict } from '../src/odds/ledger.mjs';
 
 const preds = { model_version: 'mp-x', games: [{ comp: 'E', r: 1, h: 'AAA', a: 'BBB', t: '2026-01-02T19:00:00Z', p_home: 0.6, margin: 3, total: 160 }] };
 const odds = { games: { 'E-1-AAA-BBB': { books: { b1: { title: 'B1', ml: [2.0, 1.8] } } } } };
@@ -44,4 +44,15 @@ test('χάντικαπ: επιλογή με διαφορά 3+ πόντων κα�
   const L = appendEntries([], p2, o2, null, new Date('2026-01-01T10:00:00Z'));
   const R = ledgerReport(L, { hist: [] }, null, [[1, 0, 'AAA', 'BBB', 85, 78, 1]]);
   assert.equal(R.ahN, 1); assert.equal(R.ahWon, 1); assert.ok(Math.abs(R.ahProfit - 0.9) < 1e-9);
+});
+
+test('closeVerdict: μικρό δείγμα, καθαρή διαφορά και ισοπαλία', () => {
+  const mk = (n, p, pc) => Array.from({ length: n }, (_, i) => ({ p: i % 10 < 7 ? p : 1 - p, pc: i % 10 < 7 ? pc : 1 - pc, hs: i % 10 < 7 ? 80 : 70, as: 75 }));
+  assert.equal(closeVerdict(mk(50, 0.8, 0.6)).verdict, 'small_sample');
+  assert.equal(closeVerdict([]).verdict, 'small_sample');
+  assert.ok(closeVerdict(mk(300, 0.8, 0.6)).brier.diff < 0);
+  assert.equal(closeVerdict(mk(300, 0.8, 0.6)).verdict, 'model_better');
+  assert.equal(closeVerdict(mk(300, 0.6, 0.8)).verdict, 'close_better');
+  assert.equal(closeVerdict(mk(300, 0.6, 0.6)).verdict, 'inconclusive');
+  assert.equal(closeVerdict([...mk(300, 0.6, 0.7), { p: 0.5, pc: null, hs: 1, as: 0 }]).n, 300);
 });
