@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { nextItem, complete } from '../scripts/history-posts.mjs';
+import { nextItem, complete, isDue, athensHour } from '../scripts/history-posts.mjs';
 
 const L = JSON.parse(fs.readFileSync(new URL('../social/history/posts.json', import.meta.url), 'utf8'));
 test('ένα τη μέρα, με τη σειρά, και μετά σταματά', () => {
@@ -15,4 +15,11 @@ test('ολοκληρωμένο μόνο όταν βγήκε σε Facebook και
   assert.deepEqual(i.nets, ['fb', 'ig']);
   assert.equal(complete(i, [`${i.key}:fb`]), false); assert.equal(complete(i, [`${i.key}:fb`, `${i.key}:ig`]), true);
   for (const x of L.items) assert.ok(fs.existsSync(new URL(`../${x.image}`, import.meta.url)));
+});
+test('μόνο μετά τις 19:00 και το πολύ μία προσπάθεια τη μέρα', () => {
+  const T = '2027-01-02';
+  assert.equal(isDue(L, {}, T, {}, 18), false); assert.equal(isDue(L, {}, T, {}, 0), false);
+  assert.equal(isDue(L, {}, T, {}, 19), true); assert.equal(isDue(L, {}, T, {}, 23), true);
+  assert.equal(isDue(L, {}, T, { last: T }, 20), false); assert.equal(isDue(L, {}, '2027-01-03', { last: T }, 20), true);
+  assert.equal(athensHour(new Date('2027-01-02T17:05:00Z')), 19); assert.equal(athensHour(new Date('2027-01-01T22:42:00Z')), 0);
 });
