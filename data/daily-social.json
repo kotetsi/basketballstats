@@ -1,7 +1,5 @@
 {
  "posted": [
-  "gbl:profile-0000000A-r10@2026-12-10:fb",
-  "gbl:profile-0000000A-r10@2026-12-10:ig",
   "dp:matchup-16-PAM-RED@2026-12-10:fb",
   "dp:matchup-16-PAM-RED@2026-12-10:ig",
   "dp:profile-PAM-r16@2026-12-10:fb",
@@ -599,6 +597,8 @@
   "race:20:ig",
   "race:20:yt",
   "gbl:profile-B742845D-r13@2027-01-01:fb",
-  "gbl:profile-B742845D-r13@2027-01-01:ig"
+  "gbl:profile-B742845D-r13@2027-01-01:ig",
+  "dp:profile-PAN-r21@2027-01-01:fb",
+  "dp:profile-PAN-r21@2027-01-01:ig"
  ]
 }
