@@ -1,11 +1,5 @@
 {
  "posted": [
-  "2026-11-19|Nunez|BAR|?-",
-  "2026-11-24|Cale|ASV|!-",
-  "2026-11-22|Nebo|BAR|2027-03",
-  "2026-11-24|Sissoko|BES|+",
-  "2026-11-23|Ennis|HTA|?-",
-  "2026-11-25|Gabriel|BES|2027-06",
   "2026-11-24|Klintman|VIR|-",
   "2026-11-24|Rivero|PAM|-",
   "2026-11-24|Sloukas|PAN|-",
@@ -499,7 +493,13 @@
   "2026-11-17|Konchar|OLY|!-",
   "2026-11-19|Melli|ULK|2027-01",
   "2026-11-17|Lauvergne|PAR|!-",
-  "2026-11-25|Smits|BAS|+"
+  "2026-11-25|Smits|BAS|+",
+  "2026-12-31|Akobundu-Ehiogu|ZAL|!-",
+  "2026-12-29|Sanli|ULK|?-",
+  "2026-12-30|Lakic|PAR|?-",
+  "2026-12-30|Lauvergne|PAR|!-",
+  "2026-12-30|Vildoza|PAR|2027-02",
+  "2026-12-29|Lighty|ASV|?-"
  ],
  "last": {
   "Montero|OLY": {
@@ -943,9 +943,9 @@
    "ts": 1796555305189
   },
   "Lighty|ASV": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1797160593649
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798801910209
   },
   "Beauchamp|MUN": {
    "kind": "out",
@@ -1093,9 +1093,9 @@
    "ts": 1797256423825
   },
   "Akobundu-Ehiogu|ZAL": {
-   "kind": "out",
-   "ret": "-",
-   "ts": 1798543565002
+   "kind": "other",
+   "ret": "!-",
+   "ts": 1798801910209
   },
   "Ojeleye|RED": {
    "kind": "back",
@@ -1163,9 +1163,9 @@
    "ts": 1797938248426
   },
   "Lakic|PAR": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1797938248426
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798801910209
   },
   "Bacon|DUB": {
    "kind": "back",
