@@ -1,8 +1,5 @@
 {
  "posted": [
-  "2026-11-24|Klintman|VIR|-",
-  "2026-11-24|Rivero|PAM|-",
-  "2026-11-24|Sloukas|PAN|-",
   "2026-11-24|Peters|MIL|-",
   "2026-11-24|Vildoza|PAR|-",
   "2026-11-24|Stevens|PAR|-",
@@ -499,7 +496,10 @@
   "2026-12-30|Lakic|PAR|?-",
   "2026-12-30|Lauvergne|PAR|!-",
   "2026-12-30|Vildoza|PAR|2027-02",
-  "2026-12-29|Lighty|ASV|?-"
+  "2026-12-29|Lighty|ASV|?-",
+  "2026-11-24|Cale|ASV|!-",
+  "2026-11-24|Sissoko|BES|+",
+  "2026-11-25|Gabriel|BES|2027-06"
  ],
  "last": {
   "Montero|OLY": {
