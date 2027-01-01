@@ -1,7 +1,5 @@
 {
  "posted": [
-  "preview:16:yt",
-  "team:16:fb",
   "team:16:ig",
   "team:16:yt",
   "pick:2026-12-10:fb",
@@ -599,6 +597,8 @@
   "dp:shotq-r20@2026-12-31:fb",
   "dp:shotq-r20@2026-12-31:ig",
   "gbl:profile-00000010-r13@2027-01-01:fb",
-  "gbl:profile-00000010-r13@2027-01-01:ig"
+  "gbl:profile-00000010-r13@2027-01-01:ig",
+  "dp:ratings-r20@2027-01-01:fb",
+  "dp:ratings-r20@2027-01-01:ig"
  ]
 }
