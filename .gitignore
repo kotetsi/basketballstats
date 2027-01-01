@@ -4,3 +4,4 @@ __pycache__/
 .premium-data/
 .cache/
 test/fixtures/seo-snapshot-pre-rebrand.json
+social/history/plan.json

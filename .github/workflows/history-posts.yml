@@ -1,0 +1,43 @@
+# 5 εγκεκριμένα posts με ιστορικά στατιστικά (social/history/posts.json), ένα τη μέρα στις 19:10, σε Facebook και Instagram.
+# Σταματά μόνο του όταν βγουν και τα 5 ή μετά τις 25/1/2027. Μετά το αρχείο μπορεί να σβηστεί.
+name: "Social: ιστορικά posts"
+on:
+  schedule:
+    - cron: "10 17 * 1 *"   # 19:10 ώρα Ελλάδας, μόνο Ιανουάριο
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Δοκιμή: δείχνει ποιο θα έβγαινε, χωρίς ανάρτηση (1 = ναι)"
+        required: false
+        default: "1"
+permissions:
+  contents: write
+concurrency:
+  group: social
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Επόμενο post
+        run: node scripts/history-posts.mjs next
+      - name: Ανάρτηση
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          FB_PAGE_ID: "1372786612592081"
+          IG_USER_ID: "17841438627851733"
+          SOCIAL_DRY: ${{ inputs.dry == '1' && '1' || '0' }}
+          SOCIAL_PLAN: social/history/plan.json
+        run: node scripts/daily-social.mjs post
+      - name: Αποθήκευση (τι αναρτήθηκε)
+        if: always() && inputs.dry != '1'
+        run: |
+          node scripts/history-posts.mjs mark
+          git config user.name "basketballstats-bot"; git config user.email "basketballstats-bot@users.noreply.github.com"
+          git add data/daily-social.json
+          if [ -f social/history/posted.json ]; then git add social/history/posted.json; fi
+          git diff --cached --quiet || (git commit -m "Social: ιστορικό post αναρτήθηκε" && for i in 1 2 3 4; do git push && break; sleep 10; git pull --rebase -q; done)
