@@ -1,9 +1,10 @@
-# 5 εγκεκριμένα posts με ιστορικά στατιστικά (social/history/posts.json), ένα τη μέρα στις 19:10, σε Facebook και Instagram.
+# 5 εγκεκριμένα posts με ιστορικά στατιστικά (social/history/posts.json), ένα τη μέρα μετά τις 19:00 ώρα Ελλάδας, σε Facebook και Instagram.
+# Το GitHub ξεκινά τα προγραμματισμένα με καθυστέρηση ωρών, γι' αυτό δοκιμάζει κάθε μισή ώρα από το μεσημέρι· αναρτά μόνο η πρώτη εκτέλεση μετά τις 19:00.
 # Σταματά μόνο του όταν βγουν και τα 5 ή μετά τις 25/1/2027. Μετά το αρχείο μπορεί να σβηστεί.
 name: "Social: ιστορικά posts"
 on:
   schedule:
-    - cron: "10 17 * 1 *"   # 19:10 ώρα Ελλάδας, μόνο Ιανουάριο
+    - cron: "13,43 10-21 * 1 *"   # 12:13 έως 23:43 ώρα Ελλάδας, μόνο Ιανουάριο
   workflow_dispatch:
     inputs:
       dry:
@@ -12,19 +13,53 @@ on:
         default: "1"
 permissions:
   contents: write
-concurrency:
-  group: social
 jobs:
-  post:
+  # Χωρίς concurrency εδώ: οι συχνοί έλεγχοι δεν πρέπει να μπαίνουν στην ουρά «social» και να ακυρώνουν άλλες αναρτήσεις που περιμένουν.
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.due.outputs.due }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts
+            social/history
+            data/daily-social.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - id: due
+        run: node scripts/history-posts.mjs due | tee -a "$GITHUB_OUTPUT"
+  post:
+    needs: check
+    if: needs.check.outputs.due == 'true' || inputs.dry == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: social
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # η τελευταία κατάσταση, όχι το commit της ώρας που ξεκίνησε η εκτέλεση
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Επόμενο post
         run: node scripts/history-posts.mjs next
+      - name: Σημείωση της προσπάθειας (πριν από την ανάρτηση, για να μη βγει ποτέ δύο φορές)
+        if: inputs.dry != '1'
+        run: |
+          grep -q '"key"' social/history/plan.json || exit 0
+          node scripts/history-posts.mjs lock
+          git config user.name "basketballstats-bot"; git config user.email "basketballstats-bot@users.noreply.github.com"
+          git add social/history/attempts.json
+          git commit -m "Social: ιστορικό post, προσπάθεια $(date -u +%F)"
+          ok=0; for i in 1 2 3 4; do git push && ok=1 && break; sleep 10; git pull --rebase -q; done
+          [ "$ok" = 1 ]
       - name: Ανάρτηση
         env:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
