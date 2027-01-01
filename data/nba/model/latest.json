@@ -1,7 +1,7 @@
 {
- "generated_at": "2027-01-01T02:44:42+00:00",
+ "generated_at": "2027-01-01T14:45:30+00:00",
  "model": "mp-1.4",
- "lineups_at": "2027-01-01T02:44:22.189Z",
+ "lineups_at": "2027-01-01T14:45:11.140Z",
  "games_with_box": 1803,
  "games_played": 1823,
  "elo": {
@@ -12,164 +12,6 @@
   "home_accuracy": 0.5130784708249497
  },
  "predictions": [
-  {
-   "id": "401910230",
-   "date": "2026-12-31T21:00Z",
-   "home": {
-    "id": "16",
-    "abbr": "MIN",
-    "name": "Minnesota Timberwolves",
-    "score": 0
-   },
-   "away": {
-    "id": "7",
-    "abbr": "DEN",
-    "name": "Denver Nuggets",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.6216,
-   "margin": 3.1,
-   "total": 227.5,
-   "elo_p": 0.6335,
-   "out": [
-    "Trevon Brazile",
-    "Rui Hachimura",
-    "Derrick Jones",
-    "Spencer Jones",
-    "Joan Beringer",
-    "Jaylen Clark",
-    "Anthony Edwards",
-    "Bones Hyland",
-    "Jonathan Kuminga",
-    "Terrence Shannon"
-   ],
-   "h_absent": 0.046,
-   "a_absent": 0.094
-  },
-  {
-   "id": "401910231",
-   "date": "2026-12-31T23:00Z",
-   "home": {
-    "id": "23",
-    "abbr": "SAC",
-    "name": "Sacramento Kings",
-    "score": 0
-   },
-   "away": {
-    "id": "17",
-    "abbr": "BKN",
-    "name": "Brooklyn Nets",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.3029,
-   "margin": -6.7,
-   "total": 223.8,
-   "elo_p": 0.3155,
-   "out": [
-    "Nolan Traore",
-    "Ben Simmons",
-    "Leaky Black",
-    "De'Andre Hunter",
-    "Gabe Vincent"
-   ],
-   "h_absent": 0.16,
-   "a_absent": 0.0
-  },
-  {
-   "id": "401910232",
-   "date": "2027-01-01T01:00Z",
-   "home": {
-    "id": "3",
-    "abbr": "NO",
-    "name": "New Orleans Pelicans",
-    "score": 0
-   },
-   "away": {
-    "id": "13",
-    "abbr": "LAL",
-    "name": "Los Angeles Lakers",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.1263,
-   "margin": -12.0,
-   "total": 227.0,
-   "elo_p": 0.0932,
-   "out": [
-    "Walker Kessler",
-    "Herbert Jones",
-    "Michael Porter",
-    "Zion Williamson"
-   ],
-   "h_absent": 0.299,
-   "a_absent": 0.132
-  },
-  {
-   "id": "401910233",
-   "date": "2027-01-01T01:00Z",
-   "home": {
-    "id": "25",
-    "abbr": "OKC",
-    "name": "Oklahoma City Thunder",
-    "score": 0
-   },
-   "away": {
-    "id": "14",
-    "abbr": "MIA",
-    "name": "Miami Heat",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.6891,
-   "margin": 6.6,
-   "total": 225.6,
-   "elo_p": 0.6899,
-   "out": [
-    "Tim Hardaway",
-    "Ajay Mitchell",
-    "Chet Holmgren",
-    "Thomas Sorber",
-    "Cason Wallace",
-    "Jalen Williams"
-   ],
-   "h_absent": 0.0,
-   "a_absent": 0.039
-  },
-  {
-   "id": "401910234",
-   "date": "2027-01-01T02:00Z",
-   "home": {
-    "id": "21",
-    "abbr": "PHX",
-    "name": "Phoenix Suns",
-    "score": 0
-   },
-   "away": {
-    "id": "18",
-    "abbr": "NY",
-    "name": "New York Knicks",
-    "score": 0
-   },
-   "neutral": false,
-   "p_home": 0.5535,
-   "margin": 1.0,
-   "total": 210.8,
-   "elo_p": 0.5722,
-   "out": [
-    "OG Anunoby",
-    "Mohamed Diawara",
-    "Miles McBride",
-    "Landry Shamet",
-    "Dillon Brooks",
-    "Dejounte Murray",
-    "Koa Peat",
-    "Mark Williams"
-   ],
-   "h_absent": 0.101,
-   "a_absent": 0.206
-  },
   {
    "id": "401910235",
    "date": "2027-01-01T22:00Z",
@@ -190,7 +32,16 @@
    "margin": -14.2,
    "total": 219.1,
    "elo_p": 0.0813,
-   "out": [],
+   "out": [
+    "De'Aaron Fox",
+    "Jayden Quaintance",
+    "Justin Champagnie",
+    "Kyshawn George",
+    "Draymond Green",
+    "Moses Moody",
+    "Kristaps Porzingis",
+    "Jamir Watkins"
+   ],
    "h_absent": 0.0,
    "a_absent": 0.0
   },
@@ -210,12 +61,22 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.6448,
-   "margin": 1.8,
+   "p_home": 0.6446,
+   "margin": 1.7,
    "total": 207.7,
    "elo_p": 0.7094,
-   "out": [],
-   "h_absent": 0.0,
+   "out": [
+    "Goga Bitadze",
+    "Paolo Banchero",
+    "Jonathan Isaac",
+    "Izaiyah Nelson",
+    "Noah Penda",
+    "Franz Wagner",
+    "John Collins",
+    "Cade Cunningham",
+    "Taurean Prince"
+   ],
+   "h_absent": 0.001,
    "a_absent": 0.0
   },
   {
@@ -238,7 +99,13 @@
    "margin": 11.0,
    "total": 218.8,
    "elo_p": 0.7691,
-   "out": [],
+   "out": [
+    "Bradley Beal",
+    "Jordan Miller",
+    "Scottie Barnes",
+    "Trayce Jackson-Davis",
+    "Kawhi Leonard"
+   ],
    "h_absent": 0.0,
    "a_absent": 0.0
   },
@@ -262,7 +129,11 @@
    "margin": -6.4,
    "total": 226.7,
    "elo_p": 0.1985,
-   "out": [],
+   "out": [
+    "Ariel Hukporti",
+    "Jaime Jaquez",
+    "Myles Turner"
+   ],
    "h_absent": 0.0,
    "a_absent": 0.0
   },
@@ -282,13 +153,22 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.6334,
-   "margin": 5.8,
-   "total": 223.2,
+   "p_home": 0.6867,
+   "margin": 10.8,
+   "total": 222.5,
    "elo_p": 0.5878,
-   "out": [],
+   "out": [
+    "Cooper Flagg",
+    "Daniel Gafford",
+    "Caleb Martin",
+    "Jett Howard",
+    "Kyrie Irving",
+    "Tobi Lawal",
+    "Dereck Lively",
+    "P.J. Washington"
+   ],
    "h_absent": 0.0,
-   "a_absent": 0.0
+   "a_absent": 0.417
   },
   {
    "id": "401910240",
@@ -306,12 +186,18 @@
     "score": 0
    },
    "neutral": false,
-   "p_home": 0.1289,
-   "margin": -11.1,
-   "total": 225.2,
+   "p_home": 0.1055,
+   "margin": -13.7,
+   "total": 225.3,
    "elo_p": 0.0788,
-   "out": [],
-   "h_absent": 0.0,
+   "out": [
+    "Ace Bailey",
+    "Josh Green",
+    "Jaxson Hayes",
+    "Jusuf Nurkic",
+    "Darryn Peterson"
+   ],
+   "h_absent": 0.207,
    "a_absent": 0.0
   },
   {
@@ -862,6 +748,30 @@
    "margin": 2.4,
    "total": 225.5,
    "elo_p": 0.5114,
+   "out": [],
+   "h_absent": 0.0,
+   "a_absent": 0.0
+  },
+  {
+   "id": "401910264",
+   "date": "2027-01-05T03:00Z",
+   "home": {
+    "id": "22",
+    "abbr": "POR",
+    "name": "Portland Trail Blazers",
+    "score": 0
+   },
+   "away": {
+    "id": "18",
+    "abbr": "NY",
+    "name": "New York Knicks",
+    "score": 0
+   },
+   "neutral": false,
+   "p_home": 0.5322,
+   "margin": 1.1,
+   "total": 214.8,
+   "elo_p": 0.5295,
    "out": [],
    "h_absent": 0.0,
    "a_absent": 0.0
