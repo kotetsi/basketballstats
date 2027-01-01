@@ -1,7 +1,7 @@
 // Player props: εξαγωγή από το OddsPapi, κατανομή, χωρίς-vig, ανακατανομή λεπτών, αντιστοίχιση ονομάτων, value.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { statOfMarket, extractProps, pOver, pmf, noVig, ev, redistribute, matchPlayer, project, gameProps, leaguePriors, trackSummary } from '../src/odds/props.mjs';
+import { statOfMarket, extractProps, pOver, pOverNB, pmf, noVig, ev, redistribute, matchPlayer, project, gameProps, leaguePriors, trackSummary } from '../src/odds/props.mjs';
 
 const meta = { markets: {
   '1': { name: 'Over Under Player Points (incl. overtime)', line: 13.5, outcomes: [{ id: '2', name: 'Under' }, { id: '1', name: 'Over' }] },
@@ -32,7 +32,15 @@ test('κατανομή: Poisson όταν var = mean, αθροίζει στο 1, 
   let s = 0; for (let k = 0; k < 80; k++) s += pmf(k, 12, 30); assert.ok(Math.abs(s - 1) < 1e-6);
   assert.ok(Math.abs(pmf(2, 3, 3) - Math.exp(-3) * 9 / 2) < 1e-9);
   assert.ok(pOver(12, 30, 10.5) > pOver(12, 30, 13.5));
-  assert.ok(Math.abs(pOver(3, 3, 0.5) - (1 - Math.exp(-3))) < 1e-9);
+  assert.ok(Math.abs(pOverNB(3, 3, 0.5) - (1 - Math.exp(-3))) < 1e-9);
+  assert.ok(Math.abs(pOver(3, 3, 0.5, 0) - (1 - Math.exp(-3))) < 1e-9);
+});
+
+test('κατανομή: μίξη NB + κανονικής ανάμεσα στις δύο και πιο κοντά στο 50% γύρω από τον μέσο', () => {
+  const nb = pOverNB(12, 30, 11.5), mix = pOver(12, 30, 11.5, 0.5), no = pOver(12, 30, 11.5, 1);
+  assert.ok(nb < mix && mix < no);
+  assert.ok(Math.abs(mix - (nb + no) / 2) < 1e-12);
+  assert.ok(pOver(12, 30, 10.5) > pOver(12, 30, 13.5));
 });
 
 test('χωρίς vig και EV', () => {

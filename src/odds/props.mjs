@@ -21,6 +21,7 @@ export function statOfMarket(name) {
 
 // Παράμετροι μοντέλου (επιλεγμένες με backtest στους αγώνες της σεζόν: scripts/props-backtest.mjs)
 export const PARAMS = {
+  normMix: 0.5,    // P(over) = μίξη αρνητικής διωνυμικής και κανονικής (01/01/2027: η NB είναι πολύ «στραβή» και υποτιμούσε το over ~3,5 μονάδες)
   minHalf: 3,      // λεπτά: εκθετικός μέσος όρος, «μισή ζωή» 3 αγώνες (οι πιο πρόσφατοι μετράνε περισσότερο)
   rateHalf: 8,     // ρυθμός ανά λεπτό: μισή ζωή 8 αγώνες
   prior: 40,       // shrinkage του ρυθμού προς τον μέσο όρο της λίγκας: «ψεύτικα» λεπτά
@@ -86,10 +87,18 @@ export function pmf(k, mu, v) {
   return Math.exp(logGamma(k + r) - logGamma(r) - logGamma(k + 1) + r * Math.log(p) + k * Math.log(1 - p));
 }
 /** P(X > line) για μισή γραμμή (π.χ. 13.5 → X ≥ 14) */
-export function pOver(mu, v, line) {
+const erf = x => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
+export function pOverNB(mu, v, line) {
   const kmax = Math.floor(line); let c = 0;
   for (let k = 0; k <= kmax; k++) c += pmf(k, mu, v);
   return Math.min(1, Math.max(0, 1 - c));
+}
+/** P(X > line): μίξη NB και κανονικής με διόρθωση συνέχειας (PARAMS.normMix, 0 = μόνο NB) */
+export function pOver(mu, v, line, mix = PARAMS.normMix) {
+  const nb = pOverNB(mu, v, line);
+  if (!mix || !(v > 0)) return nb;
+  const z = (Math.floor(line) + 0.5 - mu) / Math.sqrt(v), no = 1 - 0.5 * (1 + erf(z / Math.SQRT2));
+  return Math.min(1, Math.max(0, (1 - mix) * nb + mix * no));
 }
 
 /** πιθανότητα αγοράς χωρίς το περιθώριο του bookmaker (κανονικοποίηση των δύο implied) */
