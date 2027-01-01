@@ -1,8 +1,5 @@
 {
  "posted": [
-  "team:16:ig",
-  "team:16:yt",
-  "pick:2026-12-10:fb",
   "pick:2026-12-10:ig",
   "pick:2026-12-10:viber",
   "gbl:profile-0000000A-r10@2026-12-10:fb",
@@ -599,6 +596,9 @@
   "gbl:profile-00000010-r13@2027-01-01:fb",
   "gbl:profile-00000010-r13@2027-01-01:ig",
   "dp:ratings-r20@2027-01-01:fb",
-  "dp:ratings-r20@2027-01-01:ig"
+  "dp:ratings-r20@2027-01-01:ig",
+  "race:20:fb",
+  "race:20:ig",
+  "race:20:yt"
  ]
 }
