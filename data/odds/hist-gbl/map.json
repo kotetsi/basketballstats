@@ -1,4 +1,13 @@
 {
+ "81203867": {
+  "id": "id1100030474750464",
+  "start": "2026-11-01T15:00:00.000Z",
+  "round": 5,
+  "home": "ΑΡΗΣ",
+  "away": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
+  "n1": "BC Aris Thessaloniki",
+  "n2": "Panathinaikos BC"
+ },
  "47FBE805": {
   "id": "id1100030474750396",
   "start": "2026-10-03T12:00:00.000Z",
@@ -61,5 +70,689 @@
   "away": "ΟΛΥΜΠΙΑΚΟΣ",
   "n1": "Iraklis 2022",
   "n2": "BC Olympiakos Piraeus"
+ },
+ "C519D6ED": {
+  "id": "id1100030474750410",
+  "start": "2026-10-10T12:00:00.000Z",
+  "round": 2,
+  "home": "ΠΕΡΙΣΤΕΡΙ Betsson",
+  "away": "ΗΡΑΚΛΗΣ",
+  "n1": "Peristeri Athens",
+  "n2": "Iraklis 2022"
+ },
+ "08A5D3D2": {
+  "id": "id1100030474750412",
+  "start": "2026-10-10T13:00:00.000Z",
+  "round": 2,
+  "home": "ΜΑΡΟΥΣΙ",
+  "away": "ΜΥΚΟΝΟΣ Betsson BC",
+  "n1": "BC Maroussi Athens",
+  "n2": "AO Mykonoy"
+ },
+ "28F71477": {
+  "id": "id1100030474750414",
+  "start": "2026-10-10T13:00:00.000Z",
+  "round": 2,
+  "home": "ΠΑΟΚ",
+  "away": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET",
+  "n1": "PAOK BC",
+  "n2": "AE Doxa Lefkadas"
+ },
+ "0048BBEF": {
+  "id": "id1100030474750416",
+  "start": "2026-10-10T14:00:00.000Z",
+  "round": 2,
+  "home": "ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ",
+  "away": "VIKOS ΦALCONS",
+  "n1": "AS Karditsas",
+  "n2": "Vikos Falcon BC"
+ },
+ "1C3A75D4": {
+  "id": "id1100030474750418",
+  "start": "2026-10-10T14:30:00.000Z",
+  "round": 2,
+  "home": "ΑΡΗΣ",
+  "away": "ΑΕΚ",
+  "n1": "BC Aris Thessaloniki",
+  "n2": "BC AEK Athens"
+ },
+ "3BB0E9E4": {
+  "id": "id1100030474750420",
+  "start": "2026-10-10T16:00:00.000Z",
+  "round": 2,
+  "home": "ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA",
+  "away": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
+  "n1": "Promitheas Patras BC",
+  "n2": "Panathinaikos BC"
+ },
+ "4930A53C": {
+  "id": "id1100030474750422",
+  "start": "2026-10-11T10:00:00.000Z",
+  "round": 2,
+  "home": "ΟΛΥΜΠΙΑΚΟΣ",
+  "away": "ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION",
+  "n1": "BC Olympiakos Piraeus",
+  "n2": "BC Kolossos Rhodes"
+ },
+ "06B91358": {
+  "id": "id1100030474750424",
+  "start": "2026-10-17T12:00:00.000Z",
+  "round": 3,
+  "home": "ΑΕΚ",
+  "away": "ΜΥΚΟΝΟΣ Betsson BC",
+  "n1": "BC AEK Athens",
+  "n2": "AO Mykonoy"
+ },
+ "4A05E464": {
+  "id": "id1100030474750426",
+  "start": "2026-10-17T13:00:00.000Z",
+  "round": 3,
+  "home": "ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION",
+  "away": "ΠΑΟΚ",
+  "n1": "BC Kolossos Rhodes",
+  "n2": "PAOK BC"
+ },
+ "B6A4C33F": {
+  "id": "id1100030474750430",
+  "start": "2026-10-17T14:00:00.000Z",
+  "round": 3,
+  "home": "ΗΡΑΚΛΗΣ",
+  "away": "ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ",
+  "n1": "Iraklis 2022",
+  "n2": "AS Karditsas"
+ },
+ "C59619E9": {
+  "id": "id1100030474750428",
+  "start": "2026-10-17T14:00:00.000Z",
+  "round": 3,
+  "home": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET",
+  "away": "ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA",
+  "n1": "AE Doxa Lefkadas",
+  "n2": "Promitheas Patras BC"
+ },
+ "575F58C3": {
+  "id": "id1100030474750432",
+  "start": "2026-10-17T14:30:00.000Z",
+  "round": 3,
+  "home": "ΑΡΗΣ",
+  "away": "ΜΑΡΟΥΣΙ",
+  "n1": "BC Aris Thessaloniki",
+  "n2": "BC Maroussi Athens"
+ },
+ "6CC281CB": {
+  "id": "id1100030474750434",
+  "start": "2026-10-18T10:00:00.000Z",
+  "round": 3,
+  "home": "VIKOS ΦALCONS",
+  "away": "ΟΛΥΜΠΙΑΚΟΣ",
+  "n1": "Vikos Falcon BC",
+  "n2": "BC Olympiakos Piraeus"
+ },
+ "9BA09DF1": {
+  "id": "id1100030474750436",
+  "start": "2026-10-18T10:00:00.000Z",
+  "round": 3,
+  "home": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
+  "away": "ΠΕΡΙΣΤΕΡΙ Betsson",
+  "n1": "Panathinaikos BC",
+  "n2": "Peristeri Athens"
+ },
+ "2A098C20": {
+  "id": "id1100030474750438",
+  "start": "2026-10-24T12:00:00.000Z",
+  "round": 4,
+  "home": "ΜΥΚΟΝΟΣ Betsson BC",
+  "away": "ΑΡΗΣ",
+  "n1": "AO Mykonoy",
+  "n2": "BC Aris Thessaloniki"
+ },
+ "D8B7382E": {
+  "id": "id1100030474750440",
+  "start": "2026-10-24T14:00:00.000Z",
+  "round": 4,
+  "home": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET",
+  "away": "ΗΡΑΚΛΗΣ",
+  "n1": "AE Doxa Lefkadas",
+  "n2": "Iraklis 2022"
+ },
+ "8645D767": {
+  "id": "id1100030474750444",
+  "start": "2026-10-24T14:30:00.000Z",
+  "round": 4,
+  "home": "ΠΕΡΙΣΤΕΡΙ Betsson",
+  "away": "ΜΑΡΟΥΣΙ",
+  "n1": "Peristeri Athens",
+  "n2": "BC Maroussi Athens"
+ },
+ "BD2162B8": {
+  "id": "id1100030474750442",
+  "start": "2026-10-24T14:30:00.000Z",
+  "round": 4,
+  "home": "ΠΑΟΚ",
+  "away": "ΑΕΚ",
+  "n1": "PAOK BC",
+  "n2": "BC AEK Athens"
+ },
+ "A904D6E3": {
+  "id": "id1100030474750446",
+  "start": "2026-10-24T16:00:00.000Z",
+  "round": 4,
+  "home": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
+  "away": "ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ",
+  "n1": "Panathinaikos BC",
+  "n2": "AS Karditsas"
+ },
+ "31F4330D": {
+  "id": "id1100030474750450",
+  "start": "2026-10-25T11:00:00.000Z",
+  "round": 4,
+  "home": "ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA",
+  "away": "ΟΛΥΜΠΙΑΚΟΣ",
+  "n1": "Promitheas Patras BC",
+  "n2": "BC Olympiakos Piraeus"
+ },
+ "8C9531D2": {
+  "id": "id1100030474750448",
+  "start": "2026-10-25T11:00:00.000Z",
+  "round": 4,
+  "home": "ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION",
+  "away": "VIKOS ΦALCONS",
+  "n1": "BC Kolossos Rhodes",
+  "n2": "Vikos Falcon BC"
+ },
+ "F744FDDE": {
+  "id": "id1100030474750452",
+  "start": "2026-10-31T13:00:00.000Z",
+  "round": 5,
+  "home": "VIKOS ΦALCONS",
+  "away": "ΑΕΚ",
+  "n1": "Vikos Falcon BC",
+  "n2": "BC AEK Athens"
+ },
+ "4A0F9BFB": {
+  "id": "id1100030474750456",
+  "start": "2026-10-31T14:00:00.000Z",
+  "round": 5,
+  "home": "ΜΥΚΟΝΟΣ Betsson BC",
+  "away": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET",
+  "n1": "AO Mykonoy",
+  "n2": "AE Doxa Lefkadas"
+ },
+ "EE1F3C5A": {
+  "id": "id1100030474750454",
+  "start": "2026-10-31T14:00:00.000Z",
+  "round": 5,
+  "home": "ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ",
+  "away": "ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION",
+  "n1": "AS Karditsas",
+  "n2": "BC Kolossos Rhodes"
+ },
+ "7E63AA3B": {
+  "id": "id1100030474750458",
+  "start": "2026-10-31T15:00:00.000Z",
+  "round": 5,
+  "home": "ΜΑΡΟΥΣΙ",
+  "away": "ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA",
+  "n1": "BC Maroussi Athens",
+  "n2": "Promitheas Patras BC"
+ },
+ "29CD5AD8": {
+  "id": "id1100030474750460",
+  "start": "2026-10-31T15:30:00.000Z",
+  "round": 5,
+  "home": "ΗΡΑΚΛΗΣ",
+  "away": "ΠΑΟΚ",
+  "n1": "Iraklis 2022",
+  "n2": "PAOK BC"
+ },
+ "290643D4": {
+  "id": "id1100030474750462",
+  "start": "2026-11-01T11:00:00.000Z",
+  "round": 5,
+  "home": "ΟΛΥΜΠΙΑΚΟΣ",
+  "away": "ΠΕΡΙΣΤΕΡΙ Betsson",
+  "n1": "BC Olympiakos Piraeus",
+  "n2": "Peristeri Athens"
+ },
+ "7E44FE22": {
+  "id": "id1100030474750466",
+  "start": "2026-11-07T13:00:00.000Z",
+  "round": 6,
+  "home": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET",
+  "away": "ΑΡΗΣ",
+  "n1": "AE Doxa Lefkadas",
+  "n2": "BC Aris Thessaloniki"
+ },
+ "FC90483F": {
+  "id": "id1100030474750468",
+  "start": "2026-11-07T14:00:00.000Z",
+  "round": 6,
+  "home": "ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION",
+  "away": "ΠΕΡΙΣΤΕΡΙ Betsson",
+  "n1": "BC Kolossos Rhodes",
+  "n2": "Peristeri Athens"
+ },
+ "2FCC32F1": {
+  "id": "id1100030474750470",
+  "start": "2026-11-07T15:00:00.000Z",
+  "round": 6,
+  "home": "ΗΡΑΚΛΗΣ",
+  "away": "ΜΥΚΟΝΟΣ Betsson BC",
+  "n1": "Iraklis 2022",
+  "n2": "AO Mykonoy"
+ },
+ "35DA2FB8": {
+  "id": "id1100030474750472",
+  "start": "2026-11-07T15:00:00.000Z",
+  "round": 6,
+  "home": "ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA",
+  "away": "ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ",
+  "n1": "Promitheas Patras BC",
+  "n2": "AS Karditsas"
+ },
+ "9B455F5D": {
+  "id": "id1100030474750474",
+  "start": "2026-11-07T15:30:00.000Z",
+  "round": 6,
+  "home": "ΠΑΟΚ",
+  "away": "VIKOS ΦALCONS",
+  "n1": "PAOK BC",
+  "n2": "Vikos Falcon BC"
+ },
+ "DF85EF86": {
+  "id": "id1100030474750476",
+  "start": "2026-11-08T11:00:00.000Z",
+  "round": 6,
+  "home": "ΑΕΚ",
+  "away": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
+  "n1": "BC AEK Athens",
+  "n2": "Panathinaikos BC"
+ },
+ "84DE99E9": {
+  "id": "id1100030474750478",
+  "start": "2026-11-08T15:30:00.000Z",
+  "round": 6,
+  "home": "ΜΑΡΟΥΣΙ",
+  "away": "ΟΛΥΜΠΙΑΚΟΣ",
+  "n1": "BC Maroussi Athens",
+  "n2": "BC Olympiakos Piraeus"
+ },
+ "51FB1AFE": {
+  "id": "id1100030474750480",
+  "start": "2026-11-14T15:00:00.000Z",
+  "round": 7,
+  "home": "ΑΕΚ",
+  "away": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET",
+  "n1": "BC AEK Athens",
+  "n2": "AE Doxa Lefkadas"
+ },
+ "7F2985F0": {
+  "id": "id1100030474750484",
+  "start": "2026-11-14T15:30:00.000Z",
+  "round": 7,
+  "home": "ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA",
+  "away": "ΗΡΑΚΛΗΣ",
+  "n1": "Promitheas Patras BC",
+  "n2": "Iraklis 2022"
+ },
+ "81DA1041": {
+  "id": "id1100030474750482",
+  "start": "2026-11-14T15:30:00.000Z",
+  "round": 7,
+  "home": "ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ",
+  "away": "ΠΑΟΚ",
+  "n1": "AS Karditsas",
+  "n2": "PAOK BC"
+ },
+ "179E7312": {
+  "id": "id1100030474750486",
+  "start": "2026-11-15T11:00:00.000Z",
+  "round": 7,
+  "home": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
+  "away": "ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION",
+  "n1": "Panathinaikos BC",
+  "n2": "BC Kolossos Rhodes"
+ },
+ "71EE959B": {
+  "id": "id1100030474750488",
+  "start": "2026-11-15T11:00:00.000Z",
+  "round": 7,
+  "home": "ΠΕΡΙΣΤΕΡΙ Betsson",
+  "away": "ΜΥΚΟΝΟΣ Betsson BC",
+  "n1": "Peristeri Athens",
+  "n2": "AO Mykonoy"
+ },
+ "8DB3ABC7": {
+  "id": "id1100030474750490",
+  "start": "2026-11-15T14:00:00.000Z",
+  "round": 7,
+  "home": "VIKOS ΦALCONS",
+  "away": "ΜΑΡΟΥΣΙ",
+  "n1": "Vikos Falcon BC",
+  "n2": "BC Maroussi Athens"
+ },
+ "F30A6CCD": {
+  "id": "id1100030474750492",
+  "start": "2026-11-15T15:30:00.000Z",
+  "round": 7,
+  "home": "ΑΡΗΣ",
+  "away": "ΟΛΥΜΠΙΑΚΟΣ",
+  "n1": "BC Aris Thessaloniki",
+  "n2": "BC Olympiakos Piraeus"
+ },
+ "3C7521D5": {
+  "id": "id1100030474750494",
+  "start": "2026-11-21T13:00:00.000Z",
+  "round": 8,
+  "home": "ΗΡΑΚΛΗΣ",
+  "away": "ΑΕΚ",
+  "n1": "Iraklis 2022",
+  "n2": "BC AEK Athens"
+ },
+ "1439C9D6": {
+  "id": "id1100030474750496",
+  "start": "2026-11-21T14:00:00.000Z",
+  "round": 8,
+  "home": "ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION",
+  "away": "ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA",
+  "n1": "BC Kolossos Rhodes",
+  "n2": "Promitheas Patras BC"
+ },
+ "BE8E8A17": {
+  "id": "id1100030474750498",
+  "start": "2026-11-21T15:00:00.000Z",
+  "round": 8,
+  "home": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET",
+  "away": "ΠΕΡΙΣΤΕΡΙ Betsson",
+  "n1": "AE Doxa Lefkadas",
+  "n2": "Peristeri Athens"
+ },
+ "779E922D": {
+  "id": "id1100030474750500",
+  "start": "2026-11-21T15:30:00.000Z",
+  "round": 8,
+  "home": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
+  "away": "ΜΑΡΟΥΣΙ",
+  "n1": "Panathinaikos BC",
+  "n2": "BC Maroussi Athens"
+ },
+ "95F2FDAA": {
+  "id": "id1100030474750502",
+  "start": "2026-11-21T15:30:00.000Z",
+  "round": 8,
+  "home": "ΠΑΟΚ",
+  "away": "ΑΡΗΣ",
+  "n1": "PAOK BC",
+  "n2": "BC Aris Thessaloniki"
+ },
+ "6AA68E52": {
+  "id": "id1100030474750504",
+  "start": "2026-11-22T11:00:00.000Z",
+  "round": 8,
+  "home": "ΜΥΚΟΝΟΣ Betsson BC",
+  "away": "VIKOS ΦALCONS",
+  "n1": "AO Mykonoy",
+  "n2": "Vikos Falcon BC"
+ },
+ "C02F68B7": {
+  "id": "id1100030474750746",
+  "start": "2026-11-22T13:00:00.000Z",
+  "round": 8,
+  "home": "ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ",
+  "away": "ΟΛΥΜΠΙΑΚΟΣ",
+  "n1": "AS Karditsas",
+  "n2": "BC Olympiakos Piraeus"
+ },
+ "578190A6": {
+  "id": "id1100030474750508",
+  "start": "2026-12-05T14:00:00.000Z",
+  "round": 9,
+  "home": "ΠΑΟΚ",
+  "away": "ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA",
+  "n1": "PAOK BC",
+  "n2": "Promitheas Patras BC"
+ },
+ "13D02223": {
+  "id": "id1100030474750514",
+  "start": "2026-12-05T15:00:00.000Z",
+  "round": 9,
+  "home": "ΠΕΡΙΣΤΕΡΙ Betsson",
+  "away": "ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ",
+  "n1": "Peristeri Athens",
+  "n2": "AS Karditsas"
+ },
+ "6520DCAF": {
+  "id": "id1100030474750512",
+  "start": "2026-12-05T15:00:00.000Z",
+  "round": 9,
+  "home": "ΜΑΡΟΥΣΙ",
+  "away": "ΗΡΑΚΛΗΣ",
+  "n1": "BC Maroussi Athens",
+  "n2": "Iraklis 2022"
+ },
+ "D27A4E05": {
+  "id": "id1100030474750510",
+  "start": "2026-12-05T15:00:00.000Z",
+  "round": 9,
+  "home": "ΑΕΚ",
+  "away": "ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION",
+  "n1": "BC AEK Athens",
+  "n2": "BC Kolossos Rhodes"
+ },
+ "09785B6D": {
+  "id": "id1100030474750516",
+  "start": "2026-12-05T15:30:00.000Z",
+  "round": 9,
+  "home": "ΑΡΗΣ",
+  "away": "VIKOS ΦALCONS",
+  "n1": "BC Aris Thessaloniki",
+  "n2": "Vikos Falcon BC"
+ },
+ "65757E7F": {
+  "id": "id1100030474750518",
+  "start": "2026-12-06T12:00:00.000Z",
+  "round": 9,
+  "home": "ΜΥΚΟΝΟΣ Betsson BC",
+  "away": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
+  "n1": "AO Mykonoy",
+  "n2": "Panathinaikos BC"
+ },
+ "0AE5B110": {
+  "id": "id1100030474750520",
+  "start": "2026-12-06T15:30:00.000Z",
+  "round": 9,
+  "home": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET",
+  "away": "ΟΛΥΜΠΙΑΚΟΣ",
+  "n1": "AE Doxa Lefkadas",
+  "n2": "BC Olympiakos Piraeus"
+ },
+ "0105F623": {
+  "id": "id1100030474750522",
+  "start": "2026-12-12T14:00:00.000Z",
+  "round": 10,
+  "home": "ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION",
+  "away": "ΑΡΗΣ",
+  "n1": "BC Kolossos Rhodes",
+  "n2": "BC Aris Thessaloniki"
+ },
+ "E22E9A05": {
+  "id": "id1100030474750524",
+  "start": "2026-12-12T15:00:00.000Z",
+  "round": 10,
+  "home": "ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA",
+  "away": "ΜΥΚΟΝΟΣ Betsson BC",
+  "n1": "Promitheas Patras BC",
+  "n2": "AO Mykonoy"
+ },
+ "4917877E": {
+  "id": "id1100030474750528",
+  "start": "2026-12-12T15:30:00.000Z",
+  "round": 10,
+  "home": "ΠΕΡΙΣΤΕΡΙ Betsson",
+  "away": "ΑΕΚ",
+  "n1": "Peristeri Athens",
+  "n2": "BC AEK Athens"
+ },
+ "BBF9D651": {
+  "id": "id1100030474750526",
+  "start": "2026-12-12T15:30:00.000Z",
+  "round": 10,
+  "home": "ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ",
+  "away": "ΜΑΡΟΥΣΙ",
+  "n1": "AS Karditsas",
+  "n2": "BC Maroussi Athens"
+ },
+ "92DA3A6C": {
+  "id": "id1100030474750530",
+  "start": "2026-12-13T11:00:00.000Z",
+  "round": 10,
+  "home": "ΟΛΥΜΠΙΑΚΟΣ",
+  "away": "ΠΑΟΚ",
+  "n1": "BC Olympiakos Piraeus",
+  "n2": "PAOK BC"
+ },
+ "70C1151C": {
+  "id": "id1100030474750532",
+  "start": "2026-12-13T14:00:00.000Z",
+  "round": 10,
+  "home": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
+  "away": "ΗΡΑΚΛΗΣ",
+  "n1": "Panathinaikos BC",
+  "n2": "Iraklis 2022"
+ },
+ "B524306F": {
+  "id": "id1100030474750534",
+  "start": "2026-12-13T15:00:00.000Z",
+  "round": 10,
+  "home": "VIKOS ΦALCONS",
+  "away": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET",
+  "n1": "Vikos Falcon BC",
+  "n2": "AE Doxa Lefkadas"
+ },
+ "6233FBAF": {
+  "id": "id1100030474750536",
+  "start": "2026-12-19T13:00:00.000Z",
+  "round": 11,
+  "home": "ΑΡΗΣ",
+  "away": "ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA",
+  "n1": "BC Aris Thessaloniki",
+  "n2": "Promitheas Patras BC"
+ },
+ "0AF871B4": {
+  "id": "id1100030474750542",
+  "start": "2026-12-19T14:00:00.000Z",
+  "round": 11,
+  "home": "ΗΡΑΚΛΗΣ",
+  "away": "ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION",
+  "n1": "Iraklis 2022",
+  "n2": "BC Kolossos Rhodes"
+ },
+ "616254A3": {
+  "id": "id1100030474750540",
+  "start": "2026-12-19T14:00:00.000Z",
+  "round": 11,
+  "home": "VIKOS ΦALCONS",
+  "away": "ΠΕΡΙΣΤΕΡΙ Betsson",
+  "n1": "Vikos Falcon BC",
+  "n2": "Peristeri Athens"
+ },
+ "90B23209": {
+  "id": "id1100030474750538",
+  "start": "2026-12-19T14:00:00.000Z",
+  "round": 11,
+  "home": "ΜΥΚΟΝΟΣ Betsson BC",
+  "away": "ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ",
+  "n1": "AO Mykonoy",
+  "n2": "AS Karditsas"
+ },
+ "EE5EC285": {
+  "id": "id1100030474750544",
+  "start": "2026-12-19T15:30:00.000Z",
+  "round": 11,
+  "home": "ΜΑΡΟΥΣΙ",
+  "away": "ΠΑΟΚ",
+  "n1": "BC Maroussi Athens",
+  "n2": "PAOK BC"
+ },
+ "910DB48C": {
+  "id": "id1100030474750546",
+  "start": "2026-12-20T11:00:00.000Z",
+  "round": 11,
+  "home": "ΑΕΚ",
+  "away": "ΟΛΥΜΠΙΑΚΟΣ",
+  "n1": "BC AEK Athens",
+  "n2": "BC Olympiakos Piraeus"
+ },
+ "03F94621": {
+  "id": "id1100030474750720",
+  "start": "2026-12-20T18:00:00.000Z",
+  "round": 11,
+  "home": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
+  "away": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET",
+  "n1": "Panathinaikos BC",
+  "n2": "AE Doxa Lefkadas"
+ },
+ "65A8A3B3": {
+  "id": "id1100030474750552",
+  "start": "2026-12-27T11:00:00.000Z",
+  "round": 12,
+  "home": "ΠΕΡΙΣΤΕΡΙ Betsson",
+  "away": "ΑΡΗΣ",
+  "n1": "Peristeri Athens",
+  "n2": "BC Aris Thessaloniki"
+ },
+ "F85A1AE2": {
+  "id": "id1100030474750550",
+  "start": "2026-12-27T11:00:00.000Z",
+  "round": 12,
+  "home": "ΟΛΥΜΠΙΑΚΟΣ",
+  "away": "ΜΥΚΟΝΟΣ Betsson BC",
+  "n1": "BC Olympiakos Piraeus",
+  "n2": "AO Mykonoy"
+ },
+ "154D801B": {
+  "id": "id1100030474750556",
+  "start": "2026-12-27T15:00:00.000Z",
+  "round": 12,
+  "home": "ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ",
+  "away": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET",
+  "n1": "AS Karditsas",
+  "n2": "AE Doxa Lefkadas"
+ },
+ "470628F8": {
+  "id": "id1100030474750554",
+  "start": "2026-12-27T15:00:00.000Z",
+  "round": 12,
+  "home": "ΗΡΑΚΛΗΣ",
+  "away": "VIKOS ΦALCONS",
+  "n1": "Iraklis 2022",
+  "n2": "Vikos Falcon BC"
+ },
+ "C7DF534A": {
+  "id": "id1100030474750558",
+  "start": "2026-12-27T15:00:00.000Z",
+  "round": 12,
+  "home": "ΜΑΡΟΥΣΙ",
+  "away": "ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION",
+  "n1": "BC Maroussi Athens",
+  "n2": "BC Kolossos Rhodes"
+ },
+ "5E50B000": {
+  "id": "id1100030474750560",
+  "start": "2026-12-27T15:30:00.000Z",
+  "round": 12,
+  "home": "ΠΑΟΚ",
+  "away": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
+  "n1": "PAOK BC",
+  "n2": "Panathinaikos BC"
+ },
+ "F50CD328": {
+  "id": "id1100030474750562",
+  "start": "2026-12-27T17:30:00.000Z",
+  "round": 12,
+  "home": "ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA",
+  "away": "ΑΕΚ",
+  "n1": "Promitheas Patras BC",
+  "n2": "BC AEK Athens"
  }
 }

@@ -630,5 +630,61 @@
   "n1": "Panathinaikos BC",
   "n2": "AE Doxa Lefkadas",
   "start": "2026-12-20T18:00:00.000Z"
+ },
+ {
+  "id": "id1100030474750550",
+  "p1": "3501",
+  "p2": "932473",
+  "n1": "BC Olympiakos Piraeus",
+  "n2": "AO Mykonoy",
+  "start": "2026-12-27T11:00:00.000Z"
+ },
+ {
+  "id": "id1100030474750552",
+  "p1": "3503",
+  "p2": "3505",
+  "n1": "Peristeri Athens",
+  "n2": "BC Aris Thessaloniki",
+  "start": "2026-12-27T11:00:00.000Z"
+ },
+ {
+  "id": "id1100030474750554",
+  "p1": "953649",
+  "p2": "932383",
+  "n1": "Iraklis 2022",
+  "n2": "Vikos Falcon BC",
+  "start": "2026-12-27T15:00:00.000Z"
+ },
+ {
+  "id": "id1100030474750556",
+  "p1": "363874",
+  "p2": "285901",
+  "n1": "AS Karditsas",
+  "n2": "AE Doxa Lefkadas",
+  "start": "2026-12-27T15:00:00.000Z"
+ },
+ {
+  "id": "id1100030474750558",
+  "p1": "3500",
+  "p2": "5618",
+  "n1": "BC Maroussi Athens",
+  "n2": "BC Kolossos Rhodes",
+  "start": "2026-12-27T15:00:00.000Z"
+ },
+ {
+  "id": "id1100030474750560",
+  "p1": "3509",
+  "p2": "3508",
+  "n1": "PAOK BC",
+  "n2": "Panathinaikos BC",
+  "start": "2026-12-27T15:30:00.000Z"
+ },
+ {
+  "id": "id1100030474750562",
+  "p1": "285905",
+  "p2": "3502",
+  "n1": "Promitheas Patras BC",
+  "n2": "BC AEK Athens",
+  "start": "2026-12-27T17:30:00.000Z"
  }
 ]
