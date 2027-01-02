@@ -1,7 +1,5 @@
 {
  "posted": [
-  "gbl:profile-2A25C696-r10@2026-12-10:fb",
-  "gbl:profile-2A25C696-r10@2026-12-10:ig",
   "dp:profile-RED-r16@2026-12-10:fb",
   "dp:profile-RED-r16@2026-12-10:ig",
   "result:/tipsters/high-fidelity/16-prs-mad-33/:fb",
@@ -599,6 +597,8 @@
   "dp:profile-OLY-r21@2027-01-01:fb",
   "dp:profile-OLY-r21@2027-01-01:ig",
   "hist:1-anatropes:fb",
-  "hist:1-anatropes:ig"
+  "hist:1-anatropes:ig",
+  "gbl:profile-0000000A-r13@2027-01-02:fb",
+  "gbl:profile-0000000A-r13@2027-01-02:ig"
  ]
 }
