@@ -1,13 +1,5 @@
 {
  "posted": [
-  "2026-11-24|Peters|MIL|-",
-  "2026-11-24|Vildoza|PAR|-",
-  "2026-11-24|Stevens|PAR|-",
-  "2026-11-24|Bolmaro|MIL|?-",
-  "2026-11-24|Martin|BAR|?-",
-  "2026-11-25|Lo|ZAL|?-",
-  "2026-11-25|Sirvydis|ZAL|!-",
-  "2026-11-25|Blazevic|ZAL|!-",
   "2026-11-25|Giedraitis|ZAL|!-",
   "2026-11-27|Mitoglou|PAN|?-",
   "2026-11-24|Omoruyi|BES|-",
@@ -499,7 +491,15 @@
   "2026-12-29|Lighty|ASV|?-",
   "2026-11-24|Cale|ASV|!-",
   "2026-11-24|Sissoko|BES|+",
-  "2026-11-25|Gabriel|BES|2027-06"
+  "2026-11-25|Gabriel|BES|2027-06",
+  "2027-01-02|Brissett|TEL|?-",
+  "2027-01-02|Massa|ASV|?-",
+  "2027-01-02|Bolmaro|MIL|2027-01-10",
+  "2027-01-02|Akobundu-Ehiogu|ZAL|!-",
+  "2027-01-02|Guduric|MIL|?-",
+  "2027-01-02|Vildoza|PAR|2027-01",
+  "2027-01-02|Pons|ASV|2027-02",
+  "2027-01-02|Voigtmann|MUN|?-"
  ],
  "last": {
   "Montero|OLY": {
@@ -849,8 +849,8 @@
   },
   "Vildoza|PAR": {
    "kind": "out",
-   "ret": "2027-02",
-   "ts": 1796901161706
+   "ret": "2027-01",
+   "ts": 1798888287881
   },
   "Stevens|PAR": {
    "kind": "doubt",
@@ -859,8 +859,8 @@
   },
   "Bolmaro|MIL": {
    "kind": "out",
-   "ret": "2027-01",
-   "ts": 1798543565002
+   "ret": "2027-01-10",
+   "ts": 1798888287881
   },
   "Martin|BAR": {
    "kind": "back",
@@ -919,8 +919,8 @@
   },
   "Pons|ASV": {
    "kind": "out",
-   "ret": "2027-03",
-   "ts": 1796901161706
+   "ret": "2027-02",
+   "ts": 1798888287881
   },
   "Tarpey|PRS": {
    "kind": "back",
@@ -953,9 +953,9 @@
    "ts": 1796382636225
   },
   "Voigtmann|MUN": {
-   "kind": "back",
-   "ret": "+",
-   "ts": 1796633939894
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798888287881
   },
   "Carr|VIR": {
    "kind": "back",
@@ -1043,9 +1043,9 @@
    "ts": 1798630098343
   },
   "Guduric|MIL": {
-   "kind": "out",
-   "ret": "2027-01",
-   "ts": 1797246502719
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798888287881
   },
   "Vezenkov|OLY": {
    "kind": "back",
@@ -1311,6 +1311,11 @@
    "kind": "other",
    "ret": "!-",
    "ts": 1798715973152
+  },
+  "Brissett|TEL": {
+   "kind": "doubt",
+   "ret": "?-",
+   "ts": 1798888287881
   }
  }
 }
