@@ -37210,3 +37210,9 @@
 {"provider":"superbetgr","event":"E-21-IST-ULK","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.9,"t":"2026-12-31T10:39:24.042Z","seen":"2026-12-31T10:39:24.042Z"}
 {"provider":"superbetgr","event":"E-21-BAR-BES","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.24,"t":"2026-12-31T19:49:31.305Z","seen":"2026-12-31T19:49:31.305Z"}
 {"provider":"superbetgr","event":"E-21-BAR-BES","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":4,"t":"2026-12-31T19:49:31.305Z","seen":"2026-12-31T19:49:31.305Z"}
+{"provider":"superbetgr","event":"E-21-RED-ASV","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.12,"t":"2027-01-02T10:12:48.439Z","seen":"2027-01-02T10:12:48.439Z"}
+{"provider":"superbetgr","event":"E-21-RED-ASV","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":6,"t":"2027-01-02T10:12:48.439Z","seen":"2027-01-02T10:12:48.439Z"}
+{"provider":"superbetgr","event":"E-21-BAS-VIR","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":2.05,"t":"2027-01-02T10:12:48.439Z","seen":"2027-01-02T10:12:48.439Z"}
+{"provider":"superbetgr","event":"E-21-BAS-VIR","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":1.77,"t":"2027-01-02T10:12:48.439Z","seen":"2027-01-02T10:12:48.439Z"}
+{"provider":"superbetgr","event":"E-21-DUB-MUN","book":"superbet.gr","market":"ml","sel":"home","line":null,"price":1.13,"t":"2027-01-02T10:12:48.439Z","seen":"2027-01-02T10:12:48.439Z"}
+{"provider":"superbetgr","event":"E-21-DUB-MUN","book":"superbet.gr","market":"ml","sel":"away","line":null,"price":5.8,"t":"2027-01-02T10:12:48.439Z","seen":"2027-01-02T10:12:48.439Z"}

@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2027-01-02T06:07:19.903Z",
+  "generatedAt": "2027-01-02T10:19:41.677Z",
   "provider": "oddspapi",
   "collectorUpdated": "2026-12-30T21:02:21.563Z",
-  "collectorUpdatedAgeHours": 57.08,
+  "collectorUpdatedAgeHours": 61.29,
   "lastIngestAt": "2026-12-30T21:02:21.563Z",
   "lastIngestEvents": 0,
   "lastIngestMatched": 0,
-  "latestQuoteUpdated": "2026-12-31T19:49:31.305Z",
-  "latestQuoteAgeHours": 34.3,
-  "upcomingGames": 7,
-  "gamesWithGreekBooks": 7,
-  "greekBookGameQuotes": 7,
+  "latestQuoteUpdated": "2027-01-02T10:12:48.439Z",
+  "latestQuoteAgeHours": 0.11,
+  "upcomingGames": 10,
+  "gamesWithGreekBooks": 10,
+  "greekBookGameQuotes": 10,
   "gamesWithPlayerProps": 0,
   "independentGreekPropBookmakers": 0,
   "totalDistinctPlayerProps": 0,
@@ -20,13 +20,13 @@
     {
       "feed": "superbet.gr",
       "brand": "Superbet",
-      "games": 7,
+      "games": 10,
       "props": 0,
       "complete": 0,
       "oneSided": 0,
-      "newest": "2026-12-31T19:49:31.305Z",
+      "newest": "2027-01-02T10:12:48.439Z",
       "oldest": "2026-12-31T03:02:33.126Z",
-      "newestAgeHours": 34.3
+      "newestAgeHours": 0.11
     }
   ],
   "events": [
@@ -45,7 +45,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-31T19:49:31.305Z",
-          "ageHours": 34.3
+          "ageHours": 38.5
         }
       ]
     },
@@ -64,7 +64,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-31T03:02:33.126Z",
-          "ageHours": 51.08
+          "ageHours": 55.29
         }
       ]
     },
@@ -83,7 +83,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-31T10:39:24.042Z",
-          "ageHours": 43.47
+          "ageHours": 47.67
         }
       ]
     },
@@ -102,7 +102,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-31T10:39:24.042Z",
-          "ageHours": 43.47
+          "ageHours": 47.67
         }
       ]
     },
@@ -121,7 +121,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-31T10:39:24.042Z",
-          "ageHours": 43.47
+          "ageHours": 47.67
         }
       ]
     },
@@ -140,7 +140,7 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-31T10:39:24.042Z",
-          "ageHours": 43.47
+          "ageHours": 47.67
         }
       ]
     },
@@ -159,7 +159,64 @@
           "complete": 0,
           "oneSided": 0,
           "updated": "2026-12-31T10:39:24.042Z",
-          "ageHours": 43.47
+          "ageHours": 47.67
+        }
+      ]
+    },
+    {
+      "event": "E-21-RED-ASV",
+      "commence": "2027-01-08T19:00:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2027-01-02T10:12:48.439Z",
+          "ageHours": 0.11
+        }
+      ]
+    },
+    {
+      "event": "E-21-BAS-VIR",
+      "commence": "2027-01-08T19:30:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2027-01-02T10:12:48.439Z",
+          "ageHours": 0.11
+        }
+      ]
+    },
+    {
+      "event": "E-21-DUB-MUN",
+      "commence": "2027-01-08T16:00:00.000Z",
+      "greekBooks": 1,
+      "booksWithProps": 0,
+      "props": 0,
+      "books": [
+        {
+          "feed": "superbet.gr",
+          "brand": "Superbet",
+          "games": 1,
+          "props": 0,
+          "complete": 0,
+          "oneSided": 0,
+          "updated": "2027-01-02T10:12:48.439Z",
+          "ageHours": 0.11
         }
       ]
     }
@@ -185,7 +242,6 @@
   },
   "warnings": [
     "Δεν βρέθηκαν ελληνικά feeds με Player Props στους προσεχείς αγώνες.",
-    "Η πιο πρόσφατη πραγματική τιμή bookmaker είναι παλιά ή δεν έχει έγκυρη χρονική σήμανση (>12 ώρες).",
     "Η τελευταία εκτέλεση ολοκληρώθηκε χωρίς να φέρει/αντιστοιχίσει νέους αγώνες· το timestamp του collector δεν σημαίνει νέα δεδομένα αγοράς."
   ]
 }
